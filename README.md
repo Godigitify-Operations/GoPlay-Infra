@@ -13,6 +13,8 @@ Website, shop and admin for GoPlay Infra. A monorepo with two apps:
 The browser only talks to the Next.js origin: Next.js rewrites `/api/*` to FastAPI, so session
 cookies stay first-party and no CORS is needed.
 
+> **New here?** Follow [SETUP.md](SETUP.md): first-time setup, then how to run it every day.
+
 ## Requirements
 
 - Node 24 (`nvm use`) and pnpm 12 (`corepack enable`)
