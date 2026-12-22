@@ -1,5 +1,0 @@
-/* Brand theme and Tailwind come from the shared UI package. */
-@import "@goplay/ui/globals.css";
-
-/* Scan this app's source for class names. */
-@source "../";
