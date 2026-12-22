@@ -146,8 +146,8 @@ cd client && pnpm gen:api    # writes client/src/lib/api/types.ts
 
 ## Branches
 
-`main` = production · `develop` = staging · `feature/*` branches merge into `develop` through pull
-requests.
+`main` is the only long-lived branch. Work on a `feature/*` branch, merge it into `main` through a pull
+request once CI passes, then delete it.
 
 ## Rules worth knowing
 
