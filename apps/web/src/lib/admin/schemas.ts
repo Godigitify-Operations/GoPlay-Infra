@@ -143,7 +143,57 @@ export const projectSchema = z.object({
   category_ids: ids,
 });
 
+export const faqSchema = z.object({
+  question: z.string().trim().min(1, "Required").max(500),
+  answer: z.string().trim().min(1, "Required").max(20_000),
+  topic: name,
+  service_id: nullableId,
+  category_id: nullableId,
+  status,
+  sort_order: z.number().int().min(0).max(100_000),
+});
+
+export const pageSchema = z.object({
+  title: name,
+  slug,
+  blocks: z
+    .array(
+      z.object({
+        heading: z.string().trim().max(200),
+        body: z.string().trim().min(1, "Required").max(20_000),
+      }),
+    )
+    .max(100),
+  status,
+  seo: seoSchema,
+});
+
+const sitePath = z
+  .string()
+  .trim()
+  .min(1, "Required")
+  .max(1024)
+  .refine((v) => v.startsWith("/") && !v.startsWith("//") && !/\s/.test(v), {
+    message: "A path on this site, starting with / (e.g. /old-page)",
+  });
+
+export const redirectSchema = z.object({
+  from_path: sitePath,
+  to_path: z
+    .string()
+    .trim()
+    .min(1, "Required")
+    .max(1024)
+    .refine((v) => v.startsWith("https://") || (v.startsWith("/") && !v.startsWith("//")), {
+      message: "A path starting with / or a full https:// address",
+    }),
+  code: z.union([z.literal(301), z.literal(302)]),
+});
+
 export type SeoValues = z.infer<typeof seoSchema>;
+export type FaqValues = z.infer<typeof faqSchema>;
+export type PageValues = z.infer<typeof pageSchema>;
+export type RedirectValues = z.infer<typeof redirectSchema>;
 export type CategoryValues = z.infer<typeof categorySchema>;
 export type ProductValues = z.infer<typeof productSchema>;
 export type ServiceValues = z.infer<typeof serviceSchema>;

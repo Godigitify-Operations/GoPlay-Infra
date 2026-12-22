@@ -286,9 +286,12 @@ export function RowsField({
   hint,
   columns,
   addLabel = "Add row",
+  stacked = false,
 }: FieldProps & {
-  columns: { key: string; label: string; multiline?: boolean }[];
+  columns: { key: string; label: string; multiline?: boolean; rows?: number }[];
   addLabel?: string;
+  /** Put a row's inputs under each other (for long text). */
+  stacked?: boolean;
 }) {
   const { control, register } = useFormContext();
   const { fields, append, remove, move } = useFieldArray({ control, name: name as never });
@@ -300,24 +303,26 @@ export function RowsField({
       {hint ? <p className="-mt-1 text-xs text-muted-foreground">{hint}</p> : null}
       {fields.map((row, index) => (
         <div key={row.id} className="flex items-start gap-2">
-          {columns.map((c) =>
-            c.multiline ? (
-              <Textarea
-                key={c.key}
-                rows={2}
-                aria-label={c.label}
-                placeholder={c.label}
-                {...register(`${name}.${index}.${c.key}`)}
-              />
-            ) : (
-              <Input
-                key={c.key}
-                aria-label={c.label}
-                placeholder={c.label}
-                {...register(`${name}.${index}.${c.key}`)}
-              />
-            ),
-          )}
+          <div className={cn("flex flex-1 gap-2", stacked && "flex-col")}>
+            {columns.map((c) =>
+              c.multiline ? (
+                <Textarea
+                  key={c.key}
+                  rows={c.rows ?? 2}
+                  aria-label={c.label}
+                  placeholder={c.label}
+                  {...register(`${name}.${index}.${c.key}`)}
+                />
+              ) : (
+                <Input
+                  key={c.key}
+                  aria-label={c.label}
+                  placeholder={c.label}
+                  {...register(`${name}.${index}.${c.key}`)}
+                />
+              ),
+            )}
+          </div>
           <MoveButtons index={index} count={fields.length} move={move} remove={remove} />
         </div>
       ))}

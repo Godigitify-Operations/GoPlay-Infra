@@ -15,8 +15,12 @@ import { useQueryClient } from "@tanstack/react-query";
 import {
   Boxes,
   Building2,
+  CornerDownRight,
+  FileText,
   FolderKanban,
+  HelpCircle,
   Images,
+  Inbox,
   LayoutDashboard,
   LayoutGrid,
   LogOut,
@@ -30,10 +34,16 @@ import type { ReactNode } from "react";
 import { adminApi } from "@/lib/admin/api";
 import { useMe } from "@/lib/admin/hooks";
 
-type NavItem = { href: string; label: string; icon: LucideIcon };
+/** `permission`: hide the link from roles that can't open the page (the API checks anyway). */
+type NavItem = { href: string; label: string; icon: LucideIcon; permission?: string };
 
 const NAV: { heading?: string; items: NavItem[] }[] = [
-  { items: [{ href: "/admin", label: "Dashboard", icon: LayoutDashboard }] },
+  {
+    items: [
+      { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
+      { href: "/admin/enquiries", label: "Enquiries", icon: Inbox, permission: "enquiries:read" },
+    ],
+  },
   {
     heading: "Catalogue",
     items: [
@@ -49,8 +59,21 @@ const NAV: { heading?: string; items: NavItem[] }[] = [
       { href: "/admin/industries", label: "Industries", icon: Building2 },
     ],
   },
+  {
+    heading: "Content",
+    items: [
+      { href: "/admin/pages", label: "Pages", icon: FileText },
+      { href: "/admin/faqs", label: "FAQs", icon: HelpCircle },
+      { href: "/admin/redirects", label: "Redirects", icon: CornerDownRight },
+    ],
+  },
   { heading: "Files", items: [{ href: "/admin/media", label: "Media", icon: Images }] },
 ];
+
+function allowed(permissions: readonly string[] | undefined, item: NavItem) {
+  if (!item.permission) return true;
+  return !!permissions && (permissions.includes("*") || permissions.includes(item.permission));
+}
 
 function isActive(pathname: string, href: string) {
   return href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);
@@ -61,6 +84,10 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const queryClient = useQueryClient();
   const { data: me, isLoading } = useMe();
+  const nav = NAV.map((section) => ({
+    ...section,
+    items: section.items.filter((item) => allowed(me?.permissions, item)),
+  })).filter((section) => section.items.length > 0);
 
   async function logout() {
     await adminApi.POST("/api/auth/logout");
@@ -77,7 +104,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
           <span className="text-xs text-ink">ADMIN</span>
         </Link>
         <nav aria-label="Admin" className="flex-1 space-y-5 px-3 pb-6">
-          {NAV.map((section, i) => (
+          {nav.map((section, i) => (
             <div key={section.heading ?? i}>
               {section.heading ? (
                 <p className="mb-1 px-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
@@ -113,15 +140,17 @@ export function AdminShell({ children }: { children: ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-14 items-center justify-between border-b bg-background px-4 md:px-8">
           <nav aria-label="Admin sections" className="flex gap-3 overflow-x-auto text-sm md:hidden">
-            {NAV.flatMap((s) => s.items).map(({ href, label }) => (
-              <Link
-                key={href}
-                href={href}
-                className={isActive(pathname, href) ? "font-medium text-primary" : ""}
-              >
-                {label}
-              </Link>
-            ))}
+            {nav
+              .flatMap((s) => s.items)
+              .map(({ href, label }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className={isActive(pathname, href) ? "font-medium text-primary" : ""}
+                >
+                  {label}
+                </Link>
+              ))}
           </nav>
           <div className="ml-auto">
             {isLoading || !me ? (

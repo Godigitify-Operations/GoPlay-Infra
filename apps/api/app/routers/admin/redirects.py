@@ -7,7 +7,7 @@ from app.core.deps import Admin, DbSession, require
 from app.core.request_meta import client_ip
 from app.models import Redirect
 from app.schemas.common import Page
-from app.schemas.content import RedirectIn, RedirectOut
+from app.schemas.content import RedirectDetail, RedirectIn
 from app.services import audit, jobs
 from app.services.admin_crud import commit_or_409, flush_or_409, get_or_404, paginate, snapshot
 
@@ -16,30 +16,30 @@ WRITE = require("redirects:write")
 FIELDS = ("from_path", "to_path", "code")
 
 
-@router.get("", response_model=Page[RedirectOut], operation_id="adminListRedirects")
+@router.get("", response_model=Page[RedirectDetail], operation_id="adminListRedirects")
 async def list_redirects(
     _admin: Admin, db: DbSession, q: str | None = None, page: int = 1, page_size: int = 100
-) -> Page[RedirectOut]:
+) -> Page[RedirectDetail]:
     stmt = select(Redirect).order_by(Redirect.from_path)
     if q:
         stmt = stmt.where(or_(Redirect.from_path.ilike(f"%{q}%"), Redirect.to_path.ilike(f"%{q}%")))
     rows, total = await paginate(db, stmt, page, page_size)
     return Page(
-        items=[RedirectOut.model_validate(r) for r in rows],
+        items=[RedirectDetail.model_validate(r) for r in rows],
         total=total,
         page=max(page, 1),
         page_size=min(max(page_size, 1), 100),
     )
 
 
-@router.get("/{redirect_id}", response_model=RedirectOut, operation_id="adminGetRedirect")
+@router.get("/{redirect_id}", response_model=RedirectDetail, operation_id="adminGetRedirect")
 async def get_redirect(redirect_id: int, _admin: Admin, db: DbSession) -> Redirect:
     return await get_or_404(db, Redirect, redirect_id)
 
 
 @router.post(
     "",
-    response_model=RedirectOut,
+    response_model=RedirectDetail,
     status_code=201,
     operation_id="adminCreateRedirect",
     dependencies=[WRITE],
@@ -66,7 +66,7 @@ async def create_redirect(
 
 @router.put(
     "/{redirect_id}",
-    response_model=RedirectOut,
+    response_model=RedirectDetail,
     operation_id="adminUpdateRedirect",
     dependencies=[WRITE],
 )

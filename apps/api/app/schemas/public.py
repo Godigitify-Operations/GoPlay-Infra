@@ -121,7 +121,7 @@ class CategoryPage(CategoryCard):
     seo: PublicSeo | None
 
 
-class SpecRow(BaseModel):
+class PublicSpecRow(BaseModel):
     label: str
     value: str
 
@@ -131,7 +131,7 @@ class ProductPage(BaseModel):
     slug: str
     category: LinkItem
     description: str | None
-    specs: list[SpecRow]
+    specs: list[PublicSpecRow]
     variants: list[str]
     datasheet: PublicFile | None
     enquiry_enabled: bool
@@ -143,7 +143,7 @@ class ProductPage(BaseModel):
     updated_at: datetime
 
 
-class ProcessStep(BaseModel):
+class PublicProcessStep(BaseModel):
     title: str
     text: str = ""
 
@@ -151,7 +151,7 @@ class ProcessStep(BaseModel):
 class ServicePage(ServiceCard):
     intro: str | None
     surface_options: list[str]
-    process: list[ProcessStep]
+    process: list[PublicProcessStep]
     gallery: list[PublicMedia]
     products: list[ProductCard]
     projects: list[ProjectCard]

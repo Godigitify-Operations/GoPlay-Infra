@@ -12,7 +12,7 @@ from app.core.request_meta import client_ip
 from app.models import Media, Page
 from app.models.enums import ContentStatus
 from app.schemas.common import Page as Paged
-from app.schemas.content import PageIn, PageListItem, PageOut
+from app.schemas.content import PageDetail, PageIn, PageListItem
 from app.services import audit, jobs
 from app.services.admin_crud import (
     commit_or_409,
@@ -62,14 +62,14 @@ async def list_pages(
     )
 
 
-@router.get("/{page_id}", response_model=PageOut, operation_id="adminGetPage")
+@router.get("/{page_id}", response_model=PageDetail, operation_id="adminGetPage")
 async def get_page(page_id: int, _admin: Admin, db: DbSession) -> Page:
     return await get_or_404(db, Page, page_id, *DETAIL)
 
 
 @router.post(
     "",
-    response_model=PageOut,
+    response_model=PageDetail,
     status_code=201,
     operation_id="adminCreatePage",
     dependencies=[WRITE],
@@ -96,7 +96,7 @@ async def create_page(body: PageIn, admin: Admin, db: DbSession, request: Reques
 
 
 @router.put(
-    "/{page_id}", response_model=PageOut, operation_id="adminUpdatePage", dependencies=[WRITE]
+    "/{page_id}", response_model=PageDetail, operation_id="adminUpdatePage", dependencies=[WRITE]
 )
 async def update_page(
     page_id: int, body: PageIn, admin: Admin, db: DbSession, request: Request

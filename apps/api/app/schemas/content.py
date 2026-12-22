@@ -120,7 +120,7 @@ class PageListItem(ApiModel):
     updated_at: datetime
 
 
-class PageOut(PageListItem):
+class PageDetail(PageListItem):
     blocks: list[PageBlockIn]
     seo: SeoOut | None
     published_at: datetime | None
@@ -160,7 +160,7 @@ class RedirectIn(BaseModel):
         return self
 
 
-class RedirectOut(ApiModel):
+class RedirectDetail(ApiModel):
     id: int
     from_path: str
     to_path: str
