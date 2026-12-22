@@ -69,7 +69,7 @@ async function Industry({ params }: Pick<Props, "params">) {
             title={`Packages for ${industry.name.toLowerCase()}`}
             intro="Starting points we adapt to your site. Ask for a quote with your space and budget."
           />
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div data-reveal="stagger" className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {industry.packages.map((p) => (
               <div
                 key={p.name}

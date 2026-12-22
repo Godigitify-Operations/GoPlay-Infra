@@ -72,7 +72,7 @@ export function TestimonialsSection({
   return (
     <Section tone={tone}>
       <SectionHeading eyebrow="Testimonials" title={title} />
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div data-reveal="stagger" className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {items.map((t) => (
           <TestimonialCard key={`${t.name}-${t.quote.slice(0, 20)}`} item={t} />
         ))}
@@ -96,7 +96,7 @@ export function CertificationsSection({
         title="Tested, certified, verified"
         intro="Only certifications we hold and can show are listed here."
       />
-      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <ul data-reveal="stagger" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((c) => (
           <li key={c.name} className="flex flex-col rounded-2xl border border-line bg-white p-5">
             {c.image?.type === "image" && (
@@ -136,7 +136,10 @@ export function ClientLogos({
         <p className="mb-6 text-center text-xs font-bold tracking-widest text-slate-brand uppercase">
           Trusted by
         </p>
-        <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
+        <ul
+          data-reveal="stagger"
+          className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6"
+        >
           {shown.map((c) => {
             const img = (
               <span className="relative block h-12 w-32">
@@ -184,8 +187,10 @@ export function StatsStrip({ site }: { site: SiteData | null }) {
         {stats.map((s) => (
           <div key={s.label}>
             <p className="text-4xl font-bold tracking-tight">
-              {s.value.toLocaleString("en-IN")}
-              {s.suffix}
+              <span data-reveal="count" data-count={s.value} data-suffix={s.suffix}>
+                {s.value.toLocaleString("en-IN")}
+                {s.suffix}
+              </span>
             </p>
             <p className="mt-1 text-sm text-white/80">{s.label}</p>
           </div>
@@ -327,7 +332,7 @@ export function PhotoGrid({ items, alt }: { items: PublicMedia[]; alt: string })
   const images = items.filter((m) => m.type === "image");
   if (images.length === 0) return null;
   return (
-    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+    <div data-reveal="stagger" className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
       {images.map((m, i) => (
         <MediaImage
           key={m.url}

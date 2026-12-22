@@ -44,7 +44,10 @@ export function SectionHeading({
   as?: "h1" | "h2";
 }) {
   return (
-    <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div
+      data-reveal="up"
+      className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+    >
       <div className="max-w-3xl">
         {eyebrow && <Eyebrow inverted={inverted}>{eyebrow}</Eyebrow>}
         <Heading

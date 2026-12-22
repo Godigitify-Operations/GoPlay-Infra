@@ -39,7 +39,7 @@ export function WhyUs() {
   return (
     <Section tone="blue">
       <SectionHeading eyebrow="Why GoPlay Infra" title="Why clients choose us" inverted />
-      <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div data-reveal="stagger" className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {REASONS.map((r) => (
           <div key={r.title}>
             <IconTile icon={r.icon} tone="yellow" className="mb-4" />
@@ -61,7 +61,7 @@ export function OurProcess({ inverted = false }: { inverted?: boolean }) {
       >
         Our process
       </h3>
-      <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <ol data-reveal="stagger" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {PROCESS.map((step, i) => (
           <li
             key={step}

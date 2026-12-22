@@ -12,9 +12,13 @@
   "dependencies": {
     "@goplay/api-client": "workspace:*",
     "@goplay/ui": "workspace:*",
+    "@gsap/react": "^2.1.2",
     "@hookform/resolvers": "^7.0.24",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "@tanstack/react-query": "^5.108.9",
     "@uploadthing/react": "^7.3.3",
+    "gsap": "^3.15.1",
     "lucide-react": "^1.94.0",
     "next": "16.5.3",
     "openapi-fetch": "^0.17.0",
@@ -23,6 +27,7 @@
     "react-hook-form": "^7.94.0",
     "server-only": "^0.0.1",
     "sonner": "^2.0.8",
+    "three": "^0.188.0",
     "uploadthing": "^7.7.4",
     "zod": "^4.6.7"
   },
@@ -33,6 +38,7 @@
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.187.0",
     "eslint": "^10",
     "tailwindcss": "4.3.3",
     "typescript": "~5.9.3"

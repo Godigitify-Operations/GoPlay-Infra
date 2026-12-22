@@ -28,7 +28,10 @@ export function CtaBand({
   return (
     <section className="py-16">
       <Container>
-        <div className="flex flex-col gap-6 rounded-3xl bg-brand-yellow p-8 sm:p-12 lg:flex-row lg:items-center lg:justify-between">
+        <div
+          data-reveal="up"
+          className="flex flex-col gap-6 rounded-3xl bg-brand-yellow p-8 sm:p-12 lg:flex-row lg:items-center lg:justify-between"
+        >
           <div>
             <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{title}</h2>
             <p className="mt-2 text-ink/80">{text}</p>

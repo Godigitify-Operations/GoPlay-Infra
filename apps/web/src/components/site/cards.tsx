@@ -86,6 +86,7 @@ export function IndustryCard({ item }: { item: IndustryCardData }) {
 export function CardGrid({ children, cols = 3 }: { children: React.ReactNode; cols?: 3 | 4 }) {
   return (
     <div
+      data-reveal="stagger"
       className={
         cols === 4
           ? "grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
