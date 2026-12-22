@@ -5,6 +5,8 @@ packages:
 allowBuilds:
   sharp: true
   unrs-resolver: true
+  # Optional native speed-up for UploadThing's msgpack; the JS fallback is fine.
+  msgpackr-extract: false
 
 minimumReleaseAgeExclude:
   - "@typescript-eslint/eslint-plugin@8.77.0"
