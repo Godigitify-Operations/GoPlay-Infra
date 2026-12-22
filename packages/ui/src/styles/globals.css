@@ -55,6 +55,18 @@
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
+  /* Type scale from the brand guide (Inter): H1 64 Bold, H2 44 SemiBold, H3 28 SemiBold, body 18. */
+  --text-h1: 4rem;
+  --text-h1--line-height: 1.05;
+  --text-h1--letter-spacing: -0.025em;
+  --text-h2: 2.75rem;
+  --text-h2--line-height: 1.12;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: 1.75rem;
+  --text-h3--line-height: 1.25;
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.65;
+
   --color-brand-blue: var(--gp-blue);
   --color-brand-green: var(--gp-green);
   --color-brand-red: var(--gp-red);

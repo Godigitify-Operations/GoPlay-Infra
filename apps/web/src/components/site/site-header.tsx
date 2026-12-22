@@ -2,6 +2,7 @@ import { Button } from "@goplay/ui/components/button";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { BrandStripe } from "@/components/site/brand-stripe";
 import { Logo } from "@/components/site/logo";
 import { MegaMenu } from "@/components/site/mega-menu";
 import { MobileNav } from "@/components/site/mobile-nav";
@@ -26,7 +27,9 @@ async function MenuSlot({ mobile }: { mobile?: boolean }) {
 // TODO(step 5): cart icon with item count, next to "Get a quote".
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+    // Solid white: a backdrop-filter here would make the fixed mobile panel size itself to the header.
+    <header className="sticky top-0 z-40 border-b border-line bg-white">
+      <BrandStripe />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:p-2"

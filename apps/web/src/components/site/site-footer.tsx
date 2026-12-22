@@ -1,6 +1,7 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 
+import { BrandStripe } from "@/components/site/brand-stripe";
 import { Logo } from "@/components/site/logo";
 import { Container } from "@/components/site/section";
 import { getMenu } from "@/lib/public-api";
@@ -65,6 +66,7 @@ async function Copyright() {
 export function SiteFooter({ catalogue }: { catalogue: React.ReactNode }) {
   return (
     <footer className="mt-auto bg-ink text-white">
+      <BrandStripe />
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_repeat(4,1fr)]">
         <div className="space-y-4">
           <Logo inverted />

@@ -1,17 +1,30 @@
+import { Handshake, PencilRuler, ShieldCheck, Wrench } from "lucide-react";
+
+import { IconTile } from "@/components/site/icon-tile";
 import { Section, SectionHeading } from "@/components/site/section";
 
 // From the website design. TODO(content): the two marked points need the client's facts.
 const REASONS = [
   {
+    icon: Handshake,
     title: "One partner, start to finish",
     text: "Site survey, design, supply, installation and handover.",
   },
   {
+    icon: ShieldCheck,
     title: "Safety-first materials",
     text: "TODO(content): the safety standards GoPlay Infra follows.",
   },
-  { title: "Designed for your site", text: "Layouts planned around your space, users and budget." },
-  { title: "Support after handover", text: "TODO(content): warranty and maintenance terms." },
+  {
+    icon: PencilRuler,
+    title: "Designed for your site",
+    text: "Layouts planned around your space, users and budget.",
+  },
+  {
+    icon: Wrench,
+    title: "Support after handover",
+    text: "TODO(content): warranty and maintenance terms.",
+  },
 ];
 
 export const PROCESS = [
@@ -29,9 +42,9 @@ export function WhyUs() {
       <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {REASONS.map((r) => (
           <div key={r.title}>
-            <div className="mb-4 h-1 w-10 rounded bg-brand-yellow" />
-            <h3 className="text-lg font-semibold">{r.title}</h3>
-            <p className="mt-2 text-sm text-white/75">{r.text}</p>
+            <IconTile icon={r.icon} tone="yellow" className="mb-4" />
+            <h3 className="text-xl font-semibold">{r.title}</h3>
+            <p className="mt-2 text-base text-white/80">{r.text}</p>
           </div>
         ))}
       </div>
@@ -43,7 +56,9 @@ export function WhyUs() {
 export function OurProcess({ inverted = false }: { inverted?: boolean }) {
   return (
     <div className="mt-14">
-      <h3 className={inverted ? "mb-6 text-2xl font-bold" : "mb-6 text-2xl font-bold text-ink"}>
+      <h3
+        className={inverted ? "mb-6 text-h3 font-semibold" : "mb-6 text-h3 font-semibold text-ink"}
+      >
         Our process
       </h3>
       <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">

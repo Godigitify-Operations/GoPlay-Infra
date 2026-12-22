@@ -21,6 +21,7 @@ export function MegaMenu({ menu }: { menu: Menu }) {
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef<number | undefined>(undefined);
+  const hoverOpenedAt = useRef(0);
   const panelId = useId();
   const pathname = usePathname();
 
@@ -52,7 +53,13 @@ export function MegaMenu({ menu }: { menu: Menu }) {
 
   const hoverOpen = () => {
     window.clearTimeout(closeTimer.current);
+    if (!open) hoverOpenedAt.current = Date.now();
     setOpen(true);
+  };
+  // Hover opens the panel just before the click lands: don't let that click close it again.
+  const toggle = () => {
+    if (open && Date.now() - hoverOpenedAt.current < 600) return;
+    setOpen((v) => !v);
   };
   const hoverClose = () => {
     closeTimer.current = window.setTimeout(() => setOpen(false), 150);
@@ -81,7 +88,7 @@ export function MegaMenu({ menu }: { menu: Menu }) {
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
-        onClick={() => setOpen((v) => !v)}
+        onClick={toggle}
         className={cn(
           "inline-flex items-center gap-1 rounded-md px-3 py-2 text-[15px] font-medium transition-colors",
           open ? "text-brand-blue" : "text-slate-brand hover:text-brand-blue",
