@@ -1,0 +1,66 @@
+# GoPlay Infra
+
+Website, shop and admin for GoPlay Infra. A monorepo with two apps:
+
+| Path                  | What                                                                     | Stack                                              |
+| --------------------- | ------------------------------------------------------------------------ | -------------------------------------------------- |
+| `apps/web`            | Public site (SSR), shop, customer area and admin (CSR)                   | Next.js 16, React, TypeScript, shadcn/ui, Tailwind |
+| `apps/api`            | Data, auth and business rules. The only thing that talks to the database | FastAPI, SQLAlchemy, Alembic, Pydantic             |
+| `packages/ui`         | shadcn/ui components and the brand theme tokens                          |                                                    |
+| `packages/api-client` | TypeScript types generated from the FastAPI OpenAPI spec                 | openapi-typescript, openapi-fetch                  |
+| `packages/config`     | Shared ESLint and tsconfig                                               |                                                    |
+
+The browser only talks to the Next.js origin: Next.js rewrites `/api/*` to FastAPI, so session
+cookies stay first-party and no CORS is needed.
+
+## Requirements
+
+- Node 24 (`nvm use`) and pnpm 12 (`corepack enable`)
+- Python 3.13 and [uv](https://docs.astral.sh/uv/)
+- Docker Desktop (for the full local stack)
+
+## Run locally
+
+```bash
+cp .env.example .env
+pnpm install
+docker compose up --build        # web :3000, api :8000, postgres :5432
+```
+
+Open http://localhost:3000. API docs: http://localhost:8000/api/docs.
+
+Without Docker for the apps (Postgres still from Compose):
+
+```bash
+docker compose up db
+(cd apps/api && uv sync && uv run uvicorn app.main:app --reload)
+pnpm dev
+```
+
+## Checks (same as CI)
+
+```bash
+pnpm lint && pnpm typecheck && pnpm build              # web + packages
+cd apps/api && uv run ruff check . && uv run mypy && uv run pytest
+```
+
+CI runs only what changed: `.github/workflows/web.yml` and `.github/workflows/api.yml`.
+
+## API types
+
+After changing a FastAPI route or schema, regenerate the client and commit both files:
+
+```bash
+pnpm gen:api    # writes packages/api-client/openapi.json and src/schema.d.ts
+```
+
+## Branches
+
+`main` = production · `develop` = staging · `feature/*` branches merge into `develop` through pull
+requests.
+
+## Rules worth knowing
+
+- Brand colours live only in `packages/ui/src/styles/globals.css`. Lint blocks hex colours in components.
+- No lorem ipsum: mark missing client content with `TODO(content)`.
+- Secrets only in server env vars. Never commit `.env`.

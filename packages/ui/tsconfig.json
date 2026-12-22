@@ -1,0 +1,8 @@
+{
+  "extends": "@goplay/config/tsconfig/library.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": { "@goplay/ui/*": ["./src/*"] }
+  },
+  "include": ["src"]
+}
