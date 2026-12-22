@@ -12,6 +12,13 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Room for text and picture side by side: desktops, and phones or tablets held sideways. */
+@custom-variant wide {
+  @media (min-width: 64rem), (min-width: 40rem) and (orientation: landscape) {
+    @slot;
+  }
+}
+
 :root {
   /* Brand palette */
   --gp-blue: #0033b8;

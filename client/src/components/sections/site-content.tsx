@@ -132,7 +132,7 @@ export function ClientLogos({
   if (shown.length === 0) return null;
   return (
     <section className="border-y border-line bg-white py-10">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[87rem] px-4 sm:px-6 lg:px-8">
         <p className="mb-6 text-center text-xs font-bold tracking-widest text-slate-brand uppercase">
           Trusted by
         </p>
@@ -180,10 +180,11 @@ export function StatsStrip({ site }: { site: SiteData | null }) {
     { value: site.sports_categories || null, suffix: "", label: "Sports and play categories" },
   ].filter((s): s is { value: number; suffix: string; label: string } => !!s.value);
   const rating = site.google_rating ? Number(site.google_rating) : null;
-  if (stats.length === 0 && !rating) return null;
+  // One lonely number looks unfinished: wait until there are at least two.
+  if (stats.length + (rating ? 1 : 0) < 2) return null;
   return (
     <section className="bg-brand-blue py-10 text-white">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 sm:px-6 lg:grid-cols-5 lg:px-8">
+      <div className="mx-auto grid max-w-[87rem] grid-cols-2 gap-8 px-4 sm:px-6 lg:grid-cols-5 lg:px-8">
         {stats.map((s) => (
           <div key={s.label}>
             <p className="text-4xl font-bold tracking-tight">

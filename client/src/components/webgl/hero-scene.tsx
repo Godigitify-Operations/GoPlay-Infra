@@ -1,9 +1,9 @@
 "use client";
 
 import { ContactShadows, Float, RoundedBox } from "@react-three/drei";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { useRef, useState } from "react";
-import type { Group } from "three";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { useLayoutEffect, useRef, useState } from "react";
+import { MathUtils, PerspectiveCamera, type Group } from "three";
 
 /**
  * Home hero 3D scene: a small turf court with a basketball hoop, a slide, a swing
@@ -187,6 +187,22 @@ function Ball({ c }: { c: Palette }) {
   );
 }
 
+/** Keeps the whole court in view, however narrow or wide the hero is. */
+function FitCamera() {
+  const get = useThree((state) => state.get);
+  const aspect = useThree((state) => state.size.width / state.size.height);
+  useLayoutEffect(() => {
+    const { camera, invalidate } = get();
+    if (!(camera instanceof PerspectiveCamera)) return;
+    // The scene fits a 34 degree view at 4:3; narrower boxes need a taller view.
+    const half = Math.tan(MathUtils.degToRad(17)) * Math.max(1, 4 / 3 / aspect);
+    camera.fov = MathUtils.radToDeg(2 * Math.atan(half));
+    camera.updateProjectionMatrix();
+    invalidate();
+  }, [aspect, get]);
+  return null;
+}
+
 /** Slow turn, plus a small tilt toward the pointer. */
 function Turntable({ children }: { children: React.ReactNode }) {
   const group = useRef<Group>(null);
@@ -223,6 +239,7 @@ export default function HeroScene({
         onReady();
       }}
     >
+      <FitCamera />
       <ambientLight intensity={1.1} />
       <directionalLight position={[5, 8, 4]} intensity={1.6} />
       <directionalLight position={[-6, 4, -3]} intensity={0.4} color={c.yellow} />

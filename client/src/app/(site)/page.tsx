@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { ArrowRight, Check } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -19,9 +19,12 @@ import {
   ServiceCard,
 } from "@/components/sections/cards";
 import { CtaBand } from "@/components/sections/cta-band";
+import { PlayScene } from "@/components/sections/play-scene";
 import { MediaImage } from "@/components/sections/media-image";
-import { Container, Eyebrow, Section, SectionHeading } from "@/components/layout/section";
+import { Container, Section, SectionHeading } from "@/components/layout/section";
 import { getHome, getHomeSections, getSite } from "@/lib/api/public";
+import { BRAND_FOUNDATION, groupDot } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: { absolute: "GoPlay Infra · Playgrounds, sports surfaces, courts and open gyms" },
@@ -30,69 +33,127 @@ export const metadata: Metadata = {
     "Playgrounds, sports flooring, turf, courts and open gyms for schools, societies, academies and public spaces, from design to installation.",
 };
 
+/**
+ * Full-width hero (design: Home, desktop and mobile). Picture, best available first: the
+ * photo from Admin > Settings; the 3D scene on capable desktops; the illustration.
+ * Upright screens: picture on top, text below it. `wide` screens: side by side.
+ */
 function Hero() {
   return (
-    <div className="bg-paper">
-      <Container className="grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-2">
-        <div>
-          <Eyebrow>Play · Sport · Fitness</Eyebrow>
-          <h1 className="text-4xl font-bold tracking-tight text-ink sm:text-6xl lg:text-h1">
-            Spaces built for play. Engineered for sport.
-          </h1>
-          <p className="mt-6 max-w-xl text-lg text-slate-brand">
-            Playgrounds, sports flooring, turf, courts and open gyms for schools, societies,
-            academies and public spaces, from design to installation.
+    <section className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden bg-ink text-white lg:min-h-[min(calc(100svh-7.5rem),56rem)] wide:justify-center wide:bg-linear-to-r wide:from-ink wide:via-ink/80 wide:to-brand-blue">
+      <Suspense fallback={<HeroDrawing />}>
+        <HeroPicture />
+      </Suspense>
+      <Container className="relative pt-2 pb-5 sm:pb-8 wide:py-8 lg:wide:py-16">
+        <div className="max-w-xl wide:max-w-[50%] xl:wide:max-w-[46%]">
+          <p className="mb-3 text-xs font-bold tracking-widest text-brand-yellow uppercase sm:text-sm">
+            Sports and play infrastructure
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg">
-              <Link href="/quote">Get a quote</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline">
-              <Link href="/services">Explore services</Link>
-            </Button>
+          <h1 className="text-[clamp(2rem,9.5vw,3.25rem)] leading-[1.1] font-bold tracking-tight text-balance wide:text-[clamp(2rem,4.6vw,4.5rem)] wide:leading-[1.06]">
+            {BRAND_FOUNDATION.tagline}
+          </h1>
+          <p className="mt-4 max-w-md text-base leading-relaxed text-white/85 sm:text-lg lg:mt-6 wide:max-lg:mt-3 wide:max-lg:text-base">
+            Turf, courts, playgrounds and gear. One team from design to handover.
+          </p>
+          <div className="mt-6 grid grid-cols-2 gap-2.5 min-[480px]:flex lg:mt-9 lg:gap-3">
+            <Link
+              href="/products"
+              className={cn(heroButton, "bg-white text-brand-blue hover:bg-white/90")}
+            >
+              Explore products
+            </Link>
+            <Link
+              href="/projects"
+              className={cn(heroButton, "border border-white/50 text-white hover:bg-white/10")}
+            >
+              Our projects
+            </Link>
           </div>
+          <ul className="mt-10 hidden flex-wrap gap-x-6 gap-y-2 text-sm text-white/80 lg:flex">
+            {BRAND_FOUNDATION.values.map((v) => (
+              <li key={v} className="flex items-center gap-2">
+                <Check className="size-4 text-brand-yellow" aria-hidden />
+                {v}
+              </li>
+            ))}
+          </ul>
         </div>
-        {/* 3D court scene on capable desktops; the photo or shapes everywhere else. */}
-        <Suspense fallback={<HeroShapes />}>
-          <HeroVisual />
-        </Suspense>
+        {/* The desktop header already has this button. */}
+        <Link
+          href="/quote"
+          className="mt-6 flex min-h-14 items-center justify-between gap-4 rounded-2xl bg-brand-blue px-5 font-bold text-white shadow-lg ring-1 shadow-ink/40 ring-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:hidden"
+        >
+          Get a free quote
+          <span className="flex items-center gap-3 text-sm font-medium">
+            <Suspense fallback={null}>
+              <ResponseTime />
+            </Suspense>
+            <ArrowRight className="size-4 shrink-0" aria-hidden />
+          </span>
+        </Link>
       </Container>
-    </div>
+    </section>
   );
 }
 
-function HeroShapes() {
+const heroButton =
+  "inline-flex min-h-12 items-center justify-center rounded-xl px-2 text-center text-[15px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white max-[359px]:text-sm min-[480px]:px-7";
+
+/** How fast the team replies, from Admin > Settings. */
+async function ResponseTime() {
+  const site = await getSite().catch(() => null);
+  return site?.response_time ? <span className="line-clamp-2">{site.response_time}</span> : null;
+}
+
+// Upright: takes the height the text leaves. Wide: fills the right side, behind the text.
+const heroArt =
+  "relative min-h-[34svh] flex-1 bg-brand-blue wide:absolute wide:inset-y-0 wide:right-0 wide:-z-10 wide:w-[56%] wide:bg-transparent";
+
+function HeroIllustration() {
   return (
-    <div aria-hidden className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-brand-blue">
-      <div className="absolute -top-10 -left-10 size-48 rounded-full bg-brand-green/80" />
-      <div className="absolute right-10 bottom-10 size-32 rounded-full bg-brand-yellow" />
-      <div className="absolute top-1/3 right-1/4 size-20 rounded-full bg-brand-red" />
-      <div className="absolute inset-x-8 bottom-8 h-2 rounded bg-white/30" />
+    <>
+      <PlayScene className="absolute inset-0 size-full wide:mask-l-from-60% wide:mask-l-to-100%" />
+      <div
+        aria-hidden
+        className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-ink to-transparent wide:hidden"
+      />
+    </>
+  );
+}
+
+function HeroDrawing() {
+  return (
+    <div className={heroArt}>
+      <HeroIllustration />
     </div>
   );
 }
 
-/**
- * 3D scene where the device can run it; underneath and everywhere else, the home
- * hero photo from Admin > Settings, or the brand shapes until there is one.
- */
-async function HeroVisual() {
+async function HeroPicture() {
   const sections = await getHomeSections().catch(() => null);
   const photo = sections?.hero_image?.type === "image" ? sections.hero_image : null;
+  if (!photo) {
+    return (
+      <Hero3D className={heroArt}>
+        <HeroIllustration />
+      </Hero3D>
+    );
+  }
   return (
-    <Hero3D>
-      {photo ? (
-        <MediaImage
-          media={photo}
-          alt="A GoPlay Infra playground and sports court"
-          className="aspect-[4/3] rounded-3xl"
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          priority
-        />
-      ) : (
-        <HeroShapes />
-      )}
-    </Hero3D>
+    <>
+      <MediaImage
+        media={photo}
+        alt="A GoPlay Infra playground"
+        className="absolute inset-0 -z-10 rounded-none bg-ink"
+        sizes="100vw"
+        priority
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/70 via-45% to-brand-blue/30 wide:bg-linear-to-r wide:from-ink/90 wide:via-ink/60 wide:to-brand-blue/20"
+      />
+      <div className="min-h-[34svh] flex-1 wide:hidden" />
+    </>
   );
 }
 
@@ -167,10 +228,15 @@ async function HomeCatalogue() {
           title={`Turf, courts, equipment and gear for ${home.product_count} sports and play needs`}
           link={{ href: "/products", label: "All products" }}
         />
-        <div data-reveal="stagger" className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {home.categories.map((group) => (
-            <div key={group.value} className="rounded-2xl border border-line p-6">
-              <h3 className="mb-3 text-xs font-semibold tracking-widest text-slate-brand uppercase">
+        <div data-reveal="stagger" className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {home.categories.map((group, i) => (
+            <div
+              key={group.value}
+              // The first group (sports) is by far the longest: let it fill two rows.
+              className="rounded-2xl border border-line p-5 sm:p-6 first:md:row-span-2"
+            >
+              <h3 className="mb-4 flex items-center gap-2.5 text-lg font-semibold text-ink">
+                <span className={cn("size-2 rounded-full", groupDot(i))} aria-hidden />
                 {group.label}
               </h3>
               <ul className="flex flex-wrap gap-2">
@@ -178,7 +244,7 @@ async function HomeCatalogue() {
                   <li key={c.slug}>
                     <Link
                       href={`/products/${c.slug}`}
-                      className="inline-block rounded-full border border-line px-3 py-1.5 text-sm text-ink hover:border-brand-blue hover:text-brand-blue"
+                      className="inline-flex min-h-10 items-center rounded-full border border-line px-4 text-sm text-ink transition-colors hover:border-brand-blue hover:text-brand-blue"
                     >
                       {c.name}
                     </Link>
@@ -197,14 +263,14 @@ async function HomeCatalogue() {
           intro={`${home.service_count} services across play, sports, fitness and spaces.`}
           link={{ href: "/services", label: "All services" }}
         />
-        <CardGrid cols={4}>
+        <div data-reveal="stagger" className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
           {home.services
             .flatMap((g) => g.items)
             .slice(0, 8)
             .map((s) => (
               <ServiceCard key={s.slug} item={s} />
             ))}
-        </CardGrid>
+        </div>
       </Section>
 
       {home.featured_projects.length > 0 && (
