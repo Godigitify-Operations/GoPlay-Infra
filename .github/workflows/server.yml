@@ -1,0 +1,121 @@
+name: server
+
+on:
+  pull_request:
+    paths:
+      - "server/**"
+      - "docker/server.Dockerfile"
+      - "client/src/lib/api/types.ts"
+      - ".github/workflows/server.yml"
+  push:
+    branches: [main, develop]
+    paths:
+      - "server/**"
+      - "docker/server.Dockerfile"
+      - "client/src/lib/api/types.ts"
+      - ".github/workflows/server.yml"
+
+concurrency:
+  group: server-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: server
+    env:
+      ENVIRONMENT: test
+      TEST_DATABASE_URL: postgresql+asyncpg://goplay:goplay@localhost:5432/goplay_test
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: goplay
+          POSTGRES_PASSWORD: goplay
+          POSTGRES_DB: goplay
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U goplay" --health-interval 5s --health-timeout 3s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run pytest
+      - name: Docker image builds
+        run: docker build -f ../docker/server.Dockerfile --target runtime -t goplay-server:ci ..
+
+  api-types:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: client/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: client/.nvmrc
+          cache: pnpm
+          cache-dependency-path: client/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - name: Client API types are up to date (run `pnpm gen:api` in client/ if this fails)
+        run: pnpm gen:api && git diff --exit-code src/lib/api/types.ts
+
+  # Prisma owns the schema: schema.prisma must match its migrations, and the
+  # migrations must apply with `prisma migrate deploy` (the release step).
+  schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: server/prisma
+    env:
+      DIRECT_URL: postgresql://goplay:goplay@localhost:5432/goplay
+      SHADOW_DATABASE_URL: postgresql://goplay:goplay@localhost:5432/goplay_shadow
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: goplay
+          POSTGRES_PASSWORD: goplay
+          POSTGRES_DB: goplay
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U goplay" --health-interval 5s --health-timeout 3s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: server/prisma/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: client/.nvmrc
+          cache: pnpm
+          cache-dependency-path: server/prisma/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: psql postgresql://goplay:goplay@localhost:5432/goplay -c "CREATE DATABASE goplay_shadow"
+      - name: schema.prisma matches the migrations (run `pnpm migrate:new` if this fails)
+        run: pnpm check
+      - run: pnpm migrate:deploy
+      - run: pnpm migrate:status

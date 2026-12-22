@@ -27,6 +27,7 @@ htmlcov/
 
 # misc
 .DS_Store
+.vscode/
 *.pem
 coverage/
 *.log

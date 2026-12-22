@@ -1,31 +1,30 @@
-# Local development: web (Next.js) + api (FastAPI) + worker (emails, background
-# jobs) + migrate (applies the Prisma migrations, then exits). The database is
-# Supabase (DATABASE_URL and DIRECT_URL in .env); there is no local database.
+# Local development: client (Next.js) + server (FastAPI) + worker (emails, background
+# jobs). The database is Supabase (server/.env); there is no local database.
 #   docker compose up --build    then open http://localhost:3000
-# Copy .env.example to .env first. Postgres is local only; staging and
-# production use Supabase.
+# First copy client/.env.example and server/.env.example to .env in the same folders.
 name: goplay-infra
 
 services:
-  api:
+  server:
     build:
-      context: ./apps/api
+      context: .
+      dockerfile: docker/server.Dockerfile
       target: dev
     env_file:
-      - path: .env
+      - path: server/.env
         required: false
     environment:
       ENVIRONMENT: local
-    # Local only. `uv run` first syncs packages into the container's .venv (so a
-    # newly added dependency needs no rebuild), then: seed (safe to repeat) and run
-    # the API with reload. The migrate service has already applied the migrations.
+    # Local only. `uv run` first syncs packages into the container's .venv (so a newly
+    # added dependency needs no rebuild), then: seed (safe to repeat) and run the API with
+    # reload. The migrate service has already applied the migrations.
     command: >
       sh -c "uv run --locked python -m app.db.seed &&
-             exec uv run --locked uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+             exec uv run --locked uvicorn main:app --host 0.0.0.0 --port 8000 --reload"
     ports:
       - "8000:8000"
     volumes:
-      - ./apps/api:/app
+      - ./server:/app
       - /app/.venv # keep the image's Linux virtualenv, not the host's
     depends_on:
       migrate:
@@ -42,71 +41,62 @@ services:
       timeout: 3s
       retries: 20
 
+  # Applies server/prisma/migrations (prisma migrate deploy, DIRECT_URL), then exits.
+  migrate:
+    build:
+      context: .
+      dockerfile: docker/server.Dockerfile
+      target: migrate
+    env_file:
+      - path: server/.env
+        required: false
+    volumes:
+      - ./server/prisma:/prisma
+      - /prisma/node_modules
+
   # Sends queued emails (Brevo; only logged when BREVO_API_KEY is empty), deletes
   # removed files on UploadThing and refreshes cached website pages after edits.
   worker:
     build:
-      context: ./apps/api
+      context: .
+      dockerfile: docker/server.Dockerfile
       target: dev
     env_file:
-      - path: .env
+      - path: server/.env
         required: false
     environment:
       ENVIRONMENT: local
-      WEB_INTERNAL_URL: http://web:3000
+      WEB_INTERNAL_URL: http://client:3000
     command: sh -c "exec uv run --locked python -m app.worker"
     volumes:
-      - ./apps/api:/app
+      - ./server:/app
       - /app/.venv
     depends_on:
-      api:
-        condition: service_healthy # api has seeded the database
+      server:
+        condition: service_healthy # server has seeded the database
 
-  # Applies packages/db/prisma/migrations (prisma migrate deploy), then exits.
-  # Uses DIRECT_URL from .env (Supabase session pooler).
-  migrate:
+  # Next.js reads client/.env itself; the values below win over it.
+  client:
     build:
       context: .
-      dockerfile: apps/web/Dockerfile.dev
-    working_dir: /repo/packages/db
-    env_file:
-      - path: .env
-        required: false
-    command: ["pnpm", "exec", "prisma", "migrate", "deploy"]
-    volumes:
-      - .:/repo
-      - /repo/node_modules
-      - /repo/packages/db/node_modules
-
-  web:
-    build:
-      context: .
-      dockerfile: apps/web/Dockerfile.dev
-    env_file:
-      - path: .env
-        required: false
+      dockerfile: docker/client.Dockerfile
     environment:
-      API_INTERNAL_URL: http://api:8000
+      API_INTERNAL_URL: http://server:8000
       NEXT_PUBLIC_SITE_URL: http://localhost:3000
     ports:
       - "3000:3000"
     volumes:
-      - .:/repo
+      - ./client:/app
       # Keep the image's Linux node_modules, not the host's.
-      - /repo/node_modules
-      - /repo/apps/web/node_modules
-      - /repo/packages/ui/node_modules
-      - /repo/packages/api-client/node_modules
-      - /repo/packages/config/node_modules
-      - /repo/packages/db/node_modules
-      - /repo/apps/web/.next
+      - /app/node_modules
+      - /app/.next
     depends_on:
-      api:
+      server:
         condition: service_healthy
 
-  # API tests only (they empty every table, so never point them at Supabase):
+  # Server tests only (they empty every table, so never point them at Supabase):
   #   docker compose --profile test up -d test-db
-  #   cd apps/api && uv run pytest
+  #   cd server && uv run pytest
   test-db:
     image: postgres:17-alpine
     profiles: ["test"]
