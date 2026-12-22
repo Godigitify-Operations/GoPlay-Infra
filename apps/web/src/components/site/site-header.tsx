@@ -36,8 +36,8 @@ export function SiteHeader() {
       >
         Skip to content
       </a>
-      <Container className="relative flex h-16 items-center justify-between gap-4 lg:h-20">
-        <Logo />
+      <Container className="relative flex h-26 items-center justify-between gap-4">
+        <Logo preload />
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           <Link href={NAV[0].href} className={link}>
             {NAV[0].label}

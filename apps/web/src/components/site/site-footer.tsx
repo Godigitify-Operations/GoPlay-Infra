@@ -69,7 +69,7 @@ export function SiteFooter({ catalogue }: { catalogue: React.ReactNode }) {
       <BrandStripe />
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_repeat(4,1fr)]">
         <div className="space-y-4">
-          <Logo inverted />
+          <Logo width={136} onDark />
           <p className="max-w-xs text-sm text-white/70">{SITE.tagline}</p>
           <address className="space-y-1 text-sm text-white/70 not-italic">
             <p>

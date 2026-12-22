@@ -31,6 +31,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 
+import { LogoImage } from "@/components/site/logo";
 import { adminApi } from "@/lib/admin/api";
 import { useMe } from "@/lib/admin/hooks";
 
@@ -98,10 +99,11 @@ export function AdminShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen bg-paper">
       <aside className="hidden w-60 shrink-0 border-r bg-background md:flex md:flex-col">
-        <Link href="/admin" className="flex items-baseline gap-1 px-5 py-5 text-lg font-bold">
-          <span className="text-brand-red">go</span>
-          <span className="-ml-1 text-brand-green">PLAY</span>
-          <span className="text-xs text-ink">ADMIN</span>
+        <Link href="/admin" aria-label="Admin home" className="flex items-end gap-2 px-5 py-5">
+          <LogoImage width={120} />
+          <span className="pb-1 text-xs font-semibold tracking-widest text-muted-foreground uppercase">
+            Admin
+          </span>
         </Link>
         <nav aria-label="Admin" className="flex-1 space-y-5 px-3 pb-6">
           {nav.map((section, i) => (

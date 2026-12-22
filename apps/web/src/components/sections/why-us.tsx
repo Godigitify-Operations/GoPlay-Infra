@@ -55,7 +55,7 @@ export function WhyUs() {
 
 export function OurProcess({ inverted = false }: { inverted?: boolean }) {
   return (
-    <div className="mt-14">
+    <div className={inverted ? "mt-14" : undefined}>
       <h3
         className={inverted ? "mb-6 text-h3 font-semibold" : "mb-6 text-h3 font-semibold text-ink"}
       >
@@ -71,7 +71,13 @@ export function OurProcess({ inverted = false }: { inverted?: boolean }) {
                 : "rounded-xl border border-line bg-white p-5"
             }
           >
-            <span className="text-2xl font-bold text-brand-yellow">
+            <span
+              className={
+                inverted
+                  ? "text-2xl font-bold text-brand-yellow"
+                  : "text-2xl font-bold text-brand-blue"
+              }
+            >
               {String(i + 1).padStart(2, "0")}
             </span>
             <p className={inverted ? "mt-2 font-semibold" : "mt-2 font-semibold text-ink"}>
