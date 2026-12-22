@@ -1,4 +1,7 @@
-"""Folders for uploaded files. UploadThing has no real folders, so each file's
+"""Folders for uploaded files. Only content managed in the admin is uploaded;
+static design files (logo, icons, hero art, 3D hero model) live in apps/web/public.
+
+UploadThing has no real folders, so each file's
 UploadThing name starts with its folder path (e.g. "products/cricket/turf.jpg"),
 and the same path is stored on the media record for the admin library.
 
@@ -15,7 +18,7 @@ MEDIA_FOLDER_ROOTS = (
     "services",
     "projects",
     "industries",
-    "site",
+    "about",
     "clients",
     "testimonials",
     "certifications",

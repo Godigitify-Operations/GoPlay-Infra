@@ -217,7 +217,7 @@ def test_media_folders_filter_count_and_move(clean_db: str) -> None:
     upload("swing", "products/swings")
 
     # Bad paths are refused: unknown root, capitals, "..", too deep.
-    for bad in ["uploads/x", "products/Cricket", "products/../site", "site/a/b/c/d"]:
+    for bad in ["uploads/x", "products/Cricket", "products/../about", "about/a/b/c/d", "site"]:
         body = {
             "file_key": bad,
             "url": "u",
@@ -240,8 +240,8 @@ def test_media_folders_filter_count_and_move(clean_db: str) -> None:
     assert [f["folder"] for f in folders] == sorted(f["folder"] for f in folders)
 
     # Moving one file (PATCH) and several (POST /move) queues UploadThing renames.
-    moved = client.patch(f"/api/admin/media/{turf['id']}", json={"folder": "site"}).json()
-    assert moved["folder"] == "site" and moved["alt"] is None
+    moved = client.patch(f"/api/admin/media/{turf['id']}", json={"folder": "about"}).json()
+    assert moved["folder"] == "about" and moved["alt"] is None
     ids = [
         m["id"]
         for m in client.get("/api/admin/media", params={"folder": "products"}).json()["items"]
@@ -261,7 +261,7 @@ def test_media_folders_filter_count_and_move(clean_db: str) -> None:
         return [j.payload for j in (await db.execute(stmt)).scalars()]
 
     first, second = run_in_session(clean_db, renames)
-    assert first == {"updates": [{"file_key": "turf", "new_name": "site/turf.jpg"}]}
+    assert first == {"updates": [{"file_key": "turf", "new_name": "about/turf.jpg"}]}
     assert sorted(u["new_name"] for u in second["updates"]) == [
         "projects/dps-school/pitch.jpg",
         "projects/dps-school/swing.jpg",
