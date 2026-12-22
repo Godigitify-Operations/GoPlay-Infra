@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": true,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/styles/globals.css",
+    "baseColor": "slate",
+    "cssVariables": true
+  },
+  "iconLibrary": "lucide",
+  "aliases": {
+    "components": "@goplay/ui/components",
+    "utils": "@goplay/ui/lib/utils",
+    "hooks": "@goplay/ui/hooks",
+    "lib": "@goplay/ui/lib",
+    "ui": "@goplay/ui/components"
+  }
+}

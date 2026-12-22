@@ -1,0 +1,24 @@
+{
+  "name": "@goplay/config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tsconfig/base.json": "./tsconfig/base.json",
+    "./tsconfig/nextjs.json": "./tsconfig/nextjs.json",
+    "./tsconfig/library.json": "./tsconfig/library.json",
+    "./eslint/library": "./eslint/library.js",
+    "./eslint/next": "./eslint/next.js"
+  },
+  "dependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint-config-next": "16.5.3",
+    "eslint-config-prettier": "^10",
+    "globals": "^16",
+    "typescript-eslint": "^8.77.0"
+  },
+  "peerDependencies": {
+    "eslint": "^10",
+    "typescript": "~5.9.3"
+  }
+}

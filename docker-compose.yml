@@ -1,0 +1,81 @@
+# Local development: web (Next.js) + api (FastAPI) + db (Postgres).
+#   docker compose up --build    then open http://localhost:3000
+# Copy .env.example to .env first. Postgres is local only; staging and
+# production use Supabase.
+name: goplay-infra
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: goplay
+      POSTGRES_PASSWORD: goplay
+      POSTGRES_DB: goplay
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U goplay -d goplay"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ./apps/api
+      target: dev
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      ENVIRONMENT: local
+      DATABASE_URL: postgresql+asyncpg://goplay:goplay@db:5432/goplay
+      DIRECT_URL: postgresql+asyncpg://goplay:goplay@db:5432/goplay
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./apps/api:/app
+      - /app/.venv # keep the image's Linux virtualenv, not the host's
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health').status==200 else 1)",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile.dev
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      API_INTERNAL_URL: http://api:8000
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/repo
+      # Keep the image's Linux node_modules, not the host's.
+      - /repo/node_modules
+      - /repo/apps/web/node_modules
+      - /repo/packages/ui/node_modules
+      - /repo/packages/api-client/node_modules
+      - /repo/packages/config/node_modules
+      - /repo/apps/web/.next
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  db-data:
