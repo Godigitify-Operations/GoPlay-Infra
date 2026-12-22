@@ -1,8 +1,20 @@
 import { Button } from "@goplay/ui/components/button";
 import Link from "next/link";
+import { Suspense } from "react";
 
 import { Container } from "@/components/site/section";
-import { SITE } from "@/lib/site";
+import { getSite } from "@/lib/public-api";
+import { contactLinks } from "@/lib/site";
+
+async function CallButton() {
+  const { phone } = contactLinks(await getSite().catch(() => null));
+  if (!phone) return null;
+  return (
+    <Button asChild size="lg" variant="outline" className="border-ink bg-transparent">
+      <a href={phone.href}>Call {phone.text}</a>
+    </Button>
+  );
+}
 
 export function CtaBand({
   title = "Planning a playground or sports facility?",
@@ -25,11 +37,9 @@ export function CtaBand({
             <Button asChild size="lg" className="bg-ink text-white hover:bg-ink/90">
               <Link href={href}>Get a quote</Link>
             </Button>
-            {SITE.phoneHref && (
-              <Button asChild size="lg" variant="outline" className="border-ink bg-transparent">
-                <a href={SITE.phoneHref}>Call {SITE.phone}</a>
-              </Button>
-            )}
+            <Suspense fallback={null}>
+              <CallButton />
+            </Suspense>
           </div>
         </div>
       </Container>

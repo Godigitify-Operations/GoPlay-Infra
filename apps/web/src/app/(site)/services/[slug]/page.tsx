@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { DownloadCard, PhotoGrid, VideoBlock } from "@/components/sections/site-content";
 import { CardGrid, ProductCard, ProjectCard } from "@/components/site/cards";
 import { CtaBand } from "@/components/site/cta-band";
 import { FaqList } from "@/components/site/faq-list";
@@ -70,10 +71,43 @@ async function Service({ params }: Pick<Props, "params">) {
                 </ul>
               </div>
             )}
+            {service.brochure && (
+              <div className="mt-8 max-w-md">
+                <DownloadCard
+                  file={service.brochure}
+                  title={`${service.name} brochure`}
+                  text="Specifications, options and photos"
+                />
+              </div>
+            )}
           </div>
           <Gallery items={service.gallery} alt={service.name} />
         </div>
       </Section>
+
+      {service.applications.some((m) => m.type === "image") && (
+        <Section tone="paper">
+          <SectionHeading
+            eyebrow="Applications"
+            title="Where it works"
+            intro={`${service.name} in schools, societies, academies and public spaces.`}
+          />
+          <PhotoGrid items={service.applications} alt={`${service.name} application`} />
+        </Section>
+      )}
+
+      {(service.video || service.video_url) && (
+        <Section>
+          <SectionHeading eyebrow="Watch" title={`${service.name}, start to finish`} />
+          <div className="max-w-4xl">
+            <VideoBlock
+              video={service.video}
+              url={service.video_url}
+              title={`${service.name} video`}
+            />
+          </div>
+        </Section>
+      )}
 
       {service.process.length > 0 && (
         <Section tone="paper">

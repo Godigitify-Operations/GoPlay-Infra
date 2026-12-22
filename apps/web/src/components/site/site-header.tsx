@@ -6,6 +6,7 @@ import { BrandStripe } from "@/components/site/brand-stripe";
 import { Logo } from "@/components/site/logo";
 import { MegaMenu } from "@/components/site/mega-menu";
 import { MobileNav } from "@/components/site/mobile-nav";
+import { SiteLogo } from "@/components/site/site-logo";
 import { Container } from "@/components/site/section";
 import { getMenu } from "@/lib/public-api";
 import { NAV } from "@/lib/site";
@@ -37,7 +38,9 @@ export function SiteHeader() {
         Skip to content
       </a>
       <Container className="relative flex h-26 items-center justify-between gap-4">
-        <Logo preload />
+        <Suspense fallback={<Logo preload />}>
+          <SiteLogo preload />
+        </Suspense>
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           <Link href={NAV[0].href} className={link}>
             {NAV[0].label}

@@ -16,6 +16,12 @@ import { z } from "zod";
 
 import { readUtm } from "@/components/forms/utm-capture";
 import { TURNSTILE_SITE_KEY, Turnstile } from "@/components/forms/turnstile";
+import { BUDGET_OPTIONS } from "@/lib/budget";
+
+const BUDGET_VALUES = BUDGET_OPTIONS.map((o) => o.value) as [
+  (typeof BUDGET_OPTIONS)[number]["value"],
+  ...(typeof BUDGET_OPTIONS)[number]["value"][],
+];
 
 // Mirrors EnquiryIn in apps/api/app/schemas/public.py (the API checks again).
 const schema = z.object({
@@ -29,6 +35,7 @@ const schema = z.object({
     .or(z.literal("")),
   location: z.string().trim().max(200).optional(),
   quantity_or_scale: z.string().trim().max(200).optional(),
+  budget: z.enum(BUDGET_VALUES).or(z.literal("")),
   message: z.string().trim().max(5000).optional(),
   consent: z.boolean().refine((v) => v, "Please agree so we can contact you."),
   website: z.string().optional(), // honeypot
@@ -74,6 +81,7 @@ export function EnquiryForm({
       phone: "",
       location: "",
       quantity_or_scale: "",
+      budget: "",
       message: defaultMessage ?? "",
       consent: false,
       website: "",
@@ -92,6 +100,7 @@ export function EnquiryForm({
       ...values,
       type,
       phone: values.phone || null,
+      budget: type === "quote" ? values.budget || null : null,
       product_slug: about?.productSlug ?? null,
       service_slug: about?.serviceSlug ?? null,
       source_page: sourcePage ?? window.location.pathname,
@@ -194,6 +203,23 @@ export function EnquiryForm({
             {error("quantity_or_scale")}
           </Row>
         )}
+        {type === "quote" && (
+          <Row label="Budget" htmlFor={`${formId}-budget`} hint="A rough range helps us plan">
+            <select
+              {...field("budget")}
+              {...register("budget")}
+              className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-xs focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none md:text-sm"
+            >
+              <option value="">Choose a range</option>
+              {BUDGET_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+            {error("budget")}
+          </Row>
+        )}
       </div>
 
       <Row
@@ -229,7 +255,7 @@ export function EnquiryForm({
           />
           <Label
             htmlFor={`${formId}-consent`}
-            className="leading-snug font-normal text-slate-brand"
+            className="block leading-snug font-normal text-slate-brand"
           >
             I agree that GoPlay Infra may contact me about this enquiry, as described in the{" "}
             <Link href="/privacy" className="text-brand-blue underline">

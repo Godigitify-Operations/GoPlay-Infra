@@ -17,6 +17,7 @@ export const TAGS = {
   catalogue: "catalogue", // categories, products, services, industries, projects, menu
   content: "content", // pages and FAQs
   redirects: "redirects",
+  site: "site", // site settings, home sections, About page
 } as const;
 
 export type Schemas = components["schemas"];
@@ -29,6 +30,9 @@ export type CategoryCardData = Schemas["CategoryCard"];
 export type ProjectCardData = Schemas["ProjectCard"];
 export type IndustryCardData = Schemas["IndustryCard"];
 export type FaqData = Schemas["Faq"];
+export type SiteData = Schemas["PublicSite"];
+export type TestimonialData = Schemas["PublicTestimonial"];
+export type CertificationData = Schemas["PublicCertification"];
 
 /**
  * CI builds the site without a running API (BUILD_WITHOUT_API=1). Then API data is
@@ -157,6 +161,29 @@ async function faqs() {
   return required(await api.GET("/api/public/faqs"));
 }
 
+// --- Site ---------------------------------------------------------------------------
+
+async function site() {
+  "use cache";
+  cacheTag(TAGS.site);
+  cacheLife("days");
+  return required(await api.GET("/api/public/site"));
+}
+
+async function homeSections() {
+  "use cache";
+  cacheTag(TAGS.site);
+  cacheLife("days");
+  return required(await api.GET("/api/public/home/sections"));
+}
+
+async function about() {
+  "use cache";
+  cacheTag(TAGS.site);
+  cacheLife("days");
+  return required(await api.GET("/api/public/about"));
+}
+
 /** Wrap each cached reader so CI builds without an API defer it to request time. */
 function reader<A extends unknown[], R>(fn: (...args: A) => Promise<R>) {
   return async (...args: A): Promise<R> => {
@@ -178,3 +205,6 @@ export const getIndustries = reader(industries);
 export const getIndustry = reader(industry);
 export const getPage = reader(page);
 export const getFaqs = reader(faqs);
+export const getSite = reader(site);
+export const getHomeSections = reader(homeSections);
+export const getAbout = reader(about);

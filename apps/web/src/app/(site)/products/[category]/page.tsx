@@ -1,4 +1,5 @@
 import { Button } from "@goplay/ui/components/button";
+import { Download } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -44,6 +45,14 @@ async function Category({ params }: Pick<PageProps<"/products/[category]">, "par
         <Button asChild size="lg">
           <Link href={quote}>Get a quote</Link>
         </Button>
+        {category.catalogue && (
+          <Button asChild size="lg" variant="outline">
+            <a href={category.catalogue.url} target="_blank" rel="noreferrer">
+              <Download aria-hidden />
+              Download catalogue
+            </a>
+          </Button>
+        )}
       </PageHero>
 
       <Section>
