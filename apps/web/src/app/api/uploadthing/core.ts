@@ -1,10 +1,16 @@
 import "server-only";
 
 import { createUploadthing, type FileRouter } from "uploadthing/next";
-import { UploadThingError } from "uploadthing/server";
+import { UploadThingError, UTFiles } from "uploadthing/server";
+import { z } from "zod";
+
+import { cleanFileName, isMediaFolder } from "@/lib/media-folders";
 
 /**
- * UploadThing file router. Files go straight from the browser to UploadThing;
+ * UploadThing file router. Every upload names a folder (e.g. "products/cricket");
+ * the file is stored on UploadThing as "<folder>/<clean file name>" so the
+ * UploadThing dashboard can be searched by folder.
+ * Files go straight from the browser to UploadThing;
  * this route only authorises the upload and, when it's done, asks FastAPI to
  * save the file record (with INTERNAL_API_SECRET, server to server).
  */
@@ -40,7 +46,15 @@ export const uploadRouter = {
     video: { maxFileSize: "128MB", maxFileCount: 2 },
     "model/gltf-binary": { maxFileSize: "32MB", maxFileCount: 2 },
   })
-    .middleware(({ req }) => requireMediaAdmin(req))
+    .input(z.object({ folder: z.string().refine(isMediaFolder, "Pick a valid folder") }))
+    .middleware(async ({ req, files, input }) => {
+      const { userId } = await requireMediaAdmin(req);
+      const names = files.map((file) => ({
+        ...file,
+        name: `${input.folder}/${cleanFileName(file.name)}`,
+      }));
+      return { userId, folder: input.folder, [UTFiles]: names };
+    })
     .onUploadComplete(async ({ metadata, file }) => {
       const response = await fetch(`${apiUrl()}/api/internal/media`, {
         method: "POST",
@@ -51,7 +65,11 @@ export const uploadRouter = {
         body: JSON.stringify({
           file_key: file.key,
           url: file.ufsUrl,
-          name: file.name,
+          // file.name is "<folder>/<name>"; the record keeps the two apart.
+          name: file.name.startsWith(`${metadata.folder}/`)
+            ? file.name.slice(metadata.folder.length + 1)
+            : file.name,
+          folder: metadata.folder,
           mime_type: file.type || "application/octet-stream",
           size_bytes: file.size,
           uploaded_by_id: metadata.userId,

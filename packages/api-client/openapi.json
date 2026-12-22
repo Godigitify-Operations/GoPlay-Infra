@@ -2152,6 +2152,22 @@
             }
           },
           {
+            "name": "folder",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Folder"
+            }
+          },
+          {
             "name": "page",
             "in": "query",
             "required": false,
@@ -2179,6 +2195,77 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Page_MediaOut_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/media/folders": {
+      "get": {
+        "tags": [
+          "admin: media"
+        ],
+        "summary": "Media Folders",
+        "description": "Every folder that holds files, with its file count.",
+        "operationId": "adminMediaFolders",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MediaFolderCount"
+                  },
+                  "type": "array",
+                  "title": "Response Adminmediafolders"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/media/move": {
+      "post": {
+        "tags": [
+          "admin: media"
+        ],
+        "summary": "Move Media",
+        "operationId": "adminMoveMedia",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MediaMove"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MediaOut"
+                  },
+                  "type": "array",
+                  "title": "Response Adminmovemedia"
                 }
               }
             }
@@ -5215,6 +5302,49 @@
         ],
         "title": "LoginIn"
       },
+      "MediaFolderCount": {
+        "properties": {
+          "folder": {
+            "type": "string",
+            "title": "Folder"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "folder",
+          "count"
+        ],
+        "title": "MediaFolderCount"
+      },
+      "MediaMove": {
+        "properties": {
+          "ids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Ids"
+          },
+          "folder": {
+            "type": "string",
+            "maxLength": 200,
+            "pattern": "^(?:products|services|projects|industries|site|clients|testimonials|certifications|documents|shop|misc)(?:/[a-z0-9]+(?:-[a-z0-9]+)*){0,3}$",
+            "title": "Folder"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ids",
+          "folder"
+        ],
+        "title": "MediaMove"
+      },
       "MediaOut": {
         "properties": {
           "id": {
@@ -5280,6 +5410,10 @@
             ],
             "title": "File Name"
           },
+          "folder": {
+            "type": "string",
+            "title": "Folder"
+          },
           "created_at": {
             "type": "string",
             "format": "date-time",
@@ -5297,6 +5431,7 @@
           "width",
           "height",
           "file_name",
+          "folder",
           "created_at"
         ],
         "title": "MediaOut"
@@ -5324,10 +5459,24 @@
               }
             ],
             "title": "Alt"
+          },
+          "folder": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "pattern": "^(?:products|services|projects|industries|site|clients|testimonials|certifications|documents|shop|misc)(?:/[a-z0-9]+(?:-[a-z0-9]+)*){0,3}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder"
           }
         },
         "type": "object",
-        "title": "MediaUpdate"
+        "title": "MediaUpdate",
+        "description": "Only the fields sent are changed."
       },
       "MenuGroup": {
         "properties": {

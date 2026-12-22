@@ -1,3 +1,5 @@
+from typing import Any
+
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -190,3 +192,77 @@ def test_deleting_media_queues_file_removal(clean_db: str) -> None:
         return [j.payload for j in (await db.execute(stmt)).scalars()]
 
     assert run_in_session(clean_db, jobs) == [{"file_keys": ["to-delete"]}]
+
+
+def test_media_folders_filter_count_and_move(clean_db: str) -> None:
+    client = logged_in_client(clean_db)
+
+    def upload(key: str, folder: str | None) -> dict[str, object]:
+        body: dict[str, object] = {
+            "file_key": key,
+            "url": f"https://utfs.io/f/{key}",
+            "name": f"{key}.jpg",
+            "mime_type": "image/jpeg",
+            "size_bytes": 1,
+        }
+        if folder is not None:
+            body["folder"] = folder
+        response = client.post("/api/internal/media", json=body, headers=INTERNAL)
+        assert response.status_code == 201, response.text
+        return response.json()  # type: ignore[no-any-return]
+
+    assert upload("loose", None)["folder"] == "misc"
+    turf = upload("turf", "products/cricket/cricket-turf")
+    upload("pitch", "products/cricket")
+    upload("swing", "products/swings")
+
+    # Bad paths are refused: unknown root, capitals, "..", too deep.
+    for bad in ["uploads/x", "products/Cricket", "products/../site", "site/a/b/c/d"]:
+        body = {
+            "file_key": bad,
+            "url": "u",
+            "mime_type": "image/png",
+            "size_bytes": 1,
+            "folder": bad,
+        }
+        assert client.post("/api/internal/media", json=body, headers=INTERNAL).status_code == 422
+
+    def names(**query: str) -> list[str]:
+        items = client.get("/api/admin/media", params=query).json()["items"]
+        return sorted(m["file_name"] for m in items)
+
+    assert names(folder="products/cricket") == ["pitch.jpg", "turf.jpg"]
+    assert names(folder="products") == ["pitch.jpg", "swing.jpg", "turf.jpg"]
+    assert names(folder="products/cricket/cricket-turf") == ["turf.jpg"]
+
+    folders = client.get("/api/admin/media/folders").json()
+    assert {"folder": "products/cricket", "count": 1} in folders
+    assert [f["folder"] for f in folders] == sorted(f["folder"] for f in folders)
+
+    # Moving one file (PATCH) and several (POST /move) queues UploadThing renames.
+    moved = client.patch(f"/api/admin/media/{turf['id']}", json={"folder": "site"}).json()
+    assert moved["folder"] == "site" and moved["alt"] is None
+    ids = [
+        m["id"]
+        for m in client.get("/api/admin/media", params={"folder": "products"}).json()["items"]
+    ]
+    response = client.post(
+        "/api/admin/media/move", json={"ids": ids, "folder": "projects/dps-school"}
+    )
+    assert response.status_code == 200 and {m["folder"] for m in response.json()} == {
+        "projects/dps-school"
+    }
+    assert (
+        client.post("/api/admin/media/move", json={"ids": ids, "folder": "nope"}).status_code == 422
+    )
+
+    async def renames(db: AsyncSession) -> list[dict[str, Any]]:
+        stmt = select(Job).where(Job.kind == "uploadthing.rename_files").order_by(Job.id)
+        return [j.payload for j in (await db.execute(stmt)).scalars()]
+
+    first, second = run_in_session(clean_db, renames)
+    assert first == {"updates": [{"file_key": "turf", "new_name": "site/turf.jpg"}]}
+    assert sorted(u["new_name"] for u in second["updates"]) == [
+        "projects/dps-school/pitch.jpg",
+        "projects/dps-school/swing.jpg",
+    ]

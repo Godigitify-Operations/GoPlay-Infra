@@ -6,7 +6,8 @@ import { useParams } from "next/navigation";
 import { EntityForm, Section } from "@/components/admin/entity-form";
 import { SelectField, SlugField, TextField } from "@/components/admin/fields";
 import { FormLoading } from "@/components/admin/form-loading";
-import { MediaField } from "@/components/admin/media";
+import { MediaField, MediaFolderScope } from "@/components/admin/media";
+import { mediaFolder } from "@/lib/media-folders";
 import { SeoFields } from "@/components/admin/seo-fields";
 import { adminApi, unwrap } from "@/lib/admin/api";
 import { keys, useOptions } from "@/lib/admin/hooks";
@@ -73,34 +74,36 @@ export default function CategoryEditPage() {
         )
       }
     >
-      <Section title="Category">
-        <TextField name="name" label="Name" />
-        <SlugField name="slug" label="Slug" from="name" prefix="/products/" />
-        <SelectField name="group" label="Menu group" choices={options.data.product_groups} />
-        <SelectField
-          name="parent_id"
-          label="Parent category"
-          numeric
-          allowNone="None (top level)"
-          choices={options.data.categories
-            .filter((o) => o.id !== numericId)
-            .map((o) => ({ value: String(o.id), label: o.name, group: o.group }))}
-          hint="Only for sub-categories."
-        />
-        <TextField
-          name="summary"
-          label="Summary"
-          multiline
-          hint="One or two sentences for cards and the top of the page."
-        />
-        <MediaField
-          name="hero_image_id"
-          label="Hero image"
-          accept="image"
-          initial={c?.hero_image}
-        />
-      </Section>
-      <SeoFields />
+      <MediaFolderScope folder={(v: { slug: string }) => mediaFolder("products", v.slug)}>
+        <Section title="Category">
+          <TextField name="name" label="Name" />
+          <SlugField name="slug" label="Slug" from="name" prefix="/products/" />
+          <SelectField name="group" label="Menu group" choices={options.data.product_groups} />
+          <SelectField
+            name="parent_id"
+            label="Parent category"
+            numeric
+            allowNone="None (top level)"
+            choices={options.data.categories
+              .filter((o) => o.id !== numericId)
+              .map((o) => ({ value: String(o.id), label: o.name, group: o.group }))}
+            hint="Only for sub-categories."
+          />
+          <TextField
+            name="summary"
+            label="Summary"
+            multiline
+            hint="One or two sentences for cards and the top of the page."
+          />
+          <MediaField
+            name="hero_image_id"
+            label="Hero image"
+            accept="image"
+            initial={c?.hero_image}
+          />
+        </Section>
+        <SeoFields />
+      </MediaFolderScope>
     </EntityForm>
   );
 }

@@ -54,6 +54,7 @@ class MediaOut(ApiModel):
     width: int | None
     height: int | None
     file_name: str | None
+    folder: str
     created_at: datetime
 
 

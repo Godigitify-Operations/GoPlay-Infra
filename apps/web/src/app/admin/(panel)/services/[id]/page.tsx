@@ -7,7 +7,8 @@ import { EntityForm, Section } from "@/components/admin/entity-form";
 import { RowsField, SelectField, SlugField, TextField } from "@/components/admin/fields";
 import { FormLoading } from "@/components/admin/form-loading";
 import { IdsField } from "@/components/admin/ids-field";
-import { GalleryField, MediaField } from "@/components/admin/media";
+import { GalleryField, MediaField, MediaFolderScope } from "@/components/admin/media";
+import { mediaFolder } from "@/lib/media-folders";
 import { SeoFields } from "@/components/admin/seo-fields";
 import { adminApi, unwrap } from "@/lib/admin/api";
 import { keys, useOptions } from "@/lib/admin/hooks";
@@ -79,49 +80,51 @@ export default function ServiceEditPage() {
         )
       }
     >
-      <Section title="Service">
-        <TextField name="name" label="Name" />
-        <SlugField name="slug" label="Slug" from="name" prefix="/services/" />
-        <SelectField name="group" label="Menu group" choices={options.data.service_groups} />
-        <TextField
-          name="summary"
-          label="Summary"
-          multiline
-          rows={2}
-          hint="One line for the menu and cards."
-        />
-        <TextField name="intro" label="Introduction" multiline rows={6} />
-        <MediaField
-          name="hero_image_id"
-          label="Hero image"
-          accept="image"
-          initial={s?.hero_image}
-        />
-      </Section>
-      <Section title="Details">
-        <RowsField
-          name="surface_options"
-          label="Surface options"
-          addLabel="Add option"
-          columns={[{ key: "value", label: "e.g. 40 mm monofilament" }]}
-        />
-        <RowsField
-          name="process"
-          label="How we work"
-          addLabel="Add step"
-          columns={[
-            { key: "title", label: "Step title" },
-            { key: "text", label: "Description", multiline: true },
-          ]}
-        />
-      </Section>
-      <Section title="Images">
-        <GalleryField name="gallery_ids" label="Gallery" initial={s?.gallery} />
-      </Section>
-      <Section title="Links">
-        <IdsField name="product_ids" label="Products used" options={options.data.products} />
-      </Section>
-      <SeoFields />
+      <MediaFolderScope folder={(v: { slug: string }) => mediaFolder("services", v.slug)}>
+        <Section title="Service">
+          <TextField name="name" label="Name" />
+          <SlugField name="slug" label="Slug" from="name" prefix="/services/" />
+          <SelectField name="group" label="Menu group" choices={options.data.service_groups} />
+          <TextField
+            name="summary"
+            label="Summary"
+            multiline
+            rows={2}
+            hint="One line for the menu and cards."
+          />
+          <TextField name="intro" label="Introduction" multiline rows={6} />
+          <MediaField
+            name="hero_image_id"
+            label="Hero image"
+            accept="image"
+            initial={s?.hero_image}
+          />
+        </Section>
+        <Section title="Details">
+          <RowsField
+            name="surface_options"
+            label="Surface options"
+            addLabel="Add option"
+            columns={[{ key: "value", label: "e.g. 40 mm monofilament" }]}
+          />
+          <RowsField
+            name="process"
+            label="How we work"
+            addLabel="Add step"
+            columns={[
+              { key: "title", label: "Step title" },
+              { key: "text", label: "Description", multiline: true },
+            ]}
+          />
+        </Section>
+        <Section title="Images">
+          <GalleryField name="gallery_ids" label="Gallery" initial={s?.gallery} />
+        </Section>
+        <Section title="Links">
+          <IdsField name="product_ids" label="Products used" options={options.data.products} />
+        </Section>
+        <SeoFields />
+      </MediaFolderScope>
     </EntityForm>
   );
 }

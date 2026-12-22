@@ -60,6 +60,14 @@ anything public queues a refresh of the cached website pages (done by the worker
 File uploads need `UPLOADTHING_TOKEN` (UploadThing dashboard → API keys) and
 `INTERNAL_API_SECRET` in `.env`.
 
+Uploads are sorted into folders: `products/<category>/<product>`, `services/<service>`,
+`projects/<project>`, `industries/<industry>`, `site`, `clients`, `testimonials`,
+`certifications`, `documents`, `shop` and `misc`. UploadThing has no real folders, so
+each file's name on UploadThing starts with its folder (search the UploadThing dashboard
+for `products/cricket` to see those files). Pickers inside an edit form open and upload
+into that item's folder; the Media page can move files, and the worker renames them on
+UploadThing to match.
+
 ## Database
 
 Docker Compose runs migrations and the seed every time the API starts. Without Docker, from

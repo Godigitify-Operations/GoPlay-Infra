@@ -8,6 +8,7 @@ import httpx2
 from app.core.config import get_settings
 
 DELETE_URL = "https://api.uploadthing.com/v6/deleteFiles"
+RENAME_URL = "https://api.uploadthing.com/v6/renameFiles"
 
 
 class UploadThingNotConfiguredError(RuntimeError):
@@ -32,5 +33,16 @@ async def delete_files(file_keys: list[str]) -> None:
             DELETE_URL,
             headers={"x-uploadthing-api-key": api_key()},
             json={"fileKeys": file_keys},
+        )
+    response.raise_for_status()
+
+
+async def rename_files(updates: list[tuple[str, str]]) -> None:
+    """Rename files on UploadThing: (file key, new name) pairs."""
+    async with httpx2.AsyncClient(timeout=20) as client:
+        response = await client.post(
+            RENAME_URL,
+            headers={"x-uploadthing-api-key": api_key()},
+            json={"updates": [{"fileKey": key, "newName": name} for key, name in updates]},
         )
     response.raise_for_status()

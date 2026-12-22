@@ -10,17 +10,35 @@ import {
   DialogTitle,
 } from "@goplay/ui/components/dialog";
 import { Input } from "@goplay/ui/components/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@goplay/ui/components/select";
 import { Skeleton } from "@goplay/ui/components/skeleton";
 import { cn } from "@goplay/ui/lib/utils";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, ArrowRight, Box, FileText, Film, ImagePlus, Loader2, X } from "lucide-react";
-import { useId, useRef, useState } from "react";
-import { Controller, useFormContext } from "react-hook-form";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Box,
+  FileText,
+  Film,
+  Folder,
+  ImagePlus,
+  Loader2,
+  X,
+} from "lucide-react";
+import { createContext, useContext, useId, useRef, useState, type ReactNode } from "react";
+import { Controller, useFormContext, useWatch, type FieldValues } from "react-hook-form";
 import { toast } from "sonner";
 
 import { Field } from "@/components/admin/fields";
 import { adminApi, unwrap, type Schemas } from "@/lib/admin/api";
 import { keys } from "@/lib/admin/hooks";
+import { DEFAULT_MEDIA_FOLDER, MEDIA_FOLDER_ROOTS } from "@/lib/media-folders";
 import { useUploadThing } from "@/lib/uploadthing";
 
 export type Media = Schemas["MediaOut"];
@@ -51,8 +69,107 @@ export function MediaThumb({ media, className }: { media: Media; className?: str
   );
 }
 
-/** Upload button: sends files to UploadThing; the server saves the records. */
-export function UploadButton({ onUploaded }: { onUploaded?: (ids: number[]) => void }) {
+// --- Folders -----------------------------------------------------------------
+
+/** The folder for files picked or uploaded inside an edit form (e.g. "products/cricket/cricket-turf"). */
+const MediaFolderContext = createContext<string | null>(null);
+
+export function useMediaFolderScope(): string | null {
+  return useContext(MediaFolderContext);
+}
+
+/**
+ * Wrap an edit form's fields: media pickers inside open on this folder and upload into it.
+ * `folder` gets the live form values, so a new item's folder follows its slug as it is typed.
+ */
+export function MediaFolderScope<T extends FieldValues = FieldValues>({
+  folder,
+  children,
+}: {
+  folder: (values: T) => string;
+  children: ReactNode;
+}) {
+  const values = useWatch() as T;
+  return <MediaFolderContext value={folder(values)}>{children}</MediaFolderContext>;
+}
+
+export function useMediaFolders() {
+  return useQuery({
+    queryKey: ["admin", "media", "folders"],
+    queryFn: () => unwrap(adminApi.GET("/api/admin/media/folders")),
+  });
+}
+
+/** Folders to offer: the fixed top-level ones, every folder with files, and any extras. */
+export function useFolderOptions(extra: (string | null | undefined)[] = []): string[] {
+  const { data } = useMediaFolders();
+  const all = new Set<string>([
+    ...MEDIA_FOLDER_ROOTS.map((r) => r.value),
+    ...(data ?? []).map((f) => f.folder),
+    ...extra.filter((f): f is string => !!f),
+  ]);
+  return [...all].sort();
+}
+
+export function folderLabel(folder: string): string {
+  const root = MEDIA_FOLDER_ROOTS.find((r) => r.value === folder);
+  return root ? root.label : folder;
+}
+
+const ALL_FOLDERS = "__all__";
+
+/** Folder filter; "All folders" is `null`. Subfolders are indented. */
+export function FolderSelect({
+  value,
+  onChange,
+  extra,
+  className,
+}: {
+  value: string | null;
+  onChange: (folder: string | null) => void;
+  extra?: (string | null | undefined)[];
+  className?: string;
+}) {
+  const options = useFolderOptions([value, ...(extra ?? [])]);
+  const { data } = useMediaFolders();
+  const counts = new Map((data ?? []).map((f) => [f.folder, f.count]));
+  return (
+    <Select
+      value={value ?? ALL_FOLDERS}
+      onValueChange={(v) => onChange(v === ALL_FOLDERS ? null : v)}
+    >
+      <SelectTrigger className={cn("w-64 bg-background", className)} aria-label="Folder">
+        <Folder className="text-muted-foreground" aria-hidden />
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value={ALL_FOLDERS}>All folders</SelectItem>
+        {options.map((f) => {
+          const depth = f.split("/").length - 1;
+          return (
+            <SelectItem key={f} value={f}>
+              <span style={{ paddingLeft: depth * 12 }}>
+                {depth ? f.split("/").at(-1) : folderLabel(f)}
+              </span>
+              {counts.get(f) ? (
+                <span className="text-xs text-muted-foreground">{counts.get(f)}</span>
+              ) : null}
+            </SelectItem>
+          );
+        })}
+      </SelectContent>
+    </Select>
+  );
+}
+
+/** Upload button: sends files to UploadThing into `folder`; the server saves the records. */
+export function UploadButton({
+  folder,
+  onUploaded,
+}: {
+  folder: string;
+  onUploaded?: (ids: number[]) => void;
+}) {
   const input = useRef<HTMLInputElement>(null);
   const queryClient = useQueryClient();
   const { startUpload, isUploading } = useUploadThing("media", {
@@ -76,26 +193,44 @@ export function UploadButton({ onUploaded }: { onUploaded?: (ids: number[]) => v
         accept="image/*,application/pdf,video/*,.glb,model/gltf-binary"
         onChange={(e) => {
           const files = Array.from(e.target.files ?? []);
-          if (files.length) void startUpload(files);
+          if (files.length) void startUpload(files, { folder });
           e.target.value = "";
         }}
       />
-      <Button type="button" onClick={() => input.current?.click()} disabled={isUploading}>
+      <Button
+        type="button"
+        onClick={() => input.current?.click()}
+        disabled={isUploading}
+        title={`Uploads go to ${folder}`}
+      >
         {isUploading ? <Loader2 className="animate-spin" /> : <ImagePlus />}
         {isUploading ? "Uploading…" : "Upload files"}
       </Button>
+      <span className="text-xs text-muted-foreground">
+        to <span className="font-medium text-foreground">{folder}</span>
+      </span>
     </>
   );
 }
 
-export function useMediaPage(params: { q: string; type: MediaKind | null; page: number }) {
+export function useMediaPage(params: {
+  q: string;
+  type: MediaKind | null;
+  folder?: string | null;
+  page: number;
+}) {
   return useQuery({
     queryKey: keys.media(params),
     queryFn: () =>
       unwrap(
         adminApi.GET("/api/admin/media", {
           params: {
-            query: { q: params.q || undefined, type: params.type ?? undefined, page: params.page },
+            query: {
+              q: params.q || undefined,
+              type: params.type ?? undefined,
+              folder: params.folder ?? undefined,
+              page: params.page,
+            },
           },
         }),
       ),
@@ -119,10 +254,12 @@ export function MediaLibraryDialog({
   initial?: Media[];
   onDone: (picked: Media[]) => void;
 }) {
+  const scope = useMediaFolderScope();
   const [q, setQ] = useState("");
+  const [folder, setFolder] = useState<string | null>(scope);
   const [page, setPage] = useState(1);
   const [picked, setPicked] = useState<Media[]>(initial);
-  const { data, isLoading } = useMediaPage({ q, type: accept ?? null, page });
+  const { data, isLoading } = useMediaPage({ q, type: accept ?? null, folder, page });
   const pages = data ? Math.max(1, Math.ceil(data.total / data.page_size)) : 1;
 
   const toggle = (m: Media) =>
@@ -153,8 +290,19 @@ export function MediaLibraryDialog({
               setPage(1);
             }}
           />
-          <div className="ml-auto">
-            <UploadButton onUploaded={() => setPage(1)} />
+          <FolderSelect
+            value={folder}
+            extra={[scope]}
+            onChange={(f) => {
+              setFolder(f);
+              setPage(1);
+            }}
+          />
+          <div className="ml-auto flex items-center gap-2">
+            <UploadButton
+              folder={folder ?? scope ?? DEFAULT_MEDIA_FOLDER}
+              onUploaded={() => setPage(1)}
+            />
           </div>
         </div>
         <div className="grid max-h-[55vh] grid-cols-3 gap-3 overflow-y-auto p-1 sm:grid-cols-5 lg:grid-cols-6">
@@ -188,7 +336,7 @@ export function MediaLibraryDialog({
               })}
           {data && data.items.length === 0 ? (
             <p className="col-span-full py-8 text-center text-sm text-muted-foreground">
-              No files yet. Upload some to get started.
+              {folder ? `No files in ${folder} yet.` : "No files yet."} Upload some to get started.
             </p>
           ) : null}
         </div>

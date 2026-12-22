@@ -8,6 +8,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, Field, StringConstraints
 
+from app.core.media_folders import DEFAULT_MEDIA_FOLDER, FolderPath
 from app.models.enums import ContentStatus, ProductGroup, ServiceGroup
 from app.schemas.common import ApiModel, MediaOut, Name, OptionalText, SeoIn, SeoOut, Slug
 
@@ -232,7 +233,20 @@ class ProjectOut(_ContentOut):
 
 
 class MediaUpdate(BaseModel):
+    """Only the fields sent are changed."""
+
     alt: Annotated[str | None, Field(max_length=300)] = None
+    folder: FolderPath | None = None
+
+
+class MediaMove(BaseModel):
+    ids: Annotated[list[int], Field(min_length=1, max_length=200)]
+    folder: FolderPath
+
+
+class MediaFolderCount(ApiModel):
+    folder: str
+    count: int
 
 
 class MediaCreateInternal(BaseModel):
@@ -243,6 +257,7 @@ class MediaCreateInternal(BaseModel):
     name: Annotated[str, Field(max_length=255)] = ""
     mime_type: Annotated[str, Field(min_length=1, max_length=127)]
     size_bytes: Annotated[int, Field(ge=0)]
+    folder: FolderPath = DEFAULT_MEDIA_FOLDER
     uploaded_by_id: int | None = None
 
 
