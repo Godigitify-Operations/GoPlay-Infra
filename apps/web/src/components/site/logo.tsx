@@ -2,27 +2,46 @@ import { cn } from "@goplay/ui/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 
-import logo from "../../../public/brand/goplay-logo.png";
+import type { PublicMedia } from "@/lib/public-api";
+
+import bundled from "../../../public/brand/goplay-logo.png";
 
 /**
- * The GoPlay logo, used as supplied (never redrawn or recoloured).
- * Brand guide: at least 120px wide on the website.
- * On dark backgrounds it sits on a white tile until a dark-background version is supplied.
+ * The GoPlay logo, used as supplied (never redrawn or recoloured). It comes from
+ * Admin > Settings (uploaded to brand/); the copy shipped with the code is the fallback.
+ * Brand guide: at least 120px wide on the website. `onDark` puts it on a white tile
+ * (used when there is no dark-background version).
  */
 export function LogoImage({
+  media,
   width = 120,
   onDark = false,
   preload = false,
   className,
 }: {
+  media?: PublicMedia | null;
   width?: number;
   onDark?: boolean;
   preload?: boolean;
   className?: string;
 }) {
-  const image = (
+  const ratio =
+    media?.width && media.height ? media.height / media.width : bundled.height / bundled.width;
+  const image = media ? (
+    // Logos are small and may be SVG: served as uploaded.
     <Image
-      src={logo}
+      src={media.url}
+      alt="GoPlay Infra"
+      width={width}
+      height={Math.round(width * ratio)}
+      unoptimized
+      preload={preload}
+      className="h-auto max-w-none"
+      style={{ width }}
+    />
+  ) : (
+    <Image
+      src={bundled}
       alt="GoPlay Infra"
       width={width}
       sizes={`${width}px`}
@@ -31,19 +50,18 @@ export function LogoImage({
       style={{ width }}
     />
   );
-  return onDark ? (
-    <span className={cn("inline-block rounded-xl bg-white p-2", className)}>{image}</span>
-  ) : (
-    <span className={cn("inline-block", className)}>{image}</span>
+  return (
+    <span className={cn("inline-block", onDark && "rounded-xl bg-white p-2", className)}>
+      {image}
+    </span>
   );
 }
 
 export function Logo({
-  width,
-  onDark,
-  preload,
   className,
+  ...props
 }: {
+  media?: PublicMedia | null;
   width?: number;
   onDark?: boolean;
   preload?: boolean;
@@ -51,7 +69,7 @@ export function Logo({
 }) {
   return (
     <Link href="/" aria-label="GoPlay Infra home" className={cn("inline-flex shrink-0", className)}>
-      <LogoImage width={width} onDark={onDark} preload={preload} />
+      <LogoImage {...props} />
     </Link>
   );
 }

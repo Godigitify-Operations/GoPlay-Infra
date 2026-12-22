@@ -1,10 +1,12 @@
-import { Mail, MapPin, Phone, Clock } from "lucide-react";
+import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 import { EnquiryForm } from "@/components/forms/enquiry-form";
 import { PageHero } from "@/components/site/page-hero";
 import { Section } from "@/components/site/section";
-import { SITE } from "@/lib/site";
+import { getSite } from "@/lib/public-api";
+import { contactLinks, mapEmbed } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact us",
@@ -12,13 +14,60 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-export default function ContactPage() {
+/** Contact details from Admin > Settings; anything not filled in shows a TODO. */
+async function ContactDetails() {
+  const site = await getSite().catch(() => null);
+  const { phone, email, whatsapp } = contactLinks(site);
   const details = [
-    { icon: Phone, label: "Phone", value: SITE.phone, href: SITE.phoneHref },
-    { icon: Mail, label: "Email", value: SITE.email, href: SITE.emailHref },
-    { icon: MapPin, label: "Office", value: SITE.address, href: null },
-    { icon: Clock, label: "Hours", value: SITE.hours, href: null },
-  ];
+    { icon: Phone, label: "Phone", link: phone, text: "TODO(content): phone number" },
+    { icon: MessageCircle, label: "WhatsApp", link: whatsapp, text: null },
+    { icon: Mail, label: "Email", link: email, text: "TODO(content): email address" },
+    { icon: MapPin, label: "Office", link: null, text: site?.address ?? "TODO(content): address" },
+    { icon: Clock, label: "Hours", link: null, text: site?.hours ?? "TODO(content): hours" },
+  ].filter((d) => d.link || d.text);
+  const map = mapEmbed(site?.map_url);
+  return (
+    <>
+      {details.map(({ icon: Icon, label, link, text }) => (
+        <div key={label} className="flex gap-4">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-blue/10 text-brand-blue">
+            <Icon className="size-5" aria-hidden />
+          </span>
+          <div>
+            <p className="text-sm font-semibold text-ink">{label}</p>
+            {link ? (
+              <a
+                href={link.href}
+                className="text-slate-brand hover:text-brand-blue"
+                {...(link.href.startsWith("https:") ? { target: "_blank", rel: "noreferrer" } : {})}
+              >
+                {link.text}
+              </a>
+            ) : (
+              <p className="whitespace-pre-line text-slate-brand">{text}</p>
+            )}
+          </div>
+        </div>
+      ))}
+      {site?.response_time && (
+        <p className="rounded-xl bg-paper p-4 text-sm text-slate-brand">
+          We usually reply within {site.response_time}.
+        </p>
+      )}
+      {map && (
+        <iframe
+          src={map}
+          title="GoPlay Infra office on Google Maps"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          className="aspect-[4/3] w-full rounded-2xl border border-line"
+        />
+      )}
+    </>
+  );
+}
+
+export default function ContactPage() {
   return (
     <>
       <PageHero
@@ -33,24 +82,9 @@ export default function ContactPage() {
             <EnquiryForm type="contact" sourcePage="/contact" />
           </div>
           <aside className="space-y-6">
-            {details.map(({ icon: Icon, label, value, href }) => (
-              <div key={label} className="flex gap-4">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-blue/10 text-brand-blue">
-                  <Icon className="size-5" aria-hidden />
-                </span>
-                <div>
-                  <p className="text-sm font-semibold text-ink">{label}</p>
-                  {href ? (
-                    <a href={href} className="text-slate-brand hover:text-brand-blue">
-                      {value}
-                    </a>
-                  ) : (
-                    <p className="text-slate-brand">{value}</p>
-                  )}
-                </div>
-              </div>
-            ))}
-            {/* TODO(content): map embed once the office address is confirmed. */}
+            <Suspense fallback={null}>
+              <ContactDetails />
+            </Suspense>
           </aside>
         </div>
       </Section>

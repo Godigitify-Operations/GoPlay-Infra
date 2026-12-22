@@ -3,6 +3,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import {
+  CertificationsSection,
+  ClientLogos,
+  StatsStrip,
+  TestimonialsSection,
+} from "@/components/sections/site-content";
 import { WhyUs } from "@/components/sections/why-us";
 import {
   CardGrid,
@@ -12,8 +18,9 @@ import {
   ServiceCard,
 } from "@/components/site/cards";
 import { CtaBand } from "@/components/site/cta-band";
+import { MediaImage } from "@/components/site/media-image";
 import { Container, Eyebrow, Section, SectionHeading } from "@/components/site/section";
-import { getHome } from "@/lib/public-api";
+import { getHome, getHomeSections, getSite } from "@/lib/public-api";
 
 export const metadata: Metadata = {
   title: { absolute: "GoPlay Infra · Playgrounds, sports surfaces, courts and open gyms" },
@@ -44,18 +51,96 @@ function Hero() {
             </Button>
           </div>
         </div>
-        {/* TODO(step 6): 3D playground and court scene (WebGL), with this as its fallback. */}
-        <div
-          aria-hidden
-          className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-brand-blue"
-        >
-          <div className="absolute -top-10 -left-10 size-48 rounded-full bg-brand-green/80" />
-          <div className="absolute right-10 bottom-10 size-32 rounded-full bg-brand-yellow" />
-          <div className="absolute top-1/3 right-1/4 size-20 rounded-full bg-brand-red" />
-          <div className="absolute inset-x-8 bottom-8 h-2 rounded bg-white/30" />
-        </div>
+        {/* TODO(step C): 3D playground and court scene (WebGL), with this as its fallback. */}
+        <Suspense fallback={<HeroShapes />}>
+          <HeroVisual />
+        </Suspense>
       </Container>
     </div>
+  );
+}
+
+function HeroShapes() {
+  return (
+    <div aria-hidden className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-brand-blue">
+      <div className="absolute -top-10 -left-10 size-48 rounded-full bg-brand-green/80" />
+      <div className="absolute right-10 bottom-10 size-32 rounded-full bg-brand-yellow" />
+      <div className="absolute top-1/3 right-1/4 size-20 rounded-full bg-brand-red" />
+      <div className="absolute inset-x-8 bottom-8 h-2 rounded bg-white/30" />
+    </div>
+  );
+}
+
+/** Home hero photo from Admin > Settings, or the brand shapes until there is one. */
+async function HeroVisual() {
+  const sections = await getHomeSections().catch(() => null);
+  if (!sections?.hero_image || sections.hero_image.type !== "image") return <HeroShapes />;
+  return (
+    <MediaImage
+      media={sections.hero_image}
+      alt="A GoPlay Infra playground and sports court"
+      className="aspect-[4/3] rounded-3xl"
+      sizes="(min-width: 1024px) 50vw, 100vw"
+      priority
+    />
+  );
+}
+
+async function Stats() {
+  return <StatsStrip site={await getSite().catch(() => null)} />;
+}
+
+async function TrustedBy() {
+  const sections = await getHomeSections().catch(() => null);
+  return <ClientLogos items={sections?.clients ?? []} />;
+}
+
+/** Sports grid, testimonials and certifications from Admin > Site. */
+async function HomeSiteSections() {
+  const sections = await getHomeSections().catch(() => null);
+  if (!sections) return null;
+  return (
+    <>
+      {sections.sports.length > 0 && (
+        <Section>
+          <SectionHeading
+            eyebrow="Sports we build for"
+            title="Courts, turf and tracks for every game"
+            link={{ href: "/products", label: "All products" }}
+          />
+          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            {sections.sports.map((sport) => {
+              const card = (
+                <>
+                  <MediaImage
+                    media={sport.image}
+                    alt={sport.name}
+                    className="aspect-square"
+                    sizes="(min-width: 1024px) 16vw, (min-width: 640px) 33vw, 50vw"
+                  />
+                  <span className="mt-2 block font-semibold text-ink group-hover:text-brand-blue">
+                    {sport.name}
+                  </span>
+                </>
+              );
+              return (
+                <li key={sport.name}>
+                  {sport.category_slug ? (
+                    <Link href={`/products/${sport.category_slug}`} className="group block">
+                      {card}
+                    </Link>
+                  ) : (
+                    card
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </Section>
+      )}
+      <TestimonialsSection items={sections.testimonials} />
+      <CertificationsSection items={sections.certifications} />
+    </>
   );
 }
 
@@ -146,7 +231,13 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      {/* TODO(content): "Trusted by" client logo strip, once the client shares logos and permission. */}
+      <Suspense fallback={null}>
+        <Stats />
+      </Suspense>
+      {/* Client logos show only once added in Admin > Site, with the client's permission. */}
+      <Suspense fallback={null}>
+        <TrustedBy />
+      </Suspense>
       <Suspense
         fallback={
           <Section>
@@ -156,8 +247,10 @@ export default function HomePage() {
       >
         <HomeCatalogue />
       </Suspense>
+      <Suspense fallback={null}>
+        <HomeSiteSections />
+      </Suspense>
       <WhyUs />
-      {/* TODO(content): certifications strip; the design says only verified certifications are shown. */}
       <CtaBand />
     </>
   );

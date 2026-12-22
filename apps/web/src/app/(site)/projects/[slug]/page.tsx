@@ -3,9 +3,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { TestimonialsSection, VideoBlock } from "@/components/sections/site-content";
 import { CardGrid, ServiceCard } from "@/components/site/cards";
 import { CtaBand } from "@/components/site/cta-band";
 import { Gallery } from "@/components/site/gallery";
+import { MediaImage } from "@/components/site/media-image";
 import { PageHero, PageHeroSkeleton } from "@/components/site/page-hero";
 import { Section, SectionHeading } from "@/components/site/section";
 import { Paragraphs } from "@/components/site/text";
@@ -37,7 +39,13 @@ async function Project({ params }: Pick<Props, "params">) {
     { label: "Location", value: project.location },
     { label: "Year", value: project.year ? String(project.year) : null },
     { label: "Industry", value: project.industry_link?.name ?? project.industry },
+    {
+      label: "Area",
+      value: project.area_sqft ? `${project.area_sqft.toLocaleString("en-IN")} sq ft` : null,
+    },
+    { label: "Duration", value: project.duration },
   ].filter((f): f is { label: string; value: string } => Boolean(f.value));
+  const after = project.gallery.find((m) => m.type === "image");
   const quote = quoteHref({ interest: `A project like ${project.title}` });
 
   return (
@@ -100,6 +108,42 @@ async function Project({ params }: Pick<Props, "params">) {
           </div>
         </div>
       </Section>
+      {project.before_image && after && (
+        <Section tone="paper">
+          <SectionHeading eyebrow="Before and after" title="What changed" />
+          <div className="grid gap-6 md:grid-cols-2">
+            {[
+              { label: "Before", media: project.before_image },
+              { label: "After", media: after },
+            ].map((x) => (
+              <figure key={x.label}>
+                <MediaImage
+                  media={x.media}
+                  alt={`${project.title}, ${x.label.toLowerCase()}`}
+                  className="aspect-[4/3]"
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                />
+                <figcaption className="mt-3 text-sm font-semibold tracking-wider text-slate-brand uppercase">
+                  {x.label}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </Section>
+      )}
+      {(project.video || project.video_url) && (
+        <Section>
+          <SectionHeading eyebrow="Watch" title="The finished site" />
+          <div className="max-w-4xl">
+            <VideoBlock
+              video={project.video}
+              url={project.video_url}
+              title={`${project.title} video`}
+            />
+          </div>
+        </Section>
+      )}
+      <TestimonialsSection items={project.testimonials} tone="white" title="What the client says" />
       {project.services.length > 0 && (
         <Section tone="paper">
           <SectionHeading title="Related services" />

@@ -2,10 +2,66 @@ import { cacheLife } from "next/cache";
 import Link from "next/link";
 
 import { BrandStripe } from "@/components/site/brand-stripe";
+import { Suspense } from "react";
+
 import { Logo } from "@/components/site/logo";
 import { Container } from "@/components/site/section";
-import { getMenu } from "@/lib/public-api";
-import { POLICIES, SITE } from "@/lib/site";
+import { SiteLogo } from "@/components/site/site-logo";
+import { getMenu, getSite } from "@/lib/public-api";
+import { contactLinks, POLICIES, SITE } from "@/lib/site";
+
+const SOCIAL_LABELS: Record<string, string> = {
+  facebook: "Facebook",
+  instagram: "Instagram",
+  linkedin: "LinkedIn",
+  youtube: "YouTube",
+  x: "X",
+};
+
+/** Phone, email, WhatsApp, address and social links from Admin > Settings. */
+async function FooterContact() {
+  const site = await getSite().catch(() => null);
+  const { phone, email, whatsapp } = contactLinks(site);
+  const links = [phone, email, whatsapp && { ...whatsapp, text: `WhatsApp ${whatsapp.text}` }];
+  return (
+    <>
+      <address className="space-y-1 text-sm text-white/70 not-italic">
+        {links.some(Boolean) ? (
+          links.map((l) =>
+            l ? (
+              <p key={l.href}>
+                <a href={l.href} className="hover:text-white">
+                  {l.text}
+                </a>
+              </p>
+            ) : null,
+          )
+        ) : (
+          <p>TODO(content): phone, email and WhatsApp in Admin, Settings</p>
+        )}
+        <p className="whitespace-pre-line">
+          {site?.address ?? "TODO(content): office address in Admin, Settings"}
+        </p>
+      </address>
+      {site?.social.length ? (
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          {site.social.map((s) => (
+            <li key={s.platform}>
+              <a
+                href={s.url}
+                target="_blank"
+                rel="noreferrer"
+                className="text-white/70 underline-offset-4 hover:text-white hover:underline"
+              >
+                {SOCIAL_LABELS[s.platform] ?? s.platform}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </>
+  );
+}
 
 const COMPANY = [
   { href: "/about", label: "About" },
@@ -69,15 +125,13 @@ export function SiteFooter({ catalogue }: { catalogue: React.ReactNode }) {
       <BrandStripe />
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_repeat(4,1fr)]">
         <div className="space-y-4">
-          <Logo width={136} onDark />
+          <Suspense fallback={<Logo width={136} onDark />}>
+            <SiteLogo width={136} dark />
+          </Suspense>
           <p className="max-w-xs text-sm text-white/70">{SITE.tagline}</p>
-          <address className="space-y-1 text-sm text-white/70 not-italic">
-            <p>
-              {SITE.phoneHref ? <a href={SITE.phoneHref}>{SITE.phone}</a> : SITE.phone} ·{" "}
-              {SITE.emailHref ? <a href={SITE.emailHref}>{SITE.email}</a> : SITE.email}
-            </p>
-            <p>{SITE.address}</p>
-          </address>
+          <Suspense fallback={null}>
+            <FooterContact />
+          </Suspense>
         </div>
         {catalogue}
         <Column title="Company" links={COMPANY} />
