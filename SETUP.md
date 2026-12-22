@@ -7,14 +7,15 @@ This guide has two parts:
 
 What runs locally:
 
-| Part              | What it is                          | Address                        |
-| ----------------- | ----------------------------------- | ------------------------------ |
-| Website and admin | Next.js (`apps/web`)                | http://localhost:3000          |
-| API               | FastAPI (`apps/api`)                | http://localhost:8000/api/docs |
-| Worker            | Background jobs (`apps/api`)        | no address (see its logs)      |
-| Database          | PostgreSQL 17 (`goplay` / `goplay`) | localhost:5432                 |
+| Part              | What it is                     | Address                        |
+| ----------------- | ------------------------------ | ------------------------------ |
+| Website and admin | Next.js (`apps/web`)           | http://localhost:3000          |
+| API               | FastAPI (`apps/api`)           | http://localhost:8000/api/docs |
+| Worker            | Background jobs (`apps/api`)   | no address (see its logs)      |
+| Database          | Supabase (Postgres 17), online | `DATABASE_URL` in `.env`       |
 
-All four run in Docker with one command. The worker sends emails, deletes removed files from
+The first three run in Docker with one command. There is no local database: everyone works
+on the Supabase database, so what you change in the admin is real shared data. The worker sends emails, deletes removed files from
 UploadThing and refreshes cached website pages after admin edits. The browser only talks to port 3000: Next.js passes
 `/api/*` on to FastAPI.
 
@@ -26,7 +27,7 @@ UploadThing and refreshes cached website pages after admin edits. The browser on
 
 | Tool                                                              | Version | Why                                   | Check               |
 | ----------------------------------------------------------------- | ------- | ------------------------------------- | ------------------- |
-| [Docker Desktop](https://www.docker.com/products/docker-desktop/) | recent  | Runs the website, API and database    | `docker --version`  |
+| [Docker Desktop](https://www.docker.com/products/docker-desktop/) | recent  | Runs the website, API and worker      | `docker --version`  |
 | Git                                                               | any     | Gets the code                         | `git --version`     |
 | Node.js                                                           | 24      | Editor support, lint and build checks | `node -v`           |
 | pnpm                                                              | 12      | JavaScript packages                   | `pnpm -v`           |
@@ -67,17 +68,16 @@ Then open `.env` and fill in the two secrets. Generate a value for each:
 python3 -c "import secrets; print(secrets.token_urlsafe(48))"
 ```
 
-| Variable                                           | Needed now?    | Notes                                                                                                       |
-| -------------------------------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------- |
-| `SESSION_SECRET`                                   | **Yes**        | Paste a generated value. Logins don't work without it.                                                      |
-| `INTERNAL_API_SECRET`                              | **Yes**        | Paste a different generated value. File uploads need it.                                                    |
-| `DATABASE_URL`, `DIRECT_URL`                       | Already set    | Point at the local Docker database. Don't change them for local work.                                       |
-| `SUPABASE_DATABASE_URL`, `SUPABASE_DIRECT_URL`     | Optional       | Set both to run the Docker api and worker on Supabase (see "Using Supabase" below). Empty = local database. |
-| `UPLOADTHING_TOKEN`                                | For uploads    | UploadThing dashboard, API keys. Without it, uploads fail but everything else works.                        |
-| `BREVO_API_KEY`                                    | For emails     | Brevo, SMTP & API. Without it, emails are only written to the worker log.                                   |
-| `EMAIL_FROM`, `TEAM_EMAIL`                         | For emails     | Sender address and the inbox(es) that get new-enquiry alerts.                                               |
-| `CAPTCHA_SECRET`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Live site only | Cloudflare Turnstile. Leave empty locally: forms work without the check.                                    |
-| `PAYMENT_*`, `NEXT_PUBLIC_GA_ID`                   | Later          | Added in later build steps.                                                                                 |
+| Variable                                           | Needed now?    | Notes                                                                                          |
+| -------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------- |
+| `SESSION_SECRET`                                   | **Yes**        | Paste a generated value. Logins don't work without it.                                         |
+| `INTERNAL_API_SECRET`                              | **Yes**        | Paste a different generated value. File uploads need it.                                       |
+| `DATABASE_URL`, `DIRECT_URL`                       | **Yes**        | Supabase links (see "Supabase connection" below). Ask the team lead for the database password. |
+| `UPLOADTHING_TOKEN`                                | For uploads    | UploadThing dashboard, API keys. Without it, uploads fail but everything else works.           |
+| `BREVO_API_KEY`                                    | For emails     | Brevo, SMTP & API. Without it, emails are only written to the worker log.                      |
+| `EMAIL_FROM`, `TEAM_EMAIL`                         | For emails     | Sender address and the inbox(es) that get new-enquiry alerts.                                  |
+| `CAPTCHA_SECRET`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Live site only | Cloudflare Turnstile. Leave empty locally: forms work without the check.                       |
+| `PAYMENT_*`, `NEXT_PUBLIC_GA_ID`                   | Later          | Added in later build steps.                                                                    |
 
 Rules:
 
@@ -172,16 +172,16 @@ and `cd apps/api && uv sync` too.
 
 ### Everyday commands
 
-| I want to...                                              | Command                                                                                 |
-| --------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Start                                                     | `docker compose up`                                                                     |
-| Start in the background (keep the terminal free)          | `docker compose up -d`                                                                  |
-| See the logs (when running in the background)             | `docker compose logs -f` (only the API: `docker compose logs -f api`)                   |
-| Stop                                                      | `docker compose down`                                                                   |
-| Rebuild after a package change                            | `docker compose up --build -V`                                                          |
-| Change an admin password                                  | `docker compose exec api uv run python -m app.cli set-password --email you@example.com` |
-| Open the database console                                 | `docker compose exec db psql -U goplay -d goplay`                                       |
-| Start with an empty database (**deletes all local data**) | `docker compose down -v`, then `docker compose up` and create your admin again          |
+| I want to...                                     | Command                                                                                 |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| Start                                            | `docker compose up`                                                                     |
+| Start in the background (keep the terminal free) | `docker compose up -d`                                                                  |
+| See the logs (when running in the background)    | `docker compose logs -f` (only the API: `docker compose logs -f api`)                   |
+| Stop                                             | `docker compose down`                                                                   |
+| Rebuild after a package change                   | `docker compose up --build -V`                                                          |
+| Change an admin password                         | `docker compose exec api uv run python -m app.cli set-password --email you@example.com` |
+| Open the database                                | Supabase dashboard, Table Editor (read only: make changes in the admin or a migration)  |
+| See which migrations are applied                 | `pnpm db:status`                                                                        |
 
 Code changes appear straight away (both apps reload by themselves); no restart needed.
 
@@ -195,7 +195,8 @@ These are the same checks CI runs on every pull request.
 # Website and shared packages
 pnpm lint && pnpm typecheck && pnpm build
 
-# API (the tests need the database running: docker compose up -d db)
+# API (the tests use a throwaway local database, never Supabase):
+docker compose --profile test up -d test-db
 cd apps/api
 uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest
 cd ../..
@@ -216,17 +217,16 @@ pnpm db:migrate --name what_changed
 # 3. update the model in apps/api/app/models/, then run the API tests
 ```
 
-The tests use their own database (`goplay_test`), so they never touch your local data.
+The tests use the throwaway `test-db` container (port 5433, wiped on every run) and refuse to
+run against Supabase.
 
 ---
 
 ## Running without Docker for the apps (optional)
 
-Faster reloads when you're editing a lot. The database still runs in Docker.
+Faster reloads when you're editing a lot. The database is Supabase, as with Docker.
 
 ```bash
-docker compose up -d db                       # database only, in the background
-
 # Terminal 1: API
 cd apps/api
 uv sync
@@ -248,28 +248,34 @@ Create your admin with `cd apps/api && uv run python -m app.cli create-admin --e
 
 ## Problems and fixes
 
-| Problem                                                  | Fix                                                                                                                     |
-| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `Cannot connect to the Docker daemon`                    | Docker Desktop isn't running. Open it and wait.                                                                         |
-| `port is already allocated` (3000, 8000 or 5432)         | Something else uses the port. Run `docker compose down`, close other dev servers or a local Postgres, and try again.    |
-| `Module not found` or a missing package after `git pull` | `docker compose up --build -V`                                                                                          |
-| Logins fail with a server error                          | `SESSION_SECRET` is empty or shorter than 32 characters in `.env`. Fill it in and restart.                              |
-| "Too many login attempts"                                | Wait 15 minutes (8 tries per email, 20 per IP).                                                                         |
-| The admin keeps sending you to the login page            | Your 12-hour session ended. Log in again.                                                                               |
-| Upload fails                                             | `UPLOADTHING_TOKEN` or `INTERNAL_API_SECRET` is missing in `.env`. Add it and restart.                                  |
-| API tests fail with `Connect call failed ... 5432`       | The database isn't running: `docker compose up -d db`.                                                                  |
-| Something is badly stuck                                 | `docker compose down`, then `docker compose up --build -V`. Last resort (deletes local data): `docker compose down -v`. |
+| Problem                                                  | Fix                                                                                                       |
+| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `Cannot connect to the Docker daemon`                    | Docker Desktop isn't running. Open it and wait.                                                           |
+| `port is already allocated` (3000, 8000 or 5433)         | Something else uses the port. Run `docker compose down`, close other dev servers, and try again.          |
+| API won't start: `password authentication failed`        | Wrong database password in `DATABASE_URL` / `DIRECT_URL`, or a special character in it isn't URL-encoded. |
+| `Module not found` or a missing package after `git pull` | `docker compose up --build -V`                                                                            |
+| Logins fail with a server error                          | `SESSION_SECRET` is empty or shorter than 32 characters in `.env`. Fill it in and restart.                |
+| "Too many login attempts"                                | Wait 15 minutes (8 tries per email, 20 per IP).                                                           |
+| The admin keeps sending you to the login page            | Your 12-hour session ended. Log in again.                                                                 |
+| Upload fails                                             | `UPLOADTHING_TOKEN` or `INTERNAL_API_SECRET` is missing in `.env`. Add it and restart.                    |
+| API tests fail with `Connect call failed ... 5433`       | The test database isn't running: `docker compose --profile test up -d test-db`.                           |
+| Something is badly stuck                                 | `docker compose down`, then `docker compose up --build -V`.                                               |
 
 Still stuck? Run `docker compose logs api` or `docker compose logs web` and share the error with
 the team.
 
-## Using Supabase
+## Supabase connection
 
-1. In `.env`, set (replace the password; URL-encode characters such as `@ : / ? # %`):
-   - `SUPABASE_DATABASE_URL`: the **transaction pooler** link (port 6543), plus `?ssl=require`. The app uses it.
-   - `SUPABASE_DIRECT_URL`: the **session pooler** link (port 5432 on `pooler.supabase.com`), plus `?ssl=require`. Migrations use it. Supabase's "direct" link (`db.<ref>.supabase.co`) is IPv6-only, which Docker on Mac can't reach.
-2. Recreate the containers: `docker compose up -d --force-recreate migrate api worker`. The `migrate` service applies the Prisma migrations on Supabase, then the api loads the seed.
-3. Create your admin there: `docker compose exec api uv run python -m app.cli create-admin --email ... --name "..."`.
-4. In the Supabase dashboard: switch the **Data API off** (Project settings > Data API). Only FastAPI connects. Row Level Security is already on for every table (the migrations do it). Don't use Supabase Auth, Storage or the JS client.
+1. In Supabase, open **Connect** and copy two links. Put the password in each (URL-encode
+   characters such as `@ : / ? # %`, e.g. `@` becomes `%40`) and add `?ssl=require`:
+   - `DATABASE_URL`: the **Transaction pooler** link (port 6543). The API and worker use it.
+   - `DIRECT_URL`: the **Session pooler** link (port 5432 on `pooler.supabase.com`). Prisma
+     migrations use it. Not the "Direct connection" link (`db.<ref>.supabase.co`): it is
+     IPv6-only, which Docker on Mac can't reach.
+2. `docker compose up`. The `migrate` service applies any new Prisma migrations, then the api
+   loads the starting data (safe to repeat).
+3. Supabase dashboard, once per project: switch the **Data API off** (Project settings > Data
+   API). Only FastAPI connects. Row Level Security is on for every table (the migrations do
+   it). Don't use Supabase Auth, Storage or the JS client.
 
-Leave both empty to go back to the local database. Tests always use the local `goplay_test` database.
+Never point `TEST_DATABASE_URL` at Supabase: the tests empty every table.

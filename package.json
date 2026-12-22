@@ -12,7 +12,7 @@
     "typecheck": "pnpm -r run typecheck",
     "test": "pnpm -r run test",
     "gen:api": "pnpm --filter @goplay/api-client gen:api",
-    "db:migrate": "pnpm --filter @goplay/db migrate:dev",
+    "db:migrate": "pnpm --filter @goplay/db migrate:new",
     "db:deploy": "pnpm --filter @goplay/db migrate:deploy",
     "db:status": "pnpm --filter @goplay/db migrate:status",
     "db:check": "pnpm --filter @goplay/db check",
