@@ -67,17 +67,17 @@ Then open `.env` and fill in the two secrets. Generate a value for each:
 python3 -c "import secrets; print(secrets.token_urlsafe(48))"
 ```
 
-| Variable                                           | Needed now?    | Notes                                                                                |
-| -------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------ |
-| `SESSION_SECRET`                                   | **Yes**        | Paste a generated value. Logins don't work without it.                               |
-| `INTERNAL_API_SECRET`                              | **Yes**        | Paste a different generated value. File uploads need it.                             |
-| `DATABASE_URL`, `DIRECT_URL`                       | Already set    | Point at the local Docker database. Don't change them for local work.                |
+| Variable                                           | Needed now?    | Notes                                                                                                       |
+| -------------------------------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------- |
+| `SESSION_SECRET`                                   | **Yes**        | Paste a generated value. Logins don't work without it.                                                      |
+| `INTERNAL_API_SECRET`                              | **Yes**        | Paste a different generated value. File uploads need it.                                                    |
+| `DATABASE_URL`, `DIRECT_URL`                       | Already set    | Point at the local Docker database. Don't change them for local work.                                       |
 | `SUPABASE_DATABASE_URL`, `SUPABASE_DIRECT_URL`     | Optional       | Set both to run the Docker api and worker on Supabase (see "Using Supabase" below). Empty = local database. |
-| `UPLOADTHING_TOKEN`                                | For uploads    | UploadThing dashboard, API keys. Without it, uploads fail but everything else works. |
-| `BREVO_API_KEY`                                    | For emails     | Brevo, SMTP & API. Without it, emails are only written to the worker log.            |
-| `EMAIL_FROM`, `TEAM_EMAIL`                         | For emails     | Sender address and the inbox(es) that get new-enquiry alerts.                        |
-| `CAPTCHA_SECRET`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Live site only | Cloudflare Turnstile. Leave empty locally: forms work without the check.             |
-| `PAYMENT_*`, `NEXT_PUBLIC_GA_ID`                   | Later          | Added in later build steps.                                                          |
+| `UPLOADTHING_TOKEN`                                | For uploads    | UploadThing dashboard, API keys. Without it, uploads fail but everything else works.                        |
+| `BREVO_API_KEY`                                    | For emails     | Brevo, SMTP & API. Without it, emails are only written to the worker log.                                   |
+| `EMAIL_FROM`, `TEAM_EMAIL`                         | For emails     | Sender address and the inbox(es) that get new-enquiry alerts.                                               |
+| `CAPTCHA_SECRET`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Live site only | Cloudflare Turnstile. Leave empty locally: forms work without the check.                                    |
+| `PAYMENT_*`, `NEXT_PUBLIC_GA_ID`                   | Later          | Added in later build steps.                                                                                 |
 
 Rules:
 
