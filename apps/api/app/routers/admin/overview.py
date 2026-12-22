@@ -34,12 +34,21 @@ async def dashboard(_admin: Admin, db: DbSession) -> DashboardOut:
 async def options(_admin: Admin, db: DbSession) -> AdminOptions:
     categories = (
         await db.execute(
-            select(Category.id, Category.name, Category.group).order_by(Category.sort_order)
+            select(Category.id, Category.name, Category.group, Category.slug).order_by(
+                Category.sort_order
+            )
         )
     ).all()
     services = (
         await db.execute(
             select(Service.id, Service.name, Service.group).order_by(Service.sort_order)
+        )
+    ).all()
+    products = (
+        await db.execute(
+            select(Product.id, Product.name, Category.name)
+            .join(Category, Category.id == Product.category_id)
+            .order_by(Category.sort_order, Product.sort_order, Product.name)
         )
     ).all()
     industries = (
@@ -48,7 +57,10 @@ async def options(_admin: Admin, db: DbSession) -> AdminOptions:
         )
     ).all()
     return AdminOptions(
-        categories=[OptionWithGroup(id=i, name=n, group=g.label) for i, n, g in categories],
+        categories=[
+            OptionWithGroup(id=i, name=n, group=g.label, slug=s) for i, n, g, s in categories
+        ],
+        products=[OptionWithGroup(id=i, name=n, group=g) for i, n, g in products],
         services=[OptionWithGroup(id=i, name=n, group=g.label) for i, n, g in services],
         industries=[OptionWithGroup(id=i, name=n) for i, n in industries],
         product_groups=[GroupOption(value=g.value, label=g.label) for g in ProductGroup],

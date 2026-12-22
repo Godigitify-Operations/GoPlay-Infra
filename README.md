@@ -37,6 +37,23 @@ docker compose up db
 pnpm dev
 ```
 
+## Admin panel
+
+Open http://localhost:3000/admin. Create your own admin login first (it asks for the password,
+at least 12 characters):
+
+```bash
+docker compose exec api uv run python -m app.cli create-admin --email you@example.com --name "Your Name"
+# without Docker: cd apps/api && uv run python -m app.cli create-admin ...
+# change a password: ... python -m app.cli set-password --email you@example.com
+```
+
+Roles: `super_admin` (everything), `content`, `catalogue`, `enquiry` (`--role`). Admin sessions last
+12 hours. Logins are limited to 8 tries per email and 20 per IP every 15 minutes.
+
+File uploads need `UPLOADTHING_TOKEN` (UploadThing dashboard → API keys) and
+`INTERNAL_API_SECRET` in `.env`.
+
 ## Database
 
 Docker Compose runs migrations and the seed every time the API starts. Without Docker, from

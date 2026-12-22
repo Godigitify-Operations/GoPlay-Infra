@@ -1,7 +1,6 @@
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-
-/** Merge Tailwind class names, letting later classes win. */
-export function cn(...inputs: ClassValue[]): string {
-  return twMerge(clsx(inputs));
-}
+/**
+ * Merge Tailwind class names, letting later classes win. Re-exports shadcn's
+ * `cn` package (the same one the shadcn components import), so the whole app
+ * uses one implementation.
+ */
+export { cn } from "cn";

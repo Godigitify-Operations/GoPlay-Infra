@@ -266,6 +266,7 @@ class GroupOption(BaseModel):
 
 class AdminOptions(BaseModel):
     categories: list["OptionWithGroup"]
+    products: list["OptionWithGroup"]  # group = category name
     services: list["OptionWithGroup"]
     industries: list["OptionWithGroup"]
     product_groups: list[GroupOption]
@@ -276,3 +277,4 @@ class OptionWithGroup(BaseModel):
     id: int
     name: str
     group: str | None = None
+    slug: str | None = None
