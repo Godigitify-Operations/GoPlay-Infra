@@ -18,6 +18,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
+import { LogoImage } from "@/components/site/logo";
 import { adminApi, ApiError, unwrap } from "@/lib/admin/api";
 import { keys } from "@/lib/admin/hooks";
 
@@ -52,11 +53,7 @@ export default function AdminLoginPage() {
     <main className="flex min-h-screen items-center justify-center bg-paper p-4">
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <p className="mb-2 text-2xl font-bold">
-            <span className="text-brand-red">go</span>
-            <span className="text-brand-green">PLAY</span>{" "}
-            <span className="text-sm text-ink">INFRA</span>
-          </p>
+          <LogoImage width={120} preload className="mb-3" />
           <CardTitle>Admin login</CardTitle>
           <CardDescription>For the GoPlay team only.</CardDescription>
         </CardHeader>

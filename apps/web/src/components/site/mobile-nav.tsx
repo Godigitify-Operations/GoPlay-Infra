@@ -54,7 +54,7 @@ export function MobileNav({ menu }: { menu: Menu | null }) {
         <nav
           id="mobile-nav"
           aria-label="Main"
-          className="fixed inset-x-0 top-[68px] bottom-0 z-50 overflow-y-auto border-t border-line bg-white px-4 py-4"
+          className="fixed inset-x-0 top-[109px] bottom-0 z-50 overflow-y-auto border-t border-line bg-white px-4 py-4"
         >
           <ul className="space-y-1">
             <li>
