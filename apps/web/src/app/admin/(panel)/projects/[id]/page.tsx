@@ -13,7 +13,8 @@ import {
 } from "@/components/admin/fields";
 import { FormLoading } from "@/components/admin/form-loading";
 import { IdsField } from "@/components/admin/ids-field";
-import { GalleryField } from "@/components/admin/media";
+import { GalleryField, MediaFolderScope } from "@/components/admin/media";
+import { mediaFolder } from "@/lib/media-folders";
 import { SeoFields } from "@/components/admin/seo-fields";
 import { adminApi, unwrap } from "@/lib/admin/api";
 import { keys, useOptions } from "@/lib/admin/hooks";
@@ -95,46 +96,48 @@ export default function ProjectEditPage() {
         </Section>
       }
     >
-      <Section title="Project">
-        <TextField name="title" label="Title" />
-        <SlugField name="slug" label="Slug" from="title" prefix="/projects/" />
-        <div className="grid gap-4 sm:grid-cols-2">
-          <TextField name="location" label="Location" placeholder="e.g. Pune, Maharashtra" />
-          <NumberField name="year" label="Year" nullable />
-        </div>
-        <TextField
-          name="client_name"
-          label="Client name"
-          hint="Only if the client has agreed to be named."
-        />
-        <SelectField
-          name="industry_id"
-          label="Industry"
-          numeric
-          allowNone="None"
-          choices={options.data.industries.map((o) => ({ value: String(o.id), label: o.name }))}
-        />
-        <TextField name="scope" label="Scope of work" multiline rows={6} />
-      </Section>
-      <Section title="Images">
-        <GalleryField
-          name="gallery_ids"
-          label="Gallery"
-          initial={p?.gallery}
-          hint="The first image is the cover."
-        />
-      </Section>
-      <Section title="Links">
-        <IdsField
-          name="category_ids"
-          label="Sports"
-          hint="Used by the sport filter on /projects."
-          options={options.data.categories}
-        />
-        <IdsField name="service_ids" label="Services" options={options.data.services} />
-        <IdsField name="product_ids" label="Products" options={options.data.products} />
-      </Section>
-      <SeoFields />
+      <MediaFolderScope folder={(v: { slug: string }) => mediaFolder("projects", v.slug)}>
+        <Section title="Project">
+          <TextField name="title" label="Title" />
+          <SlugField name="slug" label="Slug" from="title" prefix="/projects/" />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <TextField name="location" label="Location" placeholder="e.g. Pune, Maharashtra" />
+            <NumberField name="year" label="Year" nullable />
+          </div>
+          <TextField
+            name="client_name"
+            label="Client name"
+            hint="Only if the client has agreed to be named."
+          />
+          <SelectField
+            name="industry_id"
+            label="Industry"
+            numeric
+            allowNone="None"
+            choices={options.data.industries.map((o) => ({ value: String(o.id), label: o.name }))}
+          />
+          <TextField name="scope" label="Scope of work" multiline rows={6} />
+        </Section>
+        <Section title="Images">
+          <GalleryField
+            name="gallery_ids"
+            label="Gallery"
+            initial={p?.gallery}
+            hint="The first image is the cover."
+          />
+        </Section>
+        <Section title="Links">
+          <IdsField
+            name="category_ids"
+            label="Sports"
+            hint="Used by the sport filter on /projects."
+            options={options.data.categories}
+          />
+          <IdsField name="service_ids" label="Services" options={options.data.services} />
+          <IdsField name="product_ids" label="Products" options={options.data.products} />
+        </Section>
+        <SeoFields />
+      </MediaFolderScope>
     </EntityForm>
   );
 }

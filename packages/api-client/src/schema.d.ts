@@ -621,6 +621,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/media/folders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Media Folders
+         * @description Every folder that holds files, with its file count.
+         */
+        get: operations["adminMediaFolders"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/media/move": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Move Media */
+        post: operations["adminMoveMedia"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/media/{media_id}": {
         parameters: {
             query?: never;
@@ -1415,6 +1452,20 @@ export interface components {
             /** Password */
             password: string;
         };
+        /** MediaFolderCount */
+        MediaFolderCount: {
+            /** Folder */
+            folder: string;
+            /** Count */
+            count: number;
+        };
+        /** MediaMove */
+        MediaMove: {
+            /** Ids */
+            ids: number[];
+            /** Folder */
+            folder: string;
+        };
         /** MediaOut */
         MediaOut: {
             /** Id */
@@ -1434,6 +1485,8 @@ export interface components {
             height: number | null;
             /** File Name */
             file_name: string | null;
+            /** Folder */
+            folder: string;
             /**
              * Created At
              * Format: date-time
@@ -1445,10 +1498,15 @@ export interface components {
          * @enum {string}
          */
         MediaType: "image" | "video" | "document" | "model_3d";
-        /** MediaUpdate */
+        /**
+         * MediaUpdate
+         * @description Only the fields sent are changed.
+         */
         MediaUpdate: {
             /** Alt */
             alt?: string | null;
+            /** Folder */
+            folder?: string | null;
         };
         /** MenuGroup */
         MenuGroup: {
@@ -3850,6 +3908,7 @@ export interface operations {
             query?: {
                 q?: string | null;
                 type?: components["schemas"]["MediaType"] | null;
+                folder?: string | null;
                 page?: number;
                 page_size?: number;
             };
@@ -3866,6 +3925,59 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Page_MediaOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminMediaFolders: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MediaFolderCount"][];
+                };
+            };
+        };
+    };
+    adminMoveMedia: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MediaMove"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MediaOut"][];
                 };
             };
             /** @description Validation Error */

@@ -59,6 +59,7 @@ async def create_media(body: MediaCreateInternal, db: DbSession) -> Media:
             type=media_type_for(body.mime_type, body.name),
             mime_type=body.mime_type,
             size_bytes=body.size_bytes,
+            folder=body.folder,
             uploaded_by_id=body.uploaded_by_id,
         )
         .on_conflict_do_nothing(index_elements=["file_key"])
@@ -72,7 +73,7 @@ async def create_media(body: MediaCreateInternal, db: DbSession) -> Media:
             action="upload",
             entity="media",
             entity_id=new_id,
-            changes={"file_name": [None, body.name]},
+            changes={"file_name": [None, body.name], "folder": [None, body.folder]},
         )
     await db.commit()
     media = (await db.execute(select(Media).where(Media.file_key == body.file_key))).scalar_one()

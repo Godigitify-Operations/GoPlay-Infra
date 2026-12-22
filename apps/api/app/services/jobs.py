@@ -9,6 +9,7 @@ from app.models import Job
 
 REVALIDATE = "web.revalidate"
 DELETE_FILES = "uploadthing.delete_files"
+RENAME_FILES = "uploadthing.rename_files"  # payload: {"updates": [{"file_key", "new_name"}]}
 
 # Cache tags used by the public website (apps/web/src/lib/public-api.ts).
 TAG_CATALOGUE = "catalogue"  # categories, products, services, industries, projects, menu

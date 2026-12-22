@@ -9,7 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app import worker
 from app.models import EmailOutbox, Job
 from app.models.enums import JobStatus, OutboxStatus
-from app.services import email_brevo
+from app.services import email_brevo, uploadthing
 from tests.db_utils import run_in_session
 
 
@@ -80,3 +80,32 @@ def test_jobs_of_one_kind_run_once_together(clean_db: str, monkeypatch: pytest.M
 def test_backoff_grows_and_is_capped() -> None:
     steps = [worker.backoff(n).total_seconds() for n in range(1, 10)]
     assert steps == sorted(steps) and steps[0] > 0 and steps[-1] <= 6 * 3600
+
+
+def test_rename_jobs_send_one_rename_per_file(
+    clean_db: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    sent: list[list[tuple[str, str]]] = []
+
+    async def fake(updates: list[tuple[str, str]]) -> None:
+        sent.append(updates)
+
+    monkeypatch.setattr(uploadthing, "rename_files", fake)
+    _add(
+        clean_db,
+        Job(
+            kind="uploadthing.rename_files",
+            payload={"updates": [{"file_key": "a", "new_name": "misc/a.jpg"}]},
+        ),
+        Job(
+            kind="uploadthing.rename_files",
+            payload={
+                "updates": [
+                    {"file_key": "a", "new_name": "products/cricket/a.jpg"},
+                    {"file_key": "b", "new_name": "site/b.png"},
+                ]
+            },
+        ),
+    )
+    assert run_in_session(clean_db, worker.process_jobs) == 2
+    assert sent == [[("a", "products/cricket/a.jpg"), ("b", "site/b.png")]]

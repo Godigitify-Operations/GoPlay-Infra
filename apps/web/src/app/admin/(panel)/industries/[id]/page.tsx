@@ -6,7 +6,8 @@ import { useParams } from "next/navigation";
 import { EntityForm, Section } from "@/components/admin/entity-form";
 import { SlugField, TextField } from "@/components/admin/fields";
 import { FormLoading } from "@/components/admin/form-loading";
-import { MediaField } from "@/components/admin/media";
+import { MediaField, MediaFolderScope } from "@/components/admin/media";
+import { mediaFolder } from "@/lib/media-folders";
 import { SeoFields } from "@/components/admin/seo-fields";
 import { adminApi, unwrap } from "@/lib/admin/api";
 import { keys } from "@/lib/admin/hooks";
@@ -69,19 +70,21 @@ export default function IndustryEditPage() {
         )
       }
     >
-      <Section title="Industry">
-        <TextField name="name" label="Name" />
-        <SlugField name="slug" label="Slug" from="name" prefix="/industries/" />
-        <TextField name="summary" label="Summary" multiline rows={2} />
-        <TextField name="needs" label="What they need" multiline rows={6} />
-        <MediaField
-          name="hero_image_id"
-          label="Hero image"
-          accept="image"
-          initial={i?.hero_image}
-        />
-      </Section>
-      <SeoFields />
+      <MediaFolderScope folder={(v: { slug: string }) => mediaFolder("industries", v.slug)}>
+        <Section title="Industry">
+          <TextField name="name" label="Name" />
+          <SlugField name="slug" label="Slug" from="name" prefix="/industries/" />
+          <TextField name="summary" label="Summary" multiline rows={2} />
+          <TextField name="needs" label="What they need" multiline rows={6} />
+          <MediaField
+            name="hero_image_id"
+            label="Hero image"
+            accept="image"
+            initial={i?.hero_image}
+          />
+        </Section>
+        <SeoFields />
+      </MediaFolderScope>
     </EntityForm>
   );
 }

@@ -101,11 +101,19 @@ async def _delete_files(payloads: list[dict[str, Any]]) -> None:
         await uploadthing.delete_files(keys)
 
 
+async def _rename_files(payloads: list[dict[str, Any]]) -> None:
+    # Later moves of the same file win: one rename per file.
+    latest = {u["file_key"]: u["new_name"] for p in payloads for u in p.get("updates", [])}
+    if latest:
+        await uploadthing.rename_files(list(latest.items()))
+
+
 # Each handler gets every payload of its kind from the batch, so repeated
 # requests (e.g. ten saves = ten revalidations) are done once.
 HANDLERS: dict[str, Callable[[list[dict[str, Any]]], Awaitable[None]]] = {
     jobs.REVALIDATE: _revalidate,
     jobs.DELETE_FILES: _delete_files,
+    jobs.RENAME_FILES: _rename_files,
 }
 
 
