@@ -1,21 +1,21 @@
 /**
- * Folders for uploaded files. Only content managed in the admin is uploaded;
- * static design files (logo, icons, hero art, 3D hero model) live in public/.
+ * Folders for uploaded files, by page then section: "home/hero", "about/team",
+ * "products/cricket/cricket-turf/gallery". Every image, document and video is uploaded,
+ * the logo included; only the favicon and app icons ship with the code (src/app).
  *
  * UploadThing has no real folders, so every file's
  * UploadThing name starts with its folder, e.g. "products/cricket/cricket-turf/hero.jpg".
  * Keep in step with apps/api/app/core/media_folders.py.
  */
 export const MEDIA_FOLDER_ROOTS = [
+  { value: "brand", label: "Brand (logo files)" },
+  { value: "home", label: "Home page" },
+  { value: "about", label: "About page" },
   { value: "products", label: "Products" },
   { value: "services", label: "Services" },
   { value: "projects", label: "Projects" },
   { value: "industries", label: "Industries" },
-  { value: "about", label: "About (leadership, team, office)" },
-  { value: "clients", label: "Client logos" },
-  { value: "testimonials", label: "Testimonials" },
-  { value: "certifications", label: "Certifications" },
-  { value: "documents", label: "Documents (brochures, catalogues)" },
+  { value: "contact", label: "Contact page" },
   { value: "shop", label: "Shop" },
   { value: "misc", label: "Misc (not sorted yet)" },
 ] as const;
@@ -40,9 +40,19 @@ export function slugSegment(value: string | null | undefined): string {
     .replace(/-+$/, "");
 }
 
-/** Join a root and slugs into a folder path, skipping empty parts (e.g. a new item without a slug yet). */
-export function mediaFolder(root: string, ...parts: (string | null | undefined)[]): string {
-  return [root, ...parts.map(slugSegment).filter(Boolean)].slice(0, 4).join("/");
+/**
+ * Folder of one item, e.g. mediaFolder("products", "cricket", "cricket-turf").
+ * `null` while a part is still empty (a new item without a slug yet).
+ */
+export function mediaFolder(root: string, ...parts: (string | null | undefined)[]): string | null {
+  const slugs = parts.map(slugSegment);
+  return slugs.every(Boolean) ? [root, ...slugs].join("/") : null;
+}
+
+/** Add a section to an item's folder: "products/cricket/cricket-turf" + "gallery". */
+export function sectionFolder(base: string | null, section?: string): string | null {
+  if (!base) return null;
+  return section ? `${base}/${slugSegment(section)}` : base;
 }
 
 /** Clean file name kept on UploadThing and in the library: "My Photo (1).JPG" -> "my-photo-1.jpg". */

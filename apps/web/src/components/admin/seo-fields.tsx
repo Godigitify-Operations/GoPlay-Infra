@@ -30,6 +30,7 @@ export function SeoFields({ ogImage }: { ogImage?: Media | null }) {
         />
         <MediaField
           name="seo.og_image_id"
+          section="share"
           label="Share image"
           accept="image"
           initial={ogImage}

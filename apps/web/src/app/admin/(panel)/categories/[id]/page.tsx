@@ -97,6 +97,7 @@ export default function CategoryEditPage() {
           />
           <MediaField
             name="hero_image_id"
+            section="banner"
             label="Hero image"
             accept="image"
             initial={c?.hero_image}

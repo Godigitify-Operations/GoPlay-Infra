@@ -38,7 +38,7 @@ import { toast } from "sonner";
 import { Field } from "@/components/admin/fields";
 import { adminApi, unwrap, type Schemas } from "@/lib/admin/api";
 import { keys } from "@/lib/admin/hooks";
-import { DEFAULT_MEDIA_FOLDER, MEDIA_FOLDER_ROOTS } from "@/lib/media-folders";
+import { DEFAULT_MEDIA_FOLDER, MEDIA_FOLDER_ROOTS, sectionFolder } from "@/lib/media-folders";
 import { useUploadThing } from "@/lib/uploadthing";
 
 export type Media = Schemas["MediaOut"];
@@ -86,7 +86,7 @@ export function MediaFolderScope<T extends FieldValues = FieldValues>({
   folder,
   children,
 }: {
-  folder: (values: T) => string;
+  folder: (values: T) => string | null;
   children: ReactNode;
 }) {
   const values = useWatch() as T;
@@ -245,8 +245,10 @@ export function MediaLibraryDialog({
   multiple,
   accept,
   initial = [],
+  folder: startFolder = null,
   onDone,
 }: {
+  folder?: string | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   multiple?: boolean;
@@ -254,7 +256,7 @@ export function MediaLibraryDialog({
   initial?: Media[];
   onDone: (picked: Media[]) => void;
 }) {
-  const scope = useMediaFolderScope();
+  const scope = startFolder;
   const [q, setQ] = useState("");
   const [folder, setFolder] = useState<string | null>(scope);
   const [page, setPage] = useState(1);
@@ -394,14 +396,18 @@ export function MediaField({
   hint,
   accept,
   initial,
+  section,
 }: {
   name: string;
   label: string;
   hint?: string;
   accept?: MediaKind;
   initial?: Media | null;
+  /** Section folder under the form's folder, e.g. "hero" or "documents". */
+  section?: string;
 }) {
   const id = useId();
+  const folder = sectionFolder(useMediaFolderScope(), section);
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState<Media | null>(initial ?? null);
   const { control } = useFormContext();
@@ -452,6 +458,7 @@ export function MediaField({
                 open
                 onOpenChange={setOpen}
                 accept={accept}
+                folder={folder}
                 initial={current ? [current] : []}
                 onDone={(picked) => {
                   const m = picked[0] ?? null;
@@ -473,13 +480,16 @@ export function GalleryField({
   label,
   hint,
   initial = [],
+  section = "gallery",
 }: {
   name: string;
   label: string;
   hint?: string;
   initial?: Media[];
+  section?: string;
 }) {
   const id = useId();
+  const folder = sectionFolder(useMediaFolderScope(), section);
   const [open, setOpen] = useState(false);
   const [items, setItems] = useState<Media[]>(initial);
   const { control } = useFormContext();
@@ -555,6 +565,7 @@ export function GalleryField({
                   open
                   onOpenChange={setOpen}
                   multiple
+                  folder={folder}
                   initial={items}
                   onDone={update}
                 />
