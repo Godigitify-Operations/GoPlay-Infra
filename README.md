@@ -60,9 +60,20 @@ anything public queues a refresh of the cached website pages (done by the worker
 File uploads need `UPLOADTHING_TOKEN` (UploadThing dashboard → API keys) and
 `INTERNAL_API_SECRET` in `.env`.
 
+**Static files vs uploads.** Only content the team manages in the admin is uploaded to
+UploadThing. Design files that ship with the code stay in the repo, served as-is:
+
+| Where                     | What                                                        |
+| ------------------------- | ----------------------------------------------------------- |
+| `apps/web/public/brand/`  | Logo files (and later the dark, symbol and animated logo)   |
+| `apps/web/public/images/` | Design images: hero art, section backgrounds, illustrations |
+| `apps/web/public/models/` | 3D hero model (`.glb`)                                      |
+| `apps/web/public/videos/` | Static videos, e.g. the logo animation                      |
+| `apps/web/src/app/`       | `favicon.ico`, `icon.png`, `apple-icon.png` (Next.js files) |
+
 Uploads are sorted into folders: `products/<category>/<product>`, `services/<service>`,
-`projects/<project>`, `industries/<industry>`, `site`, `clients`, `testimonials`,
-`certifications`, `documents`, `shop` and `misc`. UploadThing has no real folders, so
+`projects/<project>`, `industries/<industry>`, `about` (leadership, team, office), `clients`,
+`testimonials`, `certifications`, `documents`, `shop` and `misc`. UploadThing has no real folders, so
 each file's name on UploadThing starts with its folder (search the UploadThing dashboard
 for `products/cricket` to see those files). Pickers inside an edit form open and upload
 into that item's folder; the Media page can move files, and the worker renames them on

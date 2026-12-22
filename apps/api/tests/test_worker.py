@@ -102,10 +102,10 @@ def test_rename_jobs_send_one_rename_per_file(
             payload={
                 "updates": [
                     {"file_key": "a", "new_name": "products/cricket/a.jpg"},
-                    {"file_key": "b", "new_name": "site/b.png"},
+                    {"file_key": "b", "new_name": "about/b.png"},
                 ]
             },
         ),
     )
     assert run_in_session(clean_db, worker.process_jobs) == 2
-    assert sent == [[("a", "products/cricket/a.jpg"), ("b", "site/b.png")]]
+    assert sent == [[("a", "products/cricket/a.jpg"), ("b", "about/b.png")]]

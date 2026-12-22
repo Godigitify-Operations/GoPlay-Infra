@@ -1,5 +1,8 @@
 /**
- * Folders for uploaded files. UploadThing has no real folders, so every file's
+ * Folders for uploaded files. Only content managed in the admin is uploaded;
+ * static design files (logo, icons, hero art, 3D hero model) live in public/.
+ *
+ * UploadThing has no real folders, so every file's
  * UploadThing name starts with its folder, e.g. "products/cricket/cricket-turf/hero.jpg".
  * Keep in step with apps/api/app/core/media_folders.py.
  */
@@ -8,7 +11,7 @@ export const MEDIA_FOLDER_ROOTS = [
   { value: "services", label: "Services" },
   { value: "projects", label: "Projects" },
   { value: "industries", label: "Industries" },
-  { value: "site", label: "Site (logo, home, team, office)" },
+  { value: "about", label: "About (leadership, team, office)" },
   { value: "clients", label: "Client logos" },
   { value: "testimonials", label: "Testimonials" },
   { value: "certifications", label: "Certifications" },
