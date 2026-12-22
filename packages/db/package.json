@@ -1,0 +1,15 @@
+{
+  "name": "@goplay/db",
+  "private": true,
+  "description": "Database schema and migrations (Prisma). Only FastAPI connects at run time; there is no Prisma Client.",
+  "scripts": {
+    "migrate:dev": "prisma migrate dev",
+    "migrate:deploy": "prisma migrate deploy",
+    "migrate:status": "prisma migrate status",
+    "check": "prisma validate && prisma migrate diff --from-migrations prisma/migrations --to-schema prisma/schema.prisma --exit-code",
+    "format:schema": "prisma format"
+  },
+  "devDependencies": {
+    "prisma": "7.10.1"
+  }
+}

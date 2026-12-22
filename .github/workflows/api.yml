@@ -4,12 +4,14 @@ on:
   pull_request:
     paths:
       - "apps/api/**"
+      - "packages/db/**"
       - "packages/api-client/openapi.json"
       - ".github/workflows/api.yml"
   push:
     branches: [main, develop]
     paths:
       - "apps/api/**"
+      - "packages/db/**"
       - "packages/api-client/openapi.json"
       - ".github/workflows/api.yml"
 
@@ -58,3 +60,37 @@ jobs:
           diff -u ../../packages/api-client/openapi.json /tmp/openapi.json
       - name: Docker image builds
         run: docker build --target runtime -t goplay-api:ci .
+
+  # Prisma owns the schema: schema.prisma must match its migrations, and the
+  # migrations must apply with `prisma migrate deploy` (the release step).
+  schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DIRECT_URL: postgresql://goplay:goplay@localhost:5432/goplay
+      SHADOW_DATABASE_URL: postgresql://goplay:goplay@localhost:5432/goplay_shadow
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: goplay
+          POSTGRES_PASSWORD: goplay
+          POSTGRES_DB: goplay
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U goplay" --health-interval 5s --health-timeout 3s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --filter @goplay/db
+      - run: psql postgresql://goplay:goplay@localhost:5432/goplay -c "CREATE DATABASE goplay_shadow"
+      - name: schema.prisma matches the migrations (run `pnpm db:migrate` if this fails)
+        run: pnpm db:check
+      - run: pnpm db:deploy
+      - run: pnpm db:status

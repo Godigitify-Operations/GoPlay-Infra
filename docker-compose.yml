@@ -1,5 +1,5 @@
 # Local development: web (Next.js) + api (FastAPI) + worker (emails, background
-# jobs) + db (Postgres).
+# jobs) + db (Postgres) + migrate (applies the Prisma migrations, then exits).
 #   docker compose up --build    then open http://localhost:3000
 # Copy .env.example to .env first. Postgres is local only; staging and
 # production use Supabase.
@@ -35,10 +35,10 @@ services:
       DATABASE_URL: ${SUPABASE_DATABASE_URL:-postgresql+asyncpg://goplay:goplay@db:5432/goplay}
       DIRECT_URL: ${SUPABASE_DIRECT_URL:-postgresql+asyncpg://goplay:goplay@db:5432/goplay}
     # Local only. `uv run` first syncs packages into the container's .venv (so a
-    # newly added dependency needs no rebuild), then: migrate, seed (both safe
-    # to repeat) and run the API with reload.
+    # newly added dependency needs no rebuild), then: seed (safe to repeat) and run
+    # the API with reload. The migrate service has already applied the migrations.
     command: >
-      sh -c "uv run --locked alembic upgrade head && uv run --locked python -m app.db.seed &&
+      sh -c "uv run --locked python -m app.db.seed &&
              exec uv run --locked uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
     ports:
       - "8000:8000"
@@ -46,8 +46,8 @@ services:
       - ./apps/api:/app
       - /app/.venv # keep the image's Linux virtualenv, not the host's
     depends_on:
-      db:
-        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
     healthcheck:
       test:
         [
@@ -81,7 +81,28 @@ services:
       - /app/.venv
     depends_on:
       api:
-        condition: service_healthy # api runs the migrations first
+        condition: service_healthy # api has seeded the database
+
+  # Applies packages/db/prisma/migrations (prisma migrate deploy), then exits.
+  # Same database as api and worker: Supabase when SUPABASE_DIRECT_URL is set.
+  migrate:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile.dev
+    working_dir: /repo/packages/db
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DIRECT_URL: ${SUPABASE_DIRECT_URL:-postgresql://goplay:goplay@db:5432/goplay}
+    command: ["pnpm", "exec", "prisma", "migrate", "deploy"]
+    volumes:
+      - .:/repo
+      - /repo/node_modules
+      - /repo/packages/db/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
 
   web:
     build:
@@ -103,6 +124,7 @@ services:
       - /repo/packages/ui/node_modules
       - /repo/packages/api-client/node_modules
       - /repo/packages/config/node_modules
+      - /repo/packages/db/node_modules
       - /repo/apps/web/.next
     depends_on:
       api:

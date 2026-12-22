@@ -110,7 +110,8 @@ would have been sent: `docker compose logs -f worker`.
 
 On every start the API also:
 
-- brings the database tables up to date (migrations), and
+- brings the database tables up to date (the `migrate` service runs the Prisma migrations
+  first), and
 - loads the starting data: 26 product categories, 18 services, 3 shop categories, the admin
   roles and the About, Privacy, Terms and Shipping pages (with `TODO(content)` text). This is safe to repeat; it never overwrites changes made in the admin.
 
@@ -206,13 +207,13 @@ If you changed a FastAPI route or schema, regenerate the TypeScript types and co
 pnpm gen:api
 ```
 
-If you changed a database model:
+If you changed a table (full steps in README, "Database"):
 
 ```bash
-cd apps/api
-uv run alembic revision --autogenerate -m "what changed"
-# read the new file in alembic/versions/, then:
-uv run alembic upgrade head
+# 1. edit packages/db/prisma/schema.prisma, then:
+pnpm db:migrate --name what_changed
+# 2. add RLS / CHECK SQL to the new migration.sql if needed
+# 3. update the model in apps/api/app/models/, then run the API tests
 ```
 
 The tests use their own database (`goplay_test`), so they never touch your local data.
@@ -229,7 +230,7 @@ docker compose up -d db                       # database only, in the background
 # Terminal 1: API
 cd apps/api
 uv sync
-uv run alembic upgrade head
+pnpm db:deploy                                # migrations (from the project root)
 uv run python -m app.db.seed
 uv run uvicorn app.main:app --reload          # http://localhost:8000
 
@@ -267,7 +268,7 @@ the team.
 1. In `.env`, set (replace the password; URL-encode characters such as `@ : / ? # %`):
    - `SUPABASE_DATABASE_URL`: the **transaction pooler** link (port 6543), plus `?ssl=require`. The app uses it.
    - `SUPABASE_DIRECT_URL`: the **session pooler** link (port 5432 on `pooler.supabase.com`), plus `?ssl=require`. Migrations use it. Supabase's "direct" link (`db.<ref>.supabase.co`) is IPv6-only, which Docker on Mac can't reach.
-2. Recreate the API containers: `docker compose up -d --force-recreate api worker`. The api runs the migrations and seed on Supabase as it starts.
+2. Recreate the containers: `docker compose up -d --force-recreate migrate api worker`. The `migrate` service applies the Prisma migrations on Supabase, then the api loads the seed.
 3. Create your admin there: `docker compose exec api uv run python -m app.cli create-admin --email ... --name "..."`.
 4. In the Supabase dashboard: switch the **Data API off** (Project settings > Data API). Only FastAPI connects. Row Level Security is already on for every table (the migrations do it). Don't use Supabase Auth, Storage or the JS client.
 
