@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 
 import { UtmCapture } from "@/components/forms/utm-capture";
+import { ScrollMotion } from "@/components/motion/scroll-motion";
 import { WhatsAppButton } from "@/components/sections/site-content";
 import { SiteFooter, CatalogueColumns } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
@@ -29,6 +30,9 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
         <FloatingWhatsApp />
       </Suspense>
       <UtmCapture />
+      <Suspense fallback={null}>
+        <ScrollMotion />
+      </Suspense>
     </>
   );
 }

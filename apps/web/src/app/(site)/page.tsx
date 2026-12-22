@@ -10,6 +10,7 @@ import {
   TestimonialsSection,
 } from "@/components/sections/site-content";
 import { WhyUs } from "@/components/sections/why-us";
+import { Hero3D } from "@/components/hero/hero-3d";
 import {
   CardGrid,
   CardGridSkeleton,
@@ -51,7 +52,7 @@ function Hero() {
             </Button>
           </div>
         </div>
-        {/* TODO(step C): 3D playground and court scene (WebGL), with this as its fallback. */}
+        {/* 3D court scene on capable desktops; the photo or shapes everywhere else. */}
         <Suspense fallback={<HeroShapes />}>
           <HeroVisual />
         </Suspense>
@@ -71,18 +72,27 @@ function HeroShapes() {
   );
 }
 
-/** Home hero photo from Admin > Settings, or the brand shapes until there is one. */
+/**
+ * 3D scene where the device can run it; underneath and everywhere else, the home
+ * hero photo from Admin > Settings, or the brand shapes until there is one.
+ */
 async function HeroVisual() {
   const sections = await getHomeSections().catch(() => null);
-  if (!sections?.hero_image || sections.hero_image.type !== "image") return <HeroShapes />;
+  const photo = sections?.hero_image?.type === "image" ? sections.hero_image : null;
   return (
-    <MediaImage
-      media={sections.hero_image}
-      alt="A GoPlay Infra playground and sports court"
-      className="aspect-[4/3] rounded-3xl"
-      sizes="(min-width: 1024px) 50vw, 100vw"
-      priority
-    />
+    <Hero3D>
+      {photo ? (
+        <MediaImage
+          media={photo}
+          alt="A GoPlay Infra playground and sports court"
+          className="aspect-[4/3] rounded-3xl"
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          priority
+        />
+      ) : (
+        <HeroShapes />
+      )}
+    </Hero3D>
   );
 }
 
@@ -108,7 +118,10 @@ async function HomeSiteSections() {
             title="Courts, turf and tracks for every game"
             link={{ href: "/products", label: "All products" }}
           />
-          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          <ul
+            data-reveal="stagger"
+            className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6"
+          >
             {sections.sports.map((sport) => {
               const card = (
                 <>
@@ -154,7 +167,7 @@ async function HomeCatalogue() {
           title={`Turf, courts, equipment and gear for ${home.product_count} sports and play needs`}
           link={{ href: "/products", label: "All products" }}
         />
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div data-reveal="stagger" className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {home.categories.map((group) => (
             <div key={group.value} className="rounded-2xl border border-line p-6">
               <h3 className="mb-3 text-xs font-semibold tracking-widest text-slate-brand uppercase">
@@ -216,7 +229,7 @@ async function HomeCatalogue() {
             title="Built for the people who run the space"
             link={{ href: "/industries", label: "All industries" }}
           />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div data-reveal="stagger" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {home.industries.map((i) => (
               <IndustryCard key={i.slug} item={i} />
             ))}

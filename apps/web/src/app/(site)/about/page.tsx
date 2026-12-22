@@ -81,7 +81,7 @@ async function About() {
       )}
 
       <Section tone="paper">
-        <div className="grid gap-6 md:grid-cols-2">
+        <div data-reveal="stagger" className="grid gap-6 md:grid-cols-2">
           {[
             { label: "Our vision", text: about.vision ?? BRAND_FOUNDATION.vision },
             { label: "Our mission", text: about.mission ?? BRAND_FOUNDATION.mission },
@@ -93,7 +93,7 @@ async function About() {
           ))}
         </div>
         <h2 className="mt-14 mb-6 text-h3 font-semibold text-ink">Our values</h2>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul data-reveal="stagger" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {BRAND_FOUNDATION.values.map((v, i) => (
             <li
               key={v}
@@ -108,7 +108,7 @@ async function About() {
       {shown.milestones && (
         <Section tone={tone("milestones")}>
           <SectionHeading eyebrow="Our journey" title="Milestones" />
-          <ol className="relative space-y-10 border-l-2 border-line pl-8">
+          <ol data-reveal="stagger" className="relative space-y-10 border-l-2 border-line pl-8">
             {about.milestones.map((m) => (
               <li key={`${m.year}-${m.title}`} className="relative">
                 <span
@@ -135,7 +135,7 @@ async function About() {
       {shown.leaders && (
         <Section tone={tone("leaders")}>
           <SectionHeading eyebrow="Leadership" title="The people behind GoPlay Infra" />
-          <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <ul data-reveal="stagger" className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {leaders.map((l) => (
               <li key={l.name}>
                 <MediaImage
