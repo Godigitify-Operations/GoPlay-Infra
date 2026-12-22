@@ -2,7 +2,8 @@
 (goplay_test by default), recreated once per test run and built from the Prisma
 migrations in packages/db/prisma/migrations (the same SQL `prisma migrate deploy` runs).
 
-Override with TEST_DATABASE_URL. Locally: `docker compose up -d db` first.
+Override with TEST_DATABASE_URL. Locally: `docker compose --profile test up -d test-db`
+first. Never point it at Supabase: every test run drops and empties the database.
 """
 
 import asyncio
@@ -15,8 +16,10 @@ import pytest
 from sqlalchemy.engine import make_url
 
 TEST_DATABASE_URL = os.environ.get(
-    "TEST_DATABASE_URL", "postgresql+asyncpg://goplay:goplay@localhost:5432/goplay_test"
+    "TEST_DATABASE_URL", "postgresql+asyncpg://goplay:goplay@localhost:5433/goplay_test"
 )
+if "supabase" in TEST_DATABASE_URL:
+    raise RuntimeError("TEST_DATABASE_URL points at Supabase; tests would wipe it. Use test-db.")
 
 # Must be set before the app reads its settings.
 os.environ["ENVIRONMENT"] = "test"

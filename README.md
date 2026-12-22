@@ -26,15 +26,15 @@ cookies stay first-party and no CORS is needed.
 ```bash
 cp .env.example .env
 pnpm install
-docker compose up --build        # web :3000, api :8000, postgres :5432
+docker compose up --build        # web :3000, api :8000; database: Supabase (.env)
 ```
 
 Open http://localhost:3000. API docs: http://localhost:8000/api/docs.
 
-Without Docker for the apps (Postgres still from Compose):
+`DATABASE_URL` and `DIRECT_URL` in `.env` must hold the Supabase links (SETUP.md, "Supabase
+connection"). There is no local database. Without Docker for the apps:
 
 ```bash
-docker compose up db
 (cd apps/api && uv sync && uv run uvicorn app.main:app --reload)
 pnpm dev
 ```
@@ -98,8 +98,9 @@ cd apps/api && uv run python -m app.db.seed     # load starting data (safe to re
 
 To change a table:
 
-1. Edit `packages/db/prisma/schema.prisma`, then `pnpm db:migrate --name what_changed`. It
-   writes a new folder in `prisma/migrations/` and applies it to your local database.
+1. Edit `packages/db/prisma/schema.prisma`, then `pnpm db:migrate --name what_changed` (needs
+   `docker compose --profile test up -d test-db`). It writes a new folder in
+   `prisma/migrations/` and touches no database but the throwaway test-db.
 2. Add what Prisma can't express to that `migration.sql` before committing: `ALTER TABLE ...
 ENABLE ROW LEVEL SECURITY` for a new table, and CHECK constraints (statuses, amounts).
 3. Update the matching SQLAlchemy model in `apps/api/app/models/`.
@@ -113,7 +114,10 @@ ENABLE ROW LEVEL SECURITY` for a new table, and CHECK constraints (statuses, amo
 - Statuses are text columns with a check constraint, not Postgres enums.
 - Production runs `pnpm db:deploy` (with `DIRECT_URL` set to the Supabase session pooler) as a
   release step before the new API starts; it never runs the seed automatically.
-- Database tests use a separate `goplay_test` database, so local data is never touched.
+- Apply migrations with `pnpm db:deploy` (or `docker compose up`: the `migrate` service).
+  Commit the migration first, so everyone's code matches the shared database.
+- API tests use the throwaway `test-db` container (`docker compose --profile test up -d
+test-db`) and refuse to run against Supabase.
 - After adding a Python package, `docker compose up` picks it up without a rebuild. After adding
   an npm package, run `docker compose up --build -V`.
 
