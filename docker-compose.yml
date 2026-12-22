@@ -31,8 +31,9 @@ services:
         required: false
     environment:
       ENVIRONMENT: local
-      DATABASE_URL: postgresql+asyncpg://goplay:goplay@db:5432/goplay
-      DIRECT_URL: postgresql+asyncpg://goplay:goplay@db:5432/goplay
+      # SUPABASE_* in .env = use Supabase; empty = the local db service below.
+      DATABASE_URL: ${SUPABASE_DATABASE_URL:-postgresql+asyncpg://goplay:goplay@db:5432/goplay}
+      DIRECT_URL: ${SUPABASE_DIRECT_URL:-postgresql+asyncpg://goplay:goplay@db:5432/goplay}
     # Local only. `uv run` first syncs packages into the container's .venv (so a
     # newly added dependency needs no rebuild), then: migrate, seed (both safe
     # to repeat) and run the API with reload.
@@ -70,8 +71,9 @@ services:
         required: false
     environment:
       ENVIRONMENT: local
-      DATABASE_URL: postgresql+asyncpg://goplay:goplay@db:5432/goplay
-      DIRECT_URL: postgresql+asyncpg://goplay:goplay@db:5432/goplay
+      # SUPABASE_* in .env = use Supabase; empty = the local db service below.
+      DATABASE_URL: ${SUPABASE_DATABASE_URL:-postgresql+asyncpg://goplay:goplay@db:5432/goplay}
+      DIRECT_URL: ${SUPABASE_DIRECT_URL:-postgresql+asyncpg://goplay:goplay@db:5432/goplay}
       WEB_INTERNAL_URL: http://web:3000
     command: sh -c "exec uv run --locked python -m app.worker"
     volumes:

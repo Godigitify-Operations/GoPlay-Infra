@@ -72,6 +72,7 @@ python3 -c "import secrets; print(secrets.token_urlsafe(48))"
 | `SESSION_SECRET`                                   | **Yes**        | Paste a generated value. Logins don't work without it.                               |
 | `INTERNAL_API_SECRET`                              | **Yes**        | Paste a different generated value. File uploads need it.                             |
 | `DATABASE_URL`, `DIRECT_URL`                       | Already set    | Point at the local Docker database. Don't change them for local work.                |
+| `SUPABASE_DATABASE_URL`, `SUPABASE_DIRECT_URL`     | Optional       | Set both to run the Docker api and worker on Supabase (see "Using Supabase" below). Empty = local database. |
 | `UPLOADTHING_TOKEN`                                | For uploads    | UploadThing dashboard, API keys. Without it, uploads fail but everything else works. |
 | `BREVO_API_KEY`                                    | For emails     | Brevo, SMTP & API. Without it, emails are only written to the worker log.            |
 | `EMAIL_FROM`, `TEAM_EMAIL`                         | For emails     | Sender address and the inbox(es) that get new-enquiry alerts.                        |
@@ -260,3 +261,14 @@ Create your admin with `cd apps/api && uv run python -m app.cli create-admin --e
 
 Still stuck? Run `docker compose logs api` or `docker compose logs web` and share the error with
 the team.
+
+## Using Supabase
+
+1. In `.env`, set (replace the password; URL-encode characters such as `@ : / ? # %`):
+   - `SUPABASE_DATABASE_URL`: the **transaction pooler** link (port 6543), plus `?ssl=require`. The app uses it.
+   - `SUPABASE_DIRECT_URL`: the **session pooler** link (port 5432 on `pooler.supabase.com`), plus `?ssl=require`. Migrations use it. Supabase's "direct" link (`db.<ref>.supabase.co`) is IPv6-only, which Docker on Mac can't reach.
+2. Recreate the API containers: `docker compose up -d --force-recreate api worker`. The api runs the migrations and seed on Supabase as it starts.
+3. Create your admin there: `docker compose exec api uv run python -m app.cli create-admin --email ... --name "..."`.
+4. In the Supabase dashboard: switch the **Data API off** (Project settings > Data API). Only FastAPI connects. Row Level Security is already on for every table (the migrations do it). Don't use Supabase Auth, Storage or the JS client.
+
+Leave both empty to go back to the local database. Tests always use the local `goplay_test` database.
