@@ -1,7 +1,0 @@
-pnpm-lock.yaml
-**/.next
-**/dist
-**/node_modules
-apps/api
-packages/api-client/src/schema.d.ts
-packages/api-client/openapi.json
