@@ -12,6 +12,13 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // Shared workspace packages ship TypeScript source.
   transpilePackages: ["@goplay/ui", "@goplay/api-client"],
+  images: {
+    // UploadThing file URLs (media library).
+    remotePatterns: [
+      { protocol: "https", hostname: "*.ufs.sh", pathname: "/f/**" },
+      { protocol: "https", hostname: "utfs.io", pathname: "/f/**" },
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {
@@ -24,10 +31,11 @@ const nextConfig: NextConfig = {
     return {
       // Run before app routes, so /api/* always reaches FastAPI. The browser only
       // ever talks to this origin: cookies stay first-party and no CORS is needed.
-      // Exception: /api/uploadthing is the Next.js file router (step 3).
+      // Exceptions, handled by Next.js itself: /api/uploadthing (file router) and
+      // /api/revalidate (the worker refreshing cached pages).
       beforeFiles: [
         {
-          source: "/api/:path((?!uploadthing(?:/|$)).*)",
+          source: "/api/:path((?!uploadthing(?:/|$)|revalidate(?:/|$)).*)",
           destination: `${apiInternalUrl}/api/:path`,
         },
       ],
