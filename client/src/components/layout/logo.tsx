@@ -18,12 +18,15 @@ export function LogoImage({
   onDark = false,
   preload = false,
   className,
+  sizeClassName,
 }: {
   media?: PublicMedia | null;
   width?: number;
   onDark?: boolean;
   preload?: boolean;
   className?: string;
+  /** Responsive size, e.g. "h-11 lg:h-14"; replaces `width` for the display size. */
+  sizeClassName?: string;
 }) {
   const ratio =
     media?.width && media.height ? media.height / media.width : bundled.height / bundled.width;
@@ -36,8 +39,8 @@ export function LogoImage({
       height={Math.round(width * ratio)}
       unoptimized
       preload={preload}
-      className="h-auto max-w-none"
-      style={{ width }}
+      className={cn("max-w-none", sizeClassName ? `w-auto ${sizeClassName}` : "h-auto")}
+      style={sizeClassName ? undefined : { width }}
     />
   ) : (
     <Image
@@ -46,8 +49,8 @@ export function LogoImage({
       width={width}
       sizes={`${width}px`}
       preload={preload}
-      className="h-auto max-w-none"
-      style={{ width }}
+      className={cn("max-w-none", sizeClassName ? `w-auto ${sizeClassName}` : "h-auto")}
+      style={sizeClassName ? undefined : { width }}
     />
   );
   return (
@@ -66,6 +69,7 @@ export function Logo({
   onDark?: boolean;
   preload?: boolean;
   className?: string;
+  sizeClassName?: string;
 }) {
   return (
     <Link href="/" aria-label="GoPlay Infra home" className={cn("inline-flex shrink-0", className)}>

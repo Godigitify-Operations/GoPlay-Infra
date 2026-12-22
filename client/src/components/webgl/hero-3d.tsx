@@ -40,7 +40,8 @@ function whenIdle(fn: () => void) {
   }
 }
 
-export function Hero3D({ children }: { children: ReactNode }) {
+/** `children` is the server-rendered fallback; it fades out once the scene is drawn. */
+export function Hero3D({ children, className }: { children: ReactNode; className?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const [enabled, setEnabled] = useState(false);
   const [ready, setReady] = useState(false);
@@ -66,12 +67,19 @@ export function Hero3D({ children }: { children: ReactNode }) {
   }, [enabled]);
 
   return (
-    <div ref={box} className="relative aspect-[4/3] overflow-hidden rounded-3xl">
-      {children}
+    <div ref={box} className={className}>
+      <div
+        className={cn(
+          "absolute inset-0 transition-opacity duration-700",
+          ready ? "opacity-0" : "opacity-100",
+        )}
+      >
+        {children}
+      </div>
       {enabled && (
         <div
           className={cn(
-            "absolute inset-0 bg-brand-blue transition-opacity duration-700",
+            "absolute inset-0 transition-opacity duration-700",
             ready ? "opacity-100" : "opacity-0",
           )}
         >
