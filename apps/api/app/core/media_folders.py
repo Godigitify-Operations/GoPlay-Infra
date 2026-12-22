@@ -1,5 +1,6 @@
-"""Folders for uploaded files. Only content managed in the admin is uploaded;
-static design files (logo, icons, hero art, 3D hero model) live in apps/web/public.
+"""Folders for uploaded files, by page then section (e.g. "home/hero",
+"products/cricket/cricket-turf/gallery"). Every image, document and video is
+uploaded, the logo included; only the favicon and app icons ship with the code.
 
 UploadThing has no real folders, so each file's
 UploadThing name starts with its folder path (e.g. "products/cricket/turf.jpg"),
@@ -14,17 +15,16 @@ from typing import Annotated
 from pydantic import Field
 
 MEDIA_FOLDER_ROOTS = (
-    "products",
-    "services",
-    "projects",
-    "industries",
-    "about",
-    "clients",
-    "testimonials",
-    "certifications",
-    "documents",
+    "brand",  # logo files
+    "home",  # home page sections: hero, sports, clients, testimonials, certifications
+    "about",  # hero, leadership, team, office, milestones
+    "products",  # products/<category>/banner, products/<category>/<product>/<section>
+    "services",  # services/<service>/<section>
+    "projects",  # projects/<project>/<section>
+    "industries",  # industries/<industry>/<section>
+    "contact",
     "shop",
-    "misc",
+    "misc",  # not sorted yet
 )
 DEFAULT_MEDIA_FOLDER = "misc"
 

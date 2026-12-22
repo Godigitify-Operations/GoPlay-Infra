@@ -60,23 +60,26 @@ anything public queues a refresh of the cached website pages (done by the worker
 File uploads need `UPLOADTHING_TOKEN` (UploadThing dashboard → API keys) and
 `INTERNAL_API_SECRET` in `.env`.
 
-**Static files vs uploads.** Only content the team manages in the admin is uploaded to
-UploadThing. Design files that ship with the code stay in the repo, served as-is:
+**Uploads, by page and section.** Every image, document and video is uploaded to
+UploadThing, the logo included; only `favicon.ico`, `icon.png` and `apple-icon.png`
+(in `apps/web/src/app/`) ship with the code. Folders follow the website:
 
-| Where                     | What                                                        |
-| ------------------------- | ----------------------------------------------------------- |
-| `apps/web/public/brand/`  | Logo files (and later the dark, symbol and animated logo)   |
-| `apps/web/public/images/` | Design images: hero art, section backgrounds, illustrations |
-| `apps/web/public/models/` | 3D hero model (`.glb`)                                      |
-| `apps/web/public/videos/` | Static videos, e.g. the logo animation                      |
-| `apps/web/src/app/`       | `favicon.ico`, `icon.png`, `apple-icon.png` (Next.js files) |
+```
+brand/                          logo files
+home/<section>                  hero, sports, clients, testimonials, certifications
+about/<section>                 hero, leadership, team, office, milestones
+products/<category>/banner
+products/<category>/<product>/<section>   gallery, documents, share
+services/<service>/<section>    hero, gallery, applications, brochure, video, share
+projects/<project>/<section>    before, after, gallery, video, share
+industries/<industry>/<section> hero, packages, share
+contact/  shop/  misc/          misc = not sorted yet
+```
 
-Uploads are sorted into folders: `products/<category>/<product>`, `services/<service>`,
-`projects/<project>`, `industries/<industry>`, `about` (leadership, team, office), `clients`,
-`testimonials`, `certifications`, `documents`, `shop` and `misc`. UploadThing has no real folders, so
+UploadThing has no real folders, so
 each file's name on UploadThing starts with its folder (search the UploadThing dashboard
-for `products/cricket` to see those files). Pickers inside an edit form open and upload
-into that item's folder; the Media page can move files, and the worker renames them on
+for `products/cricket` to see those files). Each picker in an edit form opens and uploads
+into its own section folder; the Media page can move files, and the worker renames them on
 UploadThing to match.
 
 ## Database

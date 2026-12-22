@@ -138,6 +138,7 @@ export default function ProductEditPage() {
           />
           <MediaField
             name="datasheet_id"
+            section="documents"
             label="Datasheet PDF"
             accept="document"
             initial={p?.datasheet}

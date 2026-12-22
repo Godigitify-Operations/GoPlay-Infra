@@ -95,6 +95,7 @@ export default function ServiceEditPage() {
           <TextField name="intro" label="Introduction" multiline rows={6} />
           <MediaField
             name="hero_image_id"
+            section="hero"
             label="Hero image"
             accept="image"
             initial={s?.hero_image}

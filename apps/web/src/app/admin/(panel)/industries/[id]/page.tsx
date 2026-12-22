@@ -78,6 +78,7 @@ export default function IndustryEditPage() {
           <TextField name="needs" label="What they need" multiline rows={6} />
           <MediaField
             name="hero_image_id"
+            section="hero"
             label="Hero image"
             accept="image"
             initial={i?.hero_image}
