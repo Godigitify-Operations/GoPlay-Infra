@@ -26,11 +26,14 @@ class DatabaseNotConfiguredError(RuntimeError):
 def engine_options(url: str, *, environment: str) -> dict[str, Any]:
     options: dict[str, Any] = {"pool_pre_ping": True}
     if make_url(url).port == SUPABASE_POOLER_PORT:
-        # Supabase's pooler runs in transaction mode, which cannot keep
-        # prepared statements between transactions. Turn asyncpg's cache off
-        # and give each statement a unique name.
+        # Supabase's pooler runs in transaction mode: consecutive statements can
+        # reach different Postgres connections, so prepared statements can't be
+        # reused. Turn off both caches (asyncpg's and SQLAlchemy's own, which
+        # otherwise fails ~40% of requests with "prepared statement ... does not
+        # exist") and give each statement a unique name.
         options["connect_args"] = {
             "statement_cache_size": 0,
+            "prepared_statement_cache_size": 0,
             "prepared_statement_name_func": lambda: f"__asyncpg_{uuid4()}__",
         }
     if environment == "test":
