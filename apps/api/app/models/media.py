@@ -1,7 +1,7 @@
 """Uploaded files (UploadThing) and per-page SEO data."""
 
 from sqlalchemy import BigInteger, ForeignKey, Integer, String, Text, text
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, BigInt, IntPk, TimestampMixin, str_enum
 from app.models.enums import MediaType
@@ -34,3 +34,5 @@ class SeoMeta(TimestampMixin, Base):
     og_image_id: Mapped[BigInt | None] = mapped_column(ForeignKey("media.id", ondelete="SET NULL"))
     canonical: Mapped[str | None] = mapped_column(String(1024))
     noindex: Mapped[bool] = mapped_column(server_default=text("false"))
+
+    og_image: Mapped[Media | None] = relationship(lazy="raise")

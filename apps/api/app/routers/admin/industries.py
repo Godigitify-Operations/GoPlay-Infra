@@ -12,7 +12,7 @@ from app.models import Industry, Media
 from app.models.enums import ContentStatus
 from app.schemas.catalogue import IndustryIn, IndustryListItem, IndustryOut
 from app.schemas.common import Page
-from app.services import audit
+from app.services import audit, jobs
 from app.services.admin_crud import (
     commit_or_409,
     ensure_exist,
@@ -82,6 +82,7 @@ async def create_industry(
         changes=audit.diff({}, snapshot(industry, FIELDS)),
         ip=client_ip(request),
     )
+    jobs.revalidate(db, jobs.TAG_CATALOGUE, jobs.TAG_REDIRECTS)
     await commit_or_409(db)
     return await get_or_404(db, Industry, industry.id, *DETAIL)
 
@@ -115,6 +116,7 @@ async def update_industry(
         changes=audit.diff(before, snapshot(industry, FIELDS)),
         ip=client_ip(request),
     )
+    jobs.revalidate(db, jobs.TAG_CATALOGUE, jobs.TAG_REDIRECTS)
     await commit_or_409(db)
     db.expire_all()
     return await get_or_404(db, Industry, industry_id, *DETAIL)
@@ -135,4 +137,5 @@ async def delete_industry(industry_id: int, admin: Admin, db: DbSession, request
         changes=audit.diff(snapshot(industry, FIELDS), {}),
         ip=client_ip(request),
     )
+    jobs.revalidate(db, jobs.TAG_CATALOGUE, jobs.TAG_REDIRECTS)
     await commit_or_409(db)

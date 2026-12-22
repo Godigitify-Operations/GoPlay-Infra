@@ -6,10 +6,11 @@ from typing import Any
 
 from sqlalchemy import CheckConstraint, ForeignKey, Index, Integer, SmallInteger, String, Text, text
 from sqlalchemy.dialects.postgresql import INET
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, BigInt, CreatedAt, IntPk, TimestampMixin, str_enum
 from app.models.enums import ContentStatus
+from app.models.media import SeoMeta
 
 
 class Page(TimestampMixin, Base):
@@ -24,6 +25,8 @@ class Page(TimestampMixin, Base):
         str_enum(ContentStatus, "status"), server_default=ContentStatus.DRAFT.value
     )
     published_at: Mapped[datetime | None]
+
+    seo: Mapped[SeoMeta | None] = relationship(lazy="raise")
 
 
 class Faq(TimestampMixin, Base):

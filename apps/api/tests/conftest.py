@@ -26,6 +26,11 @@ os.environ["DIRECT_URL"] = TEST_DATABASE_URL
 os.environ["SESSION_SECRET"] = "test-session-secret-" + "x" * 32
 os.environ["INTERNAL_API_SECRET"] = "test-internal-secret"
 os.environ["SITE_URL"] = "http://localhost:3000"
+# Tests never call real services, whatever the developer's .env holds.
+for _key in ("BREVO_API_KEY", "CAPTCHA_SECRET", "UPLOADTHING_TOKEN", "CLIENT_IP_HEADER"):
+    os.environ[_key] = ""
+os.environ["TEAM_EMAIL"] = "team@example.com, sales@example.com"
+os.environ["WEB_INTERNAL_URL"] = "http://web.invalid"
 
 API_DIR = Path(__file__).resolve().parents[1]
 

@@ -18,7 +18,7 @@ from app.models.catalogue import (
 from app.models.enums import ContentStatus
 from app.schemas.catalogue import ProjectIn, ProjectListItem, ProjectOut
 from app.schemas.common import Page
-from app.services import audit
+from app.services import audit, jobs
 from app.services.admin_crud import (
     commit_or_409,
     ensure_exist,
@@ -139,6 +139,7 @@ async def create_project(
         changes=audit.diff({}, snapshot(project, FIELDS)),
         ip=client_ip(request),
     )
+    jobs.revalidate(db, jobs.TAG_CATALOGUE, jobs.TAG_REDIRECTS)
     await commit_or_409(db)
     return await _out(db, project.id)
 
@@ -171,6 +172,7 @@ async def update_project(
         changes=audit.diff(before, snapshot(project, FIELDS)),
         ip=client_ip(request),
     )
+    jobs.revalidate(db, jobs.TAG_CATALOGUE, jobs.TAG_REDIRECTS)
     await commit_or_409(db)
     return await _out(db, project_id)
 
@@ -190,4 +192,5 @@ async def delete_project(project_id: int, admin: Admin, db: DbSession, request: 
         changes=audit.diff(snapshot(project, FIELDS), {}),
         ip=client_ip(request),
     )
+    jobs.revalidate(db, jobs.TAG_CATALOGUE, jobs.TAG_REDIRECTS)
     await commit_or_409(db)

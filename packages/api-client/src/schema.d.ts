@@ -44,6 +44,293 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/public/menu": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Menu
+         * @description The Products & Services mega menu. Counts come from the database.
+         */
+        get: operations["publicMenu"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/home": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Home */
+        get: operations["publicHome"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Categories
+         * @description The /products hub: every published category, in its menu group.
+         */
+        get: operations["publicCategories"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/categories/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Category */
+        get: operations["publicCategory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/categories/{category_slug}/products/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Product */
+        get: operations["publicProduct"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/services": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Services */
+        get: operations["publicServices"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/services/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Service */
+        get: operations["publicService"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/projects": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Projects */
+        get: operations["publicProjects"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/projects/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Project */
+        get: operations["publicProject"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/industries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Industries */
+        get: operations["publicIndustries"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/industries/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Industry */
+        get: operations["publicIndustry"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/pages/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Page */
+        get: operations["publicPage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/faqs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Faqs
+         * @description General FAQs (not tied to one service or category), for /faq.
+         */
+        get: operations["publicFaqs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/redirects": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Redirect
+         * @description Called by the website when a page is not found.
+         */
+        get: operations["publicRedirect"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/sitemap": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Sitemap
+         * @description Every published URL with its last change, for sitemap.xml.
+         */
+        get: operations["publicSitemap"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/enquiries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Submit */
+        post: operations["publicCreateEnquiry"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/auth/login": {
         parameters: {
             query?: never;
@@ -356,6 +643,206 @@ export interface paths {
         patch: operations["adminUpdateMedia"];
         trace?: never;
     };
+    "/api/admin/enquiries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Enquiries */
+        get: operations["adminListEnquiries"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/enquiries/counts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Counts */
+        get: operations["adminEnquiryCounts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/enquiries/{enquiry_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Enquiry */
+        get: operations["adminGetEnquiry"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Enquiry */
+        patch: operations["adminUpdateEnquiry"];
+        trace?: never;
+    };
+    "/api/admin/faqs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Faqs */
+        get: operations["adminListFaqs"];
+        put?: never;
+        /** Create Faq */
+        post: operations["adminCreateFaq"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/faqs/topics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Topics */
+        get: operations["adminFaqTopics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/faqs/{faq_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Faq */
+        get: operations["adminGetFaq"];
+        /** Update Faq */
+        put: operations["adminUpdateFaq"];
+        post?: never;
+        /** Delete Faq */
+        delete: operations["adminDeleteFaq"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/pages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Pages */
+        get: operations["adminListPages"];
+        put?: never;
+        /** Create Page */
+        post: operations["adminCreatePage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/pages/{page_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Page */
+        get: operations["adminGetPage"];
+        /** Update Page */
+        put: operations["adminUpdatePage"];
+        post?: never;
+        /** Delete Page */
+        delete: operations["adminDeletePage"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/redirects": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Redirects */
+        get: operations["adminListRedirects"];
+        put?: never;
+        /** Create Redirect */
+        post: operations["adminCreateRedirect"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/redirects/{redirect_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Redirect */
+        get: operations["adminGetRedirect"];
+        /** Update Redirect */
+        put: operations["adminUpdateRedirect"];
+        post?: never;
+        /** Delete Redirect */
+        delete: operations["adminDeleteRedirect"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/users/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * User Options
+         * @description Active team members, for the "assigned to" dropdown.
+         */
+        get: operations["adminUserOptions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -386,6 +873,38 @@ export interface components {
             product_groups: components["schemas"]["GroupOption"][];
             /** Service Groups */
             service_groups: components["schemas"]["GroupOption"][];
+        };
+        /** CardGroup[CategoryCard] */
+        CardGroup_CategoryCard_: {
+            /** Value */
+            value: string;
+            /** Label */
+            label: string;
+            /** Items */
+            items: components["schemas"]["CategoryCard"][];
+        };
+        /** CardGroup[ServiceCard] */
+        CardGroup_ServiceCard_: {
+            /** Value */
+            value: string;
+            /** Label */
+            label: string;
+            /** Items */
+            items: components["schemas"]["ServiceCard"][];
+        };
+        /** CategoryCard */
+        CategoryCard: {
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Group */
+            group: string;
+            /** Group Label */
+            group_label: string;
+            /** Summary */
+            summary: string | null;
+            image: components["schemas"]["PublicMedia"] | null;
         };
         /** CategoryIn */
         CategoryIn: {
@@ -461,6 +980,25 @@ export interface components {
             summary: string | null;
             hero_image: components["schemas"]["MediaOut"] | null;
         };
+        /** CategoryPage */
+        CategoryPage: {
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Group */
+            group: string;
+            /** Group Label */
+            group_label: string;
+            /** Summary */
+            summary: string | null;
+            image: components["schemas"]["PublicMedia"] | null;
+            /** Products */
+            products: components["schemas"]["ProductCard"][];
+            /** Faqs */
+            faqs: components["schemas"]["Faq"][];
+            seo: components["schemas"]["PublicSeo"] | null;
+        };
         /**
          * ContentStatus
          * @enum {string}
@@ -482,6 +1020,246 @@ export interface components {
             media: number;
             /** New Enquiries */
             new_enquiries: number;
+        };
+        /** EnquiryCreated */
+        EnquiryCreated: {
+            /** Reference */
+            reference: string;
+        };
+        /** EnquiryIn */
+        EnquiryIn: {
+            /**
+             * Type
+             * @default quote
+             * @enum {string}
+             */
+            type: "quote" | "contact";
+            /** Name */
+            name: string;
+            /** Organisation */
+            organisation?: string | null;
+            /**
+             * Email
+             * Format: email
+             */
+            email: string;
+            /** Phone */
+            phone?: string | null;
+            /** Location */
+            location?: string | null;
+            /** Product Slug */
+            product_slug?: string | null;
+            /** Service Slug */
+            service_slug?: string | null;
+            /** Quantity Or Scale */
+            quantity_or_scale?: string | null;
+            /** Message */
+            message?: string | null;
+            /** Consent */
+            consent: boolean;
+            /** Source Page */
+            source_page?: string | null;
+            /**
+             * Utm
+             * @default {}
+             */
+            utm: {
+                [key: string]: string;
+            };
+            /** Captcha Token */
+            captcha_token?: string | null;
+            /** Website */
+            website?: string | null;
+        };
+        /** EnquiryListItem */
+        EnquiryListItem: {
+            /** Id */
+            id: number;
+            /** Reference */
+            reference: string;
+            type: components["schemas"]["EnquiryType"];
+            /** Name */
+            name: string;
+            /** Organisation */
+            organisation: string | null;
+            /** Email */
+            email: string;
+            /** Phone */
+            phone: string | null;
+            /** Location */
+            location: string | null;
+            /** About */
+            about?: string | null;
+            status: components["schemas"]["EnquiryStatus"];
+            /** Assigned To Id */
+            assigned_to_id: number | null;
+            /** Assigned To Name */
+            assigned_to_name?: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** EnquiryNoteOut */
+        EnquiryNoteOut: {
+            /** Id */
+            id: number;
+            /** User Id */
+            user_id: number | null;
+            /** User Name */
+            user_name?: string | null;
+            /** Note */
+            note: string | null;
+            status_from: components["schemas"]["EnquiryStatus"] | null;
+            status_to: components["schemas"]["EnquiryStatus"] | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** EnquiryOut */
+        EnquiryOut: {
+            /** Id */
+            id: number;
+            /** Reference */
+            reference: string;
+            type: components["schemas"]["EnquiryType"];
+            /** Name */
+            name: string;
+            /** Organisation */
+            organisation: string | null;
+            /** Email */
+            email: string;
+            /** Phone */
+            phone: string | null;
+            /** Location */
+            location: string | null;
+            /** About */
+            about?: string | null;
+            status: components["schemas"]["EnquiryStatus"];
+            /** Assigned To Id */
+            assigned_to_id: number | null;
+            /** Assigned To Name */
+            assigned_to_name?: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Product Id */
+            product_id: number | null;
+            /** Service Id */
+            service_id: number | null;
+            /** Product Name */
+            product_name?: string | null;
+            /** Service Name */
+            service_name?: string | null;
+            /** Quantity Or Scale */
+            quantity_or_scale: string | null;
+            /** Message */
+            message: string | null;
+            /** Consent */
+            consent: boolean;
+            /** Source Page */
+            source_page: string | null;
+            /** Utm */
+            utm: {
+                [key: string]: unknown;
+            };
+            /** Ip */
+            ip: string | null;
+            /** User Agent */
+            user_agent: string | null;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /**
+             * Notes
+             * @default []
+             */
+            notes: components["schemas"]["EnquiryNoteOut"][];
+        };
+        /**
+         * EnquiryStatus
+         * @enum {string}
+         */
+        EnquiryStatus: "new" | "under_review" | "contacted" | "in_progress" | "converted" | "closed" | "unqualified";
+        /**
+         * EnquiryType
+         * @enum {string}
+         */
+        EnquiryType: "quote" | "contact";
+        /**
+         * EnquiryUpdate
+         * @description Only the fields that are sent change. `assigned_to_id: null` unassigns.
+         */
+        EnquiryUpdate: {
+            status?: components["schemas"]["EnquiryStatus"] | null;
+            /** Assigned To Id */
+            assigned_to_id?: number | null;
+            /** Note */
+            note?: string | null;
+        };
+        /** Faq */
+        Faq: {
+            /** Question */
+            question: string;
+            /** Answer */
+            answer: string;
+            /** Topic */
+            topic: string;
+        };
+        /** FaqIn */
+        FaqIn: {
+            /** Question */
+            question: string;
+            /** Answer */
+            answer: string;
+            /** Topic */
+            topic: string;
+            /** Service Id */
+            service_id?: number | null;
+            /** Category Id */
+            category_id?: number | null;
+            /**
+             * Sort Order
+             * @default 0
+             */
+            sort_order: number;
+            /** @default draft */
+            status: components["schemas"]["ContentStatus"];
+        };
+        /** FaqOut */
+        FaqOut: {
+            /** Id */
+            id: number;
+            /** Question */
+            question: string;
+            /** Answer */
+            answer: string;
+            /** Topic */
+            topic: string;
+            /** Service Id */
+            service_id: number | null;
+            /** Category Id */
+            category_id: number | null;
+            /** Sort Order */
+            sort_order: number;
+            status: components["schemas"]["ContentStatus"];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
         };
         /** GroupOption */
         GroupOption: {
@@ -506,6 +1284,33 @@ export interface components {
             version: string;
             /** Environment */
             environment: string;
+        };
+        /** HomeOut */
+        HomeOut: {
+            /** Categories */
+            categories: components["schemas"]["CardGroup_CategoryCard_"][];
+            /** Services */
+            services: components["schemas"]["CardGroup_ServiceCard_"][];
+            /** Featured Projects */
+            featured_projects: components["schemas"]["ProjectCard"][];
+            /** Industries */
+            industries: components["schemas"]["IndustryCard"][];
+            /** Product Count */
+            product_count: number;
+            /** Service Count */
+            service_count: number;
+            /** Project Count */
+            project_count: number;
+        };
+        /** IndustryCard */
+        IndustryCard: {
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Summary */
+            summary: string | null;
+            image: components["schemas"]["PublicMedia"] | null;
         };
         /** IndustryIn */
         IndustryIn: {
@@ -573,6 +1378,33 @@ export interface components {
             needs: string | null;
             hero_image: components["schemas"]["MediaOut"] | null;
         };
+        /** IndustryPage */
+        IndustryPage: {
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Summary */
+            summary: string | null;
+            image: components["schemas"]["PublicMedia"] | null;
+            /** Needs */
+            needs: string | null;
+            /** Projects */
+            projects: components["schemas"]["ProjectCard"][];
+            seo: components["schemas"]["PublicSeo"] | null;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** LinkItem */
+        LinkItem: {
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+        };
         /** LoginIn */
         LoginIn: {
             /**
@@ -618,6 +1450,42 @@ export interface components {
             /** Alt */
             alt?: string | null;
         };
+        /** MenuGroup */
+        MenuGroup: {
+            /** Value */
+            value: string;
+            /** Label */
+            label: string;
+            /** Items */
+            items: components["schemas"]["MenuItem"][];
+        };
+        /** MenuItem */
+        MenuItem: {
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Summary */
+            summary?: string | null;
+        };
+        /** MenuOut */
+        MenuOut: {
+            /** Product Groups */
+            product_groups: components["schemas"]["MenuGroup"][];
+            /** Service Groups */
+            service_groups: components["schemas"]["MenuGroup"][];
+            /** Product Count */
+            product_count: number;
+            /** Service Count */
+            service_count: number;
+        };
+        /** Option */
+        Option: {
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
+        };
         /** OptionWithGroup */
         OptionWithGroup: {
             /** Id */
@@ -629,10 +1497,79 @@ export interface components {
             /** Slug */
             slug?: string | null;
         };
+        /** PageBlock */
+        PageBlock: {
+            /** Heading */
+            heading?: string | null;
+            /**
+             * Body
+             * @default
+             */
+            body: string;
+        };
+        /** PageBlockIn */
+        PageBlockIn: {
+            /** Heading */
+            heading?: string | null;
+            /** Body */
+            body: string;
+        };
+        /** PageIn */
+        PageIn: {
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
+            /**
+             * Blocks
+             * @default []
+             */
+            blocks: components["schemas"]["PageBlockIn"][];
+            /** @default draft */
+            status: components["schemas"]["ContentStatus"];
+            seo?: components["schemas"]["SeoIn"];
+        };
+        /** PageListItem */
+        PageListItem: {
+            /** Id */
+            id: number;
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
+            status: components["schemas"]["ContentStatus"];
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
         /** Page[CategoryListItem] */
         Page_CategoryListItem_: {
             /** Items */
             items: components["schemas"]["CategoryListItem"][];
+            /** Total */
+            total: number;
+            /** Page */
+            page: number;
+            /** Page Size */
+            page_size: number;
+        };
+        /** Page[EnquiryListItem] */
+        Page_EnquiryListItem_: {
+            /** Items */
+            items: components["schemas"]["EnquiryListItem"][];
+            /** Total */
+            total: number;
+            /** Page */
+            page: number;
+            /** Page Size */
+            page_size: number;
+        };
+        /** Page[FaqOut] */
+        Page_FaqOut_: {
+            /** Items */
+            items: components["schemas"]["FaqOut"][];
             /** Total */
             total: number;
             /** Page */
@@ -662,6 +1599,17 @@ export interface components {
             /** Page Size */
             page_size: number;
         };
+        /** Page[PageListItem] */
+        Page_PageListItem_: {
+            /** Items */
+            items: components["schemas"]["PageListItem"][];
+            /** Total */
+            total: number;
+            /** Page */
+            page: number;
+            /** Page Size */
+            page_size: number;
+        };
         /** Page[ProductListItem] */
         Page_ProductListItem_: {
             /** Items */
@@ -684,6 +1632,17 @@ export interface components {
             /** Page Size */
             page_size: number;
         };
+        /** Page[RedirectOut] */
+        Page_RedirectOut_: {
+            /** Items */
+            items: components["schemas"]["app__schemas__content__RedirectOut"][];
+            /** Total */
+            total: number;
+            /** Page */
+            page: number;
+            /** Page Size */
+            page_size: number;
+        };
         /** Page[ServiceListItem] */
         Page_ServiceListItem_: {
             /** Items */
@@ -696,7 +1655,7 @@ export interface components {
             page_size: number;
         };
         /** ProcessStep */
-        ProcessStep: {
+        "ProcessStep-Input": {
             /** Title */
             title: string;
             /**
@@ -704,6 +1663,20 @@ export interface components {
              * @default
              */
             text: string;
+        };
+        /** ProductCard */
+        ProductCard: {
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Category Slug */
+            category_slug: string;
+            /** Category Name */
+            category_name: string;
+            /** Summary */
+            summary: string | null;
+            image: components["schemas"]["PublicMedia"] | null;
         };
         /**
          * ProductGroup
@@ -735,7 +1708,7 @@ export interface components {
              * Specs
              * @default []
              */
-            specs: components["schemas"]["SpecRow"][];
+            specs: components["schemas"]["SpecRow-Input"][];
             /**
              * Variants
              * @default []
@@ -814,7 +1787,7 @@ export interface components {
             /** Description */
             description: string | null;
             /** Specs */
-            specs: components["schemas"]["SpecRow"][];
+            specs: components["schemas"]["app__schemas__catalogue__SpecRow"][];
             /** Variants */
             variants: string[];
             datasheet: components["schemas"]["MediaOut"] | null;
@@ -827,6 +1800,60 @@ export interface components {
              * @default []
              */
             service_ids: number[];
+        };
+        /** ProductPage */
+        ProductPage: {
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            category: components["schemas"]["LinkItem"];
+            /** Description */
+            description: string | null;
+            /** Specs */
+            specs: components["schemas"]["app__schemas__public__SpecRow"][];
+            /** Variants */
+            variants: string[];
+            datasheet: components["schemas"]["PublicFile"] | null;
+            /** Enquiry Enabled */
+            enquiry_enabled: boolean;
+            /** Gallery */
+            gallery: components["schemas"]["PublicMedia"][];
+            /** Services */
+            services: components["schemas"]["ServiceCard"][];
+            /** Projects */
+            projects: components["schemas"]["ProjectCard"][];
+            /** Related */
+            related: components["schemas"]["ProductCard"][];
+            seo: components["schemas"]["PublicSeo"] | null;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** ProjectCard */
+        ProjectCard: {
+            /** Title */
+            title: string;
+            /** Slug */
+            slug: string;
+            /** Location */
+            location: string | null;
+            /** Year */
+            year: number | null;
+            /** Industry */
+            industry: string | null;
+            image: components["schemas"]["PublicMedia"] | null;
+        };
+        /** ProjectFilters */
+        ProjectFilters: {
+            /** Sports */
+            sports: components["schemas"]["LinkItem"][];
+            /** Industries */
+            industries: components["schemas"]["LinkItem"][];
+            /** Locations */
+            locations: string[];
         };
         /** ProjectIn */
         ProjectIn: {
@@ -877,6 +1904,18 @@ export interface components {
              * @default []
              */
             category_ids: number[];
+        };
+        /** ProjectList */
+        ProjectList: {
+            /** Items */
+            items: components["schemas"]["ProjectCard"][];
+            /** Total */
+            total: number;
+            /** Page */
+            page: number;
+            /** Page Size */
+            page_size: number;
+            filters: components["schemas"]["ProjectFilters"];
         };
         /** ProjectListItem */
         ProjectListItem: {
@@ -953,6 +1992,71 @@ export interface components {
              */
             category_ids: number[];
         };
+        /** ProjectPage */
+        ProjectPage: {
+            /** Title */
+            title: string;
+            /** Slug */
+            slug: string;
+            /** Location */
+            location: string | null;
+            /** Year */
+            year: number | null;
+            /** Industry */
+            industry: string | null;
+            image: components["schemas"]["PublicMedia"] | null;
+            /** Client Name */
+            client_name: string | null;
+            /** Scope */
+            scope: string | null;
+            industry_link: components["schemas"]["LinkItem"] | null;
+            /** Gallery */
+            gallery: components["schemas"]["PublicMedia"][];
+            /** Services */
+            services: components["schemas"]["ServiceCard"][];
+            /** Sports */
+            sports: components["schemas"]["LinkItem"][];
+            seo: components["schemas"]["PublicSeo"] | null;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** PublicFile */
+        PublicFile: {
+            /** Url */
+            url: string;
+            /** File Name */
+            file_name: string | null;
+            /** Size Bytes */
+            size_bytes: number;
+        };
+        /** PublicMedia */
+        PublicMedia: {
+            /** Url */
+            url: string;
+            /** Alt */
+            alt: string | null;
+            /** Width */
+            width: number | null;
+            /** Height */
+            height: number | null;
+            /** Type */
+            type: string;
+        };
+        /** PublicSeo */
+        PublicSeo: {
+            /** Title */
+            title: string | null;
+            /** Description */
+            description: string | null;
+            og_image?: components["schemas"]["PublicMedia"] | null;
+            /** Canonical */
+            canonical: string | null;
+            /** Noindex */
+            noindex: boolean;
+        };
         /** ReadyOut */
         ReadyOut: {
             /**
@@ -965,6 +2069,18 @@ export interface components {
              * @enum {string}
              */
             database: "ok" | "unavailable";
+        };
+        /** RedirectIn */
+        RedirectIn: {
+            /** From Path */
+            from_path: string;
+            /** To Path */
+            to_path: string;
+            /**
+             * Code
+             * @default 301
+             */
+            code: number;
         };
         /** RoleOut */
         RoleOut: {
@@ -1002,6 +2118,20 @@ export interface components {
             /** Noindex */
             noindex: boolean;
         };
+        /** ServiceCard */
+        ServiceCard: {
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Group */
+            group: string;
+            /** Group Label */
+            group_label: string;
+            /** Summary */
+            summary: string | null;
+            image: components["schemas"]["PublicMedia"] | null;
+        };
         /**
          * ServiceGroup
          * @description The 5 groups of the Services mega menu.
@@ -1038,7 +2168,7 @@ export interface components {
              * Process
              * @default []
              */
-            process: components["schemas"]["ProcessStep"][];
+            process: components["schemas"]["ProcessStep-Input"][];
             /**
              * Gallery Ids
              * @default []
@@ -1099,7 +2229,7 @@ export interface components {
             /** Surface Options */
             surface_options: string[];
             /** Process */
-            process: components["schemas"]["ProcessStep"][];
+            process: components["schemas"]["app__schemas__catalogue__ProcessStep"][];
             /** Gallery */
             gallery: components["schemas"]["MediaOut"][];
             /**
@@ -1108,12 +2238,62 @@ export interface components {
              */
             product_ids: number[];
         };
+        /** ServicePage */
+        ServicePage: {
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+            /** Group */
+            group: string;
+            /** Group Label */
+            group_label: string;
+            /** Summary */
+            summary: string | null;
+            image: components["schemas"]["PublicMedia"] | null;
+            /** Intro */
+            intro: string | null;
+            /** Surface Options */
+            surface_options: string[];
+            /** Process */
+            process: components["schemas"]["app__schemas__public__ProcessStep"][];
+            /** Gallery */
+            gallery: components["schemas"]["PublicMedia"][];
+            /** Products */
+            products: components["schemas"]["ProductCard"][];
+            /** Projects */
+            projects: components["schemas"]["ProjectCard"][];
+            /** Faqs */
+            faqs: components["schemas"]["Faq"][];
+            seo: components["schemas"]["PublicSeo"] | null;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** SitemapEntry */
+        SitemapEntry: {
+            /** Path */
+            path: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
         /** SpecRow */
-        SpecRow: {
+        "SpecRow-Input": {
             /** Label */
             label: string;
             /** Value */
             value: string;
+        };
+        /** StatusCount */
+        StatusCount: {
+            status: components["schemas"]["EnquiryStatus"];
+            /** Count */
+            count: number;
         };
         /** ValidationError */
         ValidationError: {
@@ -1127,6 +2307,110 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** ProcessStep */
+        app__schemas__catalogue__ProcessStep: {
+            /** Title */
+            title: string;
+            /**
+             * Text
+             * @default
+             */
+            text: string;
+        };
+        /** SpecRow */
+        app__schemas__catalogue__SpecRow: {
+            /** Label */
+            label: string;
+            /** Value */
+            value: string;
+        };
+        /** PageOut */
+        app__schemas__content__PageOut: {
+            /** Id */
+            id: number;
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
+            status: components["schemas"]["ContentStatus"];
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Blocks */
+            blocks: components["schemas"]["PageBlockIn"][];
+            seo: components["schemas"]["SeoOut"] | null;
+            /** Published At */
+            published_at: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** RedirectOut */
+        app__schemas__content__RedirectOut: {
+            /** Id */
+            id: number;
+            /** From Path */
+            from_path: string;
+            /** To Path */
+            to_path: string;
+            /** Code */
+            code: number;
+            /** Hits */
+            hits: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** PageOut */
+        app__schemas__public__PageOut: {
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
+            /** Blocks */
+            blocks: components["schemas"]["PageBlock"][];
+            seo: components["schemas"]["PublicSeo"] | null;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** ProcessStep */
+        app__schemas__public__ProcessStep: {
+            /** Title */
+            title: string;
+            /**
+             * Text
+             * @default
+             */
+            text: string;
+        };
+        /** RedirectOut */
+        app__schemas__public__RedirectOut: {
+            /** To */
+            to: string;
+            /** Code */
+            code: number;
+        };
+        /** SpecRow */
+        app__schemas__public__SpecRow: {
+            /** Label */
+            label: string;
+            /** Value */
+            value: string;
         };
     };
     responses: never;
@@ -1183,6 +2467,452 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["ReadyOut"];
                 };
+            };
+        };
+    };
+    publicMenu: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MenuOut"];
+                };
+            };
+        };
+    };
+    publicHome: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HomeOut"];
+                };
+            };
+        };
+    };
+    publicCategories: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardGroup_CategoryCard_"][];
+                };
+            };
+        };
+    };
+    publicCategory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    publicProduct: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                category_slug: string;
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    publicServices: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardGroup_ServiceCard_"][];
+                };
+            };
+        };
+    };
+    publicService: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServicePage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    publicProjects: {
+        parameters: {
+            query?: {
+                /** @description Category slug */
+                sport?: string | null;
+                /** @description Industry slug */
+                industry?: string | null;
+                location?: string | null;
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProjectList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    publicProject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProjectPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    publicIndustries: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndustryCard"][];
+                };
+            };
+        };
+    };
+    publicIndustry: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndustryPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    publicPage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["app__schemas__public__PageOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    publicFaqs: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Faq"][];
+                };
+            };
+        };
+    };
+    publicRedirect: {
+        parameters: {
+            query: {
+                path: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["app__schemas__public__RedirectOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    publicSitemap: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SitemapEntry"][];
+                };
+            };
+        };
+    };
+    publicCreateEnquiry: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EnquiryIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnquiryCreated"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -2226,6 +3956,658 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminListEnquiries: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                status?: components["schemas"]["EnquiryStatus"] | null;
+                type?: components["schemas"]["EnquiryType"] | null;
+                assigned_to?: number | null;
+                date_from?: string | null;
+                date_to?: string | null;
+                page?: number;
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_EnquiryListItem_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminEnquiryCounts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StatusCount"][];
+                };
+            };
+        };
+    };
+    adminGetEnquiry: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                enquiry_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnquiryOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminUpdateEnquiry: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                enquiry_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EnquiryUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnquiryOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminListFaqs: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                topic?: string | null;
+                service_id?: number | null;
+                category_id?: number | null;
+                status?: components["schemas"]["ContentStatus"] | null;
+                page?: number;
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_FaqOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminCreateFaq: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FaqIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FaqOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminFaqTopics: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string[];
+                };
+            };
+        };
+    };
+    adminGetFaq: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                faq_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FaqOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminUpdateFaq: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                faq_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FaqIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FaqOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminDeleteFaq: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                faq_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminListPages: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                status?: components["schemas"]["ContentStatus"] | null;
+                page?: number;
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_PageListItem_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminCreatePage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PageIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["app__schemas__content__PageOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminGetPage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                page_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["app__schemas__content__PageOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminUpdatePage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                page_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PageIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["app__schemas__content__PageOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminDeletePage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                page_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminListRedirects: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                page?: number;
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_RedirectOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminCreateRedirect: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RedirectIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["app__schemas__content__RedirectOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminGetRedirect: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                redirect_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["app__schemas__content__RedirectOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminUpdateRedirect: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                redirect_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RedirectIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["app__schemas__content__RedirectOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminDeleteRedirect: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                redirect_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminUserOptions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Option"][];
                 };
             };
         };
