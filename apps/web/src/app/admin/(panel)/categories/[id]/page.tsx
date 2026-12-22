@@ -40,6 +40,7 @@ export default function CategoryEditPage() {
     parent_id: c?.parent_id ?? null,
     summary: c?.summary ?? null,
     hero_image_id: c?.hero_image?.id ?? null,
+    catalogue_id: c?.catalogue?.id ?? null,
     status: c?.status ?? "draft",
     sort_order: c?.sort_order ?? 0,
     seo: seoFrom(c?.seo),
@@ -101,6 +102,14 @@ export default function CategoryEditPage() {
             label="Hero image"
             accept="image"
             initial={c?.hero_image}
+          />
+          <MediaField
+            name="catalogue_id"
+            section="catalogue"
+            label="Catalogue PDF"
+            accept="document"
+            initial={c?.catalogue}
+            hint="Download link on the category page."
           />
         </Section>
         <SeoFields />

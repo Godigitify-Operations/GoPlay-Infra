@@ -1,17 +1,30 @@
 """Turn database rows into public cards. Callers must eager-load what's used."""
 
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 from sqlalchemy.orm.strategy_options import _AbstractLoad
 
-from app.models import Category, Industry, Media, Product, Project, SeoMeta, Service
+from app.models import (
+    Category,
+    Industry,
+    Media,
+    Product,
+    Project,
+    SeoMeta,
+    Service,
+    Testimonial,
+)
 from app.models.enums import ContentStatus
 from app.schemas.public import (
     CategoryCard,
     IndustryCard,
     ProductCard,
     ProjectCard,
+    PublicFile,
     PublicMedia,
     PublicSeo,
+    PublicTestimonial,
     ServiceCard,
 )
 
@@ -21,6 +34,39 @@ SUMMARY_LENGTH = 160
 
 def media(m: Media | None) -> PublicMedia | None:
     return PublicMedia.model_validate(m) if m is not None else None
+
+
+def file(m: Media | None) -> PublicFile | None:
+    return PublicFile.model_validate(m) if m is not None else None
+
+
+def gallery(items: list[Media]) -> list[PublicMedia]:
+    return [PublicMedia.model_validate(m) for m in items]
+
+
+def testimonial(t: Testimonial) -> PublicTestimonial:
+    return PublicTestimonial(
+        name=t.name,
+        role=t.role,
+        organisation=t.organisation,
+        quote=t.quote,
+        rating=t.rating,
+        photo=media(t.photo),
+    )
+
+
+async def testimonials(
+    db: AsyncSession, *where: object, limit: int = 12
+) -> list[PublicTestimonial]:
+    """Published testimonials matching `where`, in admin order."""
+    stmt = (
+        select(Testimonial)
+        .options(selectinload(Testimonial.photo))
+        .where(Testimonial.status == PUBLISHED, *where)  # type: ignore[arg-type]
+        .order_by(Testimonial.sort_order, Testimonial.id)
+        .limit(limit)
+    )
+    return [testimonial(t) for t in (await db.execute(stmt)).scalars()]
 
 
 def first(gallery: list[Media]) -> PublicMedia | None:

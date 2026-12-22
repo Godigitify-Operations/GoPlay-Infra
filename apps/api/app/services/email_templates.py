@@ -47,6 +47,7 @@ def enquiry_team_alert(p: dict[str, Any]) -> RenderedEmail:
             ("Location", p.get("location")),
             ("About", p.get("about")),
             ("Quantity or scale", p.get("quantity_or_scale")),
+            ("Budget", p.get("budget")),
             ("Message", p.get("message")),
             ("Sent from", p.get("source_page")),
         ]

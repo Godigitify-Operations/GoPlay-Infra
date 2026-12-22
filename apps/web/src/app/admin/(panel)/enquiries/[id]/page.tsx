@@ -29,6 +29,7 @@ import {
 import { FormLoading } from "@/components/admin/form-loading";
 import { ApiError, adminApi, unwrap, type Schemas } from "@/lib/admin/api";
 import { keys, useCan } from "@/lib/admin/hooks";
+import { budgetLabel } from "@/lib/budget";
 
 type Enquiry = Schemas["EnquiryOut"];
 const UNASSIGNED = "none";
@@ -132,6 +133,7 @@ function EnquiryView({ enquiry: e }: { enquiry: Enquiry }) {
                 <Item label="Location">{e.location}</Item>
                 <Item label="About">{e.about}</Item>
                 <Item label="Size or quantity">{e.quantity_or_scale}</Item>
+                <Item label="Budget">{budgetLabel(e.budget)}</Item>
                 <Item label="Sent from page">{e.source_page}</Item>
               </dl>
               <div className="mt-6">

@@ -33,6 +33,18 @@ def _blank_to_none(value: str | None) -> str | None:
 OptionalText = Annotated[str | None, AfterValidator(_blank_to_none)]
 
 
+def _blank_before(value: object) -> object:
+    if isinstance(value, str):
+        value = value.strip()
+        return value or None
+    return value
+
+
+# Use as Annotated[Annotated[str, StringConstraints(...)] | None, BlankToNone]: blank text
+# becomes None first, so length and pattern limits only apply to real text.
+BlankToNone = BeforeValidator(_blank_before)
+
+
 class ApiModel(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

@@ -25,6 +25,14 @@ import {
   LayoutGrid,
   LogOut,
   Wrench,
+  BadgeCheck,
+  Handshake,
+  Milestone,
+  Package,
+  Quote,
+  Settings,
+  Trophy,
+  Users,
   type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
@@ -58,6 +66,49 @@ const NAV: { heading?: string; items: NavItem[] }[] = [
     items: [
       { href: "/admin/projects", label: "Projects", icon: FolderKanban },
       { href: "/admin/industries", label: "Industries", icon: Building2 },
+    ],
+  },
+  {
+    heading: "Site",
+    items: [
+      { href: "/admin/settings", label: "Settings", icon: Settings, permission: "site:write" },
+      {
+        href: "/admin/site/home-sports",
+        label: "Home sports",
+        icon: Trophy,
+        permission: "site:write",
+      },
+      {
+        href: "/admin/site/testimonials",
+        label: "Testimonials",
+        icon: Quote,
+        permission: "site:write",
+      },
+      {
+        href: "/admin/site/client-logos",
+        label: "Client logos",
+        icon: Handshake,
+        permission: "site:write",
+      },
+      {
+        href: "/admin/site/certifications",
+        label: "Certifications",
+        icon: BadgeCheck,
+        permission: "site:write",
+      },
+      { href: "/admin/site/leaders", label: "Leadership", icon: Users, permission: "site:write" },
+      {
+        href: "/admin/site/milestones",
+        label: "Milestones",
+        icon: Milestone,
+        permission: "site:write",
+      },
+      {
+        href: "/admin/site/industry-packages",
+        label: "Industry packages",
+        icon: Package,
+        permission: "site:write",
+      },
     ],
   },
   {

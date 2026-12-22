@@ -105,6 +105,7 @@ ROLES: list[RoleSeed] = [
             "media:write",
             "redirects:write",
             "seo:write",
+            "site:write",
         ],
     ),
     RoleSeed(

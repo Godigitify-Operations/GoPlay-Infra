@@ -15,6 +15,7 @@ RENAME_FILES = "uploadthing.rename_files"  # payload: {"updates": [{"file_key", 
 TAG_CATALOGUE = "catalogue"  # categories, products, services, industries, projects, menu
 TAG_CONTENT = "content"  # pages and FAQs
 TAG_REDIRECTS = "redirects"
+TAG_SITE = "site"  # site settings and site lists (home sections, About page)
 
 
 def enqueue(

@@ -40,13 +40,24 @@ FIELDS = (
     "location",
     "year",
     "client_name",
+    "client_permission",
     "scope",
+    "area_sqft",
+    "duration",
+    "before_image_id",
+    "video_id",
+    "video_url",
     "industry_id",
     "featured",
     "sort_order",
     "status",
 )
-DETAIL = (selectinload(Project.seo), selectinload(Project.gallery))
+DETAIL = (
+    selectinload(Project.seo),
+    selectinload(Project.gallery),
+    selectinload(Project.before_image),
+    selectinload(Project.video),
+)
 LINKS = (
     (project_services, "service_id", "service_ids"),
     (project_products, "product_id", "product_ids"),
@@ -102,7 +113,12 @@ async def get_project(project_id: int, _admin: Admin, db: DbSession) -> ProjectO
 
 async def _validate(db: DbSession, body: ProjectIn) -> None:
     await ensure_exist(db, Industry, [body.industry_id], "industry_id")
-    await ensure_exist(db, Media, [body.seo.og_image_id, *body.gallery_ids], "gallery_ids")
+    await ensure_exist(
+        db,
+        Media,
+        [body.seo.og_image_id, body.before_image_id, body.video_id, *body.gallery_ids],
+        "gallery_ids",
+    )
     await ensure_exist(db, Service, body.service_ids, "service_ids")
     await ensure_exist(db, Product, body.product_ids, "product_ids")
     await ensure_exist(db, Category, body.category_ids, "category_ids")

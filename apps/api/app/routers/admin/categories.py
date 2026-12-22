@@ -25,8 +25,22 @@ from app.services.admin_crud import (
 
 router = APIRouter(prefix="/categories", tags=["admin: categories"])
 WRITE = require("categories:write")
-FIELDS = ("name", "slug", "group", "parent_id", "summary", "hero_image_id", "sort_order", "status")
-DETAIL = (selectinload(Category.seo), selectinload(Category.hero_image))
+FIELDS = (
+    "name",
+    "slug",
+    "group",
+    "parent_id",
+    "summary",
+    "hero_image_id",
+    "catalogue_id",
+    "sort_order",
+    "status",
+)
+DETAIL = (
+    selectinload(Category.seo),
+    selectinload(Category.hero_image),
+    selectinload(Category.catalogue),
+)
 
 
 @router.get("", response_model=Page[CategoryListItem], operation_id="adminListCategories")
@@ -72,7 +86,9 @@ async def _validate(db: DbSession, body: CategoryIn, self_id: int | None = None)
             status.HTTP_422_UNPROCESSABLE_CONTENT, "A category can't be its own parent"
         )
     await ensure_exist(db, Category, [body.parent_id], "parent_id")
-    await ensure_exist(db, Media, [body.hero_image_id, body.seo.og_image_id], "hero_image_id")
+    await ensure_exist(
+        db, Media, [body.hero_image_id, body.catalogue_id, body.seo.og_image_id], "hero_image_id"
+    )
 
 
 @router.post(

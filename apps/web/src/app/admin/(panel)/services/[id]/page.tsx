@@ -43,7 +43,11 @@ export default function ServiceEditPage() {
     hero_image_id: s?.hero_image?.id ?? null,
     surface_options: toRows(s?.surface_options ?? []),
     process: s?.process.map((step) => ({ title: step.title, text: step.text ?? "" })) ?? [],
+    brochure_id: s?.brochure?.id ?? null,
+    video_id: s?.video?.id ?? null,
+    video_url: s?.video_url ?? null,
     gallery_ids: s?.gallery.map((m) => m.id) ?? [],
+    application_ids: s?.applications.map((m) => m.id) ?? [],
     product_ids: s?.product_ids ?? [],
     status: s?.status ?? "draft",
     sort_order: s?.sort_order ?? 0,
@@ -120,6 +124,31 @@ export default function ServiceEditPage() {
         </Section>
         <Section title="Images">
           <GalleryField name="gallery_ids" label="Gallery" initial={s?.gallery} />
+          <GalleryField
+            name="application_ids"
+            section="applications"
+            label="Applications"
+            hint="6 to 8 photos of where this is used: schools, clubs, societies ..."
+            initial={s?.applications}
+          />
+        </Section>
+        <Section title="Brochure and video">
+          <MediaField
+            name="brochure_id"
+            section="brochure"
+            label="Brochure PDF"
+            accept="document"
+            initial={s?.brochure}
+          />
+          <MediaField
+            name="video_id"
+            section="video"
+            label="Installation video"
+            accept="video"
+            initial={s?.video}
+            hint="Upload an MP4, or paste a YouTube link below."
+          />
+          <TextField name="video_url" label="YouTube link" placeholder="https://youtu.be/..." />
         </Section>
         <Section title="Links">
           <IdsField name="product_ids" label="Products used" options={options.data.products} />
