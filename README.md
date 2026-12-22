@@ -84,27 +84,35 @@ UploadThing to match.
 
 ## Database
 
-Docker Compose runs migrations and the seed every time the API starts. Without Docker, from
-`apps/api`:
+Prisma owns the schema and migrations: `packages/db/prisma/schema.prisma` and
+`packages/db/prisma/migrations/`. FastAPI is still the only thing that connects (SQLAlchemy
+models in `apps/api/app/models/`); there is no Prisma Client.
+
+Docker Compose applies the migrations (the `migrate` service) and the API loads the seed every
+time it starts. Without Docker:
 
 ```bash
-uv run alembic upgrade head          # apply migrations
-uv run python -m app.db.seed         # load starting data (safe to repeat)
+pnpm db:deploy                                  # apply migrations (uses DIRECT_URL)
+cd apps/api && uv run python -m app.db.seed     # load starting data (safe to repeat)
 ```
 
-After changing a model in `apps/api/app/models/`:
+To change a table:
 
-```bash
-uv run alembic revision --autogenerate -m "what changed"
-# read the generated file in alembic/versions/, then
-uv run alembic upgrade head
-```
+1. Edit `packages/db/prisma/schema.prisma`, then `pnpm db:migrate --name what_changed`. It
+   writes a new folder in `prisma/migrations/` and applies it to your local database.
+2. Add what Prisma can't express to that `migration.sql` before committing: `ALTER TABLE ...
+ENABLE ROW LEVEL SECURITY` for a new table, and CHECK constraints (statuses, amounts).
+3. Update the matching SQLAlchemy model in `apps/api/app/models/`.
+4. Run the API tests: `test_schema_sync.py` fails if the models and the migrated database
+   differ, or a table has no RLS. `pnpm db:check` (CI too) fails if `schema.prisma` and the
+   migrations differ.
 
+- Never edit a migration that has been applied anywhere; add a new one.
 - A migration that creates a table must also enable RLS on it (a test checks this).
 - Money is stored in paise (integers), never as decimals or floats.
 - Statuses are text columns with a check constraint, not Postgres enums.
-- Production runs `alembic upgrade head` as a release step before the new API starts; it never
-  runs the seed automatically.
+- Production runs `pnpm db:deploy` (with `DIRECT_URL` set to the Supabase session pooler) as a
+  release step before the new API starts; it never runs the seed automatically.
 - Database tests use a separate `goplay_test` database, so local data is never touched.
 - After adding a Python package, `docker compose up` picks it up without a rebuild. After adding
   an npm package, run `docker compose up --build -V`.

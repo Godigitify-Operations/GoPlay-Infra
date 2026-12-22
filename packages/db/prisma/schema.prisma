@@ -1,0 +1,1017 @@
+// GoPlay Infra database schema. Prisma owns the schema and migrations; FastAPI
+// (SQLAlchemy models in apps/api/app/models) is the only thing that connects, so
+// keep both in step: tests/test_schema_sync.py fails when they differ.
+// CHECK constraints and row level security are not expressible here: write them
+// as SQL in the migration (see prisma/migrations/0_init and README "Database").
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Never generated (no Prisma Client: only FastAPI connects). Here for the preview
+// flag only: partial unique indexes such as uq_addresses_one_default.
+generator client {
+  provider        = "prisma-client"
+  output          = "../node_modules/.prisma-unused"
+  previewFeatures = ["partialIndexes"]
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model addresses {
+  id          BigInt    @id(map: "pk_addresses") @default(autoincrement())
+  customer_id BigInt    @unique(map: "uq_addresses_one_default", where: raw("is_default"))
+  label       String?   @db.VarChar(50)
+  name        String    @db.VarChar(120)
+  line1       String    @db.VarChar(200)
+  line2       String?   @db.VarChar(200)
+  city        String    @db.VarChar(100)
+  state       String    @db.VarChar(100)
+  pincode     String    @db.VarChar(6)
+  country     String    @default("IN") @db.VarChar(2)
+  phone       String    @db.VarChar(20)
+  is_default  Boolean   @default(false)
+  created_at  DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime  @default(now()) @db.Timestamptz(6)
+  customers   customers @relation(fields: [customer_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_addresses_customer_id_customers")
+
+  @@index([customer_id], map: "ix_addresses_customer_id")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model admin_sessions {
+  id           BigInt   @id(map: "pk_admin_sessions") @default(autoincrement())
+  token_hash   String   @unique(map: "uq_admin_sessions_token_hash") @db.VarChar(64)
+  user_id      BigInt
+  expires_at   DateTime @db.Timestamptz(6)
+  ip           String?  @db.Inet
+  user_agent   String?  @db.VarChar(512)
+  created_at   DateTime @default(now()) @db.Timestamptz(6)
+  last_seen_at DateTime @default(now()) @db.Timestamptz(6)
+  users        users    @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_admin_sessions_user_id_users")
+
+  @@index([expires_at], map: "ix_admin_sessions_expires_at")
+  @@index([user_id], map: "ix_admin_sessions_user_id")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model audit_logs {
+  id        BigInt   @id(map: "pk_audit_logs") @default(autoincrement())
+  user_id   BigInt?
+  action    String   @db.VarChar(50)
+  entity    String   @db.VarChar(50)
+  entity_id String?  @db.VarChar(64)
+  changes   Json     @default("{}")
+  ip        String?  @db.Inet
+  at        DateTime @default(now()) @db.Timestamptz(6)
+  users     users?   @relation(fields: [user_id], references: [id], onUpdate: NoAction, map: "fk_audit_logs_user_id_users")
+
+  @@index([at], map: "ix_audit_logs_at")
+  @@index([entity, entity_id], map: "ix_audit_logs_entity_entity_id")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model cart_items {
+  id                    BigInt                @id(map: "pk_cart_items") @default(autoincrement())
+  cart_id               BigInt
+  variant_id            BigInt
+  qty                   Int
+  created_at            DateTime              @default(now()) @db.Timestamptz(6)
+  updated_at            DateTime              @default(now()) @db.Timestamptz(6)
+  carts                 carts                 @relation(fields: [cart_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_cart_items_cart_id_carts")
+  shop_product_variants shop_product_variants @relation(fields: [variant_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_cart_items_variant_id_shop_product_variants")
+
+  @@unique([cart_id, variant_id], map: "uq_cart_items_cart_id_variant_id")
+  @@index([variant_id], map: "ix_cart_items_variant_id")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model carts {
+  id          BigInt       @id(map: "pk_carts") @default(autoincrement())
+  customer_id BigInt       @unique(map: "uq_carts_customer_id")
+  created_at  DateTime     @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime     @default(now()) @db.Timestamptz(6)
+  cart_items  cart_items[]
+  customers   customers    @relation(fields: [customer_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_carts_customer_id_customers")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model categories {
+  id                                    BigInt               @id(map: "pk_categories") @default(autoincrement())
+  name                                  String               @db.VarChar(120)
+  slug                                  String               @unique(map: "uq_categories_slug") @db.VarChar(120)
+  group                                 String               @db.VarChar(32)
+  parent_id                             BigInt?
+  summary                               String?
+  hero_image_id                         BigInt?
+  sort_order                            Int                  @default(0)
+  seo_id                                BigInt?
+  status                                String               @default("draft") @db.VarChar(32)
+  created_at                            DateTime             @default(now()) @db.Timestamptz(6)
+  updated_at                            DateTime             @default(now()) @db.Timestamptz(6)
+  catalogue_id                          BigInt?
+  media_categories_catalogue_idTomedia  media?               @relation("categories_catalogue_idTomedia", fields: [catalogue_id], references: [id], onUpdate: NoAction, map: "fk_categories_catalogue_id_media")
+  media_categories_hero_image_idTomedia media?               @relation("categories_hero_image_idTomedia", fields: [hero_image_id], references: [id], onUpdate: NoAction, map: "fk_categories_hero_image_id_media")
+  categories                            categories?          @relation("categoriesTocategories", fields: [parent_id], references: [id], onUpdate: NoAction, map: "fk_categories_parent_id_categories")
+  other_categories                      categories[]         @relation("categoriesTocategories")
+  seo_meta                              seo_meta?            @relation(fields: [seo_id], references: [id], onUpdate: NoAction, map: "fk_categories_seo_id_seo_meta")
+  faqs                                  faqs[]
+  home_sports                           home_sports[]
+  products                              products[]
+  project_categories                    project_categories[]
+
+  @@index([parent_id], map: "ix_categories_parent_id")
+  @@index([status], map: "ix_categories_status")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model certifications {
+  id                                      BigInt   @id(map: "pk_certifications") @default(autoincrement())
+  name                                    String   @db.VarChar(200)
+  issuer                                  String?  @db.VarChar(200)
+  summary                                 String?
+  image_id                                BigInt?
+  document_id                             BigInt?
+  sort_order                              Int      @default(0)
+  status                                  String   @default("draft") @db.VarChar(32)
+  created_at                              DateTime @default(now()) @db.Timestamptz(6)
+  updated_at                              DateTime @default(now()) @db.Timestamptz(6)
+  media_certifications_document_idTomedia media?   @relation("certifications_document_idTomedia", fields: [document_id], references: [id], onUpdate: NoAction, map: "fk_certifications_document_id_media")
+  media_certifications_image_idTomedia    media?   @relation("certifications_image_idTomedia", fields: [image_id], references: [id], onUpdate: NoAction, map: "fk_certifications_image_id_media")
+
+  @@index([status], map: "ix_certifications_status")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model client_logos {
+  id          BigInt   @id(map: "pk_client_logos") @default(autoincrement())
+  name        String   @db.VarChar(200)
+  logo_id     BigInt?
+  website_url String?  @db.VarChar(500)
+  sort_order  Int      @default(0)
+  status      String   @default("draft") @db.VarChar(32)
+  created_at  DateTime @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime @default(now()) @db.Timestamptz(6)
+  media       media?   @relation(fields: [logo_id], references: [id], onUpdate: NoAction, map: "fk_client_logos_logo_id_media")
+
+  @@index([status], map: "ix_client_logos_status")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model customer_sessions {
+  id           BigInt    @id(map: "pk_customer_sessions") @default(autoincrement())
+  token_hash   String    @unique(map: "uq_customer_sessions_token_hash") @db.VarChar(64)
+  customer_id  BigInt
+  expires_at   DateTime  @db.Timestamptz(6)
+  ip           String?   @db.Inet
+  user_agent   String?   @db.VarChar(512)
+  created_at   DateTime  @default(now()) @db.Timestamptz(6)
+  last_seen_at DateTime  @default(now()) @db.Timestamptz(6)
+  customers    customers @relation(fields: [customer_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_customer_sessions_customer_id_customers")
+
+  @@index([customer_id], map: "ix_customer_sessions_customer_id")
+  @@index([expires_at], map: "ix_customer_sessions_expires_at")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model customers {
+  id                  BigInt                @id(map: "pk_customers") @default(autoincrement())
+  name                String                @db.VarChar(120)
+  email               String                @unique(map: "uq_customers_email") @db.VarChar(254)
+  phone               String?               @db.VarChar(20)
+  password_hash       String                @db.VarChar(255)
+  email_verified_at   DateTime?             @db.Timestamptz(6)
+  is_active           Boolean               @default(true)
+  created_at          DateTime              @default(now()) @db.Timestamptz(6)
+  updated_at          DateTime              @default(now()) @db.Timestamptz(6)
+  addresses           addresses?
+  carts               carts?
+  customer_sessions   customer_sessions[]
+  orders              orders[]
+  verification_tokens verification_tokens[]
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model email_outbox {
+  id         BigInt    @id(map: "pk_email_outbox") @default(autoincrement())
+  to_email   String    @db.VarChar(254)
+  template   String    @db.VarChar(100)
+  params     Json      @default("{}")
+  status     String    @default("pending") @db.VarChar(32)
+  attempts   Int       @default(0) @db.SmallInt
+  last_error String?
+  send_after DateTime  @default(now()) @db.Timestamptz(6)
+  sent_at    DateTime? @db.Timestamptz(6)
+  created_at DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at DateTime  @default(now()) @db.Timestamptz(6)
+
+  @@index([status, send_after], map: "ix_email_outbox_status_send_after")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model enquiries {
+  id                BigInt          @id(map: "pk_enquiries") @default(autoincrement())
+  reference         String          @unique(map: "uq_enquiries_reference") @db.VarChar(20)
+  type              String          @db.VarChar(32)
+  name              String          @db.VarChar(120)
+  organisation      String?         @db.VarChar(200)
+  email             String          @db.VarChar(254)
+  phone             String?         @db.VarChar(20)
+  location          String?         @db.VarChar(200)
+  product_id        BigInt?
+  service_id        BigInt?
+  quantity_or_scale String?         @db.VarChar(200)
+  message           String?
+  consent           Boolean         @default(false)
+  source_page       String?         @db.VarChar(1024)
+  utm               Json            @default("{}")
+  ip                String?         @db.Inet
+  user_agent        String?         @db.VarChar(512)
+  status            String          @default("new") @db.VarChar(32)
+  assigned_to_id    BigInt?
+  created_at        DateTime        @default(now()) @db.Timestamptz(6)
+  updated_at        DateTime        @default(now()) @db.Timestamptz(6)
+  budget            String?         @db.VarChar(30)
+  users             users?          @relation(fields: [assigned_to_id], references: [id], onUpdate: NoAction, map: "fk_enquiries_assigned_to_id_users")
+  products          products?       @relation(fields: [product_id], references: [id], onUpdate: NoAction, map: "fk_enquiries_product_id_products")
+  services          services?       @relation(fields: [service_id], references: [id], onUpdate: NoAction, map: "fk_enquiries_service_id_services")
+  enquiry_notes     enquiry_notes[]
+
+  @@index([assigned_to_id], map: "ix_enquiries_assigned_to_id")
+  @@index([product_id], map: "ix_enquiries_product_id")
+  @@index([service_id], map: "ix_enquiries_service_id")
+  @@index([status], map: "ix_enquiries_status")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model enquiry_notes {
+  id          BigInt    @id(map: "pk_enquiry_notes") @default(autoincrement())
+  enquiry_id  BigInt
+  user_id     BigInt?
+  note        String?
+  status_from String?   @db.VarChar(32)
+  status_to   String?   @db.VarChar(32)
+  created_at  DateTime  @default(now()) @db.Timestamptz(6)
+  enquiries   enquiries @relation(fields: [enquiry_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_enquiry_notes_enquiry_id_enquiries")
+  users       users?    @relation(fields: [user_id], references: [id], onUpdate: NoAction, map: "fk_enquiry_notes_user_id_users")
+
+  @@index([enquiry_id], map: "ix_enquiry_notes_enquiry_id")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model faqs {
+  id          BigInt      @id(map: "pk_faqs") @default(autoincrement())
+  question    String
+  answer      String
+  topic       String      @db.VarChar(100)
+  service_id  BigInt?
+  category_id BigInt?
+  sort_order  Int         @default(0)
+  status      String      @default("draft") @db.VarChar(32)
+  created_at  DateTime    @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime    @default(now()) @db.Timestamptz(6)
+  categories  categories? @relation(fields: [category_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_faqs_category_id_categories")
+  services    services?   @relation(fields: [service_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_faqs_service_id_services")
+
+  @@index([category_id], map: "ix_faqs_category_id")
+  @@index([service_id], map: "ix_faqs_service_id")
+  @@index([topic], map: "ix_faqs_topic")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model home_sports {
+  id          BigInt      @id(map: "pk_home_sports") @default(autoincrement())
+  name        String      @db.VarChar(120)
+  category_id BigInt?
+  image_id    BigInt?
+  sort_order  Int         @default(0)
+  status      String      @default("draft") @db.VarChar(32)
+  created_at  DateTime    @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime    @default(now()) @db.Timestamptz(6)
+  categories  categories? @relation(fields: [category_id], references: [id], onUpdate: NoAction, map: "fk_home_sports_category_id_categories")
+  media       media?      @relation(fields: [image_id], references: [id], onUpdate: NoAction, map: "fk_home_sports_image_id_media")
+
+  @@index([status], map: "ix_home_sports_status")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model industries {
+  id                BigInt              @id(map: "pk_industries") @default(autoincrement())
+  name              String              @db.VarChar(120)
+  slug              String              @unique(map: "uq_industries_slug") @db.VarChar(120)
+  summary           String?
+  needs             String?
+  hero_image_id     BigInt?
+  sort_order        Int                 @default(0)
+  seo_id            BigInt?
+  status            String              @default("draft") @db.VarChar(32)
+  created_at        DateTime            @default(now()) @db.Timestamptz(6)
+  updated_at        DateTime            @default(now()) @db.Timestamptz(6)
+  media             media?              @relation(fields: [hero_image_id], references: [id], onUpdate: NoAction, map: "fk_industries_hero_image_id_media")
+  seo_meta          seo_meta?           @relation(fields: [seo_id], references: [id], onUpdate: NoAction, map: "fk_industries_seo_id_seo_meta")
+  industry_packages industry_packages[]
+  projects          projects[]
+  testimonials      testimonials[]
+
+  @@index([status], map: "ix_industries_status")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model industry_packages {
+  id          BigInt     @id(map: "pk_industry_packages") @default(autoincrement())
+  industry_id BigInt
+  name        String     @db.VarChar(200)
+  summary     String?
+  items       Json       @default("[]")
+  image_id    BigInt?
+  sort_order  Int        @default(0)
+  status      String     @default("draft") @db.VarChar(32)
+  created_at  DateTime   @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime   @default(now()) @db.Timestamptz(6)
+  media       media?     @relation(fields: [image_id], references: [id], onUpdate: NoAction, map: "fk_industry_packages_image_id_media")
+  industries  industries @relation(fields: [industry_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_industry_packages_industry_id_industries")
+
+  @@index([industry_id], map: "ix_industry_packages_industry_id")
+  @@index([status], map: "ix_industry_packages_status")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model jobs {
+  id           BigInt    @id(map: "pk_jobs") @default(autoincrement())
+  kind         String    @db.VarChar(100)
+  payload      Json      @default("{}")
+  status       String    @default("queued") @db.VarChar(32)
+  run_at       DateTime  @default(now()) @db.Timestamptz(6)
+  attempts     Int       @default(0) @db.SmallInt
+  max_attempts Int       @default(5) @db.SmallInt
+  last_error   String?
+  locked_at    DateTime? @db.Timestamptz(6)
+  created_at   DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at   DateTime  @default(now()) @db.Timestamptz(6)
+
+  @@index([status, run_at], map: "ix_jobs_status_run_at")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model leaders {
+  id           BigInt   @id(map: "pk_leaders") @default(autoincrement())
+  name         String   @db.VarChar(120)
+  role         String   @db.VarChar(120)
+  bio          String?
+  photo_id     BigInt?
+  linkedin_url String?  @db.VarChar(500)
+  sort_order   Int      @default(0)
+  status       String   @default("draft") @db.VarChar(32)
+  created_at   DateTime @default(now()) @db.Timestamptz(6)
+  updated_at   DateTime @default(now()) @db.Timestamptz(6)
+  media        media?   @relation(fields: [photo_id], references: [id], onUpdate: NoAction, map: "fk_leaders_photo_id_media")
+
+  @@index([status], map: "ix_leaders_status")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model media {
+  id                                                     BigInt                 @id(map: "pk_media") @default(autoincrement())
+  file_key                                               String                 @unique(map: "uq_media_file_key") @db.VarChar(255)
+  url                                                    String                 @db.VarChar(1024)
+  type                                                   String                 @db.VarChar(32)
+  mime_type                                              String                 @db.VarChar(127)
+  size_bytes                                             BigInt
+  alt                                                    String?                @db.VarChar(300)
+  width                                                  Int?
+  height                                                 Int?
+  uploaded_by_id                                         BigInt?
+  created_at                                             DateTime               @default(now()) @db.Timestamptz(6)
+  updated_at                                             DateTime               @default(now()) @db.Timestamptz(6)
+  file_name                                              String?                @db.VarChar(255)
+  folder                                                 String                 @default("misc") @db.VarChar(200)
+  categories_categories_catalogue_idTomedia              categories[]           @relation("categories_catalogue_idTomedia")
+  categories_categories_hero_image_idTomedia             categories[]           @relation("categories_hero_image_idTomedia")
+  certifications_certifications_document_idTomedia       certifications[]       @relation("certifications_document_idTomedia")
+  certifications_certifications_image_idTomedia          certifications[]       @relation("certifications_image_idTomedia")
+  client_logos                                           client_logos[]
+  home_sports                                            home_sports[]
+  industries                                             industries[]
+  industry_packages                                      industry_packages[]
+  leaders                                                leaders[]
+  users                                                  users?                 @relation(fields: [uploaded_by_id], references: [id], onUpdate: NoAction, map: "fk_media_uploaded_by_id_users")
+  milestones                                             milestones[]
+  product_media                                          product_media[]
+  products                                               products[]
+  project_media                                          project_media[]
+  projects_projects_before_image_idTomedia               projects[]             @relation("projects_before_image_idTomedia")
+  projects_projects_video_idTomedia                      projects[]             @relation("projects_video_idTomedia")
+  seo_meta                                               seo_meta[]
+  service_applications                                   service_applications[]
+  service_media                                          service_media[]
+  services_services_brochure_idTomedia                   services[]             @relation("services_brochure_idTomedia")
+  services_services_hero_image_idTomedia                 services[]             @relation("services_hero_image_idTomedia")
+  services_services_video_idTomedia                      services[]             @relation("services_video_idTomedia")
+  shop_product_media                                     shop_product_media[]
+  site_gallery                                           site_gallery[]
+  site_settings_site_settings_about_hero_image_idTomedia site_settings[]        @relation("site_settings_about_hero_image_idTomedia")
+  site_settings_site_settings_home_hero_image_idTomedia  site_settings[]        @relation("site_settings_home_hero_image_idTomedia")
+  site_settings_site_settings_logo_dark_idTomedia        site_settings[]        @relation("site_settings_logo_dark_idTomedia")
+  site_settings_site_settings_logo_idTomedia             site_settings[]        @relation("site_settings_logo_idTomedia")
+  testimonials                                           testimonials[]
+
+  @@index([folder], map: "ix_media_folder")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model milestones {
+  id         BigInt   @id(map: "pk_milestones") @default(autoincrement())
+  year       Int      @db.SmallInt
+  title      String   @db.VarChar(200)
+  text       String?
+  image_id   BigInt?
+  sort_order Int      @default(0)
+  status     String   @default("draft") @db.VarChar(32)
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+  updated_at DateTime @default(now()) @db.Timestamptz(6)
+  media      media?   @relation(fields: [image_id], references: [id], onUpdate: NoAction, map: "fk_milestones_image_id_media")
+
+  @@index([status], map: "ix_milestones_status")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model order_items {
+  id                    BigInt                 @id(map: "pk_order_items") @default(autoincrement())
+  order_id              BigInt
+  variant_id            BigInt?
+  sku                   String                 @db.VarChar(64)
+  name                  String                 @db.VarChar(200)
+  variant_label         String                 @db.VarChar(100)
+  unit_price_paise      BigInt
+  qty                   Int
+  line_total_paise      BigInt
+  orders                orders                 @relation(fields: [order_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_order_items_order_id_orders")
+  shop_product_variants shop_product_variants? @relation(fields: [variant_id], references: [id], onUpdate: NoAction, map: "fk_order_items_variant_id_shop_product_variants")
+
+  @@index([order_id], map: "ix_order_items_order_id")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model order_status_history {
+  id          BigInt   @id(map: "pk_order_status_history") @default(autoincrement())
+  order_id    BigInt
+  from_status String?  @db.VarChar(32)
+  to_status   String   @db.VarChar(32)
+  user_id     BigInt?
+  note        String?
+  created_at  DateTime @default(now()) @db.Timestamptz(6)
+  orders      orders   @relation(fields: [order_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_order_status_history_order_id_orders")
+  users       users?   @relation(fields: [user_id], references: [id], onUpdate: NoAction, map: "fk_order_status_history_user_id_users")
+
+  @@index([order_id], map: "ix_order_status_history_order_id")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model orders {
+  id                   BigInt                 @id(map: "pk_orders") @default(autoincrement())
+  order_no             String                 @unique(map: "uq_orders_order_no") @db.VarChar(20)
+  customer_id          BigInt
+  address_snapshot     Json
+  subtotal_paise       BigInt
+  shipping_paise       BigInt                 @default(0)
+  tax_paise            BigInt                 @default(0)
+  total_paise          BigInt
+  currency             String                 @default("INR") @db.VarChar(3)
+  status               String                 @default("pending_payment") @db.VarChar(32)
+  reserved_until       DateTime?              @db.Timestamptz(6)
+  courier              String?                @db.VarChar(100)
+  tracking_no          String?                @db.VarChar(100)
+  notes                String?
+  created_at           DateTime               @default(now()) @db.Timestamptz(6)
+  updated_at           DateTime               @default(now()) @db.Timestamptz(6)
+  order_items          order_items[]
+  order_status_history order_status_history[]
+  customers            customers              @relation(fields: [customer_id], references: [id], onUpdate: NoAction, map: "fk_orders_customer_id_customers")
+  payments             payments[]
+
+  @@index([customer_id], map: "ix_orders_customer_id")
+  @@index([reserved_until], map: "ix_orders_reserved_until")
+  @@index([status], map: "ix_orders_status")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model pages {
+  id           BigInt    @id(map: "pk_pages") @default(autoincrement())
+  slug         String    @unique(map: "uq_pages_slug") @db.VarChar(200)
+  title        String    @db.VarChar(200)
+  blocks       Json      @default("[]")
+  seo_id       BigInt?
+  status       String    @default("draft") @db.VarChar(32)
+  published_at DateTime? @db.Timestamptz(6)
+  created_at   DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at   DateTime  @default(now()) @db.Timestamptz(6)
+  seo_meta     seo_meta? @relation(fields: [seo_id], references: [id], onUpdate: NoAction, map: "fk_pages_seo_id_seo_meta")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model payment_events {
+  id           BigInt    @id(map: "pk_payment_events") @default(autoincrement())
+  gateway      String    @db.VarChar(30)
+  event_id     String    @db.VarChar(100)
+  event_type   String    @db.VarChar(100)
+  payment_id   BigInt?
+  payload      Json
+  received_at  DateTime  @default(now()) @db.Timestamptz(6)
+  processed_at DateTime? @db.Timestamptz(6)
+  payments     payments? @relation(fields: [payment_id], references: [id], onUpdate: NoAction, map: "fk_payment_events_payment_id_payments")
+
+  @@unique([gateway, event_id], map: "uq_payment_events_gateway_event_id")
+  @@index([payment_id], map: "ix_payment_events_payment_id")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model payments {
+  id                 BigInt           @id(map: "pk_payments") @default(autoincrement())
+  order_id           BigInt
+  gateway            String           @db.VarChar(30)
+  gateway_order_id   String           @unique(map: "uq_payments_gateway_order_id") @db.VarChar(100)
+  gateway_payment_id String?          @unique(map: "uq_payments_gateway_payment_id") @db.VarChar(100)
+  amount_paise       BigInt
+  status             String           @default("created") @db.VarChar(32)
+  verified_at        DateTime?        @db.Timestamptz(6)
+  created_at         DateTime         @default(now()) @db.Timestamptz(6)
+  updated_at         DateTime         @default(now()) @db.Timestamptz(6)
+  payment_events     payment_events[]
+  orders             orders           @relation(fields: [order_id], references: [id], onUpdate: NoAction, map: "fk_payments_order_id_orders")
+  refunds            refunds[]
+
+  @@index([order_id], map: "ix_payments_order_id")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model product_media {
+  product_id BigInt
+  media_id   BigInt
+  sort_order Int      @default(0)
+  media      media    @relation(fields: [media_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_product_media_media_id_media")
+  products   products @relation(fields: [product_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_product_media_product_id_products")
+
+  @@id([product_id, media_id], map: "pk_product_media")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model products {
+  id               BigInt             @id(map: "pk_products") @default(autoincrement())
+  sku              String?            @unique(map: "uq_products_sku") @db.VarChar(64)
+  name             String             @db.VarChar(200)
+  slug             String             @db.VarChar(200)
+  category_id      BigInt
+  description      String?
+  specs            Json               @default("[]")
+  variants         Json               @default("[]")
+  datasheet_id     BigInt?
+  enquiry_enabled  Boolean            @default(true)
+  sort_order       Int                @default(0)
+  seo_id           BigInt?
+  status           String             @default("draft") @db.VarChar(32)
+  created_at       DateTime           @default(now()) @db.Timestamptz(6)
+  updated_at       DateTime           @default(now()) @db.Timestamptz(6)
+  enquiries        enquiries[]
+  product_media    product_media[]
+  categories       categories         @relation(fields: [category_id], references: [id], onUpdate: NoAction, map: "fk_products_category_id_categories")
+  media            media?             @relation(fields: [datasheet_id], references: [id], onUpdate: NoAction, map: "fk_products_datasheet_id_media")
+  seo_meta         seo_meta?          @relation(fields: [seo_id], references: [id], onUpdate: NoAction, map: "fk_products_seo_id_seo_meta")
+  project_products project_products[]
+  service_products service_products[]
+
+  @@unique([category_id, slug], map: "uq_products_category_id_slug")
+  @@index([category_id], map: "ix_products_category_id")
+  @@index([status], map: "ix_products_status")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model project_categories {
+  project_id  BigInt
+  category_id BigInt
+  categories  categories @relation(fields: [category_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_project_categories_category_id_categories")
+  projects    projects   @relation(fields: [project_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_project_categories_project_id_projects")
+
+  @@id([project_id, category_id], map: "pk_project_categories")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model project_media {
+  project_id BigInt
+  media_id   BigInt
+  sort_order Int      @default(0)
+  media      media    @relation(fields: [media_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_project_media_media_id_media")
+  projects   projects @relation(fields: [project_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_project_media_project_id_projects")
+
+  @@id([project_id, media_id], map: "pk_project_media")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model project_products {
+  project_id BigInt
+  product_id BigInt
+  products   products @relation(fields: [product_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_project_products_product_id_products")
+  projects   projects @relation(fields: [project_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_project_products_project_id_projects")
+
+  @@id([project_id, product_id], map: "pk_project_products")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model project_services {
+  project_id BigInt
+  service_id BigInt
+  projects   projects @relation(fields: [project_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_project_services_project_id_projects")
+  services   services @relation(fields: [service_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_project_services_service_id_services")
+
+  @@id([project_id, service_id], map: "pk_project_services")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model projects {
+  id                                    BigInt               @id(map: "pk_projects") @default(autoincrement())
+  title                                 String               @db.VarChar(200)
+  slug                                  String               @unique(map: "uq_projects_slug") @db.VarChar(200)
+  location                              String?              @db.VarChar(200)
+  year                                  Int?                 @db.SmallInt
+  client_name                           String?              @db.VarChar(200)
+  scope                                 String?
+  industry_id                           BigInt?
+  featured                              Boolean              @default(false)
+  sort_order                            Int                  @default(0)
+  seo_id                                BigInt?
+  status                                String               @default("draft") @db.VarChar(32)
+  created_at                            DateTime             @default(now()) @db.Timestamptz(6)
+  updated_at                            DateTime             @default(now()) @db.Timestamptz(6)
+  client_permission                     Boolean              @default(false)
+  area_sqft                             Int?
+  duration                              String?              @db.VarChar(100)
+  before_image_id                       BigInt?
+  video_id                              BigInt?
+  video_url                             String?              @db.VarChar(500)
+  project_categories                    project_categories[]
+  project_media                         project_media[]
+  project_products                      project_products[]
+  project_services                      project_services[]
+  media_projects_before_image_idTomedia media?               @relation("projects_before_image_idTomedia", fields: [before_image_id], references: [id], onUpdate: NoAction, map: "fk_projects_before_image_id_media")
+  industries                            industries?          @relation(fields: [industry_id], references: [id], onUpdate: NoAction, map: "fk_projects_industry_id_industries")
+  seo_meta                              seo_meta?            @relation(fields: [seo_id], references: [id], onUpdate: NoAction, map: "fk_projects_seo_id_seo_meta")
+  media_projects_video_idTomedia        media?               @relation("projects_video_idTomedia", fields: [video_id], references: [id], onUpdate: NoAction, map: "fk_projects_video_id_media")
+  testimonials                          testimonials[]
+
+  @@index([industry_id], map: "ix_projects_industry_id")
+  @@index([status], map: "ix_projects_status")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model rate_limit_buckets {
+  key          String   @db.VarChar(200)
+  window_start DateTime @db.Timestamptz(6)
+  count        Int      @default(0)
+
+  @@id([key, window_start], map: "pk_rate_limit_buckets")
+  @@index([window_start], map: "ix_rate_limit_buckets_window_start")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model redirects {
+  id         BigInt   @id(map: "pk_redirects") @default(autoincrement())
+  from_path  String   @unique(map: "uq_redirects_from_path") @db.VarChar(1024)
+  to_path    String   @db.VarChar(1024)
+  code       Int      @default(301) @db.SmallInt
+  hits       Int      @default(0)
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+  updated_at DateTime @default(now()) @db.Timestamptz(6)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model refunds {
+  id                BigInt   @id(map: "pk_refunds") @default(autoincrement())
+  payment_id        BigInt
+  amount_paise      BigInt
+  reason            String?
+  gateway_refund_id String?  @unique(map: "uq_refunds_gateway_refund_id") @db.VarChar(100)
+  status            String   @default("pending") @db.VarChar(32)
+  created_by_id     BigInt?
+  created_at        DateTime @default(now()) @db.Timestamptz(6)
+  updated_at        DateTime @default(now()) @db.Timestamptz(6)
+  users             users?   @relation(fields: [created_by_id], references: [id], onUpdate: NoAction, map: "fk_refunds_created_by_id_users")
+  payments          payments @relation(fields: [payment_id], references: [id], onUpdate: NoAction, map: "fk_refunds_payment_id_payments")
+
+  @@index([payment_id], map: "ix_refunds_payment_id")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model roles {
+  id          BigInt   @id(map: "pk_roles") @default(autoincrement())
+  slug        String   @unique(map: "uq_roles_slug") @db.VarChar(50)
+  name        String   @db.VarChar(100)
+  permissions String[] @default([]) @db.VarChar(64)
+  created_at  DateTime @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime @default(now()) @db.Timestamptz(6)
+  users       users[]
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model seo_meta {
+  id              BigInt            @id(map: "pk_seo_meta") @default(autoincrement())
+  title           String?           @db.VarChar(70)
+  description     String?
+  og_image_id     BigInt?
+  canonical       String?           @db.VarChar(1024)
+  noindex         Boolean           @default(false)
+  created_at      DateTime          @default(now()) @db.Timestamptz(6)
+  updated_at      DateTime          @default(now()) @db.Timestamptz(6)
+  categories      categories[]
+  industries      industries[]
+  pages           pages[]
+  products        products[]
+  projects        projects[]
+  media           media?            @relation(fields: [og_image_id], references: [id], onUpdate: NoAction, map: "fk_seo_meta_og_image_id_media")
+  services        services[]
+  shop_categories shop_categories[]
+  shop_products   shop_products[]
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model service_applications {
+  service_id BigInt
+  media_id   BigInt
+  sort_order Int      @default(0)
+  media      media    @relation(fields: [media_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_service_applications_media_id_media")
+  services   services @relation(fields: [service_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_service_applications_service_id_services")
+
+  @@id([service_id, media_id], map: "pk_service_applications")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model service_media {
+  service_id BigInt
+  media_id   BigInt
+  sort_order Int      @default(0)
+  media      media    @relation(fields: [media_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_service_media_media_id_media")
+  services   services @relation(fields: [service_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_service_media_service_id_services")
+
+  @@id([service_id, media_id], map: "pk_service_media")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model service_products {
+  service_id BigInt
+  product_id BigInt
+  products   products @relation(fields: [product_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_service_products_product_id_products")
+  services   services @relation(fields: [service_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_service_products_service_id_services")
+
+  @@id([service_id, product_id], map: "pk_service_products")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model services {
+  id                                  BigInt                 @id(map: "pk_services") @default(autoincrement())
+  name                                String                 @db.VarChar(120)
+  slug                                String                 @unique(map: "uq_services_slug") @db.VarChar(120)
+  group                               String                 @db.VarChar(32)
+  summary                             String?
+  intro                               String?
+  hero_image_id                       BigInt?
+  surface_options                     Json                   @default("[]")
+  process                             Json                   @default("[]")
+  sort_order                          Int                    @default(0)
+  seo_id                              BigInt?
+  status                              String                 @default("draft") @db.VarChar(32)
+  created_at                          DateTime               @default(now()) @db.Timestamptz(6)
+  updated_at                          DateTime               @default(now()) @db.Timestamptz(6)
+  brochure_id                         BigInt?
+  video_id                            BigInt?
+  video_url                           String?                @db.VarChar(500)
+  enquiries                           enquiries[]
+  faqs                                faqs[]
+  project_services                    project_services[]
+  service_applications                service_applications[]
+  service_media                       service_media[]
+  service_products                    service_products[]
+  media_services_brochure_idTomedia   media?                 @relation("services_brochure_idTomedia", fields: [brochure_id], references: [id], onUpdate: NoAction, map: "fk_services_brochure_id_media")
+  media_services_hero_image_idTomedia media?                 @relation("services_hero_image_idTomedia", fields: [hero_image_id], references: [id], onUpdate: NoAction, map: "fk_services_hero_image_id_media")
+  seo_meta                            seo_meta?              @relation(fields: [seo_id], references: [id], onUpdate: NoAction, map: "fk_services_seo_id_seo_meta")
+  media_services_video_idTomedia      media?                 @relation("services_video_idTomedia", fields: [video_id], references: [id], onUpdate: NoAction, map: "fk_services_video_id_media")
+
+  @@index([status], map: "ix_services_status")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model shop_categories {
+  id            BigInt          @id(map: "pk_shop_categories") @default(autoincrement())
+  name          String          @db.VarChar(120)
+  slug          String          @unique(map: "uq_shop_categories_slug") @db.VarChar(120)
+  summary       String?
+  sort_order    Int             @default(0)
+  seo_id        BigInt?
+  status        String          @default("draft") @db.VarChar(32)
+  created_at    DateTime        @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime        @default(now()) @db.Timestamptz(6)
+  seo_meta      seo_meta?       @relation(fields: [seo_id], references: [id], onUpdate: NoAction, map: "fk_shop_categories_seo_id_seo_meta")
+  shop_products shop_products[]
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model shop_product_media {
+  shop_product_id BigInt
+  media_id        BigInt
+  sort_order      Int           @default(0)
+  media           media         @relation(fields: [media_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_shop_product_media_media_id_media")
+  shop_products   shop_products @relation(fields: [shop_product_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_shop_product_media_shop_product_id_shop_products")
+
+  @@id([shop_product_id, media_id], map: "pk_shop_product_media")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model shop_product_variants {
+  id              BigInt        @id(map: "pk_shop_product_variants") @default(autoincrement())
+  shop_product_id BigInt
+  sku             String        @unique(map: "uq_shop_product_variants_sku") @db.VarChar(64)
+  label           String        @db.VarChar(100)
+  options         Json          @default("{}")
+  price_paise     BigInt?
+  stock           Int           @default(0)
+  reserved        Int           @default(0)
+  sort_order      Int           @default(0)
+  is_active       Boolean       @default(true)
+  created_at      DateTime      @default(now()) @db.Timestamptz(6)
+  updated_at      DateTime      @default(now()) @db.Timestamptz(6)
+  cart_items      cart_items[]
+  order_items     order_items[]
+  shop_products   shop_products @relation(fields: [shop_product_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_shop_product_variants_shop_product_id_shop_products")
+
+  @@index([shop_product_id], map: "ix_shop_product_variants_shop_product_id")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model shop_products {
+  id                    BigInt                  @id(map: "pk_shop_products") @default(autoincrement())
+  sku                   String                  @unique(map: "uq_shop_products_sku") @db.VarChar(64)
+  name                  String                  @db.VarChar(200)
+  slug                  String                  @unique(map: "uq_shop_products_slug") @db.VarChar(200)
+  shop_category_id      BigInt
+  description           String?
+  price_paise           BigInt
+  mrp_paise             BigInt?
+  hsn_code              String?                 @db.VarChar(8)
+  gst_rate              Decimal?                @db.Decimal(5, 2)
+  seo_id                BigInt?
+  status                String                  @default("draft") @db.VarChar(32)
+  created_at            DateTime                @default(now()) @db.Timestamptz(6)
+  updated_at            DateTime                @default(now()) @db.Timestamptz(6)
+  shop_product_media    shop_product_media[]
+  shop_product_variants shop_product_variants[]
+  seo_meta              seo_meta?               @relation(fields: [seo_id], references: [id], onUpdate: NoAction, map: "fk_shop_products_seo_id_seo_meta")
+  shop_categories       shop_categories         @relation(fields: [shop_category_id], references: [id], onUpdate: NoAction, map: "fk_shop_products_shop_category_id_shop_categories")
+
+  @@index([shop_category_id], map: "ix_shop_products_shop_category_id")
+  @@index([status], map: "ix_shop_products_status")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model site_gallery {
+  section    String @db.VarChar(30)
+  media_id   BigInt
+  sort_order Int    @default(0)
+  media      media  @relation(fields: [media_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_site_gallery_media_id_media")
+
+  @@id([section, media_id], map: "pk_site_gallery")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model site_settings {
+  id                                             BigInt   @id(map: "pk_site_settings") @default(autoincrement())
+  logo_id                                        BigInt?
+  logo_dark_id                                   BigInt?
+  phone                                          String?  @db.VarChar(30)
+  whatsapp                                       String?  @db.VarChar(20)
+  email                                          String?  @db.VarChar(254)
+  address                                        String?
+  hours                                          String?  @db.VarChar(200)
+  map_url                                        String?  @db.VarChar(2048)
+  gstin                                          String?  @db.VarChar(15)
+  facebook_url                                   String?  @db.VarChar(500)
+  instagram_url                                  String?  @db.VarChar(500)
+  linkedin_url                                   String?  @db.VarChar(500)
+  youtube_url                                    String?  @db.VarChar(500)
+  x_url                                          String?  @db.VarChar(500)
+  year_established                               Int?     @db.SmallInt
+  projects_completed                             Int?
+  states_covered                                 Int?     @db.SmallInt
+  google_rating                                  Decimal? @db.Decimal(2, 1)
+  google_review_count                            Int?
+  google_reviews_url                             String?  @db.VarChar(1000)
+  free_site_visit_cities                         String?
+  response_time                                  String?  @db.VarChar(200)
+  warranty                                       String?
+  home_hero_image_id                             BigInt?
+  about_hero_image_id                            BigInt?
+  about_intro                                    String?
+  vision                                         String?
+  mission                                        String?
+  created_at                                     DateTime @default(now()) @db.Timestamptz(6)
+  updated_at                                     DateTime @default(now()) @db.Timestamptz(6)
+  media_site_settings_about_hero_image_idTomedia media?   @relation("site_settings_about_hero_image_idTomedia", fields: [about_hero_image_id], references: [id], onUpdate: NoAction, map: "fk_site_settings_about_hero_image_id_media")
+  media_site_settings_home_hero_image_idTomedia  media?   @relation("site_settings_home_hero_image_idTomedia", fields: [home_hero_image_id], references: [id], onUpdate: NoAction, map: "fk_site_settings_home_hero_image_id_media")
+  media_site_settings_logo_dark_idTomedia        media?   @relation("site_settings_logo_dark_idTomedia", fields: [logo_dark_id], references: [id], onUpdate: NoAction, map: "fk_site_settings_logo_dark_id_media")
+  media_site_settings_logo_idTomedia             media?   @relation("site_settings_logo_idTomedia", fields: [logo_id], references: [id], onUpdate: NoAction, map: "fk_site_settings_logo_id_media")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model testimonials {
+  id           BigInt      @id(map: "pk_testimonials") @default(autoincrement())
+  name         String      @db.VarChar(120)
+  role         String?     @db.VarChar(120)
+  organisation String?     @db.VarChar(200)
+  quote        String
+  rating       Int?        @db.SmallInt
+  photo_id     BigInt?
+  project_id   BigInt?
+  industry_id  BigInt?
+  show_on_home Boolean     @default(false)
+  sort_order   Int         @default(0)
+  status       String      @default("draft") @db.VarChar(32)
+  created_at   DateTime    @default(now()) @db.Timestamptz(6)
+  updated_at   DateTime    @default(now()) @db.Timestamptz(6)
+  industries   industries? @relation(fields: [industry_id], references: [id], onUpdate: NoAction, map: "fk_testimonials_industry_id_industries")
+  media        media?      @relation(fields: [photo_id], references: [id], onUpdate: NoAction, map: "fk_testimonials_photo_id_media")
+  projects     projects?   @relation(fields: [project_id], references: [id], onUpdate: NoAction, map: "fk_testimonials_project_id_projects")
+
+  @@index([industry_id], map: "ix_testimonials_industry_id")
+  @@index([project_id], map: "ix_testimonials_project_id")
+  @@index([status], map: "ix_testimonials_status")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model users {
+  id                   BigInt                 @id(map: "pk_users") @default(autoincrement())
+  name                 String                 @db.VarChar(120)
+  email                String                 @unique(map: "uq_users_email") @db.VarChar(254)
+  password_hash        String                 @db.VarChar(255)
+  role_id              BigInt
+  is_active            Boolean                @default(true)
+  last_login_at        DateTime?              @db.Timestamptz(6)
+  created_at           DateTime               @default(now()) @db.Timestamptz(6)
+  updated_at           DateTime               @default(now()) @db.Timestamptz(6)
+  admin_sessions       admin_sessions[]
+  audit_logs           audit_logs[]
+  enquiries            enquiries[]
+  enquiry_notes        enquiry_notes[]
+  media                media[]
+  order_status_history order_status_history[]
+  refunds              refunds[]
+  roles                roles                  @relation(fields: [role_id], references: [id], onUpdate: NoAction, map: "fk_users_role_id_roles")
+  verification_tokens  verification_tokens[]
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model verification_tokens {
+  id          BigInt     @id(map: "pk_verification_tokens") @default(autoincrement())
+  purpose     String     @db.VarChar(32)
+  customer_id BigInt?
+  user_id     BigInt?
+  code_hash   String     @db.VarChar(64)
+  attempts    Int        @default(0) @db.SmallInt
+  expires_at  DateTime   @db.Timestamptz(6)
+  used_at     DateTime?  @db.Timestamptz(6)
+  created_at  DateTime   @default(now()) @db.Timestamptz(6)
+  customers   customers? @relation(fields: [customer_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_verification_tokens_customer_id_customers")
+  users       users?     @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_verification_tokens_user_id_users")
+
+  @@index([customer_id], map: "ix_verification_tokens_customer_id")
+  @@index([expires_at], map: "ix_verification_tokens_expires_at")
+  @@index([user_id], map: "ix_verification_tokens_user_id")
+}

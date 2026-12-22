@@ -1,4 +1,5 @@
-# Local development image for the Next.js app (used by docker-compose only).
+# Local development image for the Next.js app and the Prisma `migrate` service
+# (docker-compose only).
 # Production web runs on the Next.js host, not from this image.
 FROM node:24-trixie-slim
 ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH NEXT_TELEMETRY_DISABLED=1
@@ -11,6 +12,8 @@ COPY apps/web/package.json apps/web/
 COPY packages/ui/package.json packages/ui/
 COPY packages/api-client/package.json packages/api-client/
 COPY packages/config/package.json packages/config/
+# Prisma CLI for the compose `migrate` service (same image).
+COPY packages/db/package.json packages/db/
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 
 WORKDIR /repo/apps/web

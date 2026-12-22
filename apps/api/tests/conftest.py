@@ -1,5 +1,6 @@
 """Test setup. Database tests run against a real Postgres in a separate database
-(goplay_test by default), created and migrated once per test run.
+(goplay_test by default), recreated once per test run and built from the Prisma
+migrations in packages/db/prisma/migrations (the same SQL `prisma migrate deploy` runs).
 
 Override with TEST_DATABASE_URL. Locally: `docker compose up -d db` first.
 """
@@ -11,8 +12,6 @@ from pathlib import Path
 
 import asyncpg  # type: ignore[import-untyped]
 import pytest
-from alembic import command
-from alembic.config import Config
 from sqlalchemy.engine import make_url
 
 TEST_DATABASE_URL = os.environ.get(
@@ -32,20 +31,22 @@ for _key in ("BREVO_API_KEY", "CAPTCHA_SECRET", "UPLOADTHING_TOKEN", "CLIENT_IP_
 os.environ["TEAM_EMAIL"] = "team@example.com, sales@example.com"
 os.environ["WEB_INTERNAL_URL"] = "http://web.invalid"
 
-API_DIR = Path(__file__).resolve().parents[1]
+REPO_DIR = Path(__file__).resolve().parents[3]
+MIGRATIONS_DIR = REPO_DIR / "packages" / "db" / "prisma" / "migrations"
 
 
-def alembic_config() -> Config:
-    config = Config(str(API_DIR / "alembic.ini"))
-    config.set_main_option("script_location", str(API_DIR / "alembic"))
-    config.attributes["url"] = TEST_DATABASE_URL
-    config.attributes["configure_logger"] = False
-    return config
+def migration_files() -> list[Path]:
+    """Prisma migrations in the order Prisma applies them (folder name order)."""
+    return sorted(MIGRATIONS_DIR.glob("*/migration.sql"), key=lambda p: p.parent.name)
 
 
-async def _ensure_database() -> None:
+def _plain_url(url: str) -> str:
+    return url.replace("postgresql+asyncpg://", "postgresql://")
+
+
+async def _recreate_and_migrate() -> None:
     url = make_url(TEST_DATABASE_URL)
-    conn = await asyncpg.connect(
+    admin = await asyncpg.connect(
         user=url.username,
         password=url.password,
         host=url.host,
@@ -53,29 +54,32 @@ async def _ensure_database() -> None:
         database="postgres",
     )
     try:
-        exists = await conn.fetchval("SELECT 1 FROM pg_database WHERE datname = $1", url.database)
-        if not exists:
-            await conn.execute(f'CREATE DATABASE "{url.database}"')
+        await admin.execute(f'DROP DATABASE IF EXISTS "{url.database}" WITH (FORCE)')
+        await admin.execute(f'CREATE DATABASE "{url.database}"')
+    finally:
+        await admin.close()
+    conn = await asyncpg.connect(_plain_url(TEST_DATABASE_URL))
+    try:
+        for path in migration_files():
+            async with conn.transaction():
+                await conn.execute(path.read_text())
     finally:
         await conn.close()
 
 
 @pytest.fixture(scope="session")
 def migrated_db() -> Iterator[str]:
-    """A fresh, fully migrated test database (dropped to base first)."""
-    asyncio.run(_ensure_database())
-    config = alembic_config()
-    command.downgrade(config, "base")
-    command.upgrade(config, "head")
+    """A fresh test database with every Prisma migration applied."""
+    asyncio.run(_recreate_and_migrate())
     yield TEST_DATABASE_URL
 
 
 async def _truncate_all(url: str) -> None:
-    conn = await asyncpg.connect(url.replace("postgresql+asyncpg://", "postgresql://"))
+    conn = await asyncpg.connect(_plain_url(url))
     try:
         tables = await conn.fetch(
             "SELECT tablename FROM pg_tables WHERE schemaname = 'public' "
-            "AND tablename <> 'alembic_version'"
+            "AND tablename <> '_prisma_migrations'"
         )
         names = ", ".join(f'"{t["tablename"]}"' for t in tables)
         await conn.execute(f"TRUNCATE {names} RESTART IDENTITY CASCADE")
