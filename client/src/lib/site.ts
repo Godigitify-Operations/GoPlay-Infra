@@ -77,6 +77,19 @@ export const NAV = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
+/** Dot colours of the product and service groups, in menu order. */
+export const GROUP_DOTS = [
+  "bg-brand-green",
+  "bg-brand-blue",
+  "bg-brand-red",
+  "bg-brand-yellow",
+  "bg-slate-brand",
+] as const;
+
+export function groupDot(index: number): string {
+  return GROUP_DOTS[index % GROUP_DOTS.length] ?? GROUP_DOTS[0];
+}
+
 export const POLICIES = [
   { href: "/privacy", label: "Privacy policy" },
   { href: "/terms", label: "Terms and conditions" },
