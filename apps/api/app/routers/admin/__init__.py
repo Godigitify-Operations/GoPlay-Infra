@@ -3,8 +3,33 @@ the CSRF token and the route's permission."""
 
 from fastapi import APIRouter
 
-from app.routers.admin import categories, industries, media, overview, products, projects, services
+from app.routers.admin import (
+    categories,
+    enquiries,
+    faqs,
+    industries,
+    media,
+    overview,
+    pages,
+    products,
+    projects,
+    redirects,
+    services,
+)
 
 router = APIRouter(prefix="/admin")
-for module in (overview, categories, products, services, industries, projects, media):
+for module in (
+    overview,
+    categories,
+    products,
+    services,
+    industries,
+    projects,
+    media,
+    enquiries,
+    faqs,
+    pages,
+    redirects,
+):
     router.include_router(module.router)
+router.include_router(enquiries.users_router)

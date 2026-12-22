@@ -10,9 +10,9 @@ from dataclasses import dataclass
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.db.seed_data import CATEGORIES, ROLES, SERVICES, SHOP_CATEGORIES
+from app.db.seed_data import CATEGORIES, PAGES, ROLES, SERVICES, SHOP_CATEGORIES
 from app.db.session import get_sessionmaker
-from app.models import Category, Role, Service, ShopCategory
+from app.models import Category, Page, Role, Service, ShopCategory
 from app.models.enums import ContentStatus
 
 
@@ -22,6 +22,7 @@ class SeedResult:
     categories: int
     services: int
     shop_categories: int
+    pages: int = 0
 
 
 async def _insert_missing(session: AsyncSession, model: type, rows: list[dict[str, object]]) -> int:
@@ -77,6 +78,21 @@ async def seed(session: AsyncSession) -> SeedResult:
                 for i, (name, slug) in enumerate(SHOP_CATEGORIES, start=1)
             ],
         ),
+        pages=await _insert_missing(
+            session,
+            Page,
+            [
+                {
+                    "slug": slug,
+                    "title": title,
+                    "blocks": [
+                        {"heading": None, "body": f"TODO(content): {title} text from the client."}
+                    ],
+                    "status": published,
+                }
+                for slug, title in PAGES
+            ],
+        ),
     )
     await session.commit()
     return result
@@ -87,7 +103,8 @@ async def main() -> None:
         result = await seed(session)
     print(
         f"Seed done. Added: {result.roles} roles, {result.categories} categories, "
-        f"{result.services} services, {result.shop_categories} shop categories."
+        f"{result.services} services, {result.shop_categories} shop categories, "
+        f"{result.pages} pages."
     )
 
 

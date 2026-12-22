@@ -43,7 +43,35 @@ class Settings(BaseSettings):
     payment_key_id: str | None = None
     payment_key_secret: SecretStr | None = None
     payment_webhook_secret: SecretStr | None = None
+    # Cloudflare Turnstile. Empty = CAPTCHA off, allowed only in local and test.
     captcha_secret: SecretStr | None = None
+
+    # Email (Brevo). Without BREVO_API_KEY (local), emails are written to the log.
+    email_from: str = "no-reply@goplayinfra.com"  # TODO(client): confirm sender address
+    email_from_name: str = "GoPlay Infra"
+    # Who gets new-enquiry alerts; comma-separated.
+    team_email: str = "team@goplayinfra.com"  # TODO(client): confirm inbox
+
+    # Where the worker reaches the Next.js server to refresh cached pages.
+    web_internal_url: str = "http://localhost:3000"
+
+    @field_validator(
+        "session_secret",
+        "internal_api_secret",
+        "uploadthing_token",
+        "brevo_api_key",
+        "payment_key_id",
+        "payment_key_secret",
+        "payment_webhook_secret",
+        "captcha_secret",
+        mode="before",
+    )
+    @classmethod
+    def blank_is_unset(cls, value: object) -> object:
+        """`KEY=` in .env means "not set", not an empty secret."""
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
 
     @field_validator("database_url", "direct_url", mode="before")
     @classmethod
@@ -56,6 +84,14 @@ class Settings(BaseSettings):
                 if value.startswith(prefix):
                     return "postgresql+asyncpg://" + value.removeprefix(prefix)
         return value
+
+    @property
+    def team_emails(self) -> list[str]:
+        return [e.strip() for e in self.team_email.split(",") if e.strip()]
+
+    @property
+    def captcha_required(self) -> bool:
+        return self.environment in ("staging", "production")
 
     @property
     def secure_cookies(self) -> bool:

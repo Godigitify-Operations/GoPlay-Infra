@@ -186,6 +186,7 @@ def test_deleting_media_queues_file_removal(clean_db: str) -> None:
     assert client.get("/api/admin/media").json()["total"] == 0
 
     async def jobs(db: AsyncSession) -> list[dict[str, object]]:
-        return [j.payload for j in (await db.execute(select(Job))).scalars()]
+        stmt = select(Job).where(Job.kind == "uploadthing.delete_files")
+        return [j.payload for j in (await db.execute(stmt)).scalars()]
 
     assert run_in_session(clean_db, jobs) == [{"file_keys": ["to-delete"]}]

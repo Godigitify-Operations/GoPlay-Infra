@@ -13,7 +13,7 @@ from app.models.catalogue import product_media, service_products
 from app.models.enums import ContentStatus
 from app.schemas.catalogue import ProductIn, ProductListItem, ProductOut
 from app.schemas.common import Page
-from app.services import audit
+from app.services import audit, jobs
 from app.services.admin_crud import (
     commit_or_409,
     ensure_exist,
@@ -139,6 +139,7 @@ async def create_product(
         changes=audit.diff({}, snapshot(product, FIELDS)),
         ip=client_ip(request),
     )
+    jobs.revalidate(db, jobs.TAG_CATALOGUE, jobs.TAG_REDIRECTS)
     await commit_or_409(db)
     return await _out(db, product.id)
 
@@ -172,6 +173,7 @@ async def update_product(
         changes=audit.diff(before, snapshot(product, FIELDS)),
         ip=client_ip(request),
     )
+    jobs.revalidate(db, jobs.TAG_CATALOGUE, jobs.TAG_REDIRECTS)
     await commit_or_409(db)
     return await _out(db, product_id)
 
@@ -191,4 +193,5 @@ async def delete_product(product_id: int, admin: Admin, db: DbSession, request: 
         changes=audit.diff(snapshot(product, FIELDS), {}),
         ip=client_ip(request),
     )
+    jobs.revalidate(db, jobs.TAG_CATALOGUE, jobs.TAG_REDIRECTS)
     await commit_or_409(db)

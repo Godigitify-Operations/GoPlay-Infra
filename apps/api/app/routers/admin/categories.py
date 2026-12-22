@@ -12,7 +12,7 @@ from app.models import Category, Media, Product
 from app.models.enums import ContentStatus, ProductGroup
 from app.schemas.catalogue import CategoryIn, CategoryListItem, CategoryOut
 from app.schemas.common import Page
-from app.services import audit
+from app.services import audit, jobs
 from app.services.admin_crud import (
     commit_or_409,
     ensure_exist,
@@ -99,6 +99,7 @@ async def create_category(
         changes=audit.diff({}, snapshot(category, FIELDS)),
         ip=client_ip(request),
     )
+    jobs.revalidate(db, jobs.TAG_CATALOGUE, jobs.TAG_REDIRECTS)
     await commit_or_409(db)
     return await get_or_404(db, Category, category.id, *DETAIL)
 
@@ -143,6 +144,7 @@ async def update_category(
         changes=audit.diff(before, snapshot(category, FIELDS)),
         ip=client_ip(request),
     )
+    jobs.revalidate(db, jobs.TAG_CATALOGUE, jobs.TAG_REDIRECTS)
     await commit_or_409(db)
     db.expire_all()
     return await get_or_404(db, Category, category_id, *DETAIL)
@@ -172,4 +174,5 @@ async def delete_category(category_id: int, admin: Admin, db: DbSession, request
         changes=audit.diff(snapshot(category, FIELDS), {}),
         ip=client_ip(request),
     )
+    jobs.revalidate(db, jobs.TAG_CATALOGUE, jobs.TAG_REDIRECTS)
     await commit_or_409(db)

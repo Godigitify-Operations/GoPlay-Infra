@@ -114,3 +114,12 @@ ROLES: list[RoleSeed] = [
     ),
     RoleSeed("enquiry", "Enquiry", ["enquiries:read", "enquiries:write"]),
 ]
+
+
+# Editable text pages. The client supplies the real text; the website shows
+# these markers until an admin replaces them (Admin > Pages).
+PAGES: list[tuple[str, str]] = [
+    ("about", "About GoPlay Infra"),
+    ("privacy", "Privacy policy"),
+    ("terms", "Terms and conditions"),
+]

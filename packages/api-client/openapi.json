@@ -7,7 +7,9 @@
   "paths": {
     "/api/health": {
       "get": {
-        "tags": ["health"],
+        "tags": [
+          "health"
+        ],
         "summary": "Health",
         "description": "Liveness: the process is up. Does not touch the database.",
         "operationId": "getHealth",
@@ -27,7 +29,9 @@
     },
     "/api/health/ready": {
       "get": {
-        "tags": ["health"],
+        "tags": [
+          "health"
+        ],
         "summary": "Ready",
         "description": "Readiness: the API can reach the database. Used by the host before sending traffic.",
         "operationId": "getReady",
@@ -55,9 +59,626 @@
         }
       }
     },
+    "/api/public/menu": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Menu",
+        "description": "The Products & Services mega menu. Counts come from the database.",
+        "operationId": "publicMenu",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MenuOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/home": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Home",
+        "operationId": "publicHome",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HomeOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/categories": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Categories",
+        "description": "The /products hub: every published category, in its menu group.",
+        "operationId": "publicCategories",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CardGroup_CategoryCard_"
+                  },
+                  "type": "array",
+                  "title": "Response Publiccategories"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/categories/{slug}": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Category",
+        "operationId": "publicCategory",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Slug"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryPage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/categories/{category_slug}/products/{slug}": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Product",
+        "operationId": "publicProduct",
+        "parameters": [
+          {
+            "name": "category_slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Category Slug"
+            }
+          },
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Slug"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductPage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/services": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Services",
+        "operationId": "publicServices",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CardGroup_ServiceCard_"
+                  },
+                  "type": "array",
+                  "title": "Response Publicservices"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/services/{slug}": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Service",
+        "operationId": "publicService",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Slug"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServicePage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/projects": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Projects",
+        "operationId": "publicProjects",
+        "parameters": [
+          {
+            "name": "sport",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Category slug",
+              "title": "Sport"
+            },
+            "description": "Category slug"
+          },
+          {
+            "name": "industry",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Industry slug",
+              "title": "Industry"
+            },
+            "description": "Industry slug"
+          },
+          {
+            "name": "location",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Location"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectList"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/projects/{slug}": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Project",
+        "operationId": "publicProject",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Slug"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectPage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/industries": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Industries",
+        "operationId": "publicIndustries",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/IndustryCard"
+                  },
+                  "type": "array",
+                  "title": "Response Publicindustries"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/industries/{slug}": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Industry",
+        "operationId": "publicIndustry",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Slug"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IndustryPage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/pages/{slug}": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Page",
+        "operationId": "publicPage",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Slug"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/app__schemas__public__PageOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/faqs": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Faqs",
+        "description": "General FAQs (not tied to one service or category), for /faq.",
+        "operationId": "publicFaqs",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Faq"
+                  },
+                  "type": "array",
+                  "title": "Response Publicfaqs"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/redirects": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Redirect",
+        "description": "Called by the website when a page is not found.",
+        "operationId": "publicRedirect",
+        "parameters": [
+          {
+            "name": "path",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Path"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/app__schemas__public__RedirectOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/sitemap": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Sitemap",
+        "description": "Every published URL with its last change, for sitemap.xml.",
+        "operationId": "publicSitemap",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SitemapEntry"
+                  },
+                  "type": "array",
+                  "title": "Response Publicsitemap"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/enquiries": {
+      "post": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Submit",
+        "operationId": "publicCreateEnquiry",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnquiryIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnquiryCreated"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        }
+      }
+    },
     "/api/auth/login": {
       "post": {
-        "tags": ["admin auth"],
+        "tags": [
+          "admin auth"
+        ],
         "summary": "Login",
         "operationId": "adminLogin",
         "requestBody": {
@@ -102,7 +723,9 @@
     },
     "/api/auth/logout": {
       "post": {
-        "tags": ["admin auth"],
+        "tags": [
+          "admin auth"
+        ],
         "summary": "Logout",
         "description": "Needs a valid session and CSRF token, so another site can't log you out.",
         "operationId": "adminLogout",
@@ -115,7 +738,9 @@
     },
     "/api/auth/me": {
       "get": {
-        "tags": ["admin auth"],
+        "tags": [
+          "admin auth"
+        ],
         "summary": "Me",
         "operationId": "adminMe",
         "responses": {
@@ -137,7 +762,9 @@
     },
     "/api/admin/dashboard": {
       "get": {
-        "tags": ["admin: overview"],
+        "tags": [
+          "admin: overview"
+        ],
         "summary": "Dashboard",
         "operationId": "adminDashboard",
         "responses": {
@@ -156,7 +783,9 @@
     },
     "/api/admin/options": {
       "get": {
-        "tags": ["admin: overview"],
+        "tags": [
+          "admin: overview"
+        ],
         "summary": "Options",
         "operationId": "adminOptions",
         "responses": {
@@ -175,7 +804,9 @@
     },
     "/api/admin/categories": {
       "get": {
-        "tags": ["admin: categories"],
+        "tags": [
+          "admin: categories"
+        ],
         "summary": "List Categories",
         "operationId": "adminListCategories",
         "parameters": [
@@ -272,7 +903,9 @@
         }
       },
       "post": {
-        "tags": ["admin: categories"],
+        "tags": [
+          "admin: categories"
+        ],
         "summary": "Create Category",
         "operationId": "adminCreateCategory",
         "requestBody": {
@@ -311,7 +944,9 @@
     },
     "/api/admin/categories/{category_id}": {
       "get": {
-        "tags": ["admin: categories"],
+        "tags": [
+          "admin: categories"
+        ],
         "summary": "Get Category",
         "operationId": "adminGetCategory",
         "parameters": [
@@ -349,7 +984,9 @@
         }
       },
       "put": {
-        "tags": ["admin: categories"],
+        "tags": [
+          "admin: categories"
+        ],
         "summary": "Update Category",
         "operationId": "adminUpdateCategory",
         "parameters": [
@@ -397,7 +1034,9 @@
         }
       },
       "delete": {
-        "tags": ["admin: categories"],
+        "tags": [
+          "admin: categories"
+        ],
         "summary": "Delete Category",
         "operationId": "adminDeleteCategory",
         "parameters": [
@@ -430,7 +1069,9 @@
     },
     "/api/admin/products": {
       "get": {
-        "tags": ["admin: products"],
+        "tags": [
+          "admin: products"
+        ],
         "summary": "List Products",
         "operationId": "adminListProducts",
         "parameters": [
@@ -527,7 +1168,9 @@
         }
       },
       "post": {
-        "tags": ["admin: products"],
+        "tags": [
+          "admin: products"
+        ],
         "summary": "Create Product",
         "operationId": "adminCreateProduct",
         "requestBody": {
@@ -566,7 +1209,9 @@
     },
     "/api/admin/products/{product_id}": {
       "get": {
-        "tags": ["admin: products"],
+        "tags": [
+          "admin: products"
+        ],
         "summary": "Get Product",
         "operationId": "adminGetProduct",
         "parameters": [
@@ -604,7 +1249,9 @@
         }
       },
       "put": {
-        "tags": ["admin: products"],
+        "tags": [
+          "admin: products"
+        ],
         "summary": "Update Product",
         "operationId": "adminUpdateProduct",
         "parameters": [
@@ -652,7 +1299,9 @@
         }
       },
       "delete": {
-        "tags": ["admin: products"],
+        "tags": [
+          "admin: products"
+        ],
         "summary": "Delete Product",
         "operationId": "adminDeleteProduct",
         "parameters": [
@@ -685,7 +1334,9 @@
     },
     "/api/admin/services": {
       "get": {
-        "tags": ["admin: services"],
+        "tags": [
+          "admin: services"
+        ],
         "summary": "List Services",
         "operationId": "adminListServices",
         "parameters": [
@@ -782,7 +1433,9 @@
         }
       },
       "post": {
-        "tags": ["admin: services"],
+        "tags": [
+          "admin: services"
+        ],
         "summary": "Create Service",
         "operationId": "adminCreateService",
         "requestBody": {
@@ -821,7 +1474,9 @@
     },
     "/api/admin/services/{service_id}": {
       "get": {
-        "tags": ["admin: services"],
+        "tags": [
+          "admin: services"
+        ],
         "summary": "Get Service",
         "operationId": "adminGetService",
         "parameters": [
@@ -859,7 +1514,9 @@
         }
       },
       "put": {
-        "tags": ["admin: services"],
+        "tags": [
+          "admin: services"
+        ],
         "summary": "Update Service",
         "operationId": "adminUpdateService",
         "parameters": [
@@ -907,7 +1564,9 @@
         }
       },
       "delete": {
-        "tags": ["admin: services"],
+        "tags": [
+          "admin: services"
+        ],
         "summary": "Delete Service",
         "operationId": "adminDeleteService",
         "parameters": [
@@ -940,7 +1599,9 @@
     },
     "/api/admin/industries": {
       "get": {
-        "tags": ["admin: industries"],
+        "tags": [
+          "admin: industries"
+        ],
         "summary": "List Industries",
         "operationId": "adminListIndustries",
         "parameters": [
@@ -1021,7 +1682,9 @@
         }
       },
       "post": {
-        "tags": ["admin: industries"],
+        "tags": [
+          "admin: industries"
+        ],
         "summary": "Create Industry",
         "operationId": "adminCreateIndustry",
         "requestBody": {
@@ -1060,7 +1723,9 @@
     },
     "/api/admin/industries/{industry_id}": {
       "get": {
-        "tags": ["admin: industries"],
+        "tags": [
+          "admin: industries"
+        ],
         "summary": "Get Industry",
         "operationId": "adminGetIndustry",
         "parameters": [
@@ -1098,7 +1763,9 @@
         }
       },
       "put": {
-        "tags": ["admin: industries"],
+        "tags": [
+          "admin: industries"
+        ],
         "summary": "Update Industry",
         "operationId": "adminUpdateIndustry",
         "parameters": [
@@ -1146,7 +1813,9 @@
         }
       },
       "delete": {
-        "tags": ["admin: industries"],
+        "tags": [
+          "admin: industries"
+        ],
         "summary": "Delete Industry",
         "operationId": "adminDeleteIndustry",
         "parameters": [
@@ -1179,7 +1848,9 @@
     },
     "/api/admin/projects": {
       "get": {
-        "tags": ["admin: projects"],
+        "tags": [
+          "admin: projects"
+        ],
         "summary": "List Projects",
         "operationId": "adminListProjects",
         "parameters": [
@@ -1276,7 +1947,9 @@
         }
       },
       "post": {
-        "tags": ["admin: projects"],
+        "tags": [
+          "admin: projects"
+        ],
         "summary": "Create Project",
         "operationId": "adminCreateProject",
         "requestBody": {
@@ -1315,7 +1988,9 @@
     },
     "/api/admin/projects/{project_id}": {
       "get": {
-        "tags": ["admin: projects"],
+        "tags": [
+          "admin: projects"
+        ],
         "summary": "Get Project",
         "operationId": "adminGetProject",
         "parameters": [
@@ -1353,7 +2028,9 @@
         }
       },
       "put": {
-        "tags": ["admin: projects"],
+        "tags": [
+          "admin: projects"
+        ],
         "summary": "Update Project",
         "operationId": "adminUpdateProject",
         "parameters": [
@@ -1401,7 +2078,9 @@
         }
       },
       "delete": {
-        "tags": ["admin: projects"],
+        "tags": [
+          "admin: projects"
+        ],
         "summary": "Delete Project",
         "operationId": "adminDeleteProject",
         "parameters": [
@@ -1434,7 +2113,9 @@
     },
     "/api/admin/media": {
       "get": {
-        "tags": ["admin: media"],
+        "tags": [
+          "admin: media"
+        ],
         "summary": "List Media",
         "operationId": "adminListMedia",
         "parameters": [
@@ -1517,7 +2198,9 @@
     },
     "/api/admin/media/{media_id}": {
       "patch": {
-        "tags": ["admin: media"],
+        "tags": [
+          "admin: media"
+        ],
         "summary": "Update Media",
         "operationId": "adminUpdateMedia",
         "parameters": [
@@ -1565,7 +2248,9 @@
         }
       },
       "delete": {
-        "tags": ["admin: media"],
+        "tags": [
+          "admin: media"
+        ],
         "summary": "Delete Media",
         "description": "Removes the record (galleries drop it, hero images become empty) and queues\ndeletion of the file on UploadThing, done by the background worker.",
         "operationId": "adminDeleteMedia",
@@ -1590,6 +2275,1104 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/enquiries": {
+      "get": {
+        "tags": [
+          "admin: enquiries"
+        ],
+        "summary": "List Enquiries",
+        "operationId": "adminListEnquiries",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/EnquiryStatus"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/EnquiryType"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Type"
+            }
+          },
+          {
+            "name": "assigned_to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Assigned To"
+            }
+          },
+          {
+            "name": "date_from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date From"
+            }
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date To"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_EnquiryListItem_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/enquiries/counts": {
+      "get": {
+        "tags": [
+          "admin: enquiries"
+        ],
+        "summary": "Counts",
+        "operationId": "adminEnquiryCounts",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/StatusCount"
+                  },
+                  "type": "array",
+                  "title": "Response Adminenquirycounts"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/enquiries/{enquiry_id}": {
+      "get": {
+        "tags": [
+          "admin: enquiries"
+        ],
+        "summary": "Get Enquiry",
+        "operationId": "adminGetEnquiry",
+        "parameters": [
+          {
+            "name": "enquiry_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Enquiry Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnquiryOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "admin: enquiries"
+        ],
+        "summary": "Update Enquiry",
+        "operationId": "adminUpdateEnquiry",
+        "parameters": [
+          {
+            "name": "enquiry_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Enquiry Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnquiryUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnquiryOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/faqs": {
+      "get": {
+        "tags": [
+          "admin: faqs"
+        ],
+        "summary": "List Faqs",
+        "operationId": "adminListFaqs",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "topic",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Topic"
+            }
+          },
+          {
+            "name": "service_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Service Id"
+            }
+          },
+          {
+            "name": "category_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category Id"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ContentStatus"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 100,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_FaqOut_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "admin: faqs"
+        ],
+        "summary": "Create Faq",
+        "operationId": "adminCreateFaq",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FaqIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FaqOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/faqs/topics": {
+      "get": {
+        "tags": [
+          "admin: faqs"
+        ],
+        "summary": "Topics",
+        "operationId": "adminFaqTopics",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "title": "Response Adminfaqtopics"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/faqs/{faq_id}": {
+      "get": {
+        "tags": [
+          "admin: faqs"
+        ],
+        "summary": "Get Faq",
+        "operationId": "adminGetFaq",
+        "parameters": [
+          {
+            "name": "faq_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Faq Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FaqOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "admin: faqs"
+        ],
+        "summary": "Update Faq",
+        "operationId": "adminUpdateFaq",
+        "parameters": [
+          {
+            "name": "faq_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Faq Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FaqIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FaqOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "admin: faqs"
+        ],
+        "summary": "Delete Faq",
+        "operationId": "adminDeleteFaq",
+        "parameters": [
+          {
+            "name": "faq_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Faq Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/pages": {
+      "get": {
+        "tags": [
+          "admin: pages"
+        ],
+        "summary": "List Pages",
+        "operationId": "adminListPages",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ContentStatus"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 100,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_PageListItem_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "admin: pages"
+        ],
+        "summary": "Create Page",
+        "operationId": "adminCreatePage",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PageIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/app__schemas__content__PageOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/pages/{page_id}": {
+      "get": {
+        "tags": [
+          "admin: pages"
+        ],
+        "summary": "Get Page",
+        "operationId": "adminGetPage",
+        "parameters": [
+          {
+            "name": "page_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Page Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/app__schemas__content__PageOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "admin: pages"
+        ],
+        "summary": "Update Page",
+        "operationId": "adminUpdatePage",
+        "parameters": [
+          {
+            "name": "page_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Page Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PageIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/app__schemas__content__PageOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "admin: pages"
+        ],
+        "summary": "Delete Page",
+        "operationId": "adminDeletePage",
+        "parameters": [
+          {
+            "name": "page_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Page Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/redirects": {
+      "get": {
+        "tags": [
+          "admin: redirects"
+        ],
+        "summary": "List Redirects",
+        "operationId": "adminListRedirects",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 100,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_RedirectOut_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "admin: redirects"
+        ],
+        "summary": "Create Redirect",
+        "operationId": "adminCreateRedirect",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RedirectIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/app__schemas__content__RedirectOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/redirects/{redirect_id}": {
+      "get": {
+        "tags": [
+          "admin: redirects"
+        ],
+        "summary": "Get Redirect",
+        "operationId": "adminGetRedirect",
+        "parameters": [
+          {
+            "name": "redirect_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Redirect Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/app__schemas__content__RedirectOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "admin: redirects"
+        ],
+        "summary": "Update Redirect",
+        "operationId": "adminUpdateRedirect",
+        "parameters": [
+          {
+            "name": "redirect_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Redirect Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RedirectIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/app__schemas__content__RedirectOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "admin: redirects"
+        ],
+        "summary": "Delete Redirect",
+        "operationId": "adminDeleteRedirect",
+        "parameters": [
+          {
+            "name": "redirect_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Redirect Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/users/options": {
+      "get": {
+        "tags": [
+          "admin: enquiries"
+        ],
+        "summary": "User Options",
+        "description": "Active team members, for the \"assigned to\" dropdown.",
+        "operationId": "adminUserOptions",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Option"
+                  },
+                  "type": "array",
+                  "title": "Response Adminuseroptions"
                 }
               }
             }
@@ -1626,7 +3409,13 @@
           }
         },
         "type": "object",
-        "required": ["id", "name", "email", "role", "permissions"],
+        "required": [
+          "id",
+          "name",
+          "email",
+          "role",
+          "permissions"
+        ],
         "title": "AdminMe"
       },
       "AdminOptions": {
@@ -1684,6 +3473,109 @@
           "service_groups"
         ],
         "title": "AdminOptions"
+      },
+      "CardGroup_CategoryCard_": {
+        "properties": {
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CategoryCard"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "label",
+          "items"
+        ],
+        "title": "CardGroup[CategoryCard]"
+      },
+      "CardGroup_ServiceCard_": {
+        "properties": {
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ServiceCard"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "label",
+          "items"
+        ],
+        "title": "CardGroup[ServiceCard]"
+      },
+      "CategoryCard": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "group": {
+            "type": "string",
+            "title": "Group"
+          },
+          "group_label": {
+            "type": "string",
+            "title": "Group Label"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PublicMedia"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "slug",
+          "group",
+          "group_label",
+          "summary",
+          "image"
+        ],
+        "title": "CategoryCard"
       },
       "CategoryIn": {
         "properties": {
@@ -1751,7 +3643,11 @@
           }
         },
         "type": "object",
-        "required": ["name", "slug", "group"],
+        "required": [
+          "name",
+          "slug",
+          "group"
+        ],
         "title": "CategoryIn"
       },
       "CategoryListItem": {
@@ -1790,7 +3686,15 @@
           }
         },
         "type": "object",
-        "required": ["id", "name", "slug", "group", "status", "sort_order", "updated_at"],
+        "required": [
+          "id",
+          "name",
+          "slug",
+          "group",
+          "status",
+          "sort_order",
+          "updated_at"
+        ],
         "title": "CategoryListItem"
       },
       "CategoryOut": {
@@ -1887,9 +3791,91 @@
         ],
         "title": "CategoryOut"
       },
+      "CategoryPage": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "group": {
+            "type": "string",
+            "title": "Group"
+          },
+          "group_label": {
+            "type": "string",
+            "title": "Group Label"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PublicMedia"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "products": {
+            "items": {
+              "$ref": "#/components/schemas/ProductCard"
+            },
+            "type": "array",
+            "title": "Products"
+          },
+          "faqs": {
+            "items": {
+              "$ref": "#/components/schemas/Faq"
+            },
+            "type": "array",
+            "title": "Faqs"
+          },
+          "seo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PublicSeo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "slug",
+          "group",
+          "group_label",
+          "summary",
+          "image",
+          "products",
+          "faqs",
+          "seo"
+        ],
+        "title": "CategoryPage"
+      },
       "ContentStatus": {
         "type": "string",
-        "enum": ["draft", "published", "archived"],
+        "enum": [
+          "draft",
+          "published",
+          "archived"
+        ],
         "title": "ContentStatus"
       },
       "DashboardOut": {
@@ -1935,6 +3921,835 @@
         ],
         "title": "DashboardOut"
       },
+      "EnquiryCreated": {
+        "properties": {
+          "reference": {
+            "type": "string",
+            "title": "Reference"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reference"
+        ],
+        "title": "EnquiryCreated"
+      },
+      "EnquiryIn": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "quote",
+              "contact"
+            ],
+            "title": "Type",
+            "default": "quote"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Name"
+          },
+          "organisation": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Organisation"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9+\\-() ]{7,20}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location"
+          },
+          "product_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Slug"
+          },
+          "service_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Service Slug"
+          },
+          "quantity_or_scale": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quantity Or Scale"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 5000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "consent": {
+            "type": "boolean",
+            "title": "Consent"
+          },
+          "source_page": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1024
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Page"
+          },
+          "utm": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "maxProperties": 10,
+            "title": "Utm",
+            "default": {}
+          },
+          "captcha_token": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4096
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Captcha Token"
+          },
+          "website": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Website"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "email",
+          "consent"
+        ],
+        "title": "EnquiryIn"
+      },
+      "EnquiryListItem": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "reference": {
+            "type": "string",
+            "title": "Reference"
+          },
+          "type": {
+            "$ref": "#/components/schemas/EnquiryType"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "organisation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Organisation"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location"
+          },
+          "about": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "About"
+          },
+          "status": {
+            "$ref": "#/components/schemas/EnquiryStatus"
+          },
+          "assigned_to_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned To Id"
+          },
+          "assigned_to_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned To Name"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "reference",
+          "type",
+          "name",
+          "organisation",
+          "email",
+          "phone",
+          "location",
+          "status",
+          "assigned_to_id",
+          "created_at"
+        ],
+        "title": "EnquiryListItem"
+      },
+      "EnquiryNoteOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Id"
+          },
+          "user_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Name"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "status_from": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EnquiryStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status_to": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EnquiryStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "user_id",
+          "note",
+          "status_from",
+          "status_to",
+          "created_at"
+        ],
+        "title": "EnquiryNoteOut"
+      },
+      "EnquiryOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "reference": {
+            "type": "string",
+            "title": "Reference"
+          },
+          "type": {
+            "$ref": "#/components/schemas/EnquiryType"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "organisation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Organisation"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location"
+          },
+          "about": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "About"
+          },
+          "status": {
+            "$ref": "#/components/schemas/EnquiryStatus"
+          },
+          "assigned_to_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned To Id"
+          },
+          "assigned_to_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned To Name"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "product_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Id"
+          },
+          "service_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Service Id"
+          },
+          "product_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Name"
+          },
+          "service_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Service Name"
+          },
+          "quantity_or_scale": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quantity Or Scale"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "consent": {
+            "type": "boolean",
+            "title": "Consent"
+          },
+          "source_page": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Page"
+          },
+          "utm": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Utm"
+          },
+          "ip": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "ipv4"
+              },
+              {
+                "type": "string",
+                "format": "ipv6"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ip"
+          },
+          "user_agent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Agent"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/EnquiryNoteOut"
+            },
+            "type": "array",
+            "title": "Notes",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "reference",
+          "type",
+          "name",
+          "organisation",
+          "email",
+          "phone",
+          "location",
+          "status",
+          "assigned_to_id",
+          "created_at",
+          "product_id",
+          "service_id",
+          "quantity_or_scale",
+          "message",
+          "consent",
+          "source_page",
+          "utm",
+          "ip",
+          "user_agent",
+          "updated_at"
+        ],
+        "title": "EnquiryOut"
+      },
+      "EnquiryStatus": {
+        "type": "string",
+        "enum": [
+          "new",
+          "under_review",
+          "contacted",
+          "in_progress",
+          "converted",
+          "closed",
+          "unqualified"
+        ],
+        "title": "EnquiryStatus"
+      },
+      "EnquiryType": {
+        "type": "string",
+        "enum": [
+          "quote",
+          "contact"
+        ],
+        "title": "EnquiryType"
+      },
+      "EnquiryUpdate": {
+        "properties": {
+          "status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EnquiryStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "assigned_to_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned To Id"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "maxLength": 5000,
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "title": "EnquiryUpdate",
+        "description": "Only the fields that are sent change. `assigned_to_id: null` unassigns."
+      },
+      "Faq": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          },
+          "topic": {
+            "type": "string",
+            "title": "Topic"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question",
+          "answer",
+          "topic"
+        ],
+        "title": "Faq"
+      },
+      "FaqIn": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Question"
+          },
+          "answer": {
+            "type": "string",
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Answer"
+          },
+          "topic": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Topic"
+          },
+          "service_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Service Id"
+          },
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Id"
+          },
+          "sort_order": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Sort Order",
+            "default": 0
+          },
+          "status": {
+            "$ref": "#/components/schemas/ContentStatus",
+            "default": "draft"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question",
+          "answer",
+          "topic"
+        ],
+        "title": "FaqIn"
+      },
+      "FaqOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          },
+          "topic": {
+            "type": "string",
+            "title": "Topic"
+          },
+          "service_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Service Id"
+          },
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Id"
+          },
+          "sort_order": {
+            "type": "integer",
+            "title": "Sort Order"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ContentStatus"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "question",
+          "answer",
+          "topic",
+          "service_id",
+          "category_id",
+          "sort_order",
+          "status",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "FaqOut"
+      },
       "GroupOption": {
         "properties": {
           "value": {
@@ -1947,7 +4762,10 @@
           }
         },
         "type": "object",
-        "required": ["value", "label"],
+        "required": [
+          "value",
+          "label"
+        ],
         "title": "GroupOption"
       },
       "HTTPValidationError": {
@@ -1980,8 +4798,108 @@
           }
         },
         "type": "object",
-        "required": ["status", "version", "environment"],
+        "required": [
+          "status",
+          "version",
+          "environment"
+        ],
         "title": "HealthOut"
+      },
+      "HomeOut": {
+        "properties": {
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/CardGroup_CategoryCard_"
+            },
+            "type": "array",
+            "title": "Categories"
+          },
+          "services": {
+            "items": {
+              "$ref": "#/components/schemas/CardGroup_ServiceCard_"
+            },
+            "type": "array",
+            "title": "Services"
+          },
+          "featured_projects": {
+            "items": {
+              "$ref": "#/components/schemas/ProjectCard"
+            },
+            "type": "array",
+            "title": "Featured Projects"
+          },
+          "industries": {
+            "items": {
+              "$ref": "#/components/schemas/IndustryCard"
+            },
+            "type": "array",
+            "title": "Industries"
+          },
+          "product_count": {
+            "type": "integer",
+            "title": "Product Count"
+          },
+          "service_count": {
+            "type": "integer",
+            "title": "Service Count"
+          },
+          "project_count": {
+            "type": "integer",
+            "title": "Project Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "categories",
+          "services",
+          "featured_projects",
+          "industries",
+          "product_count",
+          "service_count",
+          "project_count"
+        ],
+        "title": "HomeOut"
+      },
+      "IndustryCard": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PublicMedia"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "slug",
+          "summary",
+          "image"
+        ],
+        "title": "IndustryCard"
       },
       "IndustryIn": {
         "properties": {
@@ -2046,7 +4964,10 @@
           }
         },
         "type": "object",
-        "required": ["name", "slug"],
+        "required": [
+          "name",
+          "slug"
+        ],
         "title": "IndustryIn"
       },
       "IndustryListItem": {
@@ -2077,7 +4998,14 @@
           }
         },
         "type": "object",
-        "required": ["id", "name", "slug", "status", "sort_order", "updated_at"],
+        "required": [
+          "id",
+          "name",
+          "slug",
+          "status",
+          "sort_order",
+          "updated_at"
+        ],
         "title": "IndustryListItem"
       },
       "IndustryOut": {
@@ -2170,6 +5098,102 @@
         ],
         "title": "IndustryOut"
       },
+      "IndustryPage": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PublicMedia"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "needs": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Needs"
+          },
+          "projects": {
+            "items": {
+              "$ref": "#/components/schemas/ProjectCard"
+            },
+            "type": "array",
+            "title": "Projects"
+          },
+          "seo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PublicSeo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "slug",
+          "summary",
+          "image",
+          "needs",
+          "projects",
+          "seo",
+          "updated_at"
+        ],
+        "title": "IndustryPage"
+      },
+      "LinkItem": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "slug"
+        ],
+        "title": "LinkItem"
+      },
       "LoginIn": {
         "properties": {
           "email": {
@@ -2185,7 +5209,10 @@
           }
         },
         "type": "object",
-        "required": ["email", "password"],
+        "required": [
+          "email",
+          "password"
+        ],
         "title": "LoginIn"
       },
       "MediaOut": {
@@ -2276,7 +5303,12 @@
       },
       "MediaType": {
         "type": "string",
-        "enum": ["image", "video", "document", "model_3d"],
+        "enum": [
+          "image",
+          "video",
+          "document",
+          "model_3d"
+        ],
         "title": "MediaType"
       },
       "MediaUpdate": {
@@ -2296,6 +5328,113 @@
         },
         "type": "object",
         "title": "MediaUpdate"
+      },
+      "MenuGroup": {
+        "properties": {
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MenuItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "label",
+          "items"
+        ],
+        "title": "MenuGroup"
+      },
+      "MenuItem": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "slug"
+        ],
+        "title": "MenuItem"
+      },
+      "MenuOut": {
+        "properties": {
+          "product_groups": {
+            "items": {
+              "$ref": "#/components/schemas/MenuGroup"
+            },
+            "type": "array",
+            "title": "Product Groups"
+          },
+          "service_groups": {
+            "items": {
+              "$ref": "#/components/schemas/MenuGroup"
+            },
+            "type": "array",
+            "title": "Service Groups"
+          },
+          "product_count": {
+            "type": "integer",
+            "title": "Product Count"
+          },
+          "service_count": {
+            "type": "integer",
+            "title": "Service Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "product_groups",
+          "service_groups",
+          "product_count",
+          "service_count"
+        ],
+        "title": "MenuOut"
+      },
+      "Option": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "Option"
       },
       "OptionWithGroup": {
         "properties": {
@@ -2331,8 +5470,130 @@
           }
         },
         "type": "object",
-        "required": ["id", "name"],
+        "required": [
+          "id",
+          "name"
+        ],
         "title": "OptionWithGroup"
+      },
+      "PageBlock": {
+        "properties": {
+          "heading": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Heading"
+          },
+          "body": {
+            "type": "string",
+            "title": "Body",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "title": "PageBlock"
+      },
+      "PageBlockIn": {
+        "properties": {
+          "heading": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Heading"
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Body"
+          }
+        },
+        "type": "object",
+        "required": [
+          "body"
+        ],
+        "title": "PageBlockIn"
+      },
+      "PageIn": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Slug"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "blocks": {
+            "items": {
+              "$ref": "#/components/schemas/PageBlockIn"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Blocks",
+            "default": []
+          },
+          "status": {
+            "$ref": "#/components/schemas/ContentStatus",
+            "default": "draft"
+          },
+          "seo": {
+            "$ref": "#/components/schemas/SeoIn"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "title"
+        ],
+        "title": "PageIn"
+      },
+      "PageListItem": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ContentStatus"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "status",
+          "updated_at"
+        ],
+        "title": "PageListItem"
       },
       "Page_CategoryListItem_": {
         "properties": {
@@ -2357,8 +5618,75 @@
           }
         },
         "type": "object",
-        "required": ["items", "total", "page", "page_size"],
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
         "title": "Page[CategoryListItem]"
+      },
+      "Page_EnquiryListItem_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/EnquiryListItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "Page[EnquiryListItem]"
+      },
+      "Page_FaqOut_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/FaqOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "Page[FaqOut]"
       },
       "Page_IndustryListItem_": {
         "properties": {
@@ -2383,7 +5711,12 @@
           }
         },
         "type": "object",
-        "required": ["items", "total", "page", "page_size"],
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
         "title": "Page[IndustryListItem]"
       },
       "Page_MediaOut_": {
@@ -2409,8 +5742,44 @@
           }
         },
         "type": "object",
-        "required": ["items", "total", "page", "page_size"],
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
         "title": "Page[MediaOut]"
+      },
+      "Page_PageListItem_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PageListItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "Page[PageListItem]"
       },
       "Page_ProductListItem_": {
         "properties": {
@@ -2435,7 +5804,12 @@
           }
         },
         "type": "object",
-        "required": ["items", "total", "page", "page_size"],
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
         "title": "Page[ProductListItem]"
       },
       "Page_ProjectListItem_": {
@@ -2461,8 +5835,44 @@
           }
         },
         "type": "object",
-        "required": ["items", "total", "page", "page_size"],
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
         "title": "Page[ProjectListItem]"
+      },
+      "Page_RedirectOut_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/app__schemas__content__RedirectOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "Page[RedirectOut]"
       },
       "Page_ServiceListItem_": {
         "properties": {
@@ -2487,10 +5897,15 @@
           }
         },
         "type": "object",
-        "required": ["items", "total", "page", "page_size"],
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
         "title": "Page[ServiceListItem]"
       },
-      "ProcessStep": {
+      "ProcessStep-Input": {
         "properties": {
           "title": {
             "type": "string",
@@ -2506,8 +5921,61 @@
           }
         },
         "type": "object",
-        "required": ["title"],
+        "required": [
+          "title"
+        ],
         "title": "ProcessStep"
+      },
+      "ProductCard": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "category_slug": {
+            "type": "string",
+            "title": "Category Slug"
+          },
+          "category_name": {
+            "type": "string",
+            "title": "Category Name"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PublicMedia"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "slug",
+          "category_slug",
+          "category_name",
+          "summary",
+          "image"
+        ],
+        "title": "ProductCard"
       },
       "ProductGroup": {
         "type": "string",
@@ -2577,7 +6045,7 @@
           },
           "specs": {
             "items": {
-              "$ref": "#/components/schemas/SpecRow"
+              "$ref": "#/components/schemas/SpecRow-Input"
             },
             "type": "array",
             "maxItems": 100,
@@ -2631,7 +6099,11 @@
           }
         },
         "type": "object",
-        "required": ["name", "slug", "category_id"],
+        "required": [
+          "name",
+          "slug",
+          "category_id"
+        ],
         "title": "ProductIn"
       },
       "ProductListItem": {
@@ -2763,7 +6235,7 @@
           },
           "specs": {
             "items": {
-              "$ref": "#/components/schemas/SpecRow"
+              "$ref": "#/components/schemas/app__schemas__catalogue__SpecRow"
             },
             "type": "array",
             "title": "Specs"
@@ -2825,6 +6297,218 @@
           "gallery"
         ],
         "title": "ProductOut"
+      },
+      "ProductPage": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "category": {
+            "$ref": "#/components/schemas/LinkItem"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "specs": {
+            "items": {
+              "$ref": "#/components/schemas/app__schemas__public__SpecRow"
+            },
+            "type": "array",
+            "title": "Specs"
+          },
+          "variants": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Variants"
+          },
+          "datasheet": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PublicFile"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "enquiry_enabled": {
+            "type": "boolean",
+            "title": "Enquiry Enabled"
+          },
+          "gallery": {
+            "items": {
+              "$ref": "#/components/schemas/PublicMedia"
+            },
+            "type": "array",
+            "title": "Gallery"
+          },
+          "services": {
+            "items": {
+              "$ref": "#/components/schemas/ServiceCard"
+            },
+            "type": "array",
+            "title": "Services"
+          },
+          "projects": {
+            "items": {
+              "$ref": "#/components/schemas/ProjectCard"
+            },
+            "type": "array",
+            "title": "Projects"
+          },
+          "related": {
+            "items": {
+              "$ref": "#/components/schemas/ProductCard"
+            },
+            "type": "array",
+            "title": "Related"
+          },
+          "seo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PublicSeo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "slug",
+          "category",
+          "description",
+          "specs",
+          "variants",
+          "datasheet",
+          "enquiry_enabled",
+          "gallery",
+          "services",
+          "projects",
+          "related",
+          "seo",
+          "updated_at"
+        ],
+        "title": "ProductPage"
+      },
+      "ProjectCard": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location"
+          },
+          "year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Year"
+          },
+          "industry": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Industry"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PublicMedia"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "slug",
+          "location",
+          "year",
+          "industry",
+          "image"
+        ],
+        "title": "ProjectCard"
+      },
+      "ProjectFilters": {
+        "properties": {
+          "sports": {
+            "items": {
+              "$ref": "#/components/schemas/LinkItem"
+            },
+            "type": "array",
+            "title": "Sports"
+          },
+          "industries": {
+            "items": {
+              "$ref": "#/components/schemas/LinkItem"
+            },
+            "type": "array",
+            "title": "Industries"
+          },
+          "locations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Locations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sports",
+          "industries",
+          "locations"
+        ],
+        "title": "ProjectFilters"
       },
       "ProjectIn": {
         "properties": {
@@ -2954,8 +6638,46 @@
           }
         },
         "type": "object",
-        "required": ["title", "slug"],
+        "required": [
+          "title",
+          "slug"
+        ],
         "title": "ProjectIn"
+      },
+      "ProjectList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ProjectCard"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          },
+          "filters": {
+            "$ref": "#/components/schemas/ProjectFilters"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size",
+          "filters"
+        ],
+        "title": "ProjectList"
       },
       "ProjectListItem": {
         "properties": {
@@ -3176,22 +6898,342 @@
         ],
         "title": "ProjectOut"
       },
+      "ProjectPage": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location"
+          },
+          "year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Year"
+          },
+          "industry": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Industry"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PublicMedia"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "client_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Client Name"
+          },
+          "scope": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scope"
+          },
+          "industry_link": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LinkItem"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "gallery": {
+            "items": {
+              "$ref": "#/components/schemas/PublicMedia"
+            },
+            "type": "array",
+            "title": "Gallery"
+          },
+          "services": {
+            "items": {
+              "$ref": "#/components/schemas/ServiceCard"
+            },
+            "type": "array",
+            "title": "Services"
+          },
+          "sports": {
+            "items": {
+              "$ref": "#/components/schemas/LinkItem"
+            },
+            "type": "array",
+            "title": "Sports"
+          },
+          "seo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PublicSeo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "slug",
+          "location",
+          "year",
+          "industry",
+          "image",
+          "client_name",
+          "scope",
+          "industry_link",
+          "gallery",
+          "services",
+          "sports",
+          "seo",
+          "updated_at"
+        ],
+        "title": "ProjectPage"
+      },
+      "PublicFile": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "file_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Name"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "title": "Size Bytes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "url",
+          "file_name",
+          "size_bytes"
+        ],
+        "title": "PublicFile"
+      },
+      "PublicMedia": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "alt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alt"
+          },
+          "width": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Width"
+          },
+          "height": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Height"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "url",
+          "alt",
+          "width",
+          "height",
+          "type"
+        ],
+        "title": "PublicMedia"
+      },
+      "PublicSeo": {
+        "properties": {
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "og_image": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PublicMedia"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "canonical": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Canonical"
+          },
+          "noindex": {
+            "type": "boolean",
+            "title": "Noindex"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "description",
+          "canonical",
+          "noindex"
+        ],
+        "title": "PublicSeo"
+      },
       "ReadyOut": {
         "properties": {
           "status": {
             "type": "string",
-            "enum": ["ok", "unavailable"],
+            "enum": [
+              "ok",
+              "unavailable"
+            ],
             "title": "Status"
           },
           "database": {
             "type": "string",
-            "enum": ["ok", "unavailable"],
+            "enum": [
+              "ok",
+              "unavailable"
+            ],
             "title": "Database"
           }
         },
         "type": "object",
-        "required": ["status", "database"],
+        "required": [
+          "status",
+          "database"
+        ],
         "title": "ReadyOut"
+      },
+      "RedirectIn": {
+        "properties": {
+          "from_path": {
+            "type": "string",
+            "maxLength": 1024,
+            "title": "From Path"
+          },
+          "to_path": {
+            "type": "string",
+            "maxLength": 1024,
+            "title": "To Path"
+          },
+          "code": {
+            "type": "integer",
+            "maximum": 302.0,
+            "minimum": 301.0,
+            "title": "Code",
+            "default": 301
+          }
+        },
+        "type": "object",
+        "required": [
+          "from_path",
+          "to_path"
+        ],
+        "title": "RedirectIn"
       },
       "RoleOut": {
         "properties": {
@@ -3205,7 +7247,10 @@
           }
         },
         "type": "object",
-        "required": ["slug", "name"],
+        "required": [
+          "slug",
+          "name"
+        ],
         "title": "RoleOut"
       },
       "SeoIn": {
@@ -3318,8 +7363,65 @@
           }
         },
         "type": "object",
-        "required": ["title", "description", "og_image_id", "canonical", "noindex"],
+        "required": [
+          "title",
+          "description",
+          "og_image_id",
+          "canonical",
+          "noindex"
+        ],
         "title": "SeoOut"
+      },
+      "ServiceCard": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "group": {
+            "type": "string",
+            "title": "Group"
+          },
+          "group_label": {
+            "type": "string",
+            "title": "Group Label"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PublicMedia"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "slug",
+          "group",
+          "group_label",
+          "summary",
+          "image"
+        ],
+        "title": "ServiceCard"
       },
       "ServiceGroup": {
         "type": "string",
@@ -3410,7 +7512,7 @@
           },
           "process": {
             "items": {
-              "$ref": "#/components/schemas/ProcessStep"
+              "$ref": "#/components/schemas/ProcessStep-Input"
             },
             "type": "array",
             "maxItems": 30,
@@ -3437,7 +7539,11 @@
           }
         },
         "type": "object",
-        "required": ["name", "slug", "group"],
+        "required": [
+          "name",
+          "slug",
+          "group"
+        ],
         "title": "ServiceIn"
       },
       "ServiceListItem": {
@@ -3471,7 +7577,15 @@
           }
         },
         "type": "object",
-        "required": ["id", "name", "slug", "group", "status", "sort_order", "updated_at"],
+        "required": [
+          "id",
+          "name",
+          "slug",
+          "group",
+          "status",
+          "sort_order",
+          "updated_at"
+        ],
         "title": "ServiceListItem"
       },
       "ServiceOut": {
@@ -3559,7 +7673,7 @@
           },
           "process": {
             "items": {
-              "$ref": "#/components/schemas/ProcessStep"
+              "$ref": "#/components/schemas/app__schemas__catalogue__ProcessStep"
             },
             "type": "array",
             "title": "Process"
@@ -3600,7 +7714,154 @@
         ],
         "title": "ServiceOut"
       },
-      "SpecRow": {
+      "ServicePage": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "group": {
+            "type": "string",
+            "title": "Group"
+          },
+          "group_label": {
+            "type": "string",
+            "title": "Group Label"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PublicMedia"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "intro": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Intro"
+          },
+          "surface_options": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Surface Options"
+          },
+          "process": {
+            "items": {
+              "$ref": "#/components/schemas/app__schemas__public__ProcessStep"
+            },
+            "type": "array",
+            "title": "Process"
+          },
+          "gallery": {
+            "items": {
+              "$ref": "#/components/schemas/PublicMedia"
+            },
+            "type": "array",
+            "title": "Gallery"
+          },
+          "products": {
+            "items": {
+              "$ref": "#/components/schemas/ProductCard"
+            },
+            "type": "array",
+            "title": "Products"
+          },
+          "projects": {
+            "items": {
+              "$ref": "#/components/schemas/ProjectCard"
+            },
+            "type": "array",
+            "title": "Projects"
+          },
+          "faqs": {
+            "items": {
+              "$ref": "#/components/schemas/Faq"
+            },
+            "type": "array",
+            "title": "Faqs"
+          },
+          "seo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PublicSeo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "slug",
+          "group",
+          "group_label",
+          "summary",
+          "image",
+          "intro",
+          "surface_options",
+          "process",
+          "gallery",
+          "products",
+          "projects",
+          "faqs",
+          "seo",
+          "updated_at"
+        ],
+        "title": "ServicePage"
+      },
+      "SitemapEntry": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "title": "Path"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "path",
+          "updated_at"
+        ],
+        "title": "SitemapEntry"
+      },
+      "SpecRow-Input": {
         "properties": {
           "label": {
             "type": "string",
@@ -3615,8 +7876,28 @@
           }
         },
         "type": "object",
-        "required": ["label", "value"],
+        "required": [
+          "label",
+          "value"
+        ],
         "title": "SpecRow"
+      },
+      "StatusCount": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/EnquiryStatus"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "count"
+        ],
+        "title": "StatusCount"
       },
       "ValidationError": {
         "properties": {
@@ -3651,8 +7932,267 @@
           }
         },
         "type": "object",
-        "required": ["loc", "msg", "type"],
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
         "title": "ValidationError"
+      },
+      "app__schemas__catalogue__ProcessStep": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Text",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "title": "ProcessStep"
+      },
+      "app__schemas__catalogue__SpecRow": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Label"
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "value"
+        ],
+        "title": "SpecRow"
+      },
+      "app__schemas__content__PageOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ContentStatus"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "blocks": {
+            "items": {
+              "$ref": "#/components/schemas/PageBlockIn"
+            },
+            "type": "array",
+            "title": "Blocks"
+          },
+          "seo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SeoOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "status",
+          "updated_at",
+          "blocks",
+          "seo",
+          "published_at",
+          "created_at"
+        ],
+        "title": "PageOut"
+      },
+      "app__schemas__content__RedirectOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "from_path": {
+            "type": "string",
+            "title": "From Path"
+          },
+          "to_path": {
+            "type": "string",
+            "title": "To Path"
+          },
+          "code": {
+            "type": "integer",
+            "title": "Code"
+          },
+          "hits": {
+            "type": "integer",
+            "title": "Hits"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "from_path",
+          "to_path",
+          "code",
+          "hits",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "RedirectOut"
+      },
+      "app__schemas__public__PageOut": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "blocks": {
+            "items": {
+              "$ref": "#/components/schemas/PageBlock"
+            },
+            "type": "array",
+            "title": "Blocks"
+          },
+          "seo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PublicSeo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "title",
+          "blocks",
+          "seo",
+          "updated_at"
+        ],
+        "title": "PageOut"
+      },
+      "app__schemas__public__ProcessStep": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "title": "ProcessStep"
+      },
+      "app__schemas__public__RedirectOut": {
+        "properties": {
+          "to": {
+            "type": "string",
+            "title": "To"
+          },
+          "code": {
+            "type": "integer",
+            "title": "Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "to",
+          "code"
+        ],
+        "title": "RedirectOut"
+      },
+      "app__schemas__public__SpecRow": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "value"
+        ],
+        "title": "SpecRow"
       }
     }
   }

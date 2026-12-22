@@ -6,16 +6,15 @@ from sqlalchemy import or_, select
 
 from app.core.deps import Admin, DbSession, require
 from app.core.request_meta import client_ip
-from app.models import Job, Media
+from app.models import Media
 from app.models.enums import MediaType
 from app.schemas.catalogue import MediaUpdate
 from app.schemas.common import MediaOut, Page
-from app.services import audit
+from app.services import audit, jobs
 from app.services.admin_crud import commit_or_409, get_or_404, paginate, snapshot
 
 router = APIRouter(prefix="/media", tags=["admin: media"])
 WRITE = require("media:write")
-DELETE_FILES_JOB = "uploadthing.delete_files"
 
 
 @router.get("", response_model=Page[MediaOut], operation_id="adminListMedia")
@@ -59,6 +58,7 @@ async def update_media(
         changes=audit.diff(before, snapshot(media, ("alt",))),
         ip=client_ip(request),
     )
+    jobs.revalidate(db, jobs.TAG_CATALOGUE)
     await commit_or_409(db)
     return media
 
@@ -70,7 +70,7 @@ async def delete_media(media_id: int, admin: Admin, db: DbSession, request: Requ
     """Removes the record (galleries drop it, hero images become empty) and queues
     deletion of the file on UploadThing, done by the background worker."""
     media = await get_or_404(db, Media, media_id)
-    db.add(Job(kind=DELETE_FILES_JOB, payload={"file_keys": [media.file_key]}))
+    jobs.enqueue(db, jobs.DELETE_FILES, {"file_keys": [media.file_key]})
     await db.delete(media)
     audit.record(
         db,
@@ -81,4 +81,5 @@ async def delete_media(media_id: int, admin: Admin, db: DbSession, request: Requ
         changes={"file_key": [media.file_key, None], "url": [media.url, None]},
         ip=client_ip(request),
     )
+    jobs.revalidate(db, jobs.TAG_CATALOGUE)
     await commit_or_409(db)
