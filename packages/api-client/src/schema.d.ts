@@ -331,6 +331,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/public/site": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Site */
+        get: operations["publicSite"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/home/sections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Home Sections */
+        get: operations["publicHomeSections"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/about": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** About */
+        get: operations["publicAbout"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/auth/login": {
         parameters: {
             query?: never;
@@ -860,6 +911,283 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Settings */
+        get: operations["adminGetSiteSettings"];
+        /** Update Settings */
+        put: operations["adminUpdateSiteSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/home-sports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Items */
+        get: operations["adminListHomeSports"];
+        put?: never;
+        /** Create Item */
+        post: operations["adminCreateHomeSport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/home-sports/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Item */
+        get: operations["adminGetHomeSport"];
+        /** Update Item */
+        put: operations["adminUpdateHomeSport"];
+        post?: never;
+        /** Delete Item */
+        delete: operations["adminDeleteHomeSport"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/testimonials": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Items */
+        get: operations["adminListTestimonials"];
+        put?: never;
+        /** Create Item */
+        post: operations["adminCreateTestimonial"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/testimonials/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Item */
+        get: operations["adminGetTestimonial"];
+        /** Update Item */
+        put: operations["adminUpdateTestimonial"];
+        post?: never;
+        /** Delete Item */
+        delete: operations["adminDeleteTestimonial"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/client-logos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Items */
+        get: operations["adminListClientLogos"];
+        put?: never;
+        /** Create Item */
+        post: operations["adminCreateClientLogo"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/client-logos/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Item */
+        get: operations["adminGetClientLogo"];
+        /** Update Item */
+        put: operations["adminUpdateClientLogo"];
+        post?: never;
+        /** Delete Item */
+        delete: operations["adminDeleteClientLogo"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/certifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Items */
+        get: operations["adminListCertifications"];
+        put?: never;
+        /** Create Item */
+        post: operations["adminCreateCertification"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/certifications/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Item */
+        get: operations["adminGetCertification"];
+        /** Update Item */
+        put: operations["adminUpdateCertification"];
+        post?: never;
+        /** Delete Item */
+        delete: operations["adminDeleteCertification"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/leaders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Items */
+        get: operations["adminListLeaders"];
+        put?: never;
+        /** Create Item */
+        post: operations["adminCreateLeader"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/leaders/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Item */
+        get: operations["adminGetLeader"];
+        /** Update Item */
+        put: operations["adminUpdateLeader"];
+        post?: never;
+        /** Delete Item */
+        delete: operations["adminDeleteLeader"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/milestones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Items */
+        get: operations["adminListMilestones"];
+        put?: never;
+        /** Create Item */
+        post: operations["adminCreateMilestone"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/milestones/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Item */
+        get: operations["adminGetMilestone"];
+        /** Update Item */
+        put: operations["adminUpdateMilestone"];
+        post?: never;
+        /** Delete Item */
+        delete: operations["adminDeleteMilestone"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/industry-packages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Items */
+        get: operations["adminListIndustryPackages"];
+        put?: never;
+        /** Create Item */
+        post: operations["adminCreateIndustryPackage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/industry-packages/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Item */
+        get: operations["adminGetIndustryPackage"];
+        /** Update Item */
+        put: operations["adminUpdateIndustryPackage"];
+        post?: never;
+        /** Delete Item */
+        delete: operations["adminDeleteIndustryPackage"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/users/options": {
         parameters: {
             query?: never;
@@ -884,6 +1212,26 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AboutOut */
+        AboutOut: {
+            hero_image: components["schemas"]["PublicMedia"] | null;
+            /** Intro */
+            intro: string | null;
+            /** Vision */
+            vision: string | null;
+            /** Mission */
+            mission: string | null;
+            /** Leaders */
+            leaders: components["schemas"]["PublicLeader"][];
+            /** Milestones */
+            milestones: components["schemas"]["PublicMilestone"][];
+            /** Certifications */
+            certifications: components["schemas"]["PublicCertification"][];
+            /** Team Photos */
+            team_photos: components["schemas"]["PublicMedia"][];
+            /** Office Photos */
+            office_photos: components["schemas"]["PublicMedia"][];
+        };
         /** AdminMe */
         AdminMe: {
             /** Id */
@@ -906,6 +1254,8 @@ export interface components {
             services: components["schemas"]["OptionWithGroup"][];
             /** Industries */
             industries: components["schemas"]["OptionWithGroup"][];
+            /** Projects */
+            projects: components["schemas"]["OptionWithGroup"][];
             /** Product Groups */
             product_groups: components["schemas"]["GroupOption"][];
             /** Service Groups */
@@ -964,6 +1314,8 @@ export interface components {
             summary?: string | null;
             /** Hero Image Id */
             hero_image_id?: number | null;
+            /** Catalogue Id */
+            catalogue_id?: number | null;
         };
         /** CategoryListItem */
         CategoryListItem: {
@@ -1016,6 +1368,7 @@ export interface components {
             /** Summary */
             summary: string | null;
             hero_image: components["schemas"]["MediaOut"] | null;
+            catalogue: components["schemas"]["MediaOut"] | null;
         };
         /** CategoryPage */
         CategoryPage: {
@@ -1030,11 +1383,97 @@ export interface components {
             /** Summary */
             summary: string | null;
             image: components["schemas"]["PublicMedia"] | null;
+            catalogue: components["schemas"]["PublicFile"] | null;
             /** Products */
             products: components["schemas"]["ProductCard"][];
             /** Faqs */
             faqs: components["schemas"]["Faq"][];
             seo: components["schemas"]["PublicSeo"] | null;
+        };
+        /** CertificationIn */
+        CertificationIn: {
+            /** @default draft */
+            status: components["schemas"]["ContentStatus"];
+            /**
+             * Sort Order
+             * @default 0
+             */
+            sort_order: number;
+            /** Name */
+            name: string;
+            /** Issuer */
+            issuer?: string | null;
+            /** Summary */
+            summary?: string | null;
+            /** Image Id */
+            image_id?: number | null;
+            /** Document Id */
+            document_id?: number | null;
+        };
+        /** CertificationOut */
+        CertificationOut: {
+            /** Id */
+            id: number;
+            status: components["schemas"]["ContentStatus"];
+            /** Sort Order */
+            sort_order: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Name */
+            name: string;
+            /** Issuer */
+            issuer: string | null;
+            /** Summary */
+            summary: string | null;
+            image: components["schemas"]["MediaOut"] | null;
+            document: components["schemas"]["MediaOut"] | null;
+        };
+        /** ClientLogoIn */
+        ClientLogoIn: {
+            /** @default draft */
+            status: components["schemas"]["ContentStatus"];
+            /**
+             * Sort Order
+             * @default 0
+             */
+            sort_order: number;
+            /** Name */
+            name: string;
+            /** Logo Id */
+            logo_id?: number | null;
+            /** Website Url */
+            website_url?: string | null;
+        };
+        /** ClientLogoOut */
+        ClientLogoOut: {
+            /** Id */
+            id: number;
+            status: components["schemas"]["ContentStatus"];
+            /** Sort Order */
+            sort_order: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Name */
+            name: string;
+            logo: components["schemas"]["MediaOut"] | null;
+            /** Website Url */
+            website_url: string | null;
         };
         /**
          * ContentStatus
@@ -1090,6 +1529,8 @@ export interface components {
             service_slug?: string | null;
             /** Quantity Or Scale */
             quantity_or_scale?: string | null;
+            /** Budget */
+            budget?: ("below-5-lakh" | "5-15-lakh" | "15-50-lakh" | "above-50-lakh" | "not-sure") | null;
             /** Message */
             message?: string | null;
             /** Consent */
@@ -1195,6 +1636,8 @@ export interface components {
             service_name?: string | null;
             /** Quantity Or Scale */
             quantity_or_scale: string | null;
+            /** Budget */
+            budget: string | null;
             /** Message */
             message: string | null;
             /** Consent */
@@ -1339,6 +1782,57 @@ export interface components {
             /** Project Count */
             project_count: number;
         };
+        /** HomeSections */
+        HomeSections: {
+            hero_image: components["schemas"]["PublicMedia"] | null;
+            /** Sports */
+            sports: components["schemas"]["PublicHomeSport"][];
+            /** Testimonials */
+            testimonials: components["schemas"]["PublicTestimonial"][];
+            /** Clients */
+            clients: components["schemas"]["PublicClientLogo"][];
+            /** Certifications */
+            certifications: components["schemas"]["PublicCertification"][];
+        };
+        /** HomeSportIn */
+        HomeSportIn: {
+            /** @default draft */
+            status: components["schemas"]["ContentStatus"];
+            /**
+             * Sort Order
+             * @default 0
+             */
+            sort_order: number;
+            /** Name */
+            name: string;
+            /** Category Id */
+            category_id?: number | null;
+            /** Image Id */
+            image_id?: number | null;
+        };
+        /** HomeSportOut */
+        HomeSportOut: {
+            /** Id */
+            id: number;
+            status: components["schemas"]["ContentStatus"];
+            /** Sort Order */
+            sort_order: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Name */
+            name: string;
+            /** Category Id */
+            category_id: number | null;
+            image: components["schemas"]["MediaOut"] | null;
+        };
         /** IndustryCard */
         IndustryCard: {
             /** Name */
@@ -1415,6 +1909,56 @@ export interface components {
             needs: string | null;
             hero_image: components["schemas"]["MediaOut"] | null;
         };
+        /** IndustryPackageIn */
+        IndustryPackageIn: {
+            /** @default draft */
+            status: components["schemas"]["ContentStatus"];
+            /**
+             * Sort Order
+             * @default 0
+             */
+            sort_order: number;
+            /** Industry Id */
+            industry_id: number;
+            /** Name */
+            name: string;
+            /** Summary */
+            summary?: string | null;
+            /**
+             * Items
+             * @default []
+             */
+            items: string[];
+            /** Image Id */
+            image_id?: number | null;
+        };
+        /** IndustryPackageOut */
+        IndustryPackageOut: {
+            /** Id */
+            id: number;
+            status: components["schemas"]["ContentStatus"];
+            /** Sort Order */
+            sort_order: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Industry Id */
+            industry_id: number;
+            /** Name */
+            name: string;
+            /** Summary */
+            summary: string | null;
+            /** Items */
+            items: string[];
+            image: components["schemas"]["MediaOut"] | null;
+        };
         /** IndustryPage */
         IndustryPage: {
             /** Name */
@@ -1426,6 +1970,10 @@ export interface components {
             image: components["schemas"]["PublicMedia"] | null;
             /** Needs */
             needs: string | null;
+            /** Packages */
+            packages: components["schemas"]["PublicPackage"][];
+            /** Testimonials */
+            testimonials: components["schemas"]["PublicTestimonial"][];
             /** Projects */
             projects: components["schemas"]["ProjectCard"][];
             seo: components["schemas"]["PublicSeo"] | null;
@@ -1434,6 +1982,53 @@ export interface components {
              * Format: date-time
              */
             updated_at: string;
+        };
+        /** LeaderIn */
+        LeaderIn: {
+            /** @default draft */
+            status: components["schemas"]["ContentStatus"];
+            /**
+             * Sort Order
+             * @default 0
+             */
+            sort_order: number;
+            /** Name */
+            name: string;
+            /** Role */
+            role: string;
+            /** Bio */
+            bio?: string | null;
+            /** Photo Id */
+            photo_id?: number | null;
+            /** Linkedin Url */
+            linkedin_url?: string | null;
+        };
+        /** LeaderOut */
+        LeaderOut: {
+            /** Id */
+            id: number;
+            status: components["schemas"]["ContentStatus"];
+            /** Sort Order */
+            sort_order: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Name */
+            name: string;
+            /** Role */
+            role: string;
+            /** Bio */
+            bio: string | null;
+            photo: components["schemas"]["MediaOut"] | null;
+            /** Linkedin Url */
+            linkedin_url: string | null;
         };
         /** LinkItem */
         LinkItem: {
@@ -1536,6 +2131,49 @@ export interface components {
             product_count: number;
             /** Service Count */
             service_count: number;
+        };
+        /** MilestoneIn */
+        MilestoneIn: {
+            /** @default draft */
+            status: components["schemas"]["ContentStatus"];
+            /**
+             * Sort Order
+             * @default 0
+             */
+            sort_order: number;
+            /** Year */
+            year: number;
+            /** Title */
+            title: string;
+            /** Text */
+            text?: string | null;
+            /** Image Id */
+            image_id?: number | null;
+        };
+        /** MilestoneOut */
+        MilestoneOut: {
+            /** Id */
+            id: number;
+            status: components["schemas"]["ContentStatus"];
+            /** Sort Order */
+            sort_order: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Year */
+            year: number;
+            /** Title */
+            title: string;
+            /** Text */
+            text: string | null;
+            image: components["schemas"]["MediaOut"] | null;
         };
         /** Option */
         Option: {
@@ -1973,8 +2611,23 @@ export interface components {
             year?: number | null;
             /** Client Name */
             client_name?: string | null;
+            /**
+             * Client Permission
+             * @default false
+             */
+            client_permission: boolean;
             /** Scope */
             scope?: string | null;
+            /** Area Sqft */
+            area_sqft?: number | null;
+            /** Duration */
+            duration?: string | null;
+            /** Before Image Id */
+            before_image_id?: number | null;
+            /** Video Id */
+            video_id?: number | null;
+            /** Video Url */
+            video_url?: string | null;
             /** Industry Id */
             industry_id?: number | null;
             /**
@@ -2066,8 +2719,18 @@ export interface components {
             year: number | null;
             /** Client Name */
             client_name: string | null;
+            /** Client Permission */
+            client_permission: boolean;
             /** Scope */
             scope: string | null;
+            /** Area Sqft */
+            area_sqft: number | null;
+            /** Duration */
+            duration: string | null;
+            before_image: components["schemas"]["MediaOut"] | null;
+            video: components["schemas"]["MediaOut"] | null;
+            /** Video Url */
+            video_url: string | null;
             /** Industry Id */
             industry_id: number | null;
             /** Featured */
@@ -2107,9 +2770,19 @@ export interface components {
             client_name: string | null;
             /** Scope */
             scope: string | null;
+            /** Area Sqft */
+            area_sqft: number | null;
+            /** Duration */
+            duration: string | null;
             industry_link: components["schemas"]["LinkItem"] | null;
+            before_image: components["schemas"]["PublicMedia"] | null;
             /** Gallery */
             gallery: components["schemas"]["PublicMedia"][];
+            video: components["schemas"]["PublicMedia"] | null;
+            /** Video Url */
+            video_url: string | null;
+            /** Testimonials */
+            testimonials: components["schemas"]["PublicTestimonial"][];
             /** Services */
             services: components["schemas"]["ServiceCard"][];
             /** Sports */
@@ -2121,6 +2794,25 @@ export interface components {
              */
             updated_at: string;
         };
+        /** PublicCertification */
+        PublicCertification: {
+            /** Name */
+            name: string;
+            /** Issuer */
+            issuer: string | null;
+            /** Summary */
+            summary: string | null;
+            image: components["schemas"]["PublicMedia"] | null;
+            document: components["schemas"]["PublicFile"] | null;
+        };
+        /** PublicClientLogo */
+        PublicClientLogo: {
+            /** Name */
+            name: string;
+            logo: components["schemas"]["PublicMedia"] | null;
+            /** Website Url */
+            website_url: string | null;
+        };
         /** PublicFile */
         PublicFile: {
             /** Url */
@@ -2129,6 +2821,26 @@ export interface components {
             file_name: string | null;
             /** Size Bytes */
             size_bytes: number;
+        };
+        /** PublicHomeSport */
+        PublicHomeSport: {
+            /** Name */
+            name: string;
+            /** Category Slug */
+            category_slug: string | null;
+            image: components["schemas"]["PublicMedia"] | null;
+        };
+        /** PublicLeader */
+        PublicLeader: {
+            /** Name */
+            name: string;
+            /** Role */
+            role: string;
+            /** Bio */
+            bio: string | null;
+            photo: components["schemas"]["PublicMedia"] | null;
+            /** Linkedin Url */
+            linkedin_url: string | null;
         };
         /** PublicMedia */
         PublicMedia: {
@@ -2142,6 +2854,26 @@ export interface components {
             height: number | null;
             /** Type */
             type: string;
+        };
+        /** PublicMilestone */
+        PublicMilestone: {
+            /** Year */
+            year: number;
+            /** Title */
+            title: string;
+            /** Text */
+            text: string | null;
+            image: components["schemas"]["PublicMedia"] | null;
+        };
+        /** PublicPackage */
+        PublicPackage: {
+            /** Name */
+            name: string;
+            /** Summary */
+            summary: string | null;
+            /** Items */
+            items: string[];
+            image: components["schemas"]["PublicMedia"] | null;
         };
         /** PublicProcessStep */
         PublicProcessStep: {
@@ -2165,12 +2897,79 @@ export interface components {
             /** Noindex */
             noindex: boolean;
         };
+        /**
+         * PublicSite
+         * @description Header, footer, contact details and stats: used on every page.
+         */
+        PublicSite: {
+            logo: components["schemas"]["PublicMedia"] | null;
+            logo_dark: components["schemas"]["PublicMedia"] | null;
+            /** Phone */
+            phone: string | null;
+            /** Whatsapp */
+            whatsapp: string | null;
+            /** Email */
+            email: string | null;
+            /** Address */
+            address: string | null;
+            /** Hours */
+            hours: string | null;
+            /** Map Url */
+            map_url: string | null;
+            /** Gstin */
+            gstin: string | null;
+            /** Social */
+            social: components["schemas"]["PublicSocial"][];
+            /** Year Established */
+            year_established: number | null;
+            /** Years Experience */
+            years_experience: number | null;
+            /** Projects Completed */
+            projects_completed: number | null;
+            /** States Covered */
+            states_covered: number | null;
+            /** Sports Categories */
+            sports_categories: number;
+            /** Google Rating */
+            google_rating: string | null;
+            /** Google Review Count */
+            google_review_count: number | null;
+            /** Google Reviews Url */
+            google_reviews_url: string | null;
+            /** Free Site Visit Cities */
+            free_site_visit_cities: string | null;
+            /** Response Time */
+            response_time: string | null;
+            /** Warranty */
+            warranty: string | null;
+        };
+        /** PublicSocial */
+        PublicSocial: {
+            /** Platform */
+            platform: string;
+            /** Url */
+            url: string;
+        };
         /** PublicSpecRow */
         PublicSpecRow: {
             /** Label */
             label: string;
             /** Value */
             value: string;
+        };
+        /** PublicTestimonial */
+        PublicTestimonial: {
+            /** Name */
+            name: string;
+            /** Role */
+            role: string | null;
+            /** Organisation */
+            organisation: string | null;
+            /** Quote */
+            quote: string;
+            /** Rating */
+            rating: number | null;
+            photo: components["schemas"]["PublicMedia"] | null;
         };
         /** ReadyOut */
         ReadyOut: {
@@ -2314,11 +3113,22 @@ export interface components {
              * @default []
              */
             process: components["schemas"]["ProcessStep"][];
+            /** Brochure Id */
+            brochure_id?: number | null;
+            /** Video Id */
+            video_id?: number | null;
+            /** Video Url */
+            video_url?: string | null;
             /**
              * Gallery Ids
              * @default []
              */
             gallery_ids: number[];
+            /**
+             * Application Ids
+             * @default []
+             */
+            application_ids: number[];
             /**
              * Product Ids
              * @default []
@@ -2375,8 +3185,14 @@ export interface components {
             surface_options: string[];
             /** Process */
             process: components["schemas"]["ProcessStep"][];
+            brochure: components["schemas"]["MediaOut"] | null;
+            video: components["schemas"]["MediaOut"] | null;
+            /** Video Url */
+            video_url: string | null;
             /** Gallery */
             gallery: components["schemas"]["MediaOut"][];
+            /** Applications */
+            applications: components["schemas"]["MediaOut"][];
             /**
              * Product Ids
              * @default []
@@ -2404,6 +3220,12 @@ export interface components {
             process: components["schemas"]["PublicProcessStep"][];
             /** Gallery */
             gallery: components["schemas"]["PublicMedia"][];
+            /** Applications */
+            applications: components["schemas"]["PublicMedia"][];
+            brochure: components["schemas"]["PublicFile"] | null;
+            video: components["schemas"]["PublicMedia"] | null;
+            /** Video Url */
+            video_url: string | null;
             /** Products */
             products: components["schemas"]["ProductCard"][];
             /** Projects */
@@ -2411,6 +3233,148 @@ export interface components {
             /** Faqs */
             faqs: components["schemas"]["Faq"][];
             seo: components["schemas"]["PublicSeo"] | null;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /**
+         * SiteSettingsIn
+         * @description The whole settings form (PUT): every field is sent.
+         */
+        SiteSettingsIn: {
+            /** Logo Id */
+            logo_id?: number | null;
+            /** Logo Dark Id */
+            logo_dark_id?: number | null;
+            /** Phone */
+            phone?: string | null;
+            /** Whatsapp */
+            whatsapp?: string | null;
+            /** Email */
+            email?: string | null;
+            /** Address */
+            address?: string | null;
+            /** Hours */
+            hours?: string | null;
+            /** Map Url */
+            map_url?: string | null;
+            /** Gstin */
+            gstin?: string | null;
+            /** Facebook Url */
+            facebook_url?: string | null;
+            /** Instagram Url */
+            instagram_url?: string | null;
+            /** Linkedin Url */
+            linkedin_url?: string | null;
+            /** Youtube Url */
+            youtube_url?: string | null;
+            /** X Url */
+            x_url?: string | null;
+            /** Year Established */
+            year_established?: number | null;
+            /** Projects Completed */
+            projects_completed?: number | null;
+            /** States Covered */
+            states_covered?: number | null;
+            /** Google Rating */
+            google_rating?: number | string | null;
+            /** Google Review Count */
+            google_review_count?: number | null;
+            /** Google Reviews Url */
+            google_reviews_url?: string | null;
+            /** Free Site Visit Cities */
+            free_site_visit_cities?: string | null;
+            /** Response Time */
+            response_time?: string | null;
+            /** Warranty */
+            warranty?: string | null;
+            /** Home Hero Image Id */
+            home_hero_image_id?: number | null;
+            /** About Hero Image Id */
+            about_hero_image_id?: number | null;
+            /** About Intro */
+            about_intro?: string | null;
+            /** Vision */
+            vision?: string | null;
+            /** Mission */
+            mission?: string | null;
+            /**
+             * Team Photo Ids
+             * @default []
+             */
+            team_photo_ids: number[];
+            /**
+             * Office Photo Ids
+             * @default []
+             */
+            office_photo_ids: number[];
+        };
+        /** SiteSettingsOut */
+        SiteSettingsOut: {
+            logo: components["schemas"]["MediaOut"] | null;
+            logo_dark: components["schemas"]["MediaOut"] | null;
+            /** Phone */
+            phone: string | null;
+            /** Whatsapp */
+            whatsapp: string | null;
+            /** Email */
+            email: string | null;
+            /** Address */
+            address: string | null;
+            /** Hours */
+            hours: string | null;
+            /** Map Url */
+            map_url: string | null;
+            /** Gstin */
+            gstin: string | null;
+            /** Facebook Url */
+            facebook_url: string | null;
+            /** Instagram Url */
+            instagram_url: string | null;
+            /** Linkedin Url */
+            linkedin_url: string | null;
+            /** Youtube Url */
+            youtube_url: string | null;
+            /** X Url */
+            x_url: string | null;
+            /** Year Established */
+            year_established: number | null;
+            /** Projects Completed */
+            projects_completed: number | null;
+            /** States Covered */
+            states_covered: number | null;
+            /** Google Rating */
+            google_rating: string | null;
+            /** Google Review Count */
+            google_review_count: number | null;
+            /** Google Reviews Url */
+            google_reviews_url: string | null;
+            /** Free Site Visit Cities */
+            free_site_visit_cities: string | null;
+            /** Response Time */
+            response_time: string | null;
+            /** Warranty */
+            warranty: string | null;
+            home_hero_image: components["schemas"]["MediaOut"] | null;
+            about_hero_image: components["schemas"]["MediaOut"] | null;
+            /** About Intro */
+            about_intro: string | null;
+            /** Vision */
+            vision: string | null;
+            /** Mission */
+            mission: string | null;
+            /**
+             * Team Photos
+             * @default []
+             */
+            team_photos: components["schemas"]["MediaOut"][];
+            /**
+             * Office Photos
+             * @default []
+             */
+            office_photos: components["schemas"]["MediaOut"][];
             /**
              * Updated At
              * Format: date-time
@@ -2439,6 +3403,72 @@ export interface components {
             status: components["schemas"]["EnquiryStatus"];
             /** Count */
             count: number;
+        };
+        /** TestimonialIn */
+        TestimonialIn: {
+            /** @default draft */
+            status: components["schemas"]["ContentStatus"];
+            /**
+             * Sort Order
+             * @default 0
+             */
+            sort_order: number;
+            /** Name */
+            name: string;
+            /** Role */
+            role?: string | null;
+            /** Organisation */
+            organisation?: string | null;
+            /** Quote */
+            quote: string;
+            /** Rating */
+            rating?: number | null;
+            /** Photo Id */
+            photo_id?: number | null;
+            /** Project Id */
+            project_id?: number | null;
+            /** Industry Id */
+            industry_id?: number | null;
+            /**
+             * Show On Home
+             * @default false
+             */
+            show_on_home: boolean;
+        };
+        /** TestimonialOut */
+        TestimonialOut: {
+            /** Id */
+            id: number;
+            status: components["schemas"]["ContentStatus"];
+            /** Sort Order */
+            sort_order: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Name */
+            name: string;
+            /** Role */
+            role: string | null;
+            /** Organisation */
+            organisation: string | null;
+            /** Quote */
+            quote: string;
+            /** Rating */
+            rating: number | null;
+            photo: components["schemas"]["MediaOut"] | null;
+            /** Project Id */
+            project_id: number | null;
+            /** Industry Id */
+            industry_id: number | null;
+            /** Show On Home */
+            show_on_home: boolean;
         };
         /** ValidationError */
         ValidationError: {
@@ -2954,6 +3984,66 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    publicSite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicSite"];
+                };
+            };
+        };
+    };
+    publicHomeSections: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HomeSections"];
+                };
+            };
+        };
+    };
+    publicAbout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AboutOut"];
+                };
             };
         };
     };
@@ -4664,6 +5754,1172 @@ export interface operations {
             header?: never;
             path: {
                 redirect_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminGetSiteSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SiteSettingsOut"];
+                };
+            };
+        };
+    };
+    adminUpdateSiteSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SiteSettingsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SiteSettingsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminListHomeSports: {
+        parameters: {
+            query?: {
+                industry_id?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HomeSportOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminCreateHomeSport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HomeSportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HomeSportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminGetHomeSport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HomeSportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminUpdateHomeSport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HomeSportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HomeSportOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminDeleteHomeSport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminListTestimonials: {
+        parameters: {
+            query?: {
+                industry_id?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TestimonialOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminCreateTestimonial: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TestimonialIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TestimonialOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminGetTestimonial: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TestimonialOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminUpdateTestimonial: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TestimonialIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TestimonialOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminDeleteTestimonial: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminListClientLogos: {
+        parameters: {
+            query?: {
+                industry_id?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientLogoOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminCreateClientLogo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClientLogoIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientLogoOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminGetClientLogo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientLogoOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminUpdateClientLogo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClientLogoIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientLogoOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminDeleteClientLogo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminListCertifications: {
+        parameters: {
+            query?: {
+                industry_id?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CertificationOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminCreateCertification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CertificationIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CertificationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminGetCertification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CertificationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminUpdateCertification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CertificationIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CertificationOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminDeleteCertification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminListLeaders: {
+        parameters: {
+            query?: {
+                industry_id?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaderOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminCreateLeader: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LeaderIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaderOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminGetLeader: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaderOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminUpdateLeader: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LeaderIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LeaderOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminDeleteLeader: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminListMilestones: {
+        parameters: {
+            query?: {
+                industry_id?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MilestoneOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminCreateMilestone: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MilestoneIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MilestoneOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminGetMilestone: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MilestoneOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminUpdateMilestone: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MilestoneIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MilestoneOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminDeleteMilestone: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminListIndustryPackages: {
+        parameters: {
+            query?: {
+                industry_id?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndustryPackageOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminCreateIndustryPackage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IndustryPackageIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndustryPackageOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminGetIndustryPackage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndustryPackageOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminUpdateIndustryPackage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IndustryPackageIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IndustryPackageOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    adminDeleteIndustryPackage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: number;
             };
             cookie?: never;
         };

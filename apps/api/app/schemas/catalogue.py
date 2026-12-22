@@ -6,15 +6,39 @@ Updates use PUT with the full object: the admin form always sends every field.
 from datetime import datetime
 from typing import Annotated
 
-from pydantic import BaseModel, Field, StringConstraints
+from pydantic import AfterValidator, BaseModel, Field, StringConstraints
 
 from app.core.media_folders import DEFAULT_MEDIA_FOLDER, FolderPath
 from app.models.enums import ContentStatus, ProductGroup, ServiceGroup
-from app.schemas.common import ApiModel, MediaOut, Name, OptionalText, SeoIn, SeoOut, Slug
+from app.schemas.common import (
+    ApiModel,
+    BlankToNone,
+    MediaOut,
+    Name,
+    OptionalText,
+    SeoIn,
+    SeoOut,
+    Slug,
+)
 
 ShortText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
 SortOrder = Annotated[int, Field(ge=0, le=100_000)]
 Ids = Annotated[list[int], Field(max_length=200)]
+
+
+def _youtube(value: str | None) -> str | None:
+    if value is not None and not value.startswith(
+        ("https://www.youtube.com/", "https://youtube.com/", "https://youtu.be/")
+    ):
+        raise ValueError("Use a YouTube link (https://www.youtube.com/... or https://youtu.be/...)")
+    return value
+
+
+VideoUrl = Annotated[
+    Annotated[str, StringConstraints(max_length=500)] | None,
+    BlankToNone,
+    AfterValidator(_youtube),
+]
 
 
 class _Content(BaseModel):
@@ -42,6 +66,7 @@ class CategoryIn(_Content):
     parent_id: int | None = None
     summary: OptionalText = None
     hero_image_id: int | None = None
+    catalogue_id: int | None = None
 
 
 class CategoryListItem(ApiModel):
@@ -62,6 +87,7 @@ class CategoryOut(_ContentOut):
     parent_id: int | None
     summary: str | None
     hero_image: MediaOut | None
+    catalogue: MediaOut | None
 
 
 # --- Products (quote only) ---------------------------------------------------
@@ -129,7 +155,11 @@ class ServiceIn(_Content):
     hero_image_id: int | None = None
     surface_options: Annotated[list[ShortText], Field(max_length=50)] = []
     process: Annotated[list[ProcessStep], Field(max_length=30)] = []
+    brochure_id: int | None = None
+    video_id: int | None = None
+    video_url: VideoUrl = None
     gallery_ids: Ids = []
+    application_ids: Ids = []
     product_ids: Ids = []
 
 
@@ -152,7 +182,11 @@ class ServiceOut(_ContentOut):
     hero_image: MediaOut | None
     surface_options: list[str]
     process: list[ProcessStep]
+    brochure: MediaOut | None
+    video: MediaOut | None
+    video_url: str | None
     gallery: list[MediaOut]
+    applications: list[MediaOut]
     product_ids: list[int] = []  # filled from the link table
 
 
@@ -193,7 +227,15 @@ class ProjectIn(_Content):
     location: OptionalText = None
     year: Annotated[int | None, Field(ge=1990, le=2100)] = None
     client_name: OptionalText = None
+    client_permission: bool = False
     scope: OptionalText = None
+    area_sqft: Annotated[int | None, Field(ge=1, le=100_000_000)] = None
+    duration: Annotated[Annotated[str, StringConstraints(max_length=100)] | None, BlankToNone] = (
+        None
+    )
+    before_image_id: int | None = None
+    video_id: int | None = None
+    video_url: VideoUrl = None
     industry_id: int | None = None
     featured: bool = False
     gallery_ids: Ids = []
@@ -220,7 +262,13 @@ class ProjectOut(_ContentOut):
     location: str | None
     year: int | None
     client_name: str | None
+    client_permission: bool
     scope: str | None
+    area_sqft: int | None
+    duration: str | None
+    before_image: MediaOut | None
+    video: MediaOut | None
+    video_url: str | None
     industry_id: int | None
     featured: bool
     gallery: list[MediaOut]
@@ -284,6 +332,7 @@ class AdminOptions(BaseModel):
     products: list["OptionWithGroup"]  # group = category name
     services: list["OptionWithGroup"]
     industries: list["OptionWithGroup"]
+    projects: list["OptionWithGroup"]
     product_groups: list[GroupOption]
     service_groups: list[GroupOption]
 

@@ -9,7 +9,7 @@ from app.core.config import get_settings
 from app.models import Category, Enquiry, Product, Service
 from app.models.enums import ContentStatus, EnquiryType
 from app.repositories.numbering import NumberKind, next_number
-from app.schemas.public import EnquiryIn
+from app.schemas.public import BUDGET_LABELS, EnquiryIn
 from app.services.outbox import queue_email
 
 
@@ -61,6 +61,7 @@ async def create_enquiry(
         product_id=product.id if product else None,
         service_id=service.id if service else None,
         quantity_or_scale=body.quantity_or_scale or None,
+        budget=body.budget,
         message=(body.message or "").strip() or None,
         consent=body.consent,
         source_page=body.source_page,
@@ -83,6 +84,7 @@ async def create_enquiry(
         "location": enquiry.location,
         "about": about,
         "quantity_or_scale": enquiry.quantity_or_scale,
+        "budget": BUDGET_LABELS.get(enquiry.budget or ""),
         "message": enquiry.message,
         "source_page": enquiry.source_page,
         "admin_url": f"{settings.site_url}/admin/enquiries/{enquiry.id}",

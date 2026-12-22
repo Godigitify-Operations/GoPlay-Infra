@@ -33,6 +33,7 @@ class Enquiry(TimestampMixin, Base):
         ForeignKey("services.id", ondelete="SET NULL"), index=True
     )
     quantity_or_scale: Mapped[str | None] = mapped_column(String(200))
+    budget: Mapped[str | None] = mapped_column(String(30))  # one of BUDGET_RANGES
     message: Mapped[str | None] = mapped_column(Text)
     consent: Mapped[bool] = mapped_column(server_default=text("false"))
     source_page: Mapped[str | None] = mapped_column(String(1024))

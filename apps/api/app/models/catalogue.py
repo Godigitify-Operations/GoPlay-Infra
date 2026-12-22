@@ -65,6 +65,8 @@ project_categories = _link("project_categories", "project", "category")
 product_media = _link("product_media", "product", "media", ordered=True)
 service_media = _link("service_media", "service", "media", ordered=True)
 project_media = _link("project_media", "project", "media", ordered=True)
+# Service page "applications" photos (CRD: 6 to 8), separate from the main gallery.
+service_applications = _link("service_applications", "service", "media", ordered=True)
 
 
 class Category(TimestampMixin, Base):
@@ -81,6 +83,7 @@ class Category(TimestampMixin, Base):
     )
     summary: Mapped[str | None] = mapped_column(Text)
     hero_image_id: Mapped[int | None] = _image()
+    catalogue_id: Mapped[int | None] = _image()  # catalogue PDF
     sort_order: Mapped[int] = mapped_column(Integer, server_default=text("0"))
     seo_id: Mapped[int | None] = _seo()
     status: Mapped[ContentStatus] = _status()
@@ -88,7 +91,8 @@ class Category(TimestampMixin, Base):
     products: Mapped[list["Product"]] = relationship(back_populates="category", lazy="raise")
     children: Mapped[list["Category"]] = relationship(lazy="raise")
     seo: Mapped[SeoMeta | None] = relationship(lazy="raise")
-    hero_image: Mapped[Media | None] = relationship(lazy="raise")
+    hero_image: Mapped[Media | None] = relationship(foreign_keys=[hero_image_id], lazy="raise")
+    catalogue: Mapped[Media | None] = relationship(foreign_keys=[catalogue_id], lazy="raise")
 
 
 class Product(TimestampMixin, Base):
@@ -139,6 +143,9 @@ class Service(TimestampMixin, Base):
     hero_image_id: Mapped[int | None] = _image()
     surface_options: Mapped[list[Any]] = mapped_column(server_default=text("'[]'::jsonb"))
     process: Mapped[list[Any]] = mapped_column(server_default=text("'[]'::jsonb"))
+    brochure_id: Mapped[int | None] = _image()
+    video_id: Mapped[int | None] = _image()  # uploaded installation video
+    video_url: Mapped[str | None] = mapped_column(String(500))  # or a YouTube link
     sort_order: Mapped[int] = mapped_column(Integer, server_default=text("0"))
     seo_id: Mapped[int | None] = _seo()
     status: Mapped[ContentStatus] = _status()
@@ -147,9 +154,14 @@ class Service(TimestampMixin, Base):
         secondary=service_products, back_populates="services", lazy="raise"
     )
     seo: Mapped[SeoMeta | None] = relationship(lazy="raise")
-    hero_image: Mapped[Media | None] = relationship(lazy="raise")
+    hero_image: Mapped[Media | None] = relationship(foreign_keys=[hero_image_id], lazy="raise")
+    brochure: Mapped[Media | None] = relationship(foreign_keys=[brochure_id], lazy="raise")
+    video: Mapped[Media | None] = relationship(foreign_keys=[video_id], lazy="raise")
     gallery: Mapped[list[Media]] = relationship(
         secondary=service_media, order_by=service_media.c.sort_order, lazy="raise"
+    )
+    applications: Mapped[list[Media]] = relationship(
+        secondary=service_applications, order_by=service_applications.c.sort_order, lazy="raise"
     )
 
 
@@ -180,8 +192,15 @@ class Project(TimestampMixin, Base):
     slug: Mapped[str] = mapped_column(String(200), unique=True)
     location: Mapped[str | None] = mapped_column(String(200))
     year: Mapped[int | None] = mapped_column(SmallInteger)
-    client_name: Mapped[str | None] = mapped_column(String(200))  # only if the client allows
+    client_name: Mapped[str | None] = mapped_column(String(200))
+    # The client agreed to be named; the website shows client_name only then.
+    client_permission: Mapped[bool] = mapped_column(server_default=text("false"))
     scope: Mapped[str | None] = mapped_column(Text)
+    area_sqft: Mapped[int | None] = mapped_column(Integer)
+    duration: Mapped[str | None] = mapped_column(String(100))  # e.g. "6 weeks"
+    before_image_id: Mapped[int | None] = _image()
+    video_id: Mapped[int | None] = _image()
+    video_url: Mapped[str | None] = mapped_column(String(500))
     industry_id: Mapped[BigInt | None] = mapped_column(
         ForeignKey("industries.id", ondelete="SET NULL"), index=True
     )
@@ -195,6 +214,9 @@ class Project(TimestampMixin, Base):
     products: Mapped[list[Product]] = relationship(secondary=project_products, lazy="raise")
     categories: Mapped[list[Category]] = relationship(secondary=project_categories, lazy="raise")
     seo: Mapped[SeoMeta | None] = relationship(lazy="raise")
+    before_image: Mapped[Media | None] = relationship(foreign_keys=[before_image_id], lazy="raise")
+    video: Mapped[Media | None] = relationship(foreign_keys=[video_id], lazy="raise")
+    # The "after" photos (CRD: 5 to 8).
     gallery: Mapped[list[Media]] = relationship(
         secondary=project_media, order_by=project_media.c.sort_order, lazy="raise"
     )

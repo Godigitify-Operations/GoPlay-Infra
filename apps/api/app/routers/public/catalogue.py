@@ -8,7 +8,16 @@ from sqlalchemy import Table, func, select
 from sqlalchemy.orm import selectinload
 
 from app.core.deps import DbSession
-from app.models import Category, Faq, Industry, Product, Project, Service
+from app.models import (
+    Category,
+    Faq,
+    Industry,
+    IndustryPackage,
+    Product,
+    Project,
+    Service,
+    Testimonial,
+)
 from app.models.catalogue import project_categories, project_products, project_services
 from app.models.enums import ProductGroup, ServiceGroup
 from app.routers.public.helpers import (
@@ -16,6 +25,8 @@ from app.routers.public.helpers import (
     PROJECT_CARD,
     PUBLISHED,
     category_card,
+    file,
+    gallery,
     industry_card,
     media,
     product_card,
@@ -23,6 +34,7 @@ from app.routers.public.helpers import (
     seo,
     seo_load,
     service_card,
+    testimonials,
 )
 from app.schemas.public import (
     CardGroup,
@@ -40,6 +52,7 @@ from app.schemas.public import (
     ProjectList,
     ProjectPage,
     PublicFile,
+    PublicPackage,
     PublicProcessStep,
     PublicSpecRow,
     ServiceCard,
@@ -206,7 +219,11 @@ async def _category(db: DbSession, slug: str) -> Category:
     category = (
         await db.execute(
             select(Category)
-            .options(selectinload(Category.hero_image), seo_load(Category.seo))
+            .options(
+                selectinload(Category.hero_image),
+                selectinload(Category.catalogue),
+                seo_load(Category.seo),
+            )
             .where(Category.slug == slug, Category.status == PUBLISHED)
         )
     ).scalar_one_or_none()
@@ -232,6 +249,7 @@ async def category(slug: str, db: DbSession) -> CategoryPage:
     )
     return CategoryPage(
         **category_card(c).model_dump(),
+        catalogue=file(c.catalogue),
         products=[product_card(p) for p in products],
         faqs=await _faqs(db, category_id=c.id),
         seo=seo(c.seo),
@@ -329,6 +347,9 @@ async def service(slug: str, db: DbSession) -> ServicePage:
             .options(
                 selectinload(Service.hero_image),
                 selectinload(Service.gallery),
+                selectinload(Service.applications),
+                selectinload(Service.brochure),
+                selectinload(Service.video),
                 seo_load(Service.seo),
                 selectinload(Service.products).selectinload(Product.category),
                 selectinload(Service.products).selectinload(Product.gallery),
@@ -344,7 +365,11 @@ async def service(slug: str, db: DbSession) -> ServicePage:
         intro=s.intro,
         surface_options=[str(o) for o in s.surface_options],
         process=[PublicProcessStep.model_validate(step) for step in s.process],
-        gallery=[m for m in (media(g) for g in s.gallery) if m],
+        gallery=gallery(s.gallery),
+        applications=gallery(s.applications),
+        brochure=file(s.brochure),
+        video=media(s.video),
+        video_url=s.video_url,
         products=[
             product_card(p)
             for p in s.products
@@ -455,6 +480,8 @@ async def project(slug: str, db: DbSession) -> ProjectPage:
                 seo_load(Project.seo),
                 selectinload(Project.services).selectinload(Service.hero_image),
                 selectinload(Project.categories),
+                selectinload(Project.before_image),
+                selectinload(Project.video),
             )
             .where(Project.slug == slug, Project.status == PUBLISHED)
         )
@@ -464,10 +491,16 @@ async def project(slug: str, db: DbSession) -> ProjectPage:
     industry = p.industry if p.industry and p.industry.status == PUBLISHED else None
     return ProjectPage(
         **project_card(p).model_dump(),
-        client_name=p.client_name,
+        client_name=p.client_name if p.client_permission else None,
         scope=p.scope,
+        area_sqft=p.area_sqft,
+        duration=p.duration,
         industry_link=LinkItem(name=industry.name, slug=industry.slug) if industry else None,
-        gallery=[m for m in (media(g) for g in p.gallery) if m],
+        before_image=media(p.before_image),
+        gallery=gallery(p.gallery),
+        video=media(p.video),
+        video_url=p.video_url,
+        testimonials=await testimonials(db, Testimonial.project_id == p.id, limit=3),
         services=[service_card(s) for s in p.services if s.status == PUBLISHED],
         sports=[LinkItem(name=c.name, slug=c.slug) for c in p.categories if c.status == PUBLISHED],
         seo=seo(p.seo),
@@ -511,9 +544,27 @@ async def industry(slug: str, db: DbSession) -> IndustryPage:
             .limit(12)
         )
     ).scalars()
+    packages = (
+        await db.execute(
+            select(IndustryPackage)
+            .options(selectinload(IndustryPackage.image))
+            .where(IndustryPackage.industry_id == i.id, IndustryPackage.status == PUBLISHED)
+            .order_by(IndustryPackage.sort_order, IndustryPackage.id)
+        )
+    ).scalars()
     return IndustryPage(
         **industry_card(i).model_dump(),
         needs=i.needs,
+        packages=[
+            PublicPackage(
+                name=k.name,
+                summary=k.summary,
+                items=[str(x) for x in k.items],
+                image=media(k.image),
+            )
+            for k in packages
+        ],
+        testimonials=await testimonials(db, Testimonial.industry_id == i.id, limit=3),
         projects=[project_card(p) for p in rows],
         seo=seo(i.seo),
         updated_at=i.updated_at,

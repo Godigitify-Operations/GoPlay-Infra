@@ -53,16 +53,20 @@ async def options(_admin: Admin, db: DbSession) -> AdminOptions:
     ).all()
     industries = (
         await db.execute(
-            select(Industry.id, Industry.name).order_by(Industry.sort_order, Industry.name)
+            select(Industry.id, Industry.name, Industry.slug).order_by(
+                Industry.sort_order, Industry.name
+            )
         )
     ).all()
+    projects = (await db.execute(select(Project.id, Project.title).order_by(Project.title))).all()
     return AdminOptions(
         categories=[
             OptionWithGroup(id=i, name=n, group=g.label, slug=s) for i, n, g, s in categories
         ],
         products=[OptionWithGroup(id=i, name=n, group=g) for i, n, g in products],
         services=[OptionWithGroup(id=i, name=n, group=g.label) for i, n, g in services],
-        industries=[OptionWithGroup(id=i, name=n) for i, n in industries],
+        industries=[OptionWithGroup(id=i, name=n, slug=s) for i, n, s in industries],
+        projects=[OptionWithGroup(id=i, name=n) for i, n in projects],
         product_groups=[GroupOption(value=g.value, label=g.label) for g in ProductGroup],
         service_groups=[GroupOption(value=g.value, label=g.label) for g in ServiceGroup],
     )

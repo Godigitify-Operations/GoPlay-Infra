@@ -47,6 +47,7 @@ class EnquiryOut(EnquiryListItem):
     product_name: str | None = None
     service_name: str | None = None
     quantity_or_scale: str | None
+    budget: str | None
     message: str | None
     consent: bool
     source_page: str | None

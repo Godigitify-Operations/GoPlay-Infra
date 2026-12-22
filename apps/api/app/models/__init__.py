@@ -19,6 +19,16 @@ from app.models.shop import (
     ShopProduct,
     ShopProductVariant,
 )
+from app.models.site import (
+    Certification,
+    ClientLogo,
+    HomeSport,
+    IndustryPackage,
+    Leader,
+    Milestone,
+    SiteSettings,
+    Testimonial,
+)
 from app.models.system import EmailOutbox, Job, RateLimitBucket
 
 __all__ = [
@@ -28,15 +38,21 @@ __all__ = [
     "Cart",
     "CartItem",
     "Category",
+    "Certification",
+    "ClientLogo",
     "Customer",
     "CustomerSession",
     "EmailOutbox",
     "Enquiry",
     "EnquiryNote",
     "Faq",
+    "HomeSport",
     "Industry",
+    "IndustryPackage",
     "Job",
+    "Leader",
     "Media",
+    "Milestone",
     "Order",
     "OrderItem",
     "OrderStatusHistory",
@@ -54,6 +70,8 @@ __all__ = [
     "ShopCategory",
     "ShopProduct",
     "ShopProductVariant",
+    "SiteSettings",
+    "Testimonial",
     "User",
     "VerificationToken",
 ]

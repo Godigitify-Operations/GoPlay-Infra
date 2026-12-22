@@ -9,7 +9,7 @@ from sqlalchemy.orm import selectinload
 from app.core.deps import Admin, DbSession, require
 from app.core.request_meta import client_ip
 from app.models import Media, Product, Service
-from app.models.catalogue import service_media, service_products
+from app.models.catalogue import service_applications, service_media, service_products
 from app.models.enums import ContentStatus, ServiceGroup
 from app.schemas.catalogue import ServiceIn, ServiceListItem, ServiceOut
 from app.schemas.common import Page
@@ -38,6 +38,9 @@ FIELDS = (
     "hero_image_id",
     "surface_options",
     "process",
+    "brochure_id",
+    "video_id",
+    "video_url",
     "sort_order",
     "status",
 )
@@ -45,6 +48,9 @@ DETAIL = (
     selectinload(Service.seo),
     selectinload(Service.hero_image),
     selectinload(Service.gallery),
+    selectinload(Service.applications),
+    selectinload(Service.brochure),
+    selectinload(Service.video),
 )
 
 
@@ -89,11 +95,16 @@ async def get_service(service_id: int, _admin: Admin, db: DbSession) -> ServiceO
 async def _validate(db: DbSession, body: ServiceIn) -> None:
     await ensure_exist(db, Media, [body.hero_image_id, body.seo.og_image_id], "hero_image_id")
     await ensure_exist(db, Media, body.gallery_ids, "gallery_ids")
+    await ensure_exist(db, Media, body.application_ids, "application_ids")
+    await ensure_exist(db, Media, [body.brochure_id, body.video_id], "brochure_id")
     await ensure_exist(db, Product, body.product_ids, "product_ids")
 
 
 async def _save_links(db: DbSession, service_id: int, body: ServiceIn) -> None:
     await replace_links(db, service_media, "service_id", service_id, "media_id", body.gallery_ids)
+    await replace_links(
+        db, service_applications, "service_id", service_id, "media_id", body.application_ids
+    )
     await replace_links(
         db, service_products, "service_id", service_id, "product_id", body.product_ids
     )

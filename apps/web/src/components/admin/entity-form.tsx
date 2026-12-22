@@ -13,6 +13,7 @@ import {
   AlertDialogTrigger,
 } from "@goplay/ui/components/alert-dialog";
 import { Button } from "@goplay/ui/components/button";
+import { cn } from "@goplay/ui/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@goplay/ui/components/card";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Loader2, Trash2 } from "lucide-react";
@@ -54,6 +55,8 @@ export function EntityForm<S extends z.ZodType<FieldValues, FieldValues>>({
   children,
   aside,
   ordered = true,
+  publishing = true,
+  backLink = true,
 }: {
   entity: string;
   title: string;
@@ -69,6 +72,10 @@ export function EntityForm<S extends z.ZodType<FieldValues, FieldValues>>({
   aside?: ReactNode;
   /** Show the "Order" field (items without a display order set it to false). */
   ordered?: boolean;
+  /** Show the Status card (single-row forms like Site settings have no status). */
+  publishing?: boolean;
+  /** Show the "All ..." link back to the list. */
+  backLink?: boolean;
 }) {
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -114,12 +121,14 @@ export function EntityForm<S extends z.ZodType<FieldValues, FieldValues>>({
   return (
     <FormProvider {...form}>
       <form noValidate onSubmit={form.handleSubmit((values) => saveMutation.mutate(values))}>
-        <Link
-          href={basePath}
-          className="mb-2 inline-flex items-center gap-1 text-sm text-muted-foreground hover:underline"
-        >
-          <ArrowLeft className="size-4" /> All {entity}
-        </Link>
+        {backLink ? (
+          <Link
+            href={basePath}
+            className="mb-2 inline-flex items-center gap-1 text-sm text-muted-foreground hover:underline"
+          >
+            <ArrowLeft className="size-4" /> All {entity}
+          </Link>
+        ) : null}
         <PageHeader
           title={title}
           actions={
@@ -140,28 +149,33 @@ export function EntityForm<S extends z.ZodType<FieldValues, FieldValues>>({
             </>
           }
         />
-        <fieldset disabled={!canWrite} className="grid gap-6 lg:grid-cols-[1fr_320px]">
+        <fieldset
+          disabled={!canWrite}
+          className={cn("grid gap-6", (publishing || aside) && "lg:grid-cols-[1fr_320px]")}
+        >
           <div className="grid content-start gap-6">{children}</div>
           <div className="grid content-start gap-6">
-            <Card>
-              <CardHeader>
-                <CardTitle>Publishing</CardTitle>
-              </CardHeader>
-              <CardContent className="grid gap-4">
-                <SelectField
-                  name="status"
-                  label="Status"
-                  choices={STATUSES.map((s) => ({
-                    value: s,
-                    label: s[0]!.toUpperCase() + s.slice(1),
-                  }))}
-                  hint="Only Published items appear on the website."
-                />
-                {ordered ? (
-                  <NumberField name="sort_order" label="Order" hint="Lower numbers come first." />
-                ) : null}
-              </CardContent>
-            </Card>
+            {publishing ? (
+              <Card>
+                <CardHeader>
+                  <CardTitle>Publishing</CardTitle>
+                </CardHeader>
+                <CardContent className="grid gap-4">
+                  <SelectField
+                    name="status"
+                    label="Status"
+                    choices={STATUSES.map((s) => ({
+                      value: s,
+                      label: s[0]!.toUpperCase() + s.slice(1),
+                    }))}
+                    hint="Only Published items appear on the website."
+                  />
+                  {ordered ? (
+                    <NumberField name="sort_order" label="Order" hint="Lower numbers come first." />
+                  ) : null}
+                </CardContent>
+              </Card>
+            ) : null}
             {aside}
             {!isNew && remove && canWrite ? (
               <AlertDialog>

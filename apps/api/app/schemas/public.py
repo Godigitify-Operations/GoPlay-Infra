@@ -115,7 +115,24 @@ class CardGroup[T](BaseModel):
 # --- Detail pages ------------------------------------------------------------
 
 
+class PublicTestimonial(BaseModel):
+    name: str
+    role: str | None
+    organisation: str | None
+    quote: str
+    rating: int | None
+    photo: PublicMedia | None
+
+
+class PublicPackage(BaseModel):
+    name: str
+    summary: str | None
+    items: list[str]
+    image: PublicMedia | None
+
+
 class CategoryPage(CategoryCard):
+    catalogue: PublicFile | None
     products: list[ProductCard]
     faqs: list[Faq]
     seo: PublicSeo | None
@@ -153,6 +170,10 @@ class ServicePage(ServiceCard):
     surface_options: list[str]
     process: list[PublicProcessStep]
     gallery: list[PublicMedia]
+    applications: list[PublicMedia]
+    brochure: PublicFile | None
+    video: PublicMedia | None
+    video_url: str | None
     products: list[ProductCard]
     projects: list[ProjectCard]
     faqs: list[Faq]
@@ -161,10 +182,16 @@ class ServicePage(ServiceCard):
 
 
 class ProjectPage(ProjectCard):
-    client_name: str | None
+    client_name: str | None  # only when the client agreed to be named
     scope: str | None
+    area_sqft: int | None
+    duration: str | None
     industry_link: LinkItem | None
-    gallery: list[PublicMedia]
+    before_image: PublicMedia | None
+    gallery: list[PublicMedia]  # the "after" photos
+    video: PublicMedia | None
+    video_url: str | None
+    testimonials: list[PublicTestimonial]
     services: list[ServiceCard]
     sports: list[LinkItem]
     seo: PublicSeo | None
@@ -187,6 +214,8 @@ class ProjectList(BaseModel):
 
 class IndustryPage(IndustryCard):
     needs: str | None
+    packages: list[PublicPackage]
+    testimonials: list[PublicTestimonial]
     projects: list[ProjectCard]
     seo: PublicSeo | None
     updated_at: datetime
@@ -229,6 +258,16 @@ class SitemapEntry(BaseModel):
 
 Text200 = Annotated[str, StringConstraints(strip_whitespace=True, max_length=200)]
 
+# Quote form budget (OQ-005). TODO(client): confirm the ranges.
+BudgetRange = Literal["below-5-lakh", "5-15-lakh", "15-50-lakh", "above-50-lakh", "not-sure"]
+BUDGET_LABELS: dict[str, str] = {
+    "below-5-lakh": "Below ₹5 lakh",
+    "5-15-lakh": "₹5 to 15 lakh",
+    "15-50-lakh": "₹15 to 50 lakh",
+    "above-50-lakh": "Above ₹50 lakh",
+    "not-sure": "Not sure yet",
+}
+
 
 class EnquiryIn(BaseModel):
     type: Literal["quote", "contact"] = "quote"
@@ -242,6 +281,7 @@ class EnquiryIn(BaseModel):
     product_slug: str | None = None  # "category/product", pre-filled from the page
     service_slug: str | None = None
     quantity_or_scale: Text200 | None = None
+    budget: BudgetRange | None = None
     message: Annotated[str | None, Field(max_length=5000)] = None
     consent: bool
     source_page: Annotated[str | None, Field(max_length=1024)] = None

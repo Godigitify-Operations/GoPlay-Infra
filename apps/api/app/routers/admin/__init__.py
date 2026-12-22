@@ -15,6 +15,7 @@ from app.routers.admin import (
     projects,
     redirects,
     services,
+    site,
 )
 
 router = APIRouter(prefix="/admin")
@@ -30,6 +31,7 @@ for module in (
     faqs,
     pages,
     redirects,
+    site,
 ):
     router.include_router(module.router)
 router.include_router(enquiries.users_router)
