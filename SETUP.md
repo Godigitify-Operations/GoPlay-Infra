@@ -11,9 +11,11 @@ What runs locally:
 | ----------------- | ----------------------------------- | ------------------------------ |
 | Website and admin | Next.js (`apps/web`)                | http://localhost:3000          |
 | API               | FastAPI (`apps/api`)                | http://localhost:8000/api/docs |
+| Worker            | Background jobs (`apps/api`)        | no address (see its logs)      |
 | Database          | PostgreSQL 17 (`goplay` / `goplay`) | localhost:5432                 |
 
-All three run in Docker with one command. The browser only talks to port 3000: Next.js passes
+All four run in Docker with one command. The worker sends emails, deletes removed files from
+UploadThing and refreshes cached website pages after admin edits. The browser only talks to port 3000: Next.js passes
 `/api/*` on to FastAPI.
 
 ---
@@ -71,8 +73,10 @@ python3 -c "import secrets; print(secrets.token_urlsafe(48))"
 | `INTERNAL_API_SECRET`                              | **Yes**        | Paste a different generated value. File uploads need it.                             |
 | `DATABASE_URL`, `DIRECT_URL`                       | Already set    | Point at the local Docker database. Don't change them for local work.                |
 | `UPLOADTHING_TOKEN`                                | For uploads    | UploadThing dashboard, API keys. Without it, uploads fail but everything else works. |
-| `BREVO_API_KEY`                                    | Later (emails) | Brevo, SMTP & API.                                                                   |
-| `PAYMENT_*`, `CAPTCHA_SECRET`, `NEXT_PUBLIC_GA_ID` | Later          | Added in later build steps.                                                          |
+| `BREVO_API_KEY`                                    | For emails     | Brevo, SMTP & API. Without it, emails are only written to the worker log.            |
+| `EMAIL_FROM`, `TEAM_EMAIL`                         | For emails     | Sender address and the inbox(es) that get new-enquiry alerts.                        |
+| `CAPTCHA_SECRET`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Live site only | Cloudflare Turnstile. Leave empty locally: forms work without the check.             |
+| `PAYMENT_*`, `NEXT_PUBLIC_GA_ID`                   | Later          | Added in later build steps.                                                          |
 
 Rules:
 
@@ -100,13 +104,14 @@ docker compose up --build
 ```
 
 The first run takes a few minutes (it downloads and builds the images). You are ready when the
-output shows `Ready` from `web-1` and `Uvicorn running` from `api-1`.
+output shows `Ready` from `web-1` and `Uvicorn running` from `api-1`. To see emails that
+would have been sent: `docker compose logs -f worker`.
 
 On every start the API also:
 
 - brings the database tables up to date (migrations), and
-- loads the starting data: 26 product categories, 18 services, 3 shop categories and the admin
-  roles. This is safe to repeat; it never overwrites changes made in the admin.
+- loads the starting data: 26 product categories, 18 services, 3 shop categories, the admin
+  roles and the About, Privacy, Terms and Shipping pages (with `TODO(content)` text). This is safe to repeat; it never overwrites changes made in the admin.
 
 Open http://localhost:3000 to check it works.
 
@@ -230,6 +235,9 @@ uv run uvicorn app.main:app --reload          # http://localhost:8000
 # Terminal 2: website (from the project root)
 pnpm install
 pnpm dev                                      # http://localhost:3000
+
+# Terminal 3 (optional): worker for emails and page refreshes
+cd apps/api && uv run python -m app.worker
 ```
 
 Create your admin with `cd apps/api && uv run python -m app.cli create-admin --email ... --name "..."`.

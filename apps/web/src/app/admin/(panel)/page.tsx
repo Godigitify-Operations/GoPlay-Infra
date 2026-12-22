@@ -10,6 +10,7 @@ import { adminApi, unwrap } from "@/lib/admin/api";
 import { keys, useMe } from "@/lib/admin/hooks";
 
 const TILES = [
+  { key: "new_enquiries", label: "New enquiries", href: "/admin/enquiries" },
   { key: "categories", label: "Product categories", href: "/admin/categories" },
   { key: "products", label: "Products", href: "/admin/products" },
   { key: "services", label: "Services", href: "/admin/services" },
@@ -54,9 +55,6 @@ export default function DashboardPage() {
           </Link>
         ))}
       </div>
-      <p className="mt-6 text-sm text-muted-foreground">
-        New enquiries: {data?.new_enquiries ?? "…"} (the enquiries inbox arrives in the next step).
-      </p>
     </>
   );
 }

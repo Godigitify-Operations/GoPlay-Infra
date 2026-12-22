@@ -35,15 +35,15 @@ from app.schemas.public import (
     MenuGroup,
     MenuItem,
     MenuOut,
-    ProcessStep,
     ProductPage,
     ProjectFilters,
     ProjectList,
     ProjectPage,
     PublicFile,
+    PublicProcessStep,
+    PublicSpecRow,
     ServiceCard,
     ServicePage,
-    SpecRow,
 )
 from app.schemas.public import Faq as FaqOut
 
@@ -293,7 +293,7 @@ async def product(category_slug: str, slug: str, db: DbSession) -> ProductPage:
         slug=p.slug,
         category=LinkItem(name=c.name, slug=c.slug),
         description=p.description,
-        specs=[SpecRow.model_validate(r) for r in p.specs],
+        specs=[PublicSpecRow.model_validate(r) for r in p.specs],
         variants=[str(v) for v in p.variants],
         datasheet=PublicFile.model_validate(p.datasheet) if p.datasheet else None,
         enquiry_enabled=p.enquiry_enabled,
@@ -343,7 +343,7 @@ async def service(slug: str, db: DbSession) -> ServicePage:
         **service_card(s).model_dump(),
         intro=s.intro,
         surface_options=[str(o) for o in s.surface_options],
-        process=[ProcessStep.model_validate(step) for step in s.process],
+        process=[PublicProcessStep.model_validate(step) for step in s.process],
         gallery=[m for m in (media(g) for g in s.gallery) if m],
         products=[
             product_card(p)

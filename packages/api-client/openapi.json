@@ -518,7 +518,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__schemas__public__PageOut"
+                  "$ref": "#/components/schemas/PageOut"
                 }
               }
             }
@@ -587,7 +587,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__schemas__public__RedirectOut"
+                  "$ref": "#/components/schemas/RedirectOut"
                 }
               }
             }
@@ -2978,7 +2978,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__schemas__content__PageOut"
+                  "$ref": "#/components/schemas/PageDetail"
                 }
               }
             }
@@ -3020,7 +3020,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__schemas__content__PageOut"
+                  "$ref": "#/components/schemas/PageDetail"
                 }
               }
             }
@@ -3070,7 +3070,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__schemas__content__PageOut"
+                  "$ref": "#/components/schemas/PageDetail"
                 }
               }
             }
@@ -3172,7 +3172,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Page_RedirectOut_"
+                  "$ref": "#/components/schemas/Page_RedirectDetail_"
                 }
               }
             }
@@ -3211,7 +3211,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__schemas__content__RedirectOut"
+                  "$ref": "#/components/schemas/RedirectDetail"
                 }
               }
             }
@@ -3253,7 +3253,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__schemas__content__RedirectOut"
+                  "$ref": "#/components/schemas/RedirectDetail"
                 }
               }
             }
@@ -3303,7 +3303,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__schemas__content__RedirectOut"
+                  "$ref": "#/components/schemas/RedirectDetail"
                 }
               }
             }
@@ -5524,6 +5524,77 @@
         ],
         "title": "PageBlockIn"
       },
+      "PageDetail": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ContentStatus"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "blocks": {
+            "items": {
+              "$ref": "#/components/schemas/PageBlockIn"
+            },
+            "type": "array",
+            "title": "Blocks"
+          },
+          "seo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SeoOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "status",
+          "updated_at",
+          "blocks",
+          "seo",
+          "published_at",
+          "created_at"
+        ],
+        "title": "PageDetail"
+      },
       "PageIn": {
         "properties": {
           "slug": {
@@ -5594,6 +5665,49 @@
           "updated_at"
         ],
         "title": "PageListItem"
+      },
+      "PageOut": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "blocks": {
+            "items": {
+              "$ref": "#/components/schemas/PageBlock"
+            },
+            "type": "array",
+            "title": "Blocks"
+          },
+          "seo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PublicSeo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "title",
+          "blocks",
+          "seo",
+          "updated_at"
+        ],
+        "title": "PageOut"
       },
       "Page_CategoryListItem_": {
         "properties": {
@@ -5843,11 +5957,11 @@
         ],
         "title": "Page[ProjectListItem]"
       },
-      "Page_RedirectOut_": {
+      "Page_RedirectDetail_": {
         "properties": {
           "items": {
             "items": {
-              "$ref": "#/components/schemas/app__schemas__content__RedirectOut"
+              "$ref": "#/components/schemas/RedirectDetail"
             },
             "type": "array",
             "title": "Items"
@@ -5872,7 +5986,7 @@
           "page",
           "page_size"
         ],
-        "title": "Page[RedirectOut]"
+        "title": "Page[RedirectDetail]"
       },
       "Page_ServiceListItem_": {
         "properties": {
@@ -5905,7 +6019,7 @@
         ],
         "title": "Page[ServiceListItem]"
       },
-      "ProcessStep-Input": {
+      "ProcessStep": {
         "properties": {
           "title": {
             "type": "string",
@@ -6045,7 +6159,7 @@
           },
           "specs": {
             "items": {
-              "$ref": "#/components/schemas/SpecRow-Input"
+              "$ref": "#/components/schemas/SpecRow"
             },
             "type": "array",
             "maxItems": 100,
@@ -6235,7 +6349,7 @@
           },
           "specs": {
             "items": {
-              "$ref": "#/components/schemas/app__schemas__catalogue__SpecRow"
+              "$ref": "#/components/schemas/SpecRow"
             },
             "type": "array",
             "title": "Specs"
@@ -6324,7 +6438,7 @@
           },
           "specs": {
             "items": {
-              "$ref": "#/components/schemas/app__schemas__public__SpecRow"
+              "$ref": "#/components/schemas/PublicSpecRow"
             },
             "type": "array",
             "title": "Specs"
@@ -7123,6 +7237,24 @@
         ],
         "title": "PublicMedia"
       },
+      "PublicProcessStep": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "title": "PublicProcessStep"
+      },
       "PublicSeo": {
         "properties": {
           "title": {
@@ -7182,6 +7314,24 @@
         ],
         "title": "PublicSeo"
       },
+      "PublicSpecRow": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "value"
+        ],
+        "title": "PublicSpecRow"
+      },
       "ReadyOut": {
         "properties": {
           "status": {
@@ -7207,6 +7357,51 @@
           "database"
         ],
         "title": "ReadyOut"
+      },
+      "RedirectDetail": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "from_path": {
+            "type": "string",
+            "title": "From Path"
+          },
+          "to_path": {
+            "type": "string",
+            "title": "To Path"
+          },
+          "code": {
+            "type": "integer",
+            "title": "Code"
+          },
+          "hits": {
+            "type": "integer",
+            "title": "Hits"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "from_path",
+          "to_path",
+          "code",
+          "hits",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "RedirectDetail"
       },
       "RedirectIn": {
         "properties": {
@@ -7234,6 +7429,24 @@
           "to_path"
         ],
         "title": "RedirectIn"
+      },
+      "RedirectOut": {
+        "properties": {
+          "to": {
+            "type": "string",
+            "title": "To"
+          },
+          "code": {
+            "type": "integer",
+            "title": "Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "to",
+          "code"
+        ],
+        "title": "RedirectOut"
       },
       "RoleOut": {
         "properties": {
@@ -7512,7 +7725,7 @@
           },
           "process": {
             "items": {
-              "$ref": "#/components/schemas/ProcessStep-Input"
+              "$ref": "#/components/schemas/ProcessStep"
             },
             "type": "array",
             "maxItems": 30,
@@ -7673,7 +7886,7 @@
           },
           "process": {
             "items": {
-              "$ref": "#/components/schemas/app__schemas__catalogue__ProcessStep"
+              "$ref": "#/components/schemas/ProcessStep"
             },
             "type": "array",
             "title": "Process"
@@ -7773,7 +7986,7 @@
           },
           "process": {
             "items": {
-              "$ref": "#/components/schemas/app__schemas__public__ProcessStep"
+              "$ref": "#/components/schemas/PublicProcessStep"
             },
             "type": "array",
             "title": "Process"
@@ -7861,7 +8074,7 @@
         ],
         "title": "SitemapEntry"
       },
-      "SpecRow-Input": {
+      "SpecRow": {
         "properties": {
           "label": {
             "type": "string",
@@ -7938,261 +8151,6 @@
           "type"
         ],
         "title": "ValidationError"
-      },
-      "app__schemas__catalogue__ProcessStep": {
-        "properties": {
-          "title": {
-            "type": "string",
-            "maxLength": 200,
-            "minLength": 1,
-            "title": "Title"
-          },
-          "text": {
-            "type": "string",
-            "maxLength": 2000,
-            "title": "Text",
-            "default": ""
-          }
-        },
-        "type": "object",
-        "required": [
-          "title"
-        ],
-        "title": "ProcessStep"
-      },
-      "app__schemas__catalogue__SpecRow": {
-        "properties": {
-          "label": {
-            "type": "string",
-            "maxLength": 200,
-            "minLength": 1,
-            "title": "Label"
-          },
-          "value": {
-            "type": "string",
-            "maxLength": 500,
-            "title": "Value"
-          }
-        },
-        "type": "object",
-        "required": [
-          "label",
-          "value"
-        ],
-        "title": "SpecRow"
-      },
-      "app__schemas__content__PageOut": {
-        "properties": {
-          "id": {
-            "type": "integer",
-            "title": "Id"
-          },
-          "slug": {
-            "type": "string",
-            "title": "Slug"
-          },
-          "title": {
-            "type": "string",
-            "title": "Title"
-          },
-          "status": {
-            "$ref": "#/components/schemas/ContentStatus"
-          },
-          "updated_at": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Updated At"
-          },
-          "blocks": {
-            "items": {
-              "$ref": "#/components/schemas/PageBlockIn"
-            },
-            "type": "array",
-            "title": "Blocks"
-          },
-          "seo": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/SeoOut"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "published_at": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "date-time"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Published At"
-          },
-          "created_at": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Created At"
-          }
-        },
-        "type": "object",
-        "required": [
-          "id",
-          "slug",
-          "title",
-          "status",
-          "updated_at",
-          "blocks",
-          "seo",
-          "published_at",
-          "created_at"
-        ],
-        "title": "PageOut"
-      },
-      "app__schemas__content__RedirectOut": {
-        "properties": {
-          "id": {
-            "type": "integer",
-            "title": "Id"
-          },
-          "from_path": {
-            "type": "string",
-            "title": "From Path"
-          },
-          "to_path": {
-            "type": "string",
-            "title": "To Path"
-          },
-          "code": {
-            "type": "integer",
-            "title": "Code"
-          },
-          "hits": {
-            "type": "integer",
-            "title": "Hits"
-          },
-          "created_at": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Created At"
-          },
-          "updated_at": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Updated At"
-          }
-        },
-        "type": "object",
-        "required": [
-          "id",
-          "from_path",
-          "to_path",
-          "code",
-          "hits",
-          "created_at",
-          "updated_at"
-        ],
-        "title": "RedirectOut"
-      },
-      "app__schemas__public__PageOut": {
-        "properties": {
-          "slug": {
-            "type": "string",
-            "title": "Slug"
-          },
-          "title": {
-            "type": "string",
-            "title": "Title"
-          },
-          "blocks": {
-            "items": {
-              "$ref": "#/components/schemas/PageBlock"
-            },
-            "type": "array",
-            "title": "Blocks"
-          },
-          "seo": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/PublicSeo"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "updated_at": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Updated At"
-          }
-        },
-        "type": "object",
-        "required": [
-          "slug",
-          "title",
-          "blocks",
-          "seo",
-          "updated_at"
-        ],
-        "title": "PageOut"
-      },
-      "app__schemas__public__ProcessStep": {
-        "properties": {
-          "title": {
-            "type": "string",
-            "title": "Title"
-          },
-          "text": {
-            "type": "string",
-            "title": "Text",
-            "default": ""
-          }
-        },
-        "type": "object",
-        "required": [
-          "title"
-        ],
-        "title": "ProcessStep"
-      },
-      "app__schemas__public__RedirectOut": {
-        "properties": {
-          "to": {
-            "type": "string",
-            "title": "To"
-          },
-          "code": {
-            "type": "integer",
-            "title": "Code"
-          }
-        },
-        "type": "object",
-        "required": [
-          "to",
-          "code"
-        ],
-        "title": "RedirectOut"
-      },
-      "app__schemas__public__SpecRow": {
-        "properties": {
-          "label": {
-            "type": "string",
-            "title": "Label"
-          },
-          "value": {
-            "type": "string",
-            "title": "Value"
-          }
-        },
-        "type": "object",
-        "required": [
-          "label",
-          "value"
-        ],
-        "title": "SpecRow"
       }
     }
   }

@@ -53,6 +53,10 @@ docker compose exec api uv run python -m app.cli create-admin --email you@exampl
 Roles: `super_admin` (everything), `content`, `catalogue`, `enquiry` (`--role`). Admin sessions last
 12 hours. Logins are limited to 8 tries per email and 20 per IP every 15 minutes.
 
+Sections: enquiries inbox (status, assignee, notes), catalogue (categories, products,
+services), work (projects, industries), content (pages, FAQs, redirects) and media. Saving
+anything public queues a refresh of the cached website pages (done by the worker).
+
 File uploads need `UPLOADTHING_TOKEN` (UploadThing dashboard → API keys) and
 `INTERNAL_API_SECRET` in `.env`.
 

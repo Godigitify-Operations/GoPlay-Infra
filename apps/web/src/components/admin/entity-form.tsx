@@ -53,6 +53,7 @@ export function EntityForm<S extends z.ZodType<FieldValues, FieldValues>>({
   publicUrl,
   children,
   aside,
+  ordered = true,
 }: {
   entity: string;
   title: string;
@@ -66,6 +67,8 @@ export function EntityForm<S extends z.ZodType<FieldValues, FieldValues>>({
   publicUrl?: string | null;
   children: ReactNode;
   aside?: ReactNode;
+  /** Show the "Order" field (items without a display order set it to false). */
+  ordered?: boolean;
 }) {
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -154,7 +157,9 @@ export function EntityForm<S extends z.ZodType<FieldValues, FieldValues>>({
                   }))}
                   hint="Only Published items appear on the website."
                 />
-                <NumberField name="sort_order" label="Order" hint="Lower numbers come first." />
+                {ordered ? (
+                  <NumberField name="sort_order" label="Order" hint="Lower numbers come first." />
+                ) : null}
               </CardContent>
             </Card>
             {aside}

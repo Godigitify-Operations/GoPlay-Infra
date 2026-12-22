@@ -1514,6 +1514,31 @@ export interface components {
             /** Body */
             body: string;
         };
+        /** PageDetail */
+        PageDetail: {
+            /** Id */
+            id: number;
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
+            status: components["schemas"]["ContentStatus"];
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Blocks */
+            blocks: components["schemas"]["PageBlockIn"][];
+            seo: components["schemas"]["SeoOut"] | null;
+            /** Published At */
+            published_at: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
         /** PageIn */
         PageIn: {
             /** Slug */
@@ -1538,6 +1563,21 @@ export interface components {
             /** Title */
             title: string;
             status: components["schemas"]["ContentStatus"];
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** PageOut */
+        PageOut: {
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
+            /** Blocks */
+            blocks: components["schemas"]["PageBlock"][];
+            seo: components["schemas"]["PublicSeo"] | null;
             /**
              * Updated At
              * Format: date-time
@@ -1632,10 +1672,10 @@ export interface components {
             /** Page Size */
             page_size: number;
         };
-        /** Page[RedirectOut] */
-        Page_RedirectOut_: {
+        /** Page[RedirectDetail] */
+        Page_RedirectDetail_: {
             /** Items */
-            items: components["schemas"]["app__schemas__content__RedirectOut"][];
+            items: components["schemas"]["RedirectDetail"][];
             /** Total */
             total: number;
             /** Page */
@@ -1655,7 +1695,7 @@ export interface components {
             page_size: number;
         };
         /** ProcessStep */
-        "ProcessStep-Input": {
+        ProcessStep: {
             /** Title */
             title: string;
             /**
@@ -1708,7 +1748,7 @@ export interface components {
              * Specs
              * @default []
              */
-            specs: components["schemas"]["SpecRow-Input"][];
+            specs: components["schemas"]["SpecRow"][];
             /**
              * Variants
              * @default []
@@ -1787,7 +1827,7 @@ export interface components {
             /** Description */
             description: string | null;
             /** Specs */
-            specs: components["schemas"]["app__schemas__catalogue__SpecRow"][];
+            specs: components["schemas"]["SpecRow"][];
             /** Variants */
             variants: string[];
             datasheet: components["schemas"]["MediaOut"] | null;
@@ -1811,7 +1851,7 @@ export interface components {
             /** Description */
             description: string | null;
             /** Specs */
-            specs: components["schemas"]["app__schemas__public__SpecRow"][];
+            specs: components["schemas"]["PublicSpecRow"][];
             /** Variants */
             variants: string[];
             datasheet: components["schemas"]["PublicFile"] | null;
@@ -2045,6 +2085,16 @@ export interface components {
             /** Type */
             type: string;
         };
+        /** PublicProcessStep */
+        PublicProcessStep: {
+            /** Title */
+            title: string;
+            /**
+             * Text
+             * @default
+             */
+            text: string;
+        };
         /** PublicSeo */
         PublicSeo: {
             /** Title */
@@ -2056,6 +2106,13 @@ export interface components {
             canonical: string | null;
             /** Noindex */
             noindex: boolean;
+        };
+        /** PublicSpecRow */
+        PublicSpecRow: {
+            /** Label */
+            label: string;
+            /** Value */
+            value: string;
         };
         /** ReadyOut */
         ReadyOut: {
@@ -2070,6 +2127,29 @@ export interface components {
              */
             database: "ok" | "unavailable";
         };
+        /** RedirectDetail */
+        RedirectDetail: {
+            /** Id */
+            id: number;
+            /** From Path */
+            from_path: string;
+            /** To Path */
+            to_path: string;
+            /** Code */
+            code: number;
+            /** Hits */
+            hits: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
         /** RedirectIn */
         RedirectIn: {
             /** From Path */
@@ -2080,6 +2160,13 @@ export interface components {
              * Code
              * @default 301
              */
+            code: number;
+        };
+        /** RedirectOut */
+        RedirectOut: {
+            /** To */
+            to: string;
+            /** Code */
             code: number;
         };
         /** RoleOut */
@@ -2168,7 +2255,7 @@ export interface components {
              * Process
              * @default []
              */
-            process: components["schemas"]["ProcessStep-Input"][];
+            process: components["schemas"]["ProcessStep"][];
             /**
              * Gallery Ids
              * @default []
@@ -2229,7 +2316,7 @@ export interface components {
             /** Surface Options */
             surface_options: string[];
             /** Process */
-            process: components["schemas"]["app__schemas__catalogue__ProcessStep"][];
+            process: components["schemas"]["ProcessStep"][];
             /** Gallery */
             gallery: components["schemas"]["MediaOut"][];
             /**
@@ -2256,7 +2343,7 @@ export interface components {
             /** Surface Options */
             surface_options: string[];
             /** Process */
-            process: components["schemas"]["app__schemas__public__ProcessStep"][];
+            process: components["schemas"]["PublicProcessStep"][];
             /** Gallery */
             gallery: components["schemas"]["PublicMedia"][];
             /** Products */
@@ -2283,7 +2370,7 @@ export interface components {
             updated_at: string;
         };
         /** SpecRow */
-        "SpecRow-Input": {
+        SpecRow: {
             /** Label */
             label: string;
             /** Value */
@@ -2307,110 +2394,6 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
-        };
-        /** ProcessStep */
-        app__schemas__catalogue__ProcessStep: {
-            /** Title */
-            title: string;
-            /**
-             * Text
-             * @default
-             */
-            text: string;
-        };
-        /** SpecRow */
-        app__schemas__catalogue__SpecRow: {
-            /** Label */
-            label: string;
-            /** Value */
-            value: string;
-        };
-        /** PageOut */
-        app__schemas__content__PageOut: {
-            /** Id */
-            id: number;
-            /** Slug */
-            slug: string;
-            /** Title */
-            title: string;
-            status: components["schemas"]["ContentStatus"];
-            /**
-             * Updated At
-             * Format: date-time
-             */
-            updated_at: string;
-            /** Blocks */
-            blocks: components["schemas"]["PageBlockIn"][];
-            seo: components["schemas"]["SeoOut"] | null;
-            /** Published At */
-            published_at: string | null;
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-        };
-        /** RedirectOut */
-        app__schemas__content__RedirectOut: {
-            /** Id */
-            id: number;
-            /** From Path */
-            from_path: string;
-            /** To Path */
-            to_path: string;
-            /** Code */
-            code: number;
-            /** Hits */
-            hits: number;
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /**
-             * Updated At
-             * Format: date-time
-             */
-            updated_at: string;
-        };
-        /** PageOut */
-        app__schemas__public__PageOut: {
-            /** Slug */
-            slug: string;
-            /** Title */
-            title: string;
-            /** Blocks */
-            blocks: components["schemas"]["PageBlock"][];
-            seo: components["schemas"]["PublicSeo"] | null;
-            /**
-             * Updated At
-             * Format: date-time
-             */
-            updated_at: string;
-        };
-        /** ProcessStep */
-        app__schemas__public__ProcessStep: {
-            /** Title */
-            title: string;
-            /**
-             * Text
-             * @default
-             */
-            text: string;
-        };
-        /** RedirectOut */
-        app__schemas__public__RedirectOut: {
-            /** To */
-            to: string;
-            /** Code */
-            code: number;
-        };
-        /** SpecRow */
-        app__schemas__public__SpecRow: {
-            /** Label */
-            label: string;
-            /** Value */
-            value: string;
         };
     };
     responses: never;
@@ -2779,7 +2762,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__schemas__public__PageOut"];
+                    "application/json": components["schemas"]["PageOut"];
                 };
             };
             /** @description Validation Error */
@@ -2830,7 +2813,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__schemas__public__RedirectOut"];
+                    "application/json": components["schemas"]["RedirectOut"];
                 };
             };
             /** @description Not Found */
@@ -4322,7 +4305,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__schemas__content__PageOut"];
+                    "application/json": components["schemas"]["PageDetail"];
                 };
             };
             /** @description Validation Error */
@@ -4353,7 +4336,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__schemas__content__PageOut"];
+                    "application/json": components["schemas"]["PageDetail"];
                 };
             };
             /** @description Validation Error */
@@ -4388,7 +4371,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__schemas__content__PageOut"];
+                    "application/json": components["schemas"]["PageDetail"];
                 };
             };
             /** @description Validation Error */
@@ -4450,7 +4433,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Page_RedirectOut_"];
+                    "application/json": components["schemas"]["Page_RedirectDetail_"];
                 };
             };
             /** @description Validation Error */
@@ -4483,7 +4466,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__schemas__content__RedirectOut"];
+                    "application/json": components["schemas"]["RedirectDetail"];
                 };
             };
             /** @description Validation Error */
@@ -4514,7 +4497,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__schemas__content__RedirectOut"];
+                    "application/json": components["schemas"]["RedirectDetail"];
                 };
             };
             /** @description Validation Error */
@@ -4549,7 +4532,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["app__schemas__content__RedirectOut"];
+                    "application/json": components["schemas"]["RedirectDetail"];
                 };
             };
             /** @description Validation Error */
