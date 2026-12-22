@@ -27,7 +27,17 @@ class Settings(BaseSettings):
     database_url: SecretStr | None = None
     direct_url: SecretStr | None = None
 
+    # Public site origin. Writes are refused when a browser's Origin header differs.
+    site_url: str = "http://localhost:3000"
+    # Header the hosting provider sets to the visitor's IP (e.g. x-real-ip, or
+    # x-forwarded-for: its right-most entry is used). Empty = the direct peer IP.
+    # Only safe when the API can't be reached except through Next.js.
+    client_ip_header: str = ""
+
     session_secret: SecretStr | None = None
+    admin_session_hours: int = 12
+    # Shared secret for calls from the Next.js server (UploadThing callback) to the API.
+    internal_api_secret: SecretStr | None = None
     uploadthing_token: SecretStr | None = None
     brevo_api_key: SecretStr | None = None
     payment_key_id: str | None = None
@@ -46,6 +56,16 @@ class Settings(BaseSettings):
                 if value.startswith(prefix):
                     return "postgresql+asyncpg://" + value.removeprefix(prefix)
         return value
+
+    @property
+    def secure_cookies(self) -> bool:
+        """Secure cookies need HTTPS; local http (Safari) and tests can't send them."""
+        return self.environment in ("staging", "production")
+
+    def require_session_secret(self) -> bytes:
+        if self.session_secret is None or len(self.session_secret.get_secret_value()) < 32:
+            raise RuntimeError("SESSION_SECRET must be set (at least 32 characters)")
+        return self.session_secret.get_secret_value().encode()
 
     @property
     def docs_enabled(self) -> bool:

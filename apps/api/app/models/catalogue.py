@@ -20,6 +20,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, BigInt, IntPk, TimestampMixin, str_enum
 from app.models.enums import ContentStatus, ProductGroup, ServiceGroup
+from app.models.media import Media, SeoMeta
 
 
 def _link(name: str, left: str, right: str, *, ordered: bool = False) -> Table:
@@ -86,6 +87,8 @@ class Category(TimestampMixin, Base):
 
     products: Mapped[list["Product"]] = relationship(back_populates="category", lazy="raise")
     children: Mapped[list["Category"]] = relationship(lazy="raise")
+    seo: Mapped[SeoMeta | None] = relationship(lazy="raise")
+    hero_image: Mapped[Media | None] = relationship(lazy="raise")
 
 
 class Product(TimestampMixin, Base):
@@ -102,7 +105,8 @@ class Product(TimestampMixin, Base):
         ForeignKey("categories.id", ondelete="RESTRICT"), index=True
     )
     description: Mapped[str | None] = mapped_column(Text)
-    specs: Mapped[dict[str, Any]] = mapped_column(server_default=text("'{}'::jsonb"))
+    # Ordered datasheet rows [{"label": ..., "value": ...}] (jsonb objects lose key order).
+    specs: Mapped[list[Any]] = mapped_column(server_default=text("'[]'::jsonb"))
     variants: Mapped[list[Any]] = mapped_column(server_default=text("'[]'::jsonb"))
     datasheet_id: Mapped[int | None] = _image()
     enquiry_enabled: Mapped[bool] = mapped_column(server_default=text("true"))
@@ -113,6 +117,11 @@ class Product(TimestampMixin, Base):
     category: Mapped[Category] = relationship(back_populates="products", lazy="raise")
     services: Mapped[list["Service"]] = relationship(
         secondary=service_products, back_populates="products", lazy="raise"
+    )
+    seo: Mapped[SeoMeta | None] = relationship(lazy="raise")
+    datasheet: Mapped[Media | None] = relationship(lazy="raise")
+    gallery: Mapped[list[Media]] = relationship(
+        secondary=product_media, order_by=product_media.c.sort_order, lazy="raise"
     )
 
 
@@ -137,6 +146,11 @@ class Service(TimestampMixin, Base):
     products: Mapped[list[Product]] = relationship(
         secondary=service_products, back_populates="services", lazy="raise"
     )
+    seo: Mapped[SeoMeta | None] = relationship(lazy="raise")
+    hero_image: Mapped[Media | None] = relationship(lazy="raise")
+    gallery: Mapped[list[Media]] = relationship(
+        secondary=service_media, order_by=service_media.c.sort_order, lazy="raise"
+    )
 
 
 class Industry(TimestampMixin, Base):
@@ -153,6 +167,9 @@ class Industry(TimestampMixin, Base):
     sort_order: Mapped[int] = mapped_column(Integer, server_default=text("0"))
     seo_id: Mapped[int | None] = _seo()
     status: Mapped[ContentStatus] = _status()
+
+    seo: Mapped[SeoMeta | None] = relationship(lazy="raise")
+    hero_image: Mapped[Media | None] = relationship(lazy="raise")
 
 
 class Project(TimestampMixin, Base):
@@ -177,3 +194,7 @@ class Project(TimestampMixin, Base):
     services: Mapped[list[Service]] = relationship(secondary=project_services, lazy="raise")
     products: Mapped[list[Product]] = relationship(secondary=project_products, lazy="raise")
     categories: Mapped[list[Category]] = relationship(secondary=project_categories, lazy="raise")
+    seo: Mapped[SeoMeta | None] = relationship(lazy="raise")
+    gallery: Mapped[list[Media]] = relationship(
+        secondary=project_media, order_by=project_media.c.sort_order, lazy="raise"
+    )

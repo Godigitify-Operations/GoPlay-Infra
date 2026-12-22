@@ -13,6 +13,7 @@ class Media(TimestampMixin, Base):
     id: Mapped[IntPk]
     file_key: Mapped[str] = mapped_column(String(255), unique=True)  # UploadThing key
     url: Mapped[str] = mapped_column(String(1024))
+    file_name: Mapped[str | None] = mapped_column(String(255))  # original name, for the library
     type: Mapped[MediaType] = mapped_column(str_enum(MediaType, "type"))
     mime_type: Mapped[str] = mapped_column(String(127))
     size_bytes: Mapped[int] = mapped_column(BigInteger)

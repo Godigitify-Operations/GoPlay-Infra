@@ -1,0 +1,56 @@
+"""Admin: dashboard counts and dropdown options for the edit forms."""
+
+from fastapi import APIRouter
+from sqlalchemy import func, select
+
+from app.core.deps import Admin, DbSession
+from app.models import Category, Enquiry, Industry, Media, Product, Project, Service
+from app.models.enums import EnquiryStatus, ProductGroup, ServiceGroup
+from app.schemas.catalogue import AdminOptions, DashboardOut, GroupOption, OptionWithGroup
+
+router = APIRouter(tags=["admin: overview"])
+
+
+@router.get("/dashboard", response_model=DashboardOut, operation_id="adminDashboard")
+async def dashboard(_admin: Admin, db: DbSession) -> DashboardOut:
+    async def count(model: type, *where: object) -> int:
+        stmt = select(func.count()).select_from(model)
+        for clause in where:
+            stmt = stmt.where(clause)  # type: ignore[arg-type]
+        return (await db.execute(stmt)).scalar_one()
+
+    return DashboardOut(
+        categories=await count(Category),
+        products=await count(Product),
+        services=await count(Service),
+        projects=await count(Project),
+        industries=await count(Industry),
+        media=await count(Media),
+        new_enquiries=await count(Enquiry, Enquiry.status == EnquiryStatus.NEW),
+    )
+
+
+@router.get("/options", response_model=AdminOptions, operation_id="adminOptions")
+async def options(_admin: Admin, db: DbSession) -> AdminOptions:
+    categories = (
+        await db.execute(
+            select(Category.id, Category.name, Category.group).order_by(Category.sort_order)
+        )
+    ).all()
+    services = (
+        await db.execute(
+            select(Service.id, Service.name, Service.group).order_by(Service.sort_order)
+        )
+    ).all()
+    industries = (
+        await db.execute(
+            select(Industry.id, Industry.name).order_by(Industry.sort_order, Industry.name)
+        )
+    ).all()
+    return AdminOptions(
+        categories=[OptionWithGroup(id=i, name=n, group=g.label) for i, n, g in categories],
+        services=[OptionWithGroup(id=i, name=n, group=g.label) for i, n, g in services],
+        industries=[OptionWithGroup(id=i, name=n) for i, n in industries],
+        product_groups=[GroupOption(value=g.value, label=g.label) for g in ProductGroup],
+        service_groups=[GroupOption(value=g.value, label=g.label) for g in ServiceGroup],
+    )

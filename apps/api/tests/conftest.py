@@ -23,6 +23,9 @@ TEST_DATABASE_URL = os.environ.get(
 os.environ["ENVIRONMENT"] = "test"
 os.environ["DATABASE_URL"] = TEST_DATABASE_URL
 os.environ["DIRECT_URL"] = TEST_DATABASE_URL
+os.environ["SESSION_SECRET"] = "test-session-secret-" + "x" * 32
+os.environ["INTERNAL_API_SECRET"] = "test-internal-secret"
+os.environ["SITE_URL"] = "http://localhost:3000"
 
 API_DIR = Path(__file__).resolve().parents[1]
 
@@ -60,3 +63,27 @@ def migrated_db() -> Iterator[str]:
     command.downgrade(config, "base")
     command.upgrade(config, "head")
     yield TEST_DATABASE_URL
+
+
+async def _truncate_all(url: str) -> None:
+    conn = await asyncpg.connect(url.replace("postgresql+asyncpg://", "postgresql://"))
+    try:
+        tables = await conn.fetch(
+            "SELECT tablename FROM pg_tables WHERE schemaname = 'public' "
+            "AND tablename <> 'alembic_version'"
+        )
+        names = ", ".join(f'"{t["tablename"]}"' for t in tables)
+        await conn.execute(f"TRUNCATE {names} RESTART IDENTITY CASCADE")
+    finally:
+        await conn.close()
+
+
+@pytest.fixture
+def clean_db(migrated_db: str) -> Iterator[str]:
+    """Empty every table, then load the seed (roles, categories, services)."""
+    from app.db.seed import seed
+    from tests.db_utils import run_in_session
+
+    asyncio.run(_truncate_all(migrated_db))
+    run_in_session(migrated_db, seed)
+    yield migrated_db
