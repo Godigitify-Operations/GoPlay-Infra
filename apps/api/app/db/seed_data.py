@@ -122,4 +122,5 @@ PAGES: list[tuple[str, str]] = [
     ("about", "About GoPlay Infra"),
     ("privacy", "Privacy policy"),
     ("terms", "Terms and conditions"),
+    ("shipping-cancellation-returns", "Shipping, cancellation and return policy"),
 ]
