@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { Breadcrumbs, type Crumb } from "@/components/site/breadcrumbs";
-import { Container } from "@/components/site/section";
+import { Container, Eyebrow } from "@/components/site/section";
 
 /** Top band of inner pages: breadcrumbs, title, short intro, optional actions. */
 export function PageHero({
@@ -21,12 +21,8 @@ export function PageHero({
     <div className="border-b border-line bg-paper py-10 sm:py-14">
       <Container>
         <Breadcrumbs items={crumbs} />
-        {eyebrow && (
-          <p className="mb-2 text-xs font-semibold tracking-widest text-brand-green uppercase">
-            {eyebrow}
-          </p>
-        )}
-        <h1 className="max-w-4xl text-3xl font-bold tracking-tight text-ink sm:text-5xl">
+        {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+        <h1 className="max-w-4xl text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-h1">
           {title}
         </h1>
         {intro && <p className="mt-4 max-w-3xl text-lg text-slate-brand">{intro}</p>}

@@ -28,6 +28,7 @@
   },
   "devDependencies": {
     "@goplay/config": "workspace:*",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^24",
     "@types/react": "^19",

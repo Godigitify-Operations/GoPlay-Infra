@@ -12,7 +12,7 @@ import {
   ServiceCard,
 } from "@/components/site/cards";
 import { CtaBand } from "@/components/site/cta-band";
-import { Container, Section, SectionHeading } from "@/components/site/section";
+import { Container, Eyebrow, Section, SectionHeading } from "@/components/site/section";
 import { getHome } from "@/lib/public-api";
 
 export const metadata: Metadata = {
@@ -27,10 +27,8 @@ function Hero() {
     <div className="bg-paper">
       <Container className="grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-2">
         <div>
-          <p className="mb-4 text-xs font-semibold tracking-widest text-brand-green uppercase">
-            Play · Sport · Fitness
-          </p>
-          <h1 className="text-4xl font-extrabold tracking-tight text-ink sm:text-6xl">
+          <Eyebrow>Play · Sport · Fitness</Eyebrow>
+          <h1 className="text-4xl font-bold tracking-tight text-ink sm:text-6xl lg:text-h1">
             Spaces built for play. Engineered for sport.
           </h1>
           <p className="mt-6 max-w-xl text-lg text-slate-brand">

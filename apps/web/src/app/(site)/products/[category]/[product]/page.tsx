@@ -56,7 +56,7 @@ async function Product({ params }: Pick<Props, "params">) {
           <div className="grid gap-10 lg:grid-cols-2">
             <Gallery items={product.gallery} alt={product.name} />
             <div>
-              <p className="mb-2 text-xs font-semibold tracking-widest text-brand-green uppercase">
+              <p className="mb-3 text-xs font-bold tracking-widest text-brand-blue uppercase">
                 {product.category.name}
               </p>
               <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">

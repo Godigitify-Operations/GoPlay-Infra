@@ -46,19 +46,10 @@ export function SectionHeading({
   return (
     <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="max-w-3xl">
-        {eyebrow && (
-          <p
-            className={cn(
-              "mb-2 text-xs font-semibold tracking-widest uppercase",
-              inverted ? "text-brand-yellow" : "text-brand-green",
-            )}
-          >
-            {eyebrow}
-          </p>
-        )}
+        {eyebrow && <Eyebrow inverted={inverted}>{eyebrow}</Eyebrow>}
         <Heading
           className={cn(
-            "text-3xl font-bold tracking-tight sm:text-4xl",
+            "text-3xl font-semibold tracking-tight sm:text-4xl lg:text-h2",
             inverted ? "text-white" : "text-ink",
           )}
         >
@@ -76,6 +67,32 @@ export function SectionHeading({
         </ArrowLink>
       )}
     </div>
+  );
+}
+
+/**
+ * Small label above a heading. Blue on light backgrounds, yellow on blue
+ * (brand guide: green is for large text only, yellow is never text on white).
+ */
+export function Eyebrow({
+  children,
+  inverted = false,
+  className,
+}: {
+  children: ReactNode;
+  inverted?: boolean;
+  className?: string;
+}) {
+  return (
+    <p
+      className={cn(
+        "mb-3 text-xs font-bold tracking-widest uppercase",
+        inverted ? "text-brand-yellow" : "text-brand-blue",
+        className,
+      )}
+    >
+      {children}
+    </p>
   );
 }
 
