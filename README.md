@@ -37,6 +37,33 @@ docker compose up db
 pnpm dev
 ```
 
+## Database
+
+Docker Compose runs migrations and the seed every time the API starts. Without Docker, from
+`apps/api`:
+
+```bash
+uv run alembic upgrade head          # apply migrations
+uv run python -m app.db.seed         # load starting data (safe to repeat)
+```
+
+After changing a model in `apps/api/app/models/`:
+
+```bash
+uv run alembic revision --autogenerate -m "what changed"
+# read the generated file in alembic/versions/, then
+uv run alembic upgrade head
+```
+
+- A migration that creates a table must also enable RLS on it (a test checks this).
+- Money is stored in paise (integers), never as decimals or floats.
+- Statuses are text columns with a check constraint, not Postgres enums.
+- Production runs `alembic upgrade head` as a release step before the new API starts; it never
+  runs the seed automatically.
+- Database tests use a separate `goplay_test` database, so local data is never touched.
+- After adding a Python package, `docker compose up` picks it up without a rebuild. After adding
+  an npm package, run `docker compose up --build -V`.
+
 ## Checks (same as CI)
 
 ```bash
