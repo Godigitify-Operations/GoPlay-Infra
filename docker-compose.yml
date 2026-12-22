@@ -32,6 +32,12 @@ services:
       ENVIRONMENT: local
       DATABASE_URL: postgresql+asyncpg://goplay:goplay@db:5432/goplay
       DIRECT_URL: postgresql+asyncpg://goplay:goplay@db:5432/goplay
+    # Local only. `uv run` first syncs packages into the container's .venv (so a
+    # newly added dependency needs no rebuild), then: migrate, seed (both safe
+    # to repeat) and run the API with reload.
+    command: >
+      sh -c "uv run --locked alembic upgrade head && uv run --locked python -m app.db.seed &&
+             exec uv run --locked uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
     ports:
       - "8000:8000"
     volumes:
@@ -46,7 +52,7 @@ services:
           "CMD",
           "python",
           "-c",
-          "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health').status==200 else 1)",
+          "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready').status==200 else 1)",
         ]
       interval: 5s
       timeout: 3s

@@ -7,11 +7,9 @@
   "paths": {
     "/api/health": {
       "get": {
-        "tags": [
-          "health"
-        ],
+        "tags": ["health"],
         "summary": "Health",
-        "description": "Liveness check used by Docker, the host and uptime monitors.",
+        "description": "Liveness: the process is up. Does not touch the database.",
         "operationId": "getHealth",
         "responses": {
           "200": {
@@ -20,6 +18,36 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HealthOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/health/ready": {
+      "get": {
+        "tags": ["health"],
+        "summary": "Ready",
+        "description": "Readiness: the API can reach the database. Used by the host before sending traffic.",
+        "operationId": "getReady",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadyOut"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadyOut"
                 }
               }
             }
@@ -47,12 +75,25 @@
           }
         },
         "type": "object",
-        "required": [
-          "status",
-          "version",
-          "environment"
-        ],
+        "required": ["status", "version", "environment"],
         "title": "HealthOut"
+      },
+      "ReadyOut": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["ok", "unavailable"],
+            "title": "Status"
+          },
+          "database": {
+            "type": "string",
+            "enum": ["ok", "unavailable"],
+            "title": "Database"
+          }
+        },
+        "type": "object",
+        "required": ["status", "database"],
+        "title": "ReadyOut"
       }
     }
   }
