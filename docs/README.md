@@ -7,7 +7,7 @@ Website, shop and admin for GoPlay Infra. One repo, two apps:
 | `client/` | Public site (SSR), shop, customer area and admin (CSR)                   | Next.js 16, React, TypeScript, shadcn/ui, Tailwind |
 | `server/` | Data, auth and business rules. The only thing that talks to the database | FastAPI, SQLAlchemy, Prisma, Pydantic              |
 | `docker/` | Dockerfiles for both (`docker-compose.yml` at the root runs them)        |                                                    |
-| `docs/`   | This file, SETUP.md and project documents                                |                                                    |
+| `docs/`   | This file, SETUP.md, DEPLOY.md and project documents                     |                                                    |
 
 Each app keeps its own `.env`, lock file and dependencies. Run pnpm commands in `client/` and uv
 commands in `server/`.
@@ -34,12 +34,44 @@ docker compose up --build        # client :3000, server :8000; database: Supabas
 Open http://localhost:3000. API docs: http://localhost:8000/api/docs.
 
 `DATABASE_URL` and `DIRECT_URL` in `server/.env` must hold the Supabase links (SETUP.md, "Supabase
-connection"). There is no local database. Without Docker for the apps:
+connection"). There is no local database.
+
+### Run client and server separately
+
+The two apps share no code. Each needs only the other's URL and the same `INTERNAL_API_SECRET`.
+
+The normal way, one terminal for each part, from the project folder:
 
 ```bash
-(cd server && uv sync && uv run uvicorn main:app --reload)   # terminal 1
-(cd client && pnpm install && pnpm dev)                       # terminal 2
+# Terminal 1: server (http://localhost:8000/api/docs)
+cd server
+uv sync                                # first time, or after a package change
+uv run uvicorn main:app --reload
+
+# Terminal 2: client (http://localhost:3000)
+cd client
+pnpm install                           # first time, or after a package change
+pnpm dev
+
+# Terminal 3: worker (sends emails, shows admin edits on the website)
+cd server
+uv run python -m app.worker
 ```
+
+Or with Docker (add `--build` the first time and after a package change):
+
+```bash
+docker compose up server worker        # terminal 1: API, worker and migrations
+docker compose up --no-deps client     # terminal 2: website and admin
+```
+
+Start the server first: client pages that need data show an error until it is up. Don't run the same
+part both ways at once (the ports clash). One part in Docker and the other outside it: see SETUP.md,
+"Running client and server separately".
+
+### Deploy
+
+Client and server can go to different hosts: see [DEPLOY.md](DEPLOY.md).
 
 ## Admin panel
 

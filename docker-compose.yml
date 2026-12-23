@@ -1,6 +1,10 @@
 # Local development: client (Next.js) + server (FastAPI) + worker (emails, background
 # jobs). The database is Supabase (server/.env); there is no local database.
-#   docker compose up --build    then open http://localhost:3000
+#   docker compose up --build              everything, then open http://localhost:3000
+#   docker compose up server worker        only the server side
+#   docker compose up --no-deps client     only the client
+# A client or server running elsewhere: set API_INTERNAL_URL / WEB_INTERNAL_URL in the shell
+# (on this computer, outside Docker: http://host.docker.internal:8000 or :3000).
 # First copy client/.env.example and server/.env.example to .env in the same folders.
 name: goplay-infra
 
@@ -66,7 +70,7 @@ services:
         required: false
     environment:
       ENVIRONMENT: local
-      WEB_INTERNAL_URL: http://client:3000
+      WEB_INTERNAL_URL: ${WEB_INTERNAL_URL:-http://client:3000}
     command: sh -c "exec uv run --locked python -m app.worker"
     volumes:
       - ./server:/app
@@ -80,8 +84,9 @@ services:
     build:
       context: .
       dockerfile: docker/client.Dockerfile
+      target: dev
     environment:
-      API_INTERNAL_URL: http://server:8000
+      API_INTERNAL_URL: ${API_INTERNAL_URL:-http://server:8000}
       NEXT_PUBLIC_SITE_URL: http://localhost:3000
     ports:
       - "3000:3000"

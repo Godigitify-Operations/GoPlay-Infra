@@ -30,12 +30,13 @@ class Settings(BaseSettings):
     site_url: str = "http://localhost:3000"
     # Header the hosting provider sets to the visitor's IP (e.g. x-real-ip, or
     # x-forwarded-for: its right-most entry is used). Empty = the direct peer IP.
-    # Only safe when the API can't be reached except through Next.js.
+    # Used for calls that don't come through our Next.js server, which sends the
+    # visitor's IP itself (see app/core/request_meta.py).
     client_ip_header: str = ""
 
     session_secret: SecretStr | None = None
     admin_session_hours: int = 12
-    # Shared secret for calls from the Next.js server (UploadThing callback) to the API.
+    # Shared secret for calls from the Next.js server (UploadThing callback, visitor IP).
     internal_api_secret: SecretStr | None = None
     uploadthing_token: SecretStr | None = None
     brevo_api_key: SecretStr | None = None
