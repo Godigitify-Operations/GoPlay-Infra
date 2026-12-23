@@ -93,7 +93,7 @@ One repository, deployed as two Vercel projects.
 
 ```
 goplay/
-├── web/                          Next.js app
+├── client/                        Next.js app
 │   ├── public/
 │   │   ├── models/               compressed 3D models (.glb)
 │   │   ├── textures/             3D textures
@@ -127,7 +127,7 @@ goplay/
 │       ├── types/                types generated from OpenAPI
 │       ├── styles/               global CSS and design tokens
 │       └── proxy.ts              early redirects
-├── api/                          FastAPI app
+├── server/                        FastAPI app
 │   ├── app/
 │   │   ├── main.py               app setup and router registration
 │   │   ├── core/                 config, database, security, errors, logging
@@ -732,3 +732,15 @@ Enable daily database backups and test a restore before launch.
 - Domain and sender email address
 - Admin second factor: authenticator app (recommended) or email OTP
 - Session lifetimes and performance budgets
+
+## 18. Proxy layer
+
+| Part | File | Job |
+| --- | --- | --- |
+| Request proxy | `client/src/proxy.ts` | Redirects signed-out users early |
+| API proxy | `client/src/app/api/proxy/[...path]/route.ts` | Browser GET requests, allow-listed paths only |
+| API client | `client/src/server/api.ts` | Signs the internal token and calls FastAPI |
+| Sessions | `client/src/server/session.ts` | Create, read and delete sessions |
+| Verification | `server/app/core/security.py` | Checks the token and role |
+
+The API proxy is read-only. Changes use Server Actions. It replaces separate Route Handlers for search, filters and payment status. Add a path to `proxyAllowList` to expose it; admin endpoints are never listed.

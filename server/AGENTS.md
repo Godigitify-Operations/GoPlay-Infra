@@ -1,4 +1,4 @@
-# AGENTS.md — api (FastAPI)
+# AGENTS.md — server (FastAPI)
 
 Backend for GoPlay Infra: catalogue, content, enquiries, shop, payments and admin.
 Read `../docs/architecture.md` (ER diagrams and endpoint list) before large changes. If code and docs disagree, ask.
@@ -50,3 +50,6 @@ Ruff, mypy and pytest pass against real PostgreSQL. New endpoints have permissio
 
 ## Ask first
 Adding a dependency, destructive migrations, or changing auth or payment logic.
+
+## No hardcoding
+Follow the "No hardcoding" section in `../README.md`: colors, fonts, text, error messages, routes, config and secrets each have one home.

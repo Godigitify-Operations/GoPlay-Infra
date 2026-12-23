@@ -1,4 +1,4 @@
-# AGENTS.md — web (Next.js)
+# AGENTS.md — client (Next.js)
 
 GoPlay Infra: public website with 3D, online shop, customer account and admin panel.
 Read `../docs/architecture.md` and `../docs/go-play-infra-prd.md` before large changes. If code and docs disagree, ask.
@@ -59,20 +59,5 @@ Lint, typecheck, tests and build pass. Loading, empty and error states exist. Wo
 ## Ask first
 Adding a dependency, changing the auth or session flow, or changing the session table.
 
-<!-- BEGIN:nextjs-agent-rules -->
-
-## This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
-
-<!-- BEGIN:nextjs-agent-upgrade -->
-
-## Next.js upgrade reminders
-
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
-
-<!-- END:nextjs-agent-upgrade -->
+## No hardcoding
+Follow the "No hardcoding" section in `../README.md`: colors, fonts, text, error messages, routes, config and secrets each have one home.
