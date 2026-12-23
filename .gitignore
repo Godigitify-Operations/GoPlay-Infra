@@ -1,34 +1,19 @@
-# deps
-node_modules/
-.pnpm-store/
-
-# build
-.next/
-out/
-dist/
-build/
-*.tsbuildinfo
-next-env.d.ts
-
-# env (never commit real secrets)
+# Environment variables
 .env
 .env.*
 !.env.example
 
-# python
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Python
+.venv/
 __pycache__/
 *.py[cod]
-.venv/
-.mypy_cache/
-.ruff_cache/
-.pytest_cache/
-.coverage
-htmlcov/
 
-# misc
+# OS / Editor
 .DS_Store
-.vscode/
-*.pem
-coverage/
-*.log
-.vercel
+Thumbs.db
