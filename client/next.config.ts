@@ -2,12 +2,14 @@ import type { NextConfig } from "next";
 
 /**
  * Where FastAPI listens, seen from the Next.js server (not the browser).
- * Local: http://localhost:8000 · Compose: http://api:8000 · Hosted: the API container URL.
+ * Local: http://localhost:8000 · Compose: http://server:8000 · Hosted: the server's URL.
  * Rewrites are resolved at build time, so set this before `next build`.
  */
 const apiInternalUrl = process.env.API_INTERNAL_URL ?? "http://localhost:8000";
 
 const nextConfig: NextConfig = {
+  // Self-contained server for docker/client.Dockerfile. Vercel and `next start` don't need it.
+  output: process.env.BUILD_STANDALONE === "1" ? "standalone" : undefined,
   cacheComponents: true,
   partialPrefetching: true,
   images: {

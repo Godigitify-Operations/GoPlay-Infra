@@ -27,6 +27,12 @@ Website, shop and admin for a sports and play infrastructure company.
 - No lorem ipsum: mark missing client content with `TODO(content)`.
 - Secrets only in `client/.env` and `server/.env`. Never commit them. Tests must never use Supabase.
 
+## Git
+
+- Never run `git commit`, `git push`, merge, or open a pull request: the owner does it. When work is
+  ready, run the checks and give the exact commands to copy, with a commit message.
+- No AI attribution in commit messages or pull requests (no `Co-Authored-By`, no "Generated with").
+
 ## Checks
 
     cd client && pnpm format:check && pnpm lint && pnpm typecheck && pnpm build

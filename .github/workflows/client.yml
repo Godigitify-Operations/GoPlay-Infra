@@ -4,11 +4,13 @@ on:
   pull_request:
     paths:
       - "client/**"
+      - "docker/client.Dockerfile"
       - ".github/workflows/client.yml"
   push:
     branches: [main]
     paths:
       - "client/**"
+      - "docker/client.Dockerfile"
       - ".github/workflows/client.yml"
 
 concurrency:
@@ -45,3 +47,9 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm build
+      - name: Docker image builds
+        run: >-
+          docker build -f ../docker/client.Dockerfile --target runtime
+          --build-arg API_INTERNAL_URL=http://localhost:8000
+          --build-arg NEXT_PUBLIC_SITE_URL=http://localhost:3000
+          -t goplay-client:ci ..

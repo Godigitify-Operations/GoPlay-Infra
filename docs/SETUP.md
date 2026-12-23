@@ -14,7 +14,7 @@ What runs locally:
 | Worker            | Background jobs (`server/`)    | no address (see its logs)      |
 | Database          | Supabase (Postgres 17), online | `DATABASE_URL` in `server/.env` |
 
-The first three run in Docker with one command. There is no local database: everyone works
+The first three run in Docker with one command, or [separately](#running-client-and-server-separately). There is no local database: everyone works
 on the Supabase database, so what you change in the admin is real shared data. The worker sends emails, deletes removed files from
 UploadThing and refreshes cached website pages after admin edits. The browser only talks to port 3000: Next.js passes
 `/api/*` on to FastAPI.
@@ -44,8 +44,9 @@ nvm install 24
 corepack enable
 ```
 
-Only Docker is needed to **run** the project. The others are needed to **work on** it (editor
-hints, checks, tests).
+Only Docker is needed to **run** the project with Docker. The others are needed to run client and
+server [without it](#the-normal-way-without-docker), and to **work on** the code (editor hints, checks,
+tests).
 
 ### Step 2. Get the code
 
@@ -75,7 +76,7 @@ python3 -c "import secrets; print(secrets.token_urlsafe(48))"
 | Variable                                           | Needed now?    | Notes                                                                                          |
 | -------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------- |
 | `SESSION_SECRET`                                   | **Yes**        | Paste a generated value. Logins don't work without it.                                         |
-| `INTERNAL_API_SECRET`                              | **Yes**        | Paste a different generated value. File uploads need it.                                       |
+| `INTERNAL_API_SECRET`                              | **Yes**        | Paste a different generated value. Uploads, page refresh and the visitor's IP need it.         |
 | `DATABASE_URL`, `DIRECT_URL`                       | **Yes**        | Supabase links (see "Supabase connection" below). Ask the team lead for the database password. |
 | `UPLOADTHING_TOKEN`                                | For uploads    | UploadThing dashboard, API keys. Without it, uploads fail but everything else works.           |
 | `BREVO_API_KEY`                                    | For emails     | Brevo, SMTP & API. Without it, emails are only written to the worker log.                      |
@@ -180,6 +181,8 @@ in `client/` and `uv sync` in `server/` too.
 | I want to...                                     | Command                                                                                 |
 | ------------------------------------------------ | --------------------------------------------------------------------------------------- |
 | Start                                            | `docker compose up`                                                                     |
+| Start only the server side                       | `docker compose up server worker`                                                       |
+| Start only the client                            | `docker compose up --no-deps client`                                                    |
 | Start in the background (keep the terminal free) | `docker compose up -d`                                                                  |
 | See the logs (when running in the background)    | `docker compose logs -f` (only the API: `docker compose logs -f server`)                |
 | Stop                                             | `docker compose down`                                                                   |
@@ -227,28 +230,84 @@ run against Supabase.
 
 ---
 
-## Running without Docker for the apps (optional)
+## Running client and server separately
 
-Faster reloads when you're editing a lot. The database is Supabase, as with Docker.
+Client and server share no code: they only need each other's URL and the same
+`INTERNAL_API_SECRET`. Start the server first; client pages that need data show an error until it
+is up.
+
+### The normal way (without Docker)
+
+One terminal for each part, each starting in the project folder. The database is Supabase, as with
+Docker.
+
+**First time, and after pulling new code:**
 
 ```bash
-# Terminal 1: API
-cd server
-uv sync
-(cd prisma && pnpm install && pnpm migrate:deploy)   # migrations
-uv run python -m app.db.seed
-uv run uvicorn main:app --reload              # http://localhost:8000
-
-# Terminal 2: website
-cd client
-pnpm install
-pnpm dev                                      # http://localhost:3000
-
-# Terminal 3 (optional): worker for emails and page refreshes
-cd server && uv run python -m app.worker
+(cd server && uv sync)
+(cd client && pnpm install)
+(cd server/prisma && pnpm install && pnpm migrate:deploy)   # new migrations, on the shared Supabase
+(cd server && uv run python -m app.db.seed)                 # starting data (safe to repeat)
 ```
 
+**Every day:**
+
+```bash
+# Terminal 1: server, http://localhost:8000/api/docs
+cd server
+uv run uvicorn main:app --reload
+
+# Terminal 2: client, http://localhost:3000
+cd client
+pnpm dev
+
+# Terminal 3: worker (without it no emails are sent and admin edits don't show on the website)
+cd server
+uv run python -m app.worker
+```
+
+Press `Ctrl + C` in a terminal to stop only that part; the others keep running. `client/.env` needs
+`API_INTERNAL_URL=http://localhost:8000` (the default in `.env.example`).
+
 Create your admin with `cd server && uv run python -m app.cli create-admin --email ... --name "..."`.
+
+### With Docker
+
+```bash
+# Terminal 1: API, worker and migrations
+docker compose up --build server worker
+
+# Terminal 2: website and admin
+docker compose up --build --no-deps client
+```
+
+`--build` is only needed the first time and after a package change. `--no-deps` stops Docker from
+starting the server along with the client.
+
+| I want to...            | Command                             |
+| ----------------------- | ----------------------------------- |
+| Stop only the client    | `docker compose stop client`        |
+| Stop only the server    | `docker compose stop server worker` |
+| See only the client log | `docker compose logs -f client`     |
+| Stop everything         | `docker compose down`               |
+
+### One in Docker, the other outside it
+
+`host.docker.internal` is how a container reaches your own computer.
+
+```bash
+# Client in Docker, server outside it
+cd server && uv run uvicorn main:app --reload --host 0.0.0.0                              # terminal 1
+API_INTERNAL_URL=http://host.docker.internal:8000 docker compose up --no-deps client      # terminal 2
+
+# Server in Docker, client outside it
+WEB_INTERNAL_URL=http://host.docker.internal:3000 docker compose up server worker         # terminal 1
+cd client && pnpm dev                                                                     # terminal 2
+```
+
+Don't run the same part both ways at once: ports 3000 and 8000 would clash.
+
+To put them on different hosts, see [DEPLOY.md](DEPLOY.md).
 
 ---
 
