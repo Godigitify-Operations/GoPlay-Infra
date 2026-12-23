@@ -1,0 +1,123 @@
+/*
+ * GoPlay Infra brand theme. The single source of brand colours.
+ * Screen colours from the brand guide (print uses CMYK, not these).
+ * Components use the Tailwind utilities generated below
+ * (bg-brand-blue, text-ink, border-line, bg-primary ...), never raw hex.
+ */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Scan the app's source for class names. */
+@source "../";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Room for text and picture side by side: desktops, and phones or tablets held sideways. */
+@custom-variant wide {
+  @media (min-width: 64rem), (min-width: 40rem) and (orientation: landscape) {
+    @slot;
+  }
+}
+
+:root {
+  /* Brand palette */
+  --gp-blue: #0033b8;
+  --gp-green: #1b9800;
+  --gp-red: #e6222e;
+  --gp-yellow: #ffcc0d;
+  --gp-ink: #142438;
+  --gp-slate: #3a5b74;
+  --gp-line: #dde6eb;
+  --gp-paper: #f5f7fa;
+  --gp-white: #ffffff;
+  --gp-blue-soft: #edf2fd;
+
+  /* shadcn/ui semantic tokens mapped to the brand (light backgrounds only) */
+  --radius: 0.75rem;
+  --background: var(--gp-white);
+  --foreground: var(--gp-ink);
+  --card: var(--gp-white);
+  --card-foreground: var(--gp-ink);
+  --popover: var(--gp-white);
+  --popover-foreground: var(--gp-ink);
+  --primary: var(--gp-blue);
+  --primary-foreground: var(--gp-white);
+  --secondary: var(--gp-paper);
+  --secondary-foreground: var(--gp-ink);
+  --muted: var(--gp-paper);
+  --muted-foreground: var(--gp-slate);
+  --accent: var(--gp-blue-soft);
+  --accent-foreground: var(--gp-blue);
+  --destructive: var(--gp-red);
+  --destructive-foreground: var(--gp-white);
+  --success: var(--gp-green);
+  --success-foreground: var(--gp-white);
+  --warning: var(--gp-yellow);
+  --warning-foreground: var(--gp-ink);
+  --border: var(--gp-line);
+  --input: var(--gp-line);
+  --ring: var(--gp-blue);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale from the brand guide (Inter): H1 64 Bold, H2 44 SemiBold, H3 28 SemiBold, body 18. */
+  --text-h1: 4rem;
+  --text-h1--line-height: 1.05;
+  --text-h1--letter-spacing: -0.025em;
+  --text-h2: 2.75rem;
+  --text-h2--line-height: 1.12;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: 1.75rem;
+  --text-h3--line-height: 1.25;
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.65;
+
+  --color-brand-blue: var(--gp-blue);
+  --color-brand-green: var(--gp-green);
+  --color-brand-red: var(--gp-red);
+  --color-brand-yellow: var(--gp-yellow);
+  --color-ink: var(--gp-ink);
+  --color-slate-brand: var(--gp-slate);
+  --color-line: var(--gp-line);
+  --color-paper: var(--gp-paper);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+}

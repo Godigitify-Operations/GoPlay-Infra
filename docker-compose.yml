@@ -1,0 +1,120 @@
+# Local development: client (Next.js) + server (FastAPI) + worker (emails, background
+# jobs). The database is Supabase (server/.env); there is no local database.
+#   docker compose up --build              everything, then open http://localhost:3000
+#   docker compose up server worker        only the server side
+#   docker compose up --no-deps client     only the client
+# A client or server running elsewhere: set API_INTERNAL_URL / WEB_INTERNAL_URL in the shell
+# (on this computer, outside Docker: http://host.docker.internal:8000 or :3000).
+# First copy client/.env.example and server/.env.example to .env in the same folders.
+name: goplay-infra
+
+services:
+  server:
+    build:
+      context: .
+      dockerfile: docker/server.Dockerfile
+      target: dev
+    env_file:
+      - path: server/.env
+        required: false
+    environment:
+      ENVIRONMENT: local
+    # Local only. `uv run` first syncs packages into the container's .venv (so a newly
+    # added dependency needs no rebuild), then: seed (safe to repeat) and run the API with
+    # reload. The migrate service has already applied the migrations.
+    command: >
+      sh -c "uv run --locked python -m app.db.seed &&
+             exec uv run --locked uvicorn main:app --host 0.0.0.0 --port 8000 --reload"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./server:/app
+      - /app/.venv # keep the image's Linux virtualenv, not the host's
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health/ready').status==200 else 1)",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Applies server/prisma/migrations (prisma migrate deploy, DIRECT_URL), then exits.
+  migrate:
+    build:
+      context: .
+      dockerfile: docker/server.Dockerfile
+      target: migrate
+    env_file:
+      - path: server/.env
+        required: false
+    volumes:
+      - ./server/prisma:/prisma
+      - /prisma/node_modules
+
+  # Sends queued emails (Brevo; only logged when BREVO_API_KEY is empty), deletes
+  # removed files on UploadThing and refreshes cached website pages after edits.
+  worker:
+    build:
+      context: .
+      dockerfile: docker/server.Dockerfile
+      target: dev
+    env_file:
+      - path: server/.env
+        required: false
+    environment:
+      ENVIRONMENT: local
+      WEB_INTERNAL_URL: ${WEB_INTERNAL_URL:-http://client:3000}
+    command: sh -c "exec uv run --locked python -m app.worker"
+    volumes:
+      - ./server:/app
+      - /app/.venv
+    depends_on:
+      server:
+        condition: service_healthy # server has seeded the database
+
+  # Next.js reads client/.env itself; the values below win over it.
+  client:
+    build:
+      context: .
+      dockerfile: docker/client.Dockerfile
+      target: dev
+    environment:
+      API_INTERNAL_URL: ${API_INTERNAL_URL:-http://server:8000}
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./client:/app
+      # Keep the image's Linux node_modules, not the host's.
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      server:
+        condition: service_healthy
+
+  # Server tests only (they empty every table, so never point them at Supabase):
+  #   docker compose --profile test up -d test-db
+  #   cd server && uv run pytest
+  test-db:
+    image: postgres:17-alpine
+    profiles: ["test"]
+    environment:
+      POSTGRES_USER: goplay
+      POSTGRES_PASSWORD: goplay
+      POSTGRES_DB: goplay_test
+    ports:
+      - "5433:5432"
+    tmpfs:
+      - /var/lib/postgresql/data # throwaway: nothing kept between runs
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U goplay"]
+      interval: 5s
+      timeout: 3s
+      retries: 10

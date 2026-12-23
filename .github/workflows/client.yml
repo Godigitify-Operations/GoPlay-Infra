@@ -1,0 +1,55 @@
+name: client
+
+on:
+  pull_request:
+    paths:
+      - "client/**"
+      - "docker/client.Dockerfile"
+      - ".github/workflows/client.yml"
+  push:
+    branches: [main]
+    paths:
+      - "client/**"
+      - "docker/client.Dockerfile"
+      - ".github/workflows/client.yml"
+
+concurrency:
+  group: client-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: client
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      API_INTERNAL_URL: http://localhost:8000
+      # No API in this job: leave API data out of the build (fetched on first request).
+      BUILD_WITHOUT_API: 1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: client/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: client/.nvmrc
+          cache: pnpm
+          cache-dependency-path: client/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm build
+      - name: Docker image builds
+        run: >-
+          docker build -f ../docker/client.Dockerfile --target runtime
+          --build-arg API_INTERNAL_URL=http://localhost:8000
+          --build-arg NEXT_PUBLIC_SITE_URL=http://localhost:3000
+          -t goplay-client:ci ..
