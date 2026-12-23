@@ -1,0 +1,62 @@
+services:
+  client:
+    build:
+      context: ./client
+      dockerfile: ../docker/client.Dockerfile
+      target: dev
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+      API_URL: ${API_URL:-http://server:8000}
+      SESSION_DATABASE_URL: ${SESSION_DATABASE_URL:-}
+      INTERNAL_JWT_PRIVATE_KEY: ${INTERNAL_JWT_PRIVATE_KEY:-}
+      WATCHPACK_POLLING: "true"
+    ports:
+      - "3000"
+    develop:
+      watch:
+        - action: sync
+          path: ./client
+          target: /app
+          ignore:
+            - node_modules/
+            - .next/
+            - .git/
+            - "*.tsbuildinfo"
+        - action: sync+restart
+          path: ./client/next.config.ts
+          target: /app/next.config.ts
+        - action: rebuild
+          path: ./client/package.json
+        - action: rebuild
+          path: ./client/pnpm-lock.yaml
+
+  server:
+    build:
+      context: ./server
+      dockerfile: ../docker/server.Dockerfile
+      target: dev
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-}
+      INTERNAL_JWT_PUBLIC_KEY: ${INTERNAL_JWT_PUBLIC_KEY:-}
+      BREVO_API_KEY: ${BREVO_API_KEY:-}
+      CRON_SECRET: ${CRON_SECRET:-dev-cron-secret}
+    ports:
+      - "${SERVER_PORT:-8000-8010}:8000"
+    develop:
+      watch:
+        - action: sync
+          path: ./server
+          target: /app
+          ignore:
+            - .venv/
+            - __pycache__/
+            - .pytest_cache/
+            - .git/
+            - "*.pyc"
+        - action: rebuild
+          path: ./server/pyproject.toml
+        - action: rebuild
+          path: ./server/uv.lock
