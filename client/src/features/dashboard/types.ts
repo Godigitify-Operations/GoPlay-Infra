@@ -28,8 +28,11 @@ export interface DashboardKpiMetric {
   format: "number" | "currency";
 }
 
+export type TrendRange = "day" | "week" | "month" | "year";
+
 export interface RevenueTrendPoint {
   date: string;
+  label?: string;
   salesPaise: number;
   enquiries: number;
 }
@@ -67,11 +70,24 @@ export interface LowStockItem {
   threshold: number;
 }
 
+export type CalendarEventType = "site_visit" | "follow_up" | "delivery";
+
+export interface DashboardCalendarEvent {
+  id: string;
+  date: string; // YYYY-MM-DD
+  time: string;
+  title: string;
+  location: string;
+  type: CalendarEventType;
+}
+
 export interface DashboardSnapshot {
   kpis: DashboardKpiMetric[];
   trend: RevenueTrendPoint[];
+  trendByRange: Record<TrendRange, RevenueTrendPoint[]>;
   enquiryBreakdown: EnquiryStatusSlice[];
   recentEnquiries: RecentEnquiryItem[];
   recentOrders: RecentOrderItem[];
   lowStockItems: LowStockItem[];
+  calendarEvents: DashboardCalendarEvent[];
 }

@@ -2,6 +2,7 @@ import type { IconType } from "react-icons";
 import {
   HiOutlineArrowTrendingDown,
   HiOutlineArrowTrendingUp,
+  HiOutlineArrowUpRight,
   HiOutlineChatBubbleLeftRight,
   HiOutlineClock,
   HiOutlineCurrencyRupee,
@@ -12,7 +13,11 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { statusToneClasses } from "@/config/admin";
 import { adminCopy } from "@/content/en/admin";
-import type { DashboardKpiMetric } from "@/features/dashboard/types";
+import { HatchedRingAccent } from "@/features/dashboard/components/hatched-ring-accent";
+import type {
+  DashboardKpiMetric,
+  EnquiryStatusSlice,
+} from "@/features/dashboard/types";
 import {
   formatNumber,
   formatPaiseToCurrency,
@@ -30,12 +35,64 @@ const KPI_ICONS: Record<DashboardKpiMetric["id"], IconType> = {
 
 interface KpiCardsProps {
   kpis: DashboardKpiMetric[];
+  enquiryBreakdown: EnquiryStatusSlice[];
 }
 
-export function KpiCards({ kpis }: KpiCardsProps) {
+export function KpiCards({ kpis, enquiryBreakdown }: KpiCardsProps) {
+  const visibleKpis = kpis.filter((item) => item.id !== "lowStock");
+  const totalEnquiries = enquiryBreakdown.reduce(
+    (sum, slice) => sum + slice.count,
+    0,
+  );
+  const totalOrders =
+    visibleKpis.find((item) => item.id === "totalOrders")?.value ?? 0;
+  const pendingPayments =
+    visibleKpis.find((item) => item.id === "pendingPayments")?.value ?? 0;
+  const paidOrders = Math.max(0, totalOrders - pendingPayments);
+  const paidOrdersPercent =
+    totalOrders > 0 ? Math.round((paidOrders / totalOrders) * 100) : 0;
+
+  const getLineMeta = (
+    kpi: DashboardKpiMetric,
+  ): { percent: number; tooltip: string } | null => {
+    if (kpi.id === "newEnquiries" && totalEnquiries > 0) {
+      const percent = Math.min(
+        100,
+        Math.round((kpi.value / totalEnquiries) * 100),
+      );
+      return {
+        percent,
+        tooltip: `${kpi.value} of ${totalEnquiries} enquiries (${percent}%)`,
+      };
+    }
+    if (kpi.id === "totalOrders" && totalOrders > 0) {
+      return {
+        percent: paidOrdersPercent,
+        tooltip: `${paidOrders} of ${totalOrders} orders cleared (${paidOrdersPercent}%)`,
+      };
+    }
+    if (kpi.id === "totalSales" && totalOrders > 0) {
+      return {
+        percent: paidOrdersPercent,
+        tooltip: `${paidOrdersPercent}% of orders verified paid`,
+      };
+    }
+    if (kpi.id === "pendingPayments" && totalOrders > 0) {
+      const percent = Math.min(
+        100,
+        Math.round((kpi.value / totalOrders) * 100),
+      );
+      return {
+        percent,
+        tooltip: `${kpi.value} of ${totalOrders} orders pending (${percent}%)`,
+      };
+    }
+    return null;
+  };
+
   return (
-    <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
-      {kpis.map((kpi, index) => {
+    <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      {visibleKpis.map((kpi, index) => {
         const Icon = KPI_ICONS[kpi.id];
         const copy = adminCopy.dashboard.kpis[kpi.id];
         const isHero = index === 0;
@@ -57,43 +114,60 @@ export function KpiCards({ kpis }: KpiCardsProps) {
                 ? "danger"
                 : "neutral";
 
+        const lineMeta = getLineMeta(kpi);
+
         return (
           <Card
             key={kpi.id}
             className={cn(
-              "gap-3 rounded-lg py-4 shadow-xs transition-colors",
+              "relative overflow-hidden rounded-2xl py-3.5 shadow-xs transition-all duration-200",
               isHero
                 ? "border-transparent bg-sidebar text-sidebar-foreground shadow-sm"
-                : "border-border/60 bg-card hover:border-primary/40",
+                : "border-border/60 bg-card hover:border-primary/40 hover:shadow-sm",
             )}
           >
-            <CardContent className="flex flex-col gap-3 px-4">
+            {isHero ? <HatchedRingAccent /> : null}
+
+            <CardContent className="relative flex flex-col gap-2.5 px-4">
               <div className="flex items-center justify-between gap-2">
-                <p
-                  className={cn(
-                    "text-sm font-medium",
-                    isHero
-                      ? "text-sidebar-foreground/80"
-                      : "text-muted-foreground",
-                  )}
-                >
-                  {copy.label}
-                </p>
+                <div className="flex min-w-0 items-center gap-2">
+                  <span
+                    className={cn(
+                      "flex size-7 shrink-0 items-center justify-center rounded-full",
+                      isHero
+                        ? "bg-sidebar-foreground/15 text-sidebar-foreground"
+                        : "bg-primary/10 text-primary",
+                    )}
+                  >
+                    <Icon className="size-3.5" />
+                  </span>
+                  <p
+                    className={cn(
+                      "truncate text-sm font-medium",
+                      isHero
+                        ? "text-sidebar-foreground/85"
+                        : "text-muted-foreground",
+                    )}
+                  >
+                    {copy.label}
+                  </p>
+                </div>
                 <span
+                  aria-hidden="true"
                   className={cn(
-                    "flex size-8 shrink-0 items-center justify-center rounded-full",
+                    "flex size-7 shrink-0 items-center justify-center rounded-full border",
                     isHero
-                      ? "bg-sidebar-primary text-sidebar-primary-foreground"
-                      : "bg-primary/10 text-primary",
+                      ? "border-sidebar-foreground/20 bg-sidebar-primary text-sidebar-primary-foreground"
+                      : "border-border/80 bg-background text-muted-foreground",
                   )}
                 >
-                  <Icon className="size-4" />
+                  <HiOutlineArrowUpRight className="size-3.5" />
                 </span>
               </div>
 
               <p
                 className={cn(
-                  "text-3xl font-bold tracking-tight tabular-nums",
+                  "text-3xl font-bold leading-tight tracking-tight tabular-nums",
                   isHero
                     ? "text-sidebar-foreground"
                     : "text-card-foreground",
@@ -129,6 +203,37 @@ export function KpiCards({ kpis }: KpiCardsProps) {
                   {copy.helper}
                 </span>
               </div>
+
+              {lineMeta ? (
+                <div
+                  title={lineMeta.tooltip}
+                  aria-label={lineMeta.tooltip}
+                  className={cn(
+                    "mt-0.5 h-1.5 w-full overflow-hidden rounded-full",
+                    isHero ? "bg-sidebar-foreground/15" : "bg-muted/80",
+                  )}
+                  style={
+                    isHero
+                      ? undefined
+                      : {
+                          backgroundImage:
+                            "repeating-linear-gradient(-45deg, transparent, transparent 3px, var(--border) 3px, var(--border) 4.5px)",
+                        }
+                  }
+                >
+                  <div
+                    className={cn(
+                      "h-full rounded-full transition-all duration-300",
+                      isHero
+                        ? "bg-sidebar-primary"
+                        : kpi.id === "pendingPayments"
+                          ? "bg-chart-1"
+                          : "bg-chart-peak",
+                    )}
+                    style={{ width: `${Math.max(4, lineMeta.percent)}%` }}
+                  />
+                </div>
+              ) : null}
             </CardContent>
           </Card>
         );
