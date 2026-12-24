@@ -48,6 +48,9 @@ Alembic is the only migration tool, including the `web_auth` schema. Review auto
 ## Done means
 Ruff, mypy and pytest pass against real PostgreSQL. New endpoints have permission tests. The architecture document is updated if the schema or API changed.
 
+## Commits and pull requests
+Never list an AI tool as author, co-author or contributor. No `Co-Authored-By` lines for Claude or any other agent, and no "Generated with" lines in commits, PR titles or PR descriptions.
+
 ## Ask first
 Adding a dependency, destructive migrations, or changing auth or payment logic.
 

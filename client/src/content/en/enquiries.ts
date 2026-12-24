@@ -1,0 +1,27 @@
+export const formCopy = { optional: "(optional)" } as const;
+
+export const enquiryCopy = {
+  title: "Tell us about your space",
+  text: "Share the size, the city and what you want to play there.",
+  quoteTitle: "Get a quote",
+  quoteText: "Fill in what you know. We will ask for the rest when we call.",
+  name: "Name",
+  phone: "Phone",
+  email: "Email",
+  city: "City or pincode",
+  need: "What do you need?",
+  needOptions: ["Sports surface or court", "Playground", "Outdoor gym", "Furniture", "Not sure yet"],
+  size: "Site size",
+  setting: "Setting",
+  settingOptions: ["Outdoor", "Indoor", "Covered or rooftop"],
+  ground: "Ground today",
+  groundOptions: ["Soil or grass", "Concrete", "Indoor floor", "Not sure"],
+  budget: "Budget",
+  timeline: "When do you want to start?",
+  timelineOptions: ["As soon as possible", "In 1 to 3 months", "Later this year", "Just planning"],
+  message: "Message",
+  submit: "Send enquiry",
+  sentTitle: "We have your enquiry",
+  sentText: "Our team will call you to confirm the details.",
+  sentNext: "See our projects",
+} as const;
