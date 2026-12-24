@@ -18,13 +18,13 @@ import {
   HiOutlinePhoto,
   HiOutlineShoppingBag,
   HiOutlineShoppingCart,
-  HiOutlineSquares2X2,
   HiOutlineStar,
   HiOutlineTag,
   HiOutlineTicket,
   HiOutlineUsers,
   HiOutlineWrenchScrewdriver,
 } from "react-icons/hi2";
+import { LuLayoutDashboard } from "react-icons/lu";
 
 import {
   SidebarGroup,
@@ -45,7 +45,7 @@ import { routes } from "@/config/routes";
 import { adminCopy } from "@/content/en/admin";
 
 const NAV_ICONS: Record<AdminNavIconKey, IconType> = {
-  "layout-dashboard": HiOutlineSquares2X2,
+  "layout-dashboard": LuLayoutDashboard,
   "message-square-text": HiOutlineChatBubbleLeftRight,
   package: HiOutlineCube,
   wrench: HiOutlineWrenchScrewdriver,
