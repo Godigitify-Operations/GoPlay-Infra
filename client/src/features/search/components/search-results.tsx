@@ -22,6 +22,7 @@ export function SearchResults({ cards }: { cards: LinkCard[] }) {
         <Input
           id="site-search"
           type="search"
+          autoFocus
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           className="h-11 px-3 md:text-base"

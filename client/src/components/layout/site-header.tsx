@@ -3,211 +3,248 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { LuChevronDown, LuMenu, LuSearch, LuShoppingCart, LuX } from "react-icons/lu";
+import { FaCaretDown } from "react-icons/fa6";
+import { LuArrowRight, LuShoppingCart } from "react-icons/lu";
 
-import { ButtonLink } from "@/components/sections/button-link";
-import { Button } from "@/components/ui/button";
 import { routes } from "@/config/routes";
 import { mainNav } from "@/config/site";
 import { shellCopy } from "@/content/en/public-shell";
+import { cn } from "@/lib/utils";
 
-type MenuGroup = {
-  name: string;
-  links: { label: string; href: string }[];
-};
+import { MegaMenu } from "./mega-menu/mega-menu";
+import type { MenuGroup, MenuPromos } from "./mega-menu/types";
+import { MobileNav } from "./mobile-nav";
+import { SearchLink } from "./search-link";
 
 type SiteHeaderProps = {
   productGroups: MenuGroup[];
   serviceGroups: MenuGroup[];
+  promos: MenuPromos;
+  phone: string;
+  email: string;
+  cartCount?: number;
 };
 
-const linkClass =
-  "flex min-h-11 items-center rounded-lg px-3 font-semibold hover:text-primary";
+// Enough time to move the mouse from the button to the menu.
+const hoverDelay = { open: 80, close: 250 };
 
-function MenuColumn({
-  title,
-  groups,
-  allLabel,
-  allHref,
-}: {
-  title: string;
-  groups: MenuGroup[];
-  allLabel: string;
-  allHref: string;
-}) {
-  return (
-    <div className="flex flex-1 flex-col gap-4">
-      <h2 className="text-xl font-bold">{title}</h2>
-      {groups.map((group) => (
-        <div key={group.name} className="flex flex-col gap-1">
-          <h3 className="text-sm font-semibold text-muted-foreground">
-            {group.name}
-          </h3>
-          <ul className="grid grid-cols-2 gap-x-4 lg:grid-cols-3">
-            {group.links.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className="block py-1 hover:text-primary">
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-      <Link href={allHref} className="font-semibold text-primary hover:underline">
-        {allLabel}
-      </Link>
-    </div>
-  );
-}
+const megaMenuId = "products-services-menu";
+const mobileMenuId = "mobile-menu";
 
-export function SiteHeader({ productGroups, serviceGroups }: SiteHeaderProps) {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+const navLinkClass =
+  "relative flex h-16 items-center px-3 text-[14px] font-medium whitespace-nowrap text-[#334155] transition-colors duration-150 hover:text-[#0B0F19] after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:origin-center after:scale-x-0 after:bg-[#0B0F19] after:opacity-0 after:transition-all after:duration-200 after:ease-out hover:after:scale-x-100 hover:after:opacity-100";
+
+export function SiteHeader({
+  productGroups,
+  serviceGroups,
+  promos,
+  phone,
+  email,
+  cartCount = 2,
+}: SiteHeaderProps) {
+  const [openMenu, setOpenMenu] = useState<"mega" | "mobile" | null>(null);
   const headerRef = useRef<HTMLElement>(null);
-  const open = menuOpen || mobileOpen;
+  const megaButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileButtonRef = useRef<HTMLButtonElement>(null);
+  const hoverTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const openedByHover = useRef(false);
+  const megaOpen = openMenu === "mega";
+  const mobileOpen = openMenu === "mobile";
 
-  function closeAll() {
-    setMenuOpen(false);
-    setMobileOpen(false);
-  }
+  useEffect(() => () => clearTimeout(hoverTimer.current), []);
 
   useEffect(() => {
-    if (!open) return;
+    if (!openMenu) return;
 
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") closeAll();
+      if (event.key !== "Escape") return;
+      setOpenMenu(null);
+      (openMenu === "mega" ? megaButtonRef : mobileButtonRef).current?.focus();
     }
-    function onPointerDown(event: PointerEvent) {
-      if (!headerRef.current?.contains(event.target as Node)) closeAll();
+    function onOutside(event: Event) {
+      if (openMenu === "mobile") return;
+      if (!headerRef.current?.contains(event.target as Node)) setOpenMenu(null);
     }
 
     document.addEventListener("keydown", onKeyDown);
-    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("pointerdown", onOutside);
+    document.addEventListener("focusin", onOutside);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("pointerdown", onOutside);
+      document.removeEventListener("focusin", onOutside);
     };
-  }, [open]);
+  }, [openMenu]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [mobileOpen]);
 
   function onHeaderClick(event: React.MouseEvent) {
-    if ((event.target as Element).closest("a")) closeAll();
+    if (!(event.target as Element).closest("a")) return;
+    clearTimeout(hoverTimer.current);
+    setOpenMenu(null);
+  }
+
+  function onMegaEnter(event: React.PointerEvent) {
+    if (event.pointerType !== "mouse") return;
+    clearTimeout(hoverTimer.current);
+    if (megaOpen) return;
+    hoverTimer.current = setTimeout(() => {
+      openedByHover.current = true;
+      setOpenMenu("mega");
+    }, hoverDelay.open);
+  }
+
+  function onMegaLeave(event: React.PointerEvent) {
+    if (event.pointerType !== "mouse") return;
+    clearTimeout(hoverTimer.current);
+    if (!megaOpen || !openedByHover.current) return;
+    hoverTimer.current = setTimeout(() => setOpenMenu(null), hoverDelay.close);
+  }
+
+  // A click keeps a menu opened by hover open; the next click closes it.
+  function onMegaClick() {
+    clearTimeout(hoverTimer.current);
+    const keepOpen = !megaOpen || openedByHover.current;
+    openedByHover.current = false;
+    setOpenMenu(keepOpen ? "mega" : null);
   }
 
   return (
     <header
       ref={headerRef}
       onClick={onHeaderClick}
-      className="sticky top-0 z-40 border-b bg-background px-5"
+      className="sticky top-0 z-40 border-b border-[#E5E7EB] bg-white/95 backdrop-blur-sm"
     >
-      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4">
-        <Link href={routes.home} className="shrink-0">
-          <Image
-            src="/images/logo.png"
-            alt={shellCopy.logoAlt}
-            width={480}
-            height={343}
-            loading="eager"
-            sizes="80px"
-            className="h-13 w-auto"
-          />
-        </Link>
-
-        <nav aria-label={shellCopy.mainNavigation} className="hidden items-center lg:flex">
-          <Link href={routes.public.about} className={linkClass}>
-            {shellCopy.about}
+      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-5 lg:px-6">
+        <div className="flex items-center gap-6 xl:gap-8">
+          <Link href={routes.home} className="shrink-0">
+            <Image
+              src="/images/logo.png"
+              alt={shellCopy.logoAlt}
+              width={480}
+              height={343}
+              loading="eager"
+              sizes="72px"
+              className="h-10 w-auto lg:h-11"
+            />
           </Link>
-          <button
-            type="button"
-            aria-expanded={menuOpen}
-            aria-controls="products-services-menu"
-            onClick={() => setMenuOpen((value) => !value)}
-            className={`${linkClass} cursor-pointer gap-1.5`}
+
+          <nav
+            aria-label={shellCopy.mainNavigation}
+            className="hidden items-center gap-1 lg:flex"
           >
-            {shellCopy.productsAndServices}
-            <LuChevronDown aria-hidden className={menuOpen ? "rotate-180" : ""} />
-          </button>
-          {mainNav.map((item) => (
-            <Link key={item.href} href={item.href} className={linkClass}>
-              {item.label}
+            <Link href={routes.public.about} className={navLinkClass}>
+              {shellCopy.about}
             </Link>
-          ))}
-        </nav>
+            <div
+              className="relative"
+              onPointerEnter={onMegaEnter}
+              onPointerLeave={onMegaLeave}
+            >
+              <button
+                ref={megaButtonRef}
+                type="button"
+                aria-expanded={megaOpen}
+                aria-controls={megaMenuId}
+                onClick={onMegaClick}
+                className={cn(
+                  navLinkClass,
+                  "cursor-pointer gap-1.5",
+                  megaOpen &&
+                    "font-semibold text-[#0B0F19] after:scale-x-100 after:opacity-100",
+                )}
+              >
+                <span>{shellCopy.productsAndServices}</span>
+                <FaCaretDown
+                  aria-hidden
+                  className={cn(
+                    "size-3 transition-transform duration-150",
+                    megaOpen && "rotate-180",
+                  )}
+                />
+              </button>
+            </div>
+            {mainNav.map((item) => (
+              <Link key={item.href} href={item.href} className={navLinkClass}>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
 
-        <div className="flex items-center gap-2">
-          <Link
-            href={routes.public.search}
-            aria-label={shellCopy.search}
-            className="flex size-11 items-center justify-center rounded-lg border hover:text-primary"
-          >
-            <LuSearch aria-hidden className="size-5" />
-          </Link>
+        <div className="flex items-center gap-1.5 sm:gap-2.5 lg:gap-3.5">
+          <SearchLink />
+
           <Link
             href={routes.public.cart}
-            aria-label={shellCopy.cart}
-            className="flex size-11 items-center justify-center rounded-lg border hover:text-primary"
+            aria-label={`${shellCopy.cart} (${cartCount})`}
+            className="relative flex size-10 items-center justify-center rounded-full text-[#0B0F19] transition-colors hover:bg-[#F4F5F7]"
           >
-            <LuShoppingCart aria-hidden className="size-5" />
+            <LuShoppingCart aria-hidden className="size-[19px] stroke-[1.6]" />
+            {cartCount > 0 && (
+              <span className="absolute top-1 right-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#0B0F19] px-1 text-[10px] leading-none font-semibold text-white">
+                {cartCount}
+              </span>
+            )}
           </Link>
-          <ButtonLink href={routes.public.quote} className="hidden sm:inline-flex">
-            {shellCopy.getQuote}
-          </ButtonLink>
-          <Button
-            variant="outline"
-            className="size-11 lg:hidden"
+
+          <Link
+            href={routes.public.quote}
+            className="group hidden h-10 items-center gap-2 rounded-full bg-[#0B0F19] px-5 text-[14px] font-medium whitespace-nowrap text-white transition-colors hover:bg-[#1E293B] lg:inline-flex"
+          >
+            <span>{shellCopy.getQuote}</span>
+            <LuArrowRight
+              aria-hidden
+              className="size-3.5 stroke-[2] transition-transform group-hover:translate-x-0.5"
+            />
+          </Link>
+
+          <button
+            ref={mobileButtonRef}
+            type="button"
+            className="flex size-10 cursor-pointer flex-col items-center justify-center gap-[6px] rounded-full text-[#0B0F19] transition-colors hover:bg-[#F4F5F7] lg:hidden"
             aria-label={mobileOpen ? shellCopy.closeMenu : shellCopy.openMenu}
             aria-expanded={mobileOpen}
-            aria-controls="mobile-menu"
-            onClick={() => setMobileOpen((value) => !value)}
+            aria-controls={mobileMenuId}
+            onClick={() => setOpenMenu(mobileOpen ? null : "mobile")}
           >
-            {mobileOpen ? <LuX className="size-5" /> : <LuMenu className="size-5" />}
-          </Button>
+            <span className="block h-[1.5px] w-5 rounded-full bg-[#0B0F19]" />
+            <span className="block h-[1.5px] w-5 rounded-full bg-[#0B0F19]" />
+          </button>
         </div>
       </div>
 
-      {menuOpen && (
-        <div
-          id="products-services-menu"
-          className="absolute inset-x-5 top-full mx-auto mt-2 hidden max-h-[calc(100dvh-6rem)] max-w-6xl gap-10 overflow-y-auto rounded-2xl border bg-card p-6 shadow-xl lg:flex"
-        >
-          <MenuColumn
-            title={shellCopy.products}
-            groups={productGroups}
-            allLabel={shellCopy.allProducts}
-            allHref={routes.public.products}
-          />
-          <MenuColumn
-            title={shellCopy.services}
-            groups={serviceGroups}
-            allLabel={shellCopy.allServices}
-            allHref={routes.public.services}
-          />
-        </div>
+      {megaOpen && (
+        <MegaMenu
+          id={megaMenuId}
+          productGroups={productGroups}
+          serviceGroups={serviceGroups}
+          promos={promos}
+          onPointerEnter={onMegaEnter}
+          onPointerLeave={onMegaLeave}
+        />
       )}
 
       {mobileOpen && (
-        <nav
-          id="mobile-menu"
-          aria-label={shellCopy.mainNavigation}
-          className="absolute inset-x-0 top-full flex max-h-[calc(100dvh-4.5rem)] flex-col overflow-y-auto border-b bg-card px-5 py-3 shadow-xl lg:hidden"
-        >
-          {[
-            { label: shellCopy.products, href: routes.public.products },
-            { label: shellCopy.services, href: routes.public.services },
-            { label: shellCopy.about, href: routes.public.about },
-            ...mainNav,
-            { label: shellCopy.login, href: routes.public.login },
-            { label: shellCopy.getQuote, href: routes.public.quote },
-          ].map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="flex min-h-12 items-center border-b text-lg font-semibold last:border-b-0"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <MobileNav
+          id={mobileMenuId}
+          productGroups={productGroups}
+          serviceGroups={serviceGroups}
+          phone={phone}
+          email={email}
+          cartCount={cartCount}
+          onClose={() => {
+            setOpenMenu(null);
+            mobileButtonRef.current?.focus();
+          }}
+        />
       )}
     </header>
   );

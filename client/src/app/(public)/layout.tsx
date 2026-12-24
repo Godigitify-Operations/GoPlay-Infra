@@ -10,7 +10,7 @@ import {
   getProductGroups,
   getServiceGroups,
 } from "@/features/catalogue/queries";
-import { getContactDetails } from "@/features/content/queries";
+import { getContactDetails, getMenuPromos } from "@/features/content/queries";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -20,10 +20,11 @@ export const metadata: Metadata = {
 };
 
 export default async function PublicLayout({ children }: LayoutProps<"/">) {
-  const [products, services, contact] = await Promise.all([
+  const [products, services, contact, promos] = await Promise.all([
     getProductGroups(),
     getServiceGroups(),
     getContactDetails(),
+    getMenuPromos(),
   ]);
 
   return (
@@ -37,11 +38,16 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
         siteVisit={contact.siteVisit}
       />
       <SiteHeader
+        phone={contact.phone}
+        email={contact.email}
+        promos={promos}
         productGroups={products.map((group) => ({
-          name: group.name,
+          name: group.menuName ?? group.name,
           links: group.entries.map((entry) => ({
             label: entry.name,
             href: routes.public.product(entry.slug),
+            image: entry.image,
+            summary: entry.summary,
           })),
         }))}
         serviceGroups={services.map((group) => ({
@@ -49,6 +55,8 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
           links: group.entries.map((entry) => ({
             label: entry.name,
             href: routes.public.service(entry.slug),
+            image: entry.image,
+            summary: entry.summary,
           })),
         }))}
       />
