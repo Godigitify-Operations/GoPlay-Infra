@@ -9,6 +9,7 @@ import {
   useErrorMessage,
   useErrorToast,
 } from "@/features/admin-shared/components/error-messages-provider";
+import { ERROR_CODES } from "@/lib/errors";
 
 export default function AdminDashboardError({
   error,
@@ -21,8 +22,8 @@ export default function AdminDashboardError({
   const showErrorToast = useErrorToast();
 
   useEffect(() => {
-    showErrorToast("DASHBOARD_LOAD_FAILED", {
-      titleCode: "ERROR_TITLE",
+    showErrorToast(ERROR_CODES.DASHBOARD_LOAD_FAILED, {
+      titleCode: ERROR_CODES.ERROR_TITLE,
       id: error.digest ?? "dashboard-load-error",
     });
   }, [error.digest, showErrorToast]);
@@ -36,15 +37,15 @@ export default function AdminDashboardError({
           </span>
           <div className="space-y-1">
             <h2 className="text-lg font-semibold text-foreground">
-              {getError("ERROR_TITLE")}
+              {getError(ERROR_CODES.ERROR_TITLE)}
             </h2>
             <p className="text-sm text-muted-foreground">
-              {getError("DASHBOARD_LOAD_FAILED")}
+              {getError(ERROR_CODES.DASHBOARD_LOAD_FAILED)}
             </p>
           </div>
           <Button variant="outline" onClick={reset}>
             <HiOutlineArrowPath className="size-4" />
-            <span>{getError("ACTION_RETRY")}</span>
+            <span>{getError(ERROR_CODES.ACTION_RETRY)}</span>
           </Button>
         </CardContent>
       </Card>

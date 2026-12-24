@@ -5,7 +5,12 @@ import path from "node:path";
 
 import { resolveErrorMessage, type ErrorCode } from "@/lib/errors";
 
-export type { ErrorCode, ErrorResourceCode } from "@/lib/errors";
+export type {
+  ErrorCode,
+  ErrorNumericCode,
+  ErrorResourceCode,
+} from "@/lib/errors";
+export { ERROR_CODES } from "@/lib/errors";
 
 const RESX_RELATIVE_PATH = path.join("src", "content", "en", "error.resx");
 

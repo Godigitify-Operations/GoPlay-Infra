@@ -53,7 +53,7 @@ Every changeable value has **one home**.
 | Colors, spacing, radius, shadows | CSS variables in `client/src/app/globals.css`, used through Tailwind classes |
 | Fonts | `client/src/app/layout.tsx` with `next/font` |
 | UI text and labels | `client/src/content/en/` |
-| Client error messages | `client/src/content/en/error.resx`, keyed by unique error code (typed as `ErrorResourceCode` in `client/src/lib/errors.ts`, loaded by `client/src/server/errors.ts`) |
+| Client error messages | `client/src/content/en/error.resx`, keyed by unique numeric code (mapped in `ERROR_CODES` in `client/src/lib/errors.ts`, loaded by `client/src/server/errors.ts`) |
 | Server error codes and default messages | `server/app/core/errors.py` (planned once FastAPI modules are scaffolded) |
 | Page paths | `client/src/config/routes.ts` |
 | Site name, navigation, SEO defaults | `client/src/config/site.ts` |
