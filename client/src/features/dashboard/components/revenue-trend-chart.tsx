@@ -36,7 +36,7 @@ export function RevenueTrendChart({ data }: RevenueTrendChartProps) {
   }));
 
   return (
-    <Card className="border-border/80 bg-card shadow-xs xl:col-span-2">
+    <Card className="rounded-lg border-border/60 bg-card shadow-xs xl:col-span-2">
       <CardHeader className="flex flex-row items-start justify-between gap-4 pb-2">
         <div className="space-y-1">
           <CardTitle className="text-base font-semibold">
