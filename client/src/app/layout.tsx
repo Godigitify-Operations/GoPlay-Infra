@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import {
   Bricolage_Grotesque,
   Figtree,
+  Fustat,
   Plus_Jakarta_Sans,
   Sevillana,
 } from "next/font/google";
 import "./globals.css";
+import { Toaster } from "@/components/ui/sonner";
 import { cn } from "@/lib/utils";
 
 const figtree = Figtree({
@@ -20,6 +22,11 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 const bricolageGrotesque = Bricolage_Grotesque({
   variable: "--font-bricolage-grotesque",
+  subsets: ["latin"],
+});
+
+const fustat = Fustat({
+  variable: "--font-fustat",
   subsets: ["latin"],
 });
 
@@ -44,11 +51,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         figtree.variable,
         plusJakartaSans.variable,
         bricolageGrotesque.variable,
+        fustat.variable,
         sevillana.variable,
         "font-sans",
       )}
     >
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        {children}
+        <Toaster richColors position="top-right" />
+      </body>
     </html>
   );
 }

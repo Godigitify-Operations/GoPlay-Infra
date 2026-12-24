@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- General & HTTP/API (1000-1999) -->
+  <data name="1000" xml:space="preserve">
+    <value>Something went wrong. Please try again.</value>
+    <comment>UNKNOWN</comment>
+  </data>
+  <data name="1001" xml:space="preserve">
+    <value>Unable to reach the server. Check your connection and try again.</value>
+    <comment>NETWORK_ERROR</comment>
+  </data>
+  <data name="1002" xml:space="preserve">
+    <value>Please sign in to continue.</value>
+    <comment>UNAUTHORIZED</comment>
+  </data>
+  <data name="1003" xml:space="preserve">
+    <value>Your session has expired. Please sign in again.</value>
+    <comment>SESSION_EXPIRED</comment>
+  </data>
+  <data name="1004" xml:space="preserve">
+    <value>You do not have permission to perform this action.</value>
+    <comment>FORBIDDEN</comment>
+  </data>
+  <data name="1005" xml:space="preserve">
+    <value>The requested record could not be found.</value>
+    <comment>NOT_FOUND</comment>
+  </data>
+  <data name="1006" xml:space="preserve">
+    <value>Please review the highlighted fields and try again.</value>
+    <comment>VALIDATION_ERROR</comment>
+  </data>
+  <data name="1007" xml:space="preserve">
+    <value>Too many requests. Please wait a moment and try again.</value>
+    <comment>RATE_LIMITED</comment>
+  </data>
+  <data name="1008" xml:space="preserve">
+    <value>The server encountered an error while processing your request.</value>
+    <comment>SERVER_ERROR</comment>
+  </data>
+
+  <!-- Dashboard (2000-2999) -->
+  <data name="2001" xml:space="preserve">
+    <value>Could not load dashboard metrics right now. Please refresh to try again.</value>
+    <comment>DASHBOARD_LOAD_FAILED</comment>
+  </data>
+  <data name="2002" xml:space="preserve">
+    <value>No dashboard activity has been recorded yet.</value>
+    <comment>DASHBOARD_EMPTY</comment>
+  </data>
+  <data name="2003" xml:space="preserve">
+    <value>Could not load recent enquiries. Please try again.</value>
+    <comment>ENQUIRIES_LOAD_FAILED</comment>
+  </data>
+  <data name="2004" xml:space="preserve">
+    <value>Could not load recent orders. Please try again.</value>
+    <comment>ORDERS_LOAD_FAILED</comment>
+  </data>
+  <data name="2005" xml:space="preserve">
+    <value>Could not load low stock alerts. Please try again.</value>
+    <comment>STOCK_LOAD_FAILED</comment>
+  </data>
+
+  <!-- UI labels (9000-9999) -->
+  <data name="9001" xml:space="preserve">
+    <value>Unable to load this section</value>
+    <comment>ERROR_TITLE</comment>
+  </data>
+  <data name="9002" xml:space="preserve">
+    <value>Try again</value>
+    <comment>ACTION_RETRY</comment>
+  </data>
+</root>
