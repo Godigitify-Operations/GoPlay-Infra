@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <data name="UNKNOWN" xml:space="preserve">
+    <value>Something went wrong. Please try again.</value>
+  </data>
+  <data name="NETWORK_ERROR" xml:space="preserve">
+    <value>Unable to reach the server. Check your connection and try again.</value>
+  </data>
+  <data name="UNAUTHORIZED" xml:space="preserve">
+    <value>Please sign in to continue.</value>
+  </data>
+  <data name="SESSION_EXPIRED" xml:space="preserve">
+    <value>Your session has expired. Please sign in again.</value>
+  </data>
+  <data name="FORBIDDEN" xml:space="preserve">
+    <value>You do not have permission to perform this action.</value>
+  </data>
+  <data name="NOT_FOUND" xml:space="preserve">
+    <value>The requested record could not be found.</value>
+  </data>
+  <data name="VALIDATION_ERROR" xml:space="preserve">
+    <value>Please review the highlighted fields and try again.</value>
+  </data>
+  <data name="RATE_LIMITED" xml:space="preserve">
+    <value>Too many requests. Please wait a moment and try again.</value>
+  </data>
+  <data name="SERVER_ERROR" xml:space="preserve">
+    <value>The server encountered an error while processing your request.</value>
+  </data>
+  <data name="DASHBOARD_LOAD_FAILED" xml:space="preserve">
+    <value>Could not load dashboard metrics right now. Please refresh to try again.</value>
+  </data>
+  <data name="DASHBOARD_EMPTY" xml:space="preserve">
+    <value>No dashboard activity has been recorded yet.</value>
+  </data>
+  <data name="ENQUIRIES_LOAD_FAILED" xml:space="preserve">
+    <value>Could not load recent enquiries. Please try again.</value>
+  </data>
+  <data name="ORDERS_LOAD_FAILED" xml:space="preserve">
+    <value>Could not load recent orders. Please try again.</value>
+  </data>
+  <data name="STOCK_LOAD_FAILED" xml:space="preserve">
+    <value>Could not load low stock alerts. Please try again.</value>
+  </data>
+  <data name="ACTION_RETRY" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="ERROR_TITLE" xml:space="preserve">
+    <value>Unable to load this section</value>
+  </data>
+</root>

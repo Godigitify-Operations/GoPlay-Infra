@@ -50,11 +50,11 @@ Every changeable value has **one home**.
 
 | Value | Home |
 | --- | --- |
-| Colors, spacing, radius, shadows | CSS variables in `client/src/styles/tokens.css`, used through Tailwind classes |
-| Fonts | `client/src/styles/fonts.ts` with `next/font` |
+| Colors, spacing, radius, shadows | CSS variables in `client/src/app/globals.css`, used through Tailwind classes |
+| Fonts | `client/src/app/layout.tsx` with `next/font` |
 | UI text and labels | `client/src/content/en/` |
-| Client error messages | `client/src/content/en/errors.ts`, keyed by error code |
-| Server error codes and default messages | `server/app/core/errors.py` |
+| Client error messages | `client/src/content/en/error.resx`, keyed by unique error code (typed as `ErrorResourceCode` in `client/src/lib/errors.ts`, loaded by `client/src/server/errors.ts`) |
+| Server error codes and default messages | `server/app/core/errors.py` (planned once FastAPI modules are scaffolded) |
 | Page paths | `client/src/config/routes.ts` |
 | Site name, navigation, SEO defaults | `client/src/config/site.ts` |
 | 3D and animation settings | `client/src/config/motion.ts` |
