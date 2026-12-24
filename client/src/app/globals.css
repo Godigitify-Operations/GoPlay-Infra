@@ -156,3 +156,39 @@
     @apply font-sans;
   }
 }
+
+/* Public website theme. Admin keeps the :root and .dark values above. */
+@theme inline {
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-navy-foreground: var(--brand-navy-foreground);
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-green: var(--brand-green);
+  --color-brand-red: var(--brand-red);
+}
+
+[data-theme="public"] {
+  --background: #ffffff;
+  --foreground: #142438;
+  --card: #ffffff;
+  --card-foreground: #142438;
+  --popover: #ffffff;
+  --popover-foreground: #142438;
+  --primary: #0033b8;
+  --primary-foreground: #ffffff;
+  --secondary: #edf2fd;
+  --secondary-foreground: #0033b8;
+  --muted: #f5f7fa;
+  --muted-foreground: #4a6276;
+  --accent: #edf2fd;
+  --accent-foreground: #0033b8;
+  --destructive: #b81c27;
+  --border: #dde6eb;
+  --input: #9db0be;
+  --ring: #0033b8;
+  --radius: 0.75rem;
+  --brand-navy: #142438;
+  --brand-navy-foreground: #d3dde6;
+  --brand-yellow: #ffcc0d;
+  --brand-green: #1b9800;
+  --brand-red: #d9232f;
+}

@@ -56,6 +56,9 @@ pnpm gen:api       # types from FastAPI OpenAPI
 ## Done means
 Lint, typecheck, tests and build pass. Loading, empty and error states exist. Works on mobile and by keyboard.
 
+## Commits and pull requests
+Never list an AI tool as author, co-author or contributor. No `Co-Authored-By` lines for Claude or any other agent, and no "Generated with" lines in commits, PR titles or PR descriptions.
+
 ## Ask first
 Adding a dependency, changing the auth or session flow, or changing the session table.
 
