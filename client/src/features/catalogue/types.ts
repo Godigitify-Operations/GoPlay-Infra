@@ -8,6 +8,7 @@ export type CatalogueEntry = {
 export type CatalogueGroup = {
   slug: string;
   name: string;
+  menuName?: string;
   entries: CatalogueEntry[];
 };
 

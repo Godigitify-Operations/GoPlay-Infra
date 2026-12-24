@@ -53,10 +53,12 @@ export const ctaCopy = {
 } as const;
 
 export const homeCopy = {
-  heroTitle: "Build a place worth playing in",
+  heroEyebrow: "Sports and play infrastructure",
+  heroTitle: "Build spaces where every game begins.",
   heroText:
-    "Courts, turf, playgrounds and furniture for schools, clubs, societies and cities. We design it, supply it and install it.",
-  heroProjects: "See our projects",
+    "Turf, courts, playgrounds and gear. One team from design to handover.",
+  heroExplore: "Explore products",
+  heroProjects: "Our projects",
   sportsTitle: "Sports we build for",
   sportsText: "Pick a sport to see what we supply and install.",
   allProducts: "All products",
