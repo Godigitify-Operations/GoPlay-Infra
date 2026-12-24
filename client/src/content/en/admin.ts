@@ -38,6 +38,10 @@ export const adminCopy = {
   shell: {
     openMenu: "Open navigation menu",
     searchPlaceholder: "Search enquiries, orders, products...",
+    searchShortcut: "⌘K",
+    notificationsLabel: "Notifications",
+    notificationsComingSoonTitle: "Notifications are on the way",
+    notificationsComingSoonDescription: "This feature isn't available yet.",
     viewSite: "View site",
     adminRole: "Admin",
     previewNotice: "Preview data",

@@ -13,7 +13,9 @@ export default function AdminLayout({
   return (
     <TooltipProvider>
       <ErrorMessagesProvider messages={errorMessages}>
-        <AdminShell>{children}</AdminShell>
+        <div className="font-fustat">
+          <AdminShell>{children}</AdminShell>
+        </div>
       </ErrorMessagesProvider>
     </TooltipProvider>
   );

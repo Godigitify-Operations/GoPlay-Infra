@@ -26,11 +26,23 @@ import {
   HiOutlineWrenchScrewdriver,
 } from "react-icons/hi2";
 
-import { Badge } from "@/components/ui/badge";
-import { adminNavGroups, type AdminNavIconKey } from "@/config/admin";
+import {
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarMenu,
+  SidebarMenuBadge,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  useSidebar,
+} from "@/components/ui/sidebar";
+import {
+  adminNavGroups,
+  type AdminNavIconKey,
+  type AdminNavItem,
+} from "@/config/admin";
 import { routes } from "@/config/routes";
 import { adminCopy } from "@/content/en/admin";
-import { cn } from "@/lib/utils";
 
 const NAV_ICONS: Record<AdminNavIconKey, IconType> = {
   "layout-dashboard": HiOutlineSquares2X2,
@@ -55,63 +67,80 @@ const NAV_ICONS: Record<AdminNavIconKey, IconType> = {
   activity: HiOutlineExclamationTriangle,
 };
 
-interface AdminSidebarNavProps {
-  onNavigate?: () => void;
+function SidebarNavItem({
+  item,
+  pathname,
+}: {
+  item: AdminNavItem;
+  pathname: string;
+}) {
+  const { setOpenMobile } = useSidebar();
+  const Icon = NAV_ICONS[item.icon];
+  const label = adminCopy.navItems[item.key];
+  const isRoot = item.href === routes.admin.dashboard;
+  const isActive = isRoot
+    ? pathname === item.href
+    : pathname === item.href || pathname.startsWith(`${item.href}/`);
+
+  return (
+    <SidebarMenuItem className="relative">
+      {isActive ? (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 -left-3 h-6 w-1 -translate-y-1/2 rounded-r-full bg-sidebar-primary transition-opacity duration-200 group-data-[collapsible=icon]:left-0"
+        />
+      ) : null}
+      <SidebarMenuButton
+        isActive={isActive}
+        tooltip={label}
+        className="h-9 gap-2.5 rounded-md px-2.5 text-sidebar-foreground/75 transition-[width,height,padding,gap,background-color,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-sidebar-accent/70 hover:text-sidebar-accent-foreground data-active:bg-sidebar-primary data-active:font-semibold data-active:text-sidebar-primary-foreground data-active:hover:bg-sidebar-primary data-active:hover:text-sidebar-primary-foreground group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:size-9! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-0 group-data-[collapsible=icon]:p-0! [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-foreground/65 data-active:[&>svg]:text-sidebar-primary-foreground"
+        render={<Link href={item.href} onClick={() => setOpenMobile(false)} />}
+      >
+        <Icon />
+        <span className="truncate whitespace-nowrap transition-opacity duration-200 ease-out group-data-[collapsible=icon]:w-0 group-data-[collapsible=icon]:opacity-0">
+          {label}
+        </span>
+      </SidebarMenuButton>
+      {item.phase === "p1" ? (
+        <SidebarMenuBadge className="top-2 right-2 h-5 rounded-md bg-sidebar-foreground/15 px-1.5 text-[10px] font-semibold text-sidebar-foreground/90 peer-hover/menu-button:text-sidebar-foreground peer-data-active/menu-button:bg-sidebar-primary-foreground/10 peer-data-active/menu-button:text-sidebar-primary-foreground">
+          {adminCopy.shell.phaseBadge}
+        </SidebarMenuBadge>
+      ) : null}
+    </SidebarMenuItem>
+  );
 }
 
-export function AdminSidebarNav({ onNavigate }: AdminSidebarNavProps) {
+export function AdminSidebarNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="flex flex-1 flex-col gap-5 overflow-y-auto px-3 py-4">
-      {adminNavGroups.map((group) => (
-        <div key={group.key} className="flex flex-col gap-1">
-          <p className="px-2.5 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-            {adminCopy.navGroups[group.key]}
-          </p>
-          {group.items.map((item) => {
-            const Icon = NAV_ICONS[item.icon];
-            const isRoot = item.href === routes.admin.dashboard;
-            const isActive = isRoot
-              ? pathname === item.href
-              : pathname === item.href || pathname.startsWith(`${item.href}/`);
+    <>
+      {adminNavGroups.map((group) => {
+        const items = group.items.filter((item) => item.key !== "settings");
+        if (items.length === 0) return null;
 
-            return (
-              <Link
-                key={item.key}
-                href={item.href}
-                onClick={onNavigate}
-                className={cn(
-                  "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring",
-                  isActive
-                    ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                    : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
-                )}
-              >
-                <Icon
-                  className={cn(
-                    "size-4 shrink-0",
-                    isActive
-                      ? "text-sidebar-primary"
-                      : "text-muted-foreground",
-                  )}
-                />
-                <span className="truncate">
-                  {adminCopy.navItems[item.key]}
-                </span>
-                {item.phase === "p1" ? (
-                  <Badge
-                    variant="secondary"
-                    className="ml-auto h-4 px-1.5 text-[10px] font-medium"
-                  >
-                    {adminCopy.shell.phaseBadge}
-                  </Badge>
-                ) : null}
-              </Link>
-            );
-          })}
-        </div>
-      ))}
-    </nav>
+        return (
+          <SidebarGroup
+            key={group.key}
+            className="px-3 py-2 group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:py-1"
+          >
+            <SidebarGroupLabel className="h-6 px-2.5 text-[11px] font-semibold tracking-wider text-sidebar-foreground/55 uppercase group-data-[collapsible=icon]:hidden">
+              {adminCopy.navGroups[group.key]}
+            </SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu className="gap-0.5 group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:gap-1">
+                {items.map((item) => (
+                  <SidebarNavItem
+                    key={item.key}
+                    item={item}
+                    pathname={pathname}
+                  />
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        );
+      })}
+    </>
   );
 }

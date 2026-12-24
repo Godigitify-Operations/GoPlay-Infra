@@ -1,6 +1,5 @@
 "use client"
 
-import { useTheme } from "next-themes"
 import { Toaster as Sonner, type ToasterProps } from "sonner"
 import {
   HiOutlineArrowPath,
@@ -11,40 +10,41 @@ import {
 } from "react-icons/hi2"
 
 const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme()
-
   return (
     <Sonner
-      theme={theme as ToasterProps["theme"]}
-      className="toaster group"
+      theme="light"
+      className="toaster group font-fustat"
       icons={{
         success: (
-          <HiOutlineCheckCircle className="size-4" />
+          <HiOutlineCheckCircle className="size-4 text-status-success-foreground" />
         ),
         info: (
-          <HiOutlineInformationCircle className="size-4" />
+          <HiOutlineInformationCircle className="size-4 text-primary" />
         ),
         warning: (
-          <HiOutlineExclamationTriangle className="size-4" />
+          <HiOutlineExclamationTriangle className="size-4 text-status-warning-foreground" />
         ),
         error: (
-          <HiOutlineXCircle className="size-4" />
+          <HiOutlineXCircle className="size-4 text-destructive" />
         ),
         loading: (
-          <HiOutlineArrowPath className="size-4 animate-spin" />
+          <HiOutlineArrowPath className="size-4 animate-spin text-primary" />
         ),
       }}
       style={
         {
-          "--normal-bg": "var(--popover)",
-          "--normal-text": "var(--popover-foreground)",
+          "--normal-bg": "var(--card)",
+          "--normal-text": "var(--card-foreground)",
           "--normal-border": "var(--border)",
-          "--border-radius": "var(--radius)",
+          "--border-radius": "0.75rem",
         } as React.CSSProperties
       }
       toastOptions={{
         classNames: {
-          toast: "cn-toast",
+          toast:
+            "cn-toast font-fustat rounded-xl border border-border/80 bg-card text-card-foreground shadow-lg px-4 py-3 text-sm",
+          title: "font-semibold text-card-foreground",
+          description: "text-muted-foreground text-xs",
         },
       }}
       {...props}

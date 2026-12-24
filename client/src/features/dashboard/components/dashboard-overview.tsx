@@ -40,28 +40,40 @@ export function DashboardOverview({ data }: DashboardOverviewProps) {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href={routes.admin.enquiries}
-            className={cn(buttonVariants({ variant: "default", size: "sm" }))}
+            className={cn(
+              buttonVariants({ variant: "default", size: "sm" }),
+              "rounded-full bg-sidebar px-4 text-sidebar-foreground hover:bg-sidebar-accent",
+            )}
           >
             <HiOutlineChatBubbleLeftRight className="size-4" />
             <span>{quickActions.newEnquiryQueue}</span>
           </Link>
           <Link
             href={routes.admin.orders}
-            className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
+            className={cn(
+              buttonVariants({ variant: "outline", size: "sm" }),
+              "rounded-full border-border/70 bg-card px-4",
+            )}
           >
             <HiOutlineShoppingCart className="size-4" />
             <span>{quickActions.manageOrders}</span>
           </Link>
           <Link
             href={routes.admin.catalogueProducts}
-            className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
+            className={cn(
+              buttonVariants({ variant: "outline", size: "sm" }),
+              "rounded-full border-border/70 bg-card px-4",
+            )}
           >
             <HiOutlineCube className="size-4" />
             <span>{quickActions.addProduct}</span>
           </Link>
           <Link
             href={routes.admin.settings}
-            className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}
+            className={cn(
+              buttonVariants({ variant: "ghost", size: "sm" }),
+              "rounded-full px-3",
+            )}
           >
             <HiOutlineCog6Tooth className="size-4" />
             <span>{quickActions.siteSettings}</span>

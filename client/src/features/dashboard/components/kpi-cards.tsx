@@ -35,9 +35,10 @@ interface KpiCardsProps {
 export function KpiCards({ kpis }: KpiCardsProps) {
   return (
     <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
-      {kpis.map((kpi) => {
+      {kpis.map((kpi, index) => {
         const Icon = KPI_ICONS[kpi.id];
         const copy = adminCopy.dashboard.kpis[kpi.id];
+        const isHero = index === 0;
         const formattedValue =
           kpi.format === "currency"
             ? formatPaiseToCurrency(kpi.value)
@@ -59,19 +60,45 @@ export function KpiCards({ kpis }: KpiCardsProps) {
         return (
           <Card
             key={kpi.id}
-            className="gap-3 border-border/80 bg-card py-4 shadow-xs transition-colors hover:border-primary/40"
+            className={cn(
+              "gap-3 rounded-lg py-4 shadow-xs transition-colors",
+              isHero
+                ? "border-transparent bg-sidebar text-sidebar-foreground shadow-sm"
+                : "border-border/60 bg-card hover:border-primary/40",
+            )}
           >
             <CardContent className="flex flex-col gap-3 px-4">
               <div className="flex items-center justify-between gap-2">
-                <p className="text-sm font-medium text-muted-foreground">
+                <p
+                  className={cn(
+                    "text-sm font-medium",
+                    isHero
+                      ? "text-sidebar-foreground/80"
+                      : "text-muted-foreground",
+                  )}
+                >
                   {copy.label}
                 </p>
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <span
+                  className={cn(
+                    "flex size-8 shrink-0 items-center justify-center rounded-full",
+                    isHero
+                      ? "bg-sidebar-primary text-sidebar-primary-foreground"
+                      : "bg-primary/10 text-primary",
+                  )}
+                >
                   <Icon className="size-4" />
                 </span>
               </div>
 
-              <p className="text-2xl font-semibold tracking-tight text-card-foreground">
+              <p
+                className={cn(
+                  "text-3xl font-bold tracking-tight tabular-nums",
+                  isHero
+                    ? "text-sidebar-foreground"
+                    : "text-card-foreground",
+                )}
+              >
                 {formattedValue}
               </p>
 
@@ -79,7 +106,9 @@ export function KpiCards({ kpis }: KpiCardsProps) {
                 <span
                   className={cn(
                     "inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-medium",
-                    statusToneClasses[tone],
+                    isHero
+                      ? "bg-sidebar-foreground/15 text-sidebar-foreground"
+                      : statusToneClasses[tone],
                   )}
                 >
                   {kpi.deltaPercent > 0 ? (
@@ -89,7 +118,14 @@ export function KpiCards({ kpis }: KpiCardsProps) {
                   ) : null}
                   {formatPercentChange(kpi.deltaPercent)}
                 </span>
-                <span className="truncate text-muted-foreground">
+                <span
+                  className={cn(
+                    "truncate",
+                    isHero
+                      ? "text-sidebar-foreground/70"
+                      : "text-muted-foreground",
+                  )}
+                >
                   {copy.helper}
                 </span>
               </div>

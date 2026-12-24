@@ -20,7 +20,7 @@ export function EnquiryBreakdownCard({ slices }: EnquiryBreakdownCardProps) {
   const total = slices.reduce((sum, slice) => sum + slice.count, 0);
 
   return (
-    <Card className="border-border/80 bg-card shadow-xs">
+    <Card className="rounded-lg border-border/60 bg-card shadow-xs">
       <CardHeader className="pb-2">
         <CardTitle className="text-base font-semibold">
           {adminCopy.dashboard.charts.enquiryBreakdownTitle}
