@@ -6,7 +6,6 @@ import {
   HiOutlineChatBubbleLeftRight,
   HiOutlineClock,
   HiOutlineCurrencyRupee,
-  HiOutlineExclamationTriangle,
   HiOutlineShoppingCart,
 } from "react-icons/hi2";
 
@@ -30,7 +29,6 @@ const KPI_ICONS: Record<DashboardKpiMetric["id"], IconType> = {
   totalOrders: HiOutlineShoppingCart,
   totalSales: HiOutlineCurrencyRupee,
   pendingPayments: HiOutlineClock,
-  lowStock: HiOutlineExclamationTriangle,
 };
 
 interface KpiCardsProps {
@@ -39,15 +37,14 @@ interface KpiCardsProps {
 }
 
 export function KpiCards({ kpis, enquiryBreakdown }: KpiCardsProps) {
-  const visibleKpis = kpis.filter((item) => item.id !== "lowStock");
   const totalEnquiries = enquiryBreakdown.reduce(
     (sum, slice) => sum + slice.count,
     0,
   );
   const totalOrders =
-    visibleKpis.find((item) => item.id === "totalOrders")?.value ?? 0;
+    kpis.find((item) => item.id === "totalOrders")?.value ?? 0;
   const pendingPayments =
-    visibleKpis.find((item) => item.id === "pendingPayments")?.value ?? 0;
+    kpis.find((item) => item.id === "pendingPayments")?.value ?? 0;
   const paidOrders = Math.max(0, totalOrders - pendingPayments);
   const paidOrdersPercent =
     totalOrders > 0 ? Math.round((paidOrders / totalOrders) * 100) : 0;
@@ -92,7 +89,7 @@ export function KpiCards({ kpis, enquiryBreakdown }: KpiCardsProps) {
 
   return (
     <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      {visibleKpis.map((kpi, index) => {
+      {kpis.map((kpi, index) => {
         const Icon = KPI_ICONS[kpi.id];
         const copy = adminCopy.dashboard.kpis[kpi.id];
         const isHero = index === 0;
@@ -102,7 +99,7 @@ export function KpiCards({ kpis, enquiryBreakdown }: KpiCardsProps) {
             : formatNumber(kpi.value);
 
         const tone =
-          kpi.id === "pendingPayments" || kpi.id === "lowStock"
+          kpi.id === "pendingPayments"
             ? kpi.deltaPercent > 0
               ? "danger"
               : kpi.deltaPercent < 0

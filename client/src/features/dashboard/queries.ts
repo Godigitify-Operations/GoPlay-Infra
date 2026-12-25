@@ -236,7 +236,6 @@ export async function getDashboardSnapshot(): Promise<DashboardSnapshot> {
         format: "currency",
       },
       { id: "pendingPayments", value: 3, deltaPercent: -25, format: "number" },
-      { id: "lowStock", value: 5, deltaPercent: 0, format: "number" },
     ],
     trend: [
       { date: "2026-12-11", salesPaise: 2450000, enquiries: 4 },
@@ -316,48 +315,6 @@ export async function getDashboardSnapshot(): Promise<DashboardSnapshot> {
     ],
     recentEnquiries: recentEnquiries.slice(0, adminConfig.recentEnquiriesLimit),
     recentOrders: recentOrders.slice(0, adminConfig.recentOrdersLimit),
-    lowStockItems: [
-      {
-        id: "var-01",
-        sku: "GP-NET-BB-01",
-        productName: "Braided Basketball Net",
-        variantLabel: "Standard · White",
-        stock: 2,
-        threshold: adminConfig.lowStockThreshold,
-      },
-      {
-        id: "var-02",
-        sku: "GP-CONE-9IN",
-        productName: "Training Marker Cones",
-        variantLabel: "Pack of 20",
-        stock: 3,
-        threshold: adminConfig.lowStockThreshold,
-      },
-      {
-        id: "var-03",
-        sku: "GP-GRIP-PK5",
-        productName: "Racket Overgrip Set",
-        variantLabel: "Assorted · 5-pack",
-        stock: 4,
-        threshold: adminConfig.lowStockThreshold,
-      },
-      {
-        id: "var-04",
-        sku: "GP-FLG-CRN4",
-        productName: "Flexible Corner Flags",
-        variantLabel: "Set of 4",
-        stock: 1,
-        threshold: adminConfig.lowStockThreshold,
-      },
-      {
-        id: "var-05",
-        sku: "GP-MAT-EPDM",
-        productName: "Interlocking Safety Tile",
-        variantLabel: "25mm · Purple",
-        stock: 5,
-        threshold: adminConfig.lowStockThreshold,
-      },
-    ].slice(0, adminConfig.lowStockLimit),
     calendarEvents: [
       {
         id: "cal-01",

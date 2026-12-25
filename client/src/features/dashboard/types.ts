@@ -21,8 +21,7 @@ export interface DashboardKpiMetric {
     | "newEnquiries"
     | "totalOrders"
     | "totalSales"
-    | "pendingPayments"
-    | "lowStock";
+    | "pendingPayments";
   value: number;
   deltaPercent: number;
   format: "number" | "currency";
@@ -61,15 +60,6 @@ export interface RecentOrderItem {
   createdAt: string;
 }
 
-export interface LowStockItem {
-  id: string;
-  sku: string;
-  productName: string;
-  variantLabel: string;
-  stock: number;
-  threshold: number;
-}
-
 export type CalendarEventType = "site_visit" | "follow_up" | "delivery";
 
 export interface DashboardCalendarEvent {
@@ -88,6 +78,5 @@ export interface DashboardSnapshot {
   enquiryBreakdown: EnquiryStatusSlice[];
   recentEnquiries: RecentEnquiryItem[];
   recentOrders: RecentOrderItem[];
-  lowStockItems: LowStockItem[];
   calendarEvents: DashboardCalendarEvent[];
 }

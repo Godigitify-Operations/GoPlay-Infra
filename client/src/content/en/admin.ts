@@ -74,10 +74,6 @@ export const adminCopy = {
         label: "Pending payments",
         helper: "Needs gateway check",
       },
-      lowStock: {
-        label: "Low stock items",
-        helper: "At or below threshold",
-      },
     },
     charts: {
       revenueTitle: "Sales & enquiries",
@@ -177,14 +173,6 @@ export const adminCopy = {
         legendDelivery: "Delivery",
         eventsCountSuffix: "events",
         singleEventSuffix: "event",
-      },
-      lowStock: {
-        title: "Low stock alerts",
-        description: "Variants requiring restocking soon",
-        viewAll: "Manage stock",
-        empty: "All shop variants are well stocked.",
-        remainingSuffix: "left",
-        skuPrefix: "SKU",
       },
       quickActions: {
         title: "Quick actions",

@@ -1,4 +1,4 @@
-import { HiOutlineCheck, HiOutlineClock } from "react-icons/hi2";
+import { HiCheck, HiOutlineClock } from "react-icons/hi2";
 
 import { Card, CardContent } from "@/components/ui/card";
 import { adminCopy } from "@/content/en/admin";
@@ -126,7 +126,7 @@ export function OrdersSnapshotCard({ kpis }: OrdersSnapshotCardProps) {
           <div className="flex items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
               <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                <HiOutlineCheck className="size-4" />
+                <HiCheck className="size-4" />
               </span>
               <div className="min-w-0">
                 <p className="text-sm font-semibold leading-tight text-foreground">
