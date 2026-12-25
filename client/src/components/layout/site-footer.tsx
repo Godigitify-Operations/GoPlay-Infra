@@ -73,7 +73,7 @@ export function SiteFooter({ phone, email }: SiteFooterProps) {
       : isDev
         ? DEV_SOCIALS
         : [];
-  const year = new Date().getFullYear();
+  const year = 2026;
 
   return (
     <footer className="relative overflow-hidden bg-[#0B1626] text-[#C9D4E0]">
