@@ -4,10 +4,8 @@ export const adminConfig = {
   locale: "en-IN",
   currency: "INR",
   timeZone: "Asia/Kolkata",
-  lowStockThreshold: 5,
   recentEnquiriesLimit: 12,
   recentOrdersLimit: 12,
-  lowStockLimit: 5,
   revenueRangeDays: 14,
   sidebarWidthPx: 256,
 } as const;
