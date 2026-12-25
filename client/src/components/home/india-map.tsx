@@ -320,9 +320,17 @@ export function IndiaMap({ pins, onLoaded }: IndiaMapProps) {
                 const [lng, lat] = item.geometry.coordinates;
                 const pt = projection([lng, lat]);
                 if (!pt || distFromDelhi(lng, lat) < 1.2) return null;
+                const props = item.properties as {
+                  cluster?: boolean;
+                  cluster_id?: number;
+                  pin?: ProjectPin;
+                };
+                const routeKey = props.cluster
+                  ? `route-cluster-${props.cluster_id ?? item.id ?? `${lng}-${lat}`}`
+                  : `route-pin-${props.pin?.id ?? `${lng}-${lat}`}`;
                 return (
                   <path
-                    key={`route-${item.id}`}
+                    key={routeKey}
                     data-route
                     d={curvedRoute(delhiPt[0], delhiPt[1], pt[0], pt[1])}
                     fill="none"
@@ -345,6 +353,7 @@ export function IndiaMap({ pins, onLoaded }: IndiaMapProps) {
               const [cx, cy] = pt;
               const props = item.properties as {
                 cluster?: boolean;
+                cluster_id?: number;
                 point_count?: number;
                 pin?: ProjectPin;
               };
@@ -355,7 +364,7 @@ export function IndiaMap({ pins, onLoaded }: IndiaMapProps) {
                 const r = (isBig ? 17 : 13) * invScale;
                 return (
                   <g
-                    key={`cluster-${item.id}`}
+                    key={`cluster-${props.cluster_id ?? item.id ?? `${lng}-${lat}`}`}
                     data-pin
                     data-pin-trigger
                     role="button"

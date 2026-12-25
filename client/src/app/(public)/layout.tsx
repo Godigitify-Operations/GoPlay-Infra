@@ -5,7 +5,11 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { TopBar } from "@/components/layout/top-bar";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
-import { CursorFollower, LenisProvider } from "@/components/motion";
+import {
+  CursorFollower,
+  LenisProvider,
+  ScrollProgress,
+} from "@/components/motion";
 import { routes } from "@/config/routes";
 import { site } from "@/config/site";
 import {
@@ -35,6 +39,7 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
         data-theme="public"
         className={`${inter.className} flex flex-1 flex-col bg-background text-foreground`}
       >
+        <ScrollProgress />
         <CursorFollower />
         <TopBar
           phone={contact.phone}

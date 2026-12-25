@@ -6,6 +6,7 @@ import { gsap, MOTION } from "@/lib/gsap";
 
 export function CursorFollower() {
   const cursorRef = useRef<HTMLDivElement>(null);
+  const activeRef = useRef(false);
   const [label, setLabel] = useState("");
   const [active, setActive] = useState(false);
 
@@ -17,13 +18,17 @@ export function CursorFollower() {
     const el = cursorRef.current;
     if (!el) return;
 
-    const xTo = gsap.quickTo(el, "x", { duration: 0.28, ease: "power3.out" });
-    const yTo = gsap.quickTo(el, "y", { duration: 0.28, ease: "power3.out" });
+    const xTo = gsap.quickTo(el, "x", { duration: 0.24, ease: "power3.out" });
+    const yTo = gsap.quickTo(el, "y", { duration: 0.24, ease: "power3.out" });
+    const scaleTo = gsap.quickTo(el, "scale", { duration: 0.18, ease: "power2.out" });
 
     const onMove = (e: PointerEvent) => {
       xTo(e.clientX);
       yTo(e.clientY);
-      setActive(true);
+      if (!activeRef.current) {
+        activeRef.current = true;
+        setActive(true);
+      }
 
       const target = e.target as HTMLElement | null;
       const cursorTarget = target?.closest<HTMLElement>("[data-cursor]");
@@ -31,16 +36,25 @@ export function CursorFollower() {
       setLabel((prev) => (prev === nextLabel ? prev : nextLabel));
     };
 
+    const onDown = () => scaleTo(0.82);
+    const onUp = () => scaleTo(1);
+
     const onLeave = () => {
+      activeRef.current = false;
       setActive(false);
       setLabel("");
+      scaleTo(1);
     };
 
-    document.addEventListener("pointermove", onMove);
+    document.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerdown", onDown, { passive: true });
+    document.addEventListener("pointerup", onUp, { passive: true });
     document.addEventListener("pointerleave", onLeave);
 
     return () => {
       document.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("pointerup", onUp);
       document.removeEventListener("pointerleave", onLeave);
     };
   }, []);
