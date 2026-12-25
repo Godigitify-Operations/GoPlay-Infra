@@ -56,6 +56,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         "font-sans",
       )}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{
+              var d=document.documentElement;
+              if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+              d.classList.add('motion-ok');
+              setTimeout(function(){ if(!window.__revealReady) d.classList.remove('motion-ok'); }, 2500);
+            }catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col font-sans">
         {children}
         <Toaster position="top-right" />

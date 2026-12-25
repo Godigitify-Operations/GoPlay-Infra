@@ -43,6 +43,7 @@ export function SiteHeader({
   cartCount = 2,
 }: SiteHeaderProps) {
   const [openMenu, setOpenMenu] = useState<"mega" | "mobile" | null>(null);
+  const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const megaButtonRef = useRef<HTMLButtonElement>(null);
   const mobileButtonRef = useRef<HTMLButtonElement>(null);
@@ -50,6 +51,15 @@ export function SiteHeader({
   const openedByHover = useRef(false);
   const megaOpen = openMenu === "mega";
   const mobileOpen = openMenu === "mobile";
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 80);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => () => clearTimeout(hoverTimer.current), []);
 
@@ -120,7 +130,12 @@ export function SiteHeader({
     <header
       ref={headerRef}
       onClick={onHeaderClick}
-      className="sticky top-0 z-40 border-b border-[#E5E7EB] bg-white/95 backdrop-blur-sm"
+      className={cn(
+        "sticky top-0 z-40 border-b border-goplay-line transition-[background-color,backdrop-filter] duration-300 ease-out",
+        scrolled
+          ? "bg-white/80 backdrop-blur-[16px]"
+          : "bg-white/95 backdrop-blur-sm",
+      )}
     >
       <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-5 lg:px-6">
         <div className="flex items-center gap-6 xl:gap-8">
