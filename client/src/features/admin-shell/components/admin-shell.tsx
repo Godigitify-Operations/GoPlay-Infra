@@ -1,13 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { HiOutlineBell, HiOutlineMagnifyingGlass } from "react-icons/hi2";
+import {
+  HiOutlineArrowRightOnRectangle,
+  HiOutlineBell,
+  HiOutlineMagnifyingGlass,
+} from "react-icons/hi2";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarHeader,
   SidebarInset,
   SidebarProvider,
@@ -18,6 +23,7 @@ import { routes } from "@/config/routes";
 import { adminCopy } from "@/content/en/admin";
 import { showStatusToast } from "@/features/admin-shared/components/status-toast";
 import { AdminSidebarNav } from "@/features/admin-shell/components/admin-sidebar-nav";
+import { LogoutCardWaves } from "@/features/admin-shell/components/logout-card-waves";
 
 function BrandMark() {
   return (
@@ -40,6 +46,18 @@ function BrandMark() {
   );
 }
 
+function MetaballBridge() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 40"
+      className="pointer-events-none z-0 -mx-[4px] h-10 w-4 shrink-0 fill-sidebar"
+    >
+      <path d="M0 10 C 6 16.5, 10 16.5, 16 10 L 16 30 C 10 23.5, 6 23.5, 0 30 Z" />
+    </svg>
+  );
+}
+
 export function AdminShell({ children }: { children: React.ReactNode }) {
   return (
     <SidebarProvider className="h-svh overflow-hidden bg-linear-to-br from-secondary via-muted to-accent md:py-4 md:pr-4 md:pl-0">
@@ -51,6 +69,51 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         <SidebarContent className="gap-1 py-2 group-data-[collapsible=icon]:overflow-y-auto">
           <AdminSidebarNav />
         </SidebarContent>
+
+        <SidebarFooter className="p-3 group-data-[collapsible=icon]:p-2">
+          <div className="relative overflow-hidden rounded-2xl border border-sidebar-border/40 bg-linear-to-br from-card via-secondary to-accent p-4 text-left text-sidebar-primary-foreground shadow-md group-data-[collapsible=icon]:flex group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:rounded-xl group-data-[collapsible=icon]:bg-sidebar-primary group-data-[collapsible=icon]:bg-none group-data-[collapsible=icon]:p-1.5">
+            <LogoutCardWaves />
+
+            <div className="relative flex flex-col gap-3.5 group-data-[collapsible=icon]:gap-0">
+              <div className="flex flex-col gap-2.5 group-data-[collapsible=icon]:hidden">
+                <div className="flex items-center justify-between">
+                  <span className="flex size-9 items-center justify-center rounded-md bg-sidebar text-sidebar-foreground shadow-sm ring-2 ring-white/80">
+                    <HiOutlineArrowRightOnRectangle className="size-4" />
+                  </span>
+                </div>
+
+                <div className="space-y-1">
+                  <p className="text-base font-bold leading-tight tracking-tight text-sidebar-primary-foreground">
+                    {adminCopy.shell.logoutTitle}
+                  </p>
+                  <p className="text-xs leading-snug text-sidebar-primary-foreground/70">
+                    {adminCopy.shell.logoutDescription}
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                aria-label={adminCopy.shell.logoutAction}
+                title={adminCopy.shell.logoutAction}
+                onClick={() =>
+                  showStatusToast({
+                    id: "logout-coming-soon",
+                    title: adminCopy.shell.logoutComingSoonTitle,
+                    description: adminCopy.shell.logoutComingSoonDescription,
+                    icon: HiOutlineArrowRightOnRectangle,
+                  })
+                }
+                className="inline-flex h-9 w-full items-center justify-center rounded-full bg-sidebar px-4 text-sm font-semibold text-sidebar-foreground shadow-sm transition-all duration-150 hover:bg-sidebar-accent hover:shadow active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:rounded-lg group-data-[collapsible=icon]:p-0"
+              >
+                <span className="truncate group-data-[collapsible=icon]:hidden">
+                  {adminCopy.shell.logoutAction}
+                </span>
+                <HiOutlineArrowRightOnRectangle className="hidden size-4 shrink-0 group-data-[collapsible=icon]:block" />
+              </button>
+            </div>
+          </div>
+        </SidebarFooter>
 
         <SidebarRail />
       </Sidebar>
@@ -73,7 +136,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="ml-auto flex items-center gap-2.5 sm:gap-3">
-            <div className="flex items-center -space-x-0.5">
+            <div className="flex items-center">
               <button
                 type="button"
                 aria-label={adminCopy.shell.notificationsLabel}
@@ -86,14 +149,16 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                     icon: HiOutlineBell,
                   })
                 }
-                className="flex size-10 items-center justify-center rounded-full border border-transparent bg-sidebar text-sidebar-foreground shadow-xs transition-colors hover:z-20 hover:bg-sidebar-accent focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="relative z-10 flex size-10 items-center justify-center rounded-full bg-sidebar text-sidebar-foreground transition-colors hover:bg-sidebar-accent focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <HiOutlineBell className="size-5" />
               </button>
 
+              <MetaballBridge />
+
               <button
                 type="button"
-                className="relative z-10 flex h-10 items-center gap-2.5 rounded-full border border-transparent bg-sidebar pr-4 pl-1.5 text-sidebar-foreground shadow-xs transition-colors hover:z-20 hover:bg-sidebar-accent focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="relative z-10 flex h-10 items-center gap-2.5 rounded-full bg-sidebar pr-4 pl-1.5 text-sidebar-foreground transition-colors hover:bg-sidebar-accent focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <Avatar className="size-7 border border-sidebar-border">
                   <AvatarFallback className="bg-sidebar-primary text-xs font-bold text-sidebar-primary-foreground">
