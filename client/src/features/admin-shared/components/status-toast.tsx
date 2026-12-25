@@ -16,16 +16,16 @@ export function StatusToast({
   icon: Icon = HiOutlineInformationCircle,
 }: StatusToastProps) {
   return (
-    <div className="font-fustat flex w-[360px] max-w-[calc(100vw-2rem)] items-center gap-3.5 rounded-lg border border-sidebar-foreground/15 bg-linear-to-r from-sidebar-accent via-sidebar to-sidebar px-4 py-3.5 text-sidebar-foreground shadow-xl">
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-sidebar-foreground/12 ring-1 ring-sidebar-foreground/15">
-        <Icon className="size-5 text-sidebar-primary" />
+    <div className="font-fustat flex w-[360px] max-w-[calc(100vw-2rem)] items-center gap-3.5 rounded-xl border border-primary/25 bg-linear-to-r from-primary/10 via-card to-card px-4 py-3 text-card-foreground shadow-lg shadow-primary/10 backdrop-blur-xs">
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-xs">
+        <Icon className="size-4.5" />
       </span>
-      <div className="flex min-w-0 flex-col items-start gap-0.5">
-        <p className="text-sm font-semibold leading-snug text-sidebar-primary">
+      <div className="flex min-w-0 flex-1 flex-col items-start gap-0.5">
+        <p className="text-sm font-semibold leading-snug text-foreground">
           {title}
         </p>
         {description ? (
-          <p className="text-xs leading-snug text-sidebar-foreground/75">
+          <p className="text-xs leading-snug text-muted-foreground">
             {description}
           </p>
         ) : null}

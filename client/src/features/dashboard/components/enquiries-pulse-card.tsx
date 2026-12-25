@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { HiOutlineChevronLeft, HiOutlineChevronRight } from "react-icons/hi2";
 
 import { Card, CardContent, CardDescription, CardTitle } from "@/components/ui/card";
 import { adminCopy } from "@/content/en/admin";
@@ -12,8 +13,17 @@ interface EnquiriesPulseCardProps {
   data: RevenueTrendPoint[];
 }
 
+const WINDOW_SIZE = 7;
+
 export function EnquiriesPulseCard({ data }: EnquiriesPulseCardProps) {
-  const recent = data.slice(-7);
+  const maxOffset = Math.max(0, data.length - WINDOW_SIZE);
+  const [offset, setOffset] = useState(maxOffset);
+
+  const clampedOffset = Math.min(Math.max(0, offset), maxOffset);
+  const recent = data.slice(clampedOffset, clampedOffset + WINDOW_SIZE);
+  const canGoPrev = clampedOffset > 0;
+  const canGoNext = clampedOffset < maxOffset;
+
   const maxEnquiries = Math.max(...recent.map((point) => point.enquiries), 1);
   const totalEnquiries = recent.reduce((sum, point) => sum + point.enquiries, 0);
   const avgEnquiries =
@@ -39,13 +49,41 @@ export function EnquiriesPulseCard({ data }: EnquiriesPulseCardProps) {
               {adminCopy.dashboard.charts.enquiriesPulseDescription}
             </CardDescription>
           </div>
-          <div className="shrink-0 text-right">
-            <p className="text-2xl font-bold leading-none tracking-tight tabular-nums text-foreground">
-              {formatNumber(activePoint ? activePoint.enquiries : totalEnquiries)}
-            </p>
-            <p className="mt-1 text-[11px] font-medium text-muted-foreground">
-              {activePoint ? formatShortDate(activePoint.date) : ""}
-            </p>
+          <div className="flex shrink-0 items-start gap-2.5">
+            <div className="flex items-center gap-1 pt-0.5">
+              <button
+                type="button"
+                disabled={!canGoPrev}
+                onClick={() => {
+                  setOffset((prev) => Math.max(0, prev - 1));
+                  setHoveredIndex(null);
+                }}
+                aria-label={adminCopy.dashboard.charts.prevPeriodLabel}
+                className="flex size-6 items-center justify-center rounded-full border border-border/70 bg-card text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground disabled:pointer-events-none disabled:opacity-35"
+              >
+                <HiOutlineChevronLeft className="size-3.5" />
+              </button>
+              <button
+                type="button"
+                disabled={!canGoNext}
+                onClick={() => {
+                  setOffset((prev) => Math.min(maxOffset, prev + 1));
+                  setHoveredIndex(null);
+                }}
+                aria-label={adminCopy.dashboard.charts.nextPeriodLabel}
+                className="flex size-6 items-center justify-center rounded-full border border-border/70 bg-card text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground disabled:pointer-events-none disabled:opacity-35"
+              >
+                <HiOutlineChevronRight className="size-3.5" />
+              </button>
+            </div>
+            <div className="text-right">
+              <p className="text-2xl font-bold leading-none tracking-tight tabular-nums text-foreground">
+                {formatNumber(activePoint ? activePoint.enquiries : totalEnquiries)}
+              </p>
+              <p className="mt-1 text-[11px] font-medium text-muted-foreground">
+                {activePoint ? formatShortDate(activePoint.date) : ""}
+              </p>
+            </div>
           </div>
         </div>
         {/* Capsule bar track with diagonal hatch background */}

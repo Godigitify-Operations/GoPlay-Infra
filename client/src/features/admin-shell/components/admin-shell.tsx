@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Suspense } from "react";
 import {
   HiOutlineArrowRightOnRectangle,
   HiOutlineBell,
@@ -67,7 +68,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         </SidebarHeader>
 
         <SidebarContent className="gap-1 py-2 group-data-[collapsible=icon]:overflow-y-auto">
-          <AdminSidebarNav />
+          <Suspense fallback={null}>
+            <AdminSidebarNav />
+          </Suspense>
         </SidebarContent>
 
         <SidebarFooter className="p-3 group-data-[collapsible=icon]:p-2">
