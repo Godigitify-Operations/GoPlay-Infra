@@ -23,7 +23,7 @@ interface DashboardOverviewProps {
 }
 
 const SECONDARY_SHORTCUT_CLASS =
-  "group inline-flex h-9 items-center gap-2 rounded-full border border-border/70 bg-card pl-1.5 pr-3.5 text-xs font-medium text-foreground shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25";
+  "group inline-flex h-10 items-center gap-2 rounded-full border border-border/70 bg-card pl-1.5 pr-3.5 text-sm font-medium text-foreground shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25";
 
 export function DashboardOverview({ data }: DashboardOverviewProps) {
   const quickActions = adminCopy.dashboard.sections.quickActions;
@@ -46,9 +46,9 @@ export function DashboardOverview({ data }: DashboardOverviewProps) {
         >
           <Link
             href={routes.admin.enquiries}
-            className="group inline-flex h-9 items-center gap-2 rounded-full bg-sidebar pl-1.5 pr-3 text-xs font-semibold text-sidebar-foreground shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:bg-sidebar-accent hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+            className="group inline-flex h-10 items-center gap-2 rounded-full bg-sidebar pl-1.5 pr-3.5 text-sm font-semibold text-sidebar-foreground shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:bg-sidebar-accent hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
           >
-            <span className="flex size-6 items-center justify-center rounded-full bg-sidebar-foreground/15 text-sidebar-foreground">
+            <span className="flex size-7 items-center justify-center rounded-full bg-sidebar-foreground/15 text-sidebar-foreground">
               <HiOutlineChatBubbleLeftRight className="size-3.5" />
             </span>
             <span>{quickActions.newEnquiryQueue}</span>
@@ -63,22 +63,22 @@ export function DashboardOverview({ data }: DashboardOverviewProps) {
             href={routes.admin.orders}
             className={SECONDARY_SHORTCUT_CLASS}
           >
-            <span className="flex size-6 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+            <span className="flex size-7 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
               <HiOutlineShoppingCart className="size-3.5" />
             </span>
             <span>{quickActions.manageOrders}</span>
-            <HiOutlineArrowUpRight className="size-3 text-muted-foreground/70 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
+            <HiOutlineArrowUpRight className="size-3.5 text-muted-foreground/70 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
           </Link>
 
           <Link
             href={routes.admin.catalogueProducts}
             className={SECONDARY_SHORTCUT_CLASS}
           >
-            <span className="flex size-6 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+            <span className="flex size-7 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
               <HiOutlineCube className="size-3.5" />
             </span>
             <span>{quickActions.addProduct}</span>
-            <HiOutlineArrowUpRight className="size-3 text-muted-foreground/70 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
+            <HiOutlineArrowUpRight className="size-3.5 text-muted-foreground/70 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
           </Link>
 {/*
           <Link

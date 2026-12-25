@@ -251,6 +251,8 @@ export async function getDashboardSnapshot(): Promise<DashboardSnapshot> {
       { date: "2026-12-21", salesPaise: 4150000, enquiries: 7 },
       { date: "2026-12-22", salesPaise: 3320000, enquiries: 5 },
       { date: "2026-12-23", salesPaise: 3740000, enquiries: 8 },
+      { date: "2026-12-24", salesPaise: 4180000, enquiries: 6 },
+      { date: "2026-12-25", salesPaise: 4520000, enquiries: 9 },
     ].slice(-adminConfig.revenueRangeDays),
     trendByRange: {
       day: [
