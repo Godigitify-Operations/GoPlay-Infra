@@ -174,6 +174,10 @@ export function QuotePlanner() {
   return (
     <section
       ref={sectionRef}
+      data-section="15"
+      data-name="Plan your ground"
+      data-theme="dark"
+      data-minute="82"
       data-reveal-section
       id="plan-your-ground"
       aria-labelledby="quote-planner-heading"

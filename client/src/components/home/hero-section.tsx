@@ -157,6 +157,10 @@ export function HeroSection() {
   return (
     <section
       ref={sectionRef}
+      data-section="01"
+      data-name="Home"
+      data-theme="dark"
+      data-minute="0"
       className="relative h-[calc(100svh-65px)] min-h-[640px] w-full overflow-hidden bg-goplay-ink select-none sm:min-h-[600px] lg:h-[calc(100svh-101px)]"
     >
       {/* Shared Before/After slider driving the 8-sport carousel */}

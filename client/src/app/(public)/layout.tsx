@@ -7,8 +7,8 @@ import { TopBar } from "@/components/layout/top-bar";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import {
   CursorFollower,
-  LenisProvider,
   ScrollProgress,
+  SmoothScroll,
 } from "@/components/motion";
 import { routes } from "@/config/routes";
 import { site } from "@/config/site";
@@ -34,7 +34,7 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
   ]);
 
   return (
-    <LenisProvider>
+    <SmoothScroll>
       <div
         data-theme="public"
         className={`${inter.className} flex flex-1 flex-col bg-background text-foreground`}
@@ -84,6 +84,6 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
         />
         <WhatsAppButton phone={contact.phone} />
       </div>
-    </LenisProvider>
+    </SmoothScroll>
   );
 }

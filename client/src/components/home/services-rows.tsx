@@ -447,6 +447,10 @@ export function ServicesRows() {
   return (
     <section
       ref={sectionRef}
+      data-section="07"
+      data-name="Services"
+      data-theme="dark"
+      data-minute="36"
       data-reveal-section
       data-verbs-paused={verbsPaused ? "true" : "false"}
       id="services"

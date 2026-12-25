@@ -471,6 +471,10 @@ export function WhyGoplay() {
     <section
       ref={root}
       id="why-goplay"
+      data-section="03"
+      data-name="Why GoPlay"
+      data-theme="light"
+      data-minute="12"
       aria-labelledby="why-goplay-heading"
       className="bg-white py-12 md:py-16"
     >

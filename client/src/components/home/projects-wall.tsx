@@ -166,6 +166,10 @@ export function ProjectsWall({
   return (
     <section
       ref={sectionRef}
+      data-section="09"
+      data-name="Projects"
+      data-theme="light"
+      data-minute="48"
       data-reveal-section
       data-marquee-paused={marqueePaused ? "true" : "false"}
       id="projects"

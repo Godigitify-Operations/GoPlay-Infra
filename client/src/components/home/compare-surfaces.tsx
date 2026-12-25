@@ -314,6 +314,10 @@ export function CompareSurfaces() {
   return (
     <section
       ref={sectionRef}
+      data-section="08"
+      data-name="Compare surfaces"
+      data-theme="light"
+      data-minute="42"
       data-reveal-section
       id="compare-surfaces"
       aria-labelledby="compare-surfaces-heading"

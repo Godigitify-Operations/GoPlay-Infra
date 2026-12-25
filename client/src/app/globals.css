@@ -517,3 +517,88 @@
     transform: rotate(6deg) !important;
   }
 }
+
+/* Match day motion layer: header dark theme over dark Home sections */
+header[data-on="dark"] {
+  background-color: rgba(11, 22, 38, 0.96) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(16px);
+}
+
+header[data-on="dark"] nav a,
+header[data-on="dark"] nav button,
+header[data-on="dark"] a[href="/cart"],
+header[data-on="dark"] button[aria-controls="mobile-menu"] {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+header[data-on="dark"] nav a:hover,
+header[data-on="dark"] nav button:hover {
+  color: #ffffff;
+}
+
+header[data-on="dark"] a[href="/cart"]:hover,
+header[data-on="dark"] button[aria-controls="mobile-menu"]:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+header[data-on="dark"] a[href="/cart"] span {
+  background-color: #ffcc0d;
+  color: #142438;
+}
+
+header[data-on="dark"] a[href="/search"] {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+header[data-on="dark"] a[href="/search"]:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+@media (min-width: 1024px) {
+  header[data-on="dark"] a[href="/search"] {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  header[data-on="dark"] a[href="/search"]:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+  }
+
+  header[data-on="dark"] a[href="/search"] kbd {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: rgba(255, 255, 255, 0.85);
+  }
+}
+
+header[data-on="dark"] nav a::after,
+header[data-on="dark"] nav button::after {
+  background-color: #ffcc0d;
+}
+
+header[data-on="dark"] button[aria-controls="mobile-menu"] span {
+  background-color: #ffffff;
+}
+
+header[data-on="dark"] a[href="/quote"] {
+  background-color: #ffcc0d;
+  color: #142438;
+}
+
+header[data-on="dark"] a[href="/quote"]:hover {
+  background-color: #f2c000;
+}
+
+/* Match day motion layer: hide handoff balls until the travelling ball arrives */
+.motion-full [data-awaits-ball] {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.motion-full [data-awaits-ball="ready"] {
+  opacity: 1;
+}

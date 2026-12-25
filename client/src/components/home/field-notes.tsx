@@ -180,6 +180,10 @@ export function FieldNotes({
   return (
     <section
       ref={sectionRef}
+      data-section="14"
+      data-name="Field notes"
+      data-theme="light"
+      data-minute="74"
       data-reveal-section
       id="guides"
       aria-labelledby="field-notes-heading"

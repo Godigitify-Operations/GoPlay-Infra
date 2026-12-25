@@ -274,6 +274,10 @@ export function Testimonials({
   return (
     <section
       ref={sectionRef}
+      data-section="11"
+      data-name="What clients say"
+      data-theme="dark"
+      data-minute="56"
       data-reveal-section
       id="testimonials"
       aria-labelledby="testimonials-heading"

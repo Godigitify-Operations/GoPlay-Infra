@@ -10,6 +10,8 @@ import { routes } from "@/config/routes";
 import { mainNav } from "@/config/site";
 import { shellCopy } from "@/content/en/public-shell";
 import { cn } from "@/lib/utils";
+import { initHeaderTheme } from "@/components/motion/header-theme";
+import { startLenis, stopLenis } from "@/components/motion/smooth-scroll";
 
 import { MegaMenu } from "./mega-menu/mega-menu";
 import type { MenuGroup, MenuPromos } from "./mega-menu/types";
@@ -49,8 +51,27 @@ export function SiteHeader({
   const mobileButtonRef = useRef<HTMLButtonElement>(null);
   const hoverTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const openedByHover = useRef(false);
+  const openMenuRef = useRef<"mega" | "mobile" | null>(null);
   const megaOpen = openMenu === "mega";
   const mobileOpen = openMenu === "mobile";
+
+  useEffect(() => {
+    openMenuRef.current = openMenu;
+    if (openMenu) {
+      stopLenis();
+      if (headerRef.current) headerRef.current.dataset.on = "light";
+    } else {
+      startLenis();
+    }
+  }, [openMenu]);
+
+  useEffect(() => {
+    const headerEl = headerRef.current;
+    if (!headerEl) return;
+    return initHeaderTheme(headerEl, {
+      isMenuOpen: () => openMenuRef.current !== null,
+    });
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -129,9 +150,10 @@ export function SiteHeader({
   return (
     <header
       ref={headerRef}
+      data-on="light"
       onClick={onHeaderClick}
       className={cn(
-        "sticky top-0 z-40 border-b border-goplay-line transition-[background-color,backdrop-filter] duration-300 ease-out",
+        "sticky top-0 z-50 border-b border-goplay-line transition-[background-color,border-color,color,backdrop-filter] duration-300 ease-out",
         scrolled
           ? "bg-white/80 backdrop-blur-[16px]"
           : "bg-white/95 backdrop-blur-sm",
