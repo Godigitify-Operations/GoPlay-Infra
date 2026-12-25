@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { LuArrowUp } from "react-icons/lu";
 
 import { footerCopy } from "@/content/footer";
+import { scrollToTop } from "@/components/motion/smooth-scroll";
 import { gsap, MOTION, ScrollTrigger } from "@/lib/gsap";
 
 export function FooterStripesAndReveal({
@@ -272,8 +273,7 @@ export function FooterSignOff() {
 
 export function BackToTopButton() {
   const handleBackToTop = () => {
-    const reduced = window.matchMedia(MOTION.reducedQuery).matches;
-    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    scrollToTop();
     const skipTarget =
       document.querySelector<HTMLElement>("header a, main, body");
     skipTarget?.focus({ preventScroll: true });

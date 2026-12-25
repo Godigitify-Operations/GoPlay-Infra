@@ -197,6 +197,10 @@ export function ShopTeaser({
   return (
     <section
       ref={sectionRef}
+      data-section="13"
+      data-name="Shop"
+      data-theme="light"
+      data-minute="68"
       data-reveal-section
       data-sticker-paused={stickerPaused ? "true" : "false"}
       id="shop"

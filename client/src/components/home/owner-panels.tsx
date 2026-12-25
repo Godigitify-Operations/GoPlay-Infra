@@ -217,6 +217,10 @@ export function OwnerPanels() {
   return (
     <section
       ref={sectionRef}
+      data-section="10"
+      data-name="Who we build for"
+      data-theme="light"
+      data-minute="52"
       data-reveal-section
       id="who-we-build-for"
       aria-labelledby="owner-panels-heading"

@@ -169,6 +169,10 @@ export function ChooseSport() {
     <section
       ref={root}
       id="choose-sport"
+      data-section="04"
+      data-name="Choose your sport"
+      data-theme="light"
+      data-minute="18"
       data-reveal-section
       aria-labelledby="choose-sport-heading"
       className="overflow-x-clip py-14 md:py-16 lg:py-[72px]"

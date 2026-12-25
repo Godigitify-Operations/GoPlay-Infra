@@ -464,6 +464,10 @@ export function AcrossIndia() {
     <section
       ref={root}
       id="across-india"
+      data-section="02"
+      data-name="Across India"
+      data-theme="light"
+      data-minute="6"
       className="bg-[#F5F7FA] py-12 md:py-16"
     >
       <div className="mx-auto max-w-[1328px] px-4 sm:px-6 lg:px-14">

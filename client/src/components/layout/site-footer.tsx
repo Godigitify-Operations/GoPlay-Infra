@@ -76,7 +76,13 @@ export function SiteFooter({ phone, email }: SiteFooterProps) {
   const year = 2026;
 
   return (
-    <footer className="relative overflow-hidden bg-[#0B1626] text-[#C9D4E0]">
+    <footer
+      data-section="16"
+      data-name="Footer"
+      data-theme="dark"
+      data-minute="90"
+      className="relative overflow-hidden bg-[#0B1626] text-[#C9D4E0]"
+    >
       <FooterStripesAndReveal>
         {/* Top 6px 5-colour brand stripe */}
         <div

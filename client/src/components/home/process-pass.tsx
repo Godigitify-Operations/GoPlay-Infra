@@ -355,6 +355,10 @@ export function ProcessPass() {
   return (
     <section
       ref={sectionRef}
+      data-section="12"
+      data-name="How it works"
+      data-theme="dark"
+      data-minute="62"
       data-reveal-section
       id="how-it-works"
       aria-labelledby="process-pass-heading"

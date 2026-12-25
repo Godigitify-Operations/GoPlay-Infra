@@ -393,6 +393,10 @@ export function GroundBuild() {
   return (
     <section
       ref={sectionRef}
+      data-section="06"
+      data-name="How a ground is built"
+      data-theme="light"
+      data-minute="30"
       data-reveal-section
       id="how-a-ground-is-built"
       aria-labelledby="ground-build-heading"
