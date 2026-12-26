@@ -206,17 +206,6 @@ export function ProductsLineup() {
     >
       <div className="mx-auto max-w-[1328px] px-4 sm:px-6 lg:px-14">
         {/* Eyebrow with Turf Green diamond */}
-        <p
-          data-reveal="eyebrow"
-          className="inline-flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.14em] text-[#3A5B74] uppercase"
-        >
-          <span
-            aria-hidden="true"
-            className="inline-block size-2 rotate-45 rounded-[2px] bg-[#1B9800]"
-          />
-          <span>05 · Products</span>
-        </p>
-
         {/* Giant 26 odometer + stacked H2 + right controls */}
         <div className="mt-3 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex items-start gap-4 sm:gap-6">
@@ -414,7 +403,7 @@ export function ProductsLineup() {
       <div className="px-4 pt-2 lg:hidden">
         <Link
           href="/products"
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-[14px] border border-[#C9D5DF] bg-white text-[15px] font-semibold text-[#142438] transition-colors hover:border-[#0033B8] hover:text-[#0033B8]"
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-[#C9D5DF] bg-white text-[15px] font-semibold text-[#142438] transition-colors hover:border-[#0033B8] hover:text-[#0033B8]"
         >
           <span>View all 26 products</span>
           <LuArrowRight aria-hidden className="size-4" />

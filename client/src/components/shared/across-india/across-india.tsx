@@ -52,12 +52,14 @@ export type AcrossIndiaProps = {
   number: "02" | "04";
   ballStop?: boolean;
   id?: string;
+  hideEyebrow?: boolean;
 };
 
 export function AcrossIndia({
   number,
   ballStop = false,
   id = "across-india",
+  hideEyebrow = false,
 }: AcrossIndiaProps) {
   const root = useRef<HTMLElement>(null);
 
@@ -489,20 +491,26 @@ export function AcrossIndia({
           className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between"
         >
           <div className="max-w-[680px]">
-            <p className="flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.12em] text-[#0033B8] uppercase">
-              <span className="inline-flex h-5 items-center rounded-[6px] bg-[#0033B8] px-2 text-[11px] font-bold tracking-[0.04em] text-white">
-                {number}
-              </span>
-              <span
-                data-eyebrow-line
-                aria-hidden="true"
-                className="inline-block h-[2px] w-5 bg-[#0033B8]"
-              />
-              <span>{acrossIndia.eyebrow}</span>
-            </p>
+            {!hideEyebrow ? (
+              <p className="flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.12em] text-[#0033B8] uppercase">
+                <span className="inline-flex h-5 items-center rounded-[6px] bg-[#0033B8] px-2 text-[11px] font-bold tracking-[0.04em] text-white">
+                  {number}
+                </span>
+                <span
+                  data-eyebrow-line
+                  aria-hidden="true"
+                  className="inline-block h-[2px] w-5 bg-[#0033B8]"
+                />
+                <span>{acrossIndia.eyebrow}</span>
+              </p>
+            ) : null}
             <h2
               data-across-h2
-              className="mt-2.5 text-[30px] leading-[1.14] font-semibold tracking-[-0.025em] text-[#142438] md:text-[40px]"
+              className={
+                hideEyebrow
+                  ? "text-[30px] leading-[1.14] font-semibold tracking-[-0.025em] text-[#142438] md:text-[40px]"
+                  : "mt-2.5 text-[30px] leading-[1.14] font-semibold tracking-[-0.025em] text-[#142438] md:text-[40px]"
+              }
             >
               Grounds built across{" "}
               <span className="relative inline-block px-2 py-0.5 text-[#142438]">

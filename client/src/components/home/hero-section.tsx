@@ -299,14 +299,14 @@ export function HeroSection() {
         >
           <Link
             href={hero.primaryCta.href}
-            className="inline-flex h-13 items-center gap-2.5 rounded-xl bg-goplay-blue px-5 text-[15px] font-semibold text-white shadow-lg transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-14 sm:px-6.5 sm:text-base"
+            className="inline-flex h-13 items-center gap-2.5 rounded-full bg-goplay-blue px-6 text-[15px] font-semibold text-white shadow-lg transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-14 sm:px-7 sm:text-base"
           >
             {hero.primaryCta.label}
             <LuArrowRight aria-hidden className="size-4.5" />
           </Link>
           <a
             href={hero.secondaryCta.href}
-            className="inline-flex h-13 items-center gap-2.5 rounded-xl border border-white/50 bg-goplay-ink/20 px-5 text-[15px] font-semibold text-white transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-14 sm:px-6 sm:text-base"
+            className="inline-flex h-13 items-center gap-2.5 rounded-full border border-white/50 bg-goplay-ink/20 px-6 text-[15px] font-semibold text-white transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-14 sm:px-7 sm:text-base"
           >
             <LuPhone aria-hidden className="size-4.5" />
             {hero.secondaryCta.label}

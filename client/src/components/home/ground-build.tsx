@@ -410,17 +410,10 @@ export function GroundBuild() {
         {/* Header row */}
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[540px]">
-            <span
-              data-reveal="eyebrow"
-              className="inline-flex items-center rounded-full border border-dashed border-[#0033B8]/45 bg-white/80 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-[#0033B8] uppercase"
-            >
-              {groundBuildMeta.eyebrow}
-            </span>
-
             <h2
               id="ground-build-heading"
               data-reveal="heading"
-              className="mt-3 text-[32px] leading-[1.06] font-bold tracking-[-0.03em] text-[#142438] md:text-[42px]"
+              className="text-[32px] leading-[1.06] font-bold tracking-[-0.03em] text-[#142438] md:text-[42px]"
             >
               {groundBuildMeta.titleLine1}
               <br />

@@ -473,12 +473,8 @@ export function AboutHero() {
         {/* Eyebrow pill */}
         <p
           data-about-pill
-          className="inline-flex h-[34px] items-center gap-2 rounded-full bg-white px-4 text-[12.5px] font-bold text-[#142438] shadow-[0_8px_22px_-12px_rgba(20,36,56,0.28)]"
+          className="inline-flex h-[34px] items-center justify-center rounded-full bg-white px-4 text-[12.5px] font-bold text-[#142438] shadow-[0_8px_22px_-12px_rgba(20,36,56,0.28)]"
         >
-          <span
-            aria-hidden="true"
-            className="size-2 rounded-full bg-[#1B9800]"
-          />
           <span>{aboutHero.eyebrow}</span>
         </p>
 
@@ -543,7 +539,7 @@ export function AboutHero() {
         >
           <Link
             href={aboutHero.primary.href}
-            className="group inline-flex h-[48px] items-center justify-center gap-2 rounded-[12px] bg-[#FFCC0D] px-6 text-[14.5px] font-bold text-[#142438] shadow-[0_14px_28px_-14px_rgba(217,162,0,0.65)] transition-colors hover:bg-[#F2C000] focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[#0033B8]"
+            className="group inline-flex h-[48px] items-center justify-center gap-2 rounded-full bg-[#FFCC0D] px-6 text-[14.5px] font-bold text-[#142438] shadow-[0_14px_28px_-14px_rgba(217,162,0,0.65)] transition-colors hover:bg-[#F2C000] focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[#0033B8]"
           >
             <span>{aboutHero.primary.label}</span>
             <LuArrowRight
@@ -554,7 +550,7 @@ export function AboutHero() {
 
           <Link
             href={aboutHero.secondary.href}
-            className="inline-flex h-[48px] items-center justify-center rounded-[12px] border border-[#DDE6EB] bg-white px-6 text-[14.5px] font-bold text-[#142438] transition-colors hover:border-[#142438] focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[#0033B8]"
+            className="inline-flex h-[48px] items-center justify-center rounded-full border border-[#DDE6EB] bg-white px-6 text-[14.5px] font-bold text-[#142438] transition-colors hover:border-[#142438] focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[#0033B8]"
           >
             {aboutHero.secondary.label}
           </Link>

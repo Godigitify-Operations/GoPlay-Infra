@@ -234,18 +234,10 @@ export function HowWeWork() {
         {/* Header row */}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.35fr_0.9fr] lg:items-end lg:gap-12">
           <div>
-            <p
-              data-hww="pill"
-              className="inline-flex items-center gap-2 rounded-full bg-[#F1F5F9] px-3.5 py-1 text-[12px] font-bold tracking-[0.06em] text-[#142438]"
-            >
-              <span className="text-[#0033B8]">{howWeWorkMeta.number}</span>
-              <span>{howWeWorkMeta.eyebrow}</span>
-            </p>
-
             <h2
               id="about-hww-heading"
               data-hww="heading"
-              className="mt-3 text-[32px] leading-[1.06] font-extrabold tracking-[-0.035em] text-[#142438] sm:text-[38px] lg:text-[44px]"
+              className="text-[32px] leading-[1.06] font-extrabold tracking-[-0.035em] text-[#142438] sm:text-[38px] lg:text-[44px]"
             >
               <span className="block">{howWeWorkMeta.line1}</span>
               <span className="mt-[0.38em] block">

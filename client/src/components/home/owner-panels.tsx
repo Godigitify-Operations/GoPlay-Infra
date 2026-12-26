@@ -230,28 +230,11 @@ export function OwnerPanels() {
         {/* Header row */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div
-              data-reveal="eyebrow"
-              className="flex items-center gap-3 text-[12px] font-semibold tracking-[0.14em] text-[#4A5B73] uppercase"
-            >
-              <span className="flex items-center gap-1" aria-hidden="true">
-                {ownerSegments.map((seg) => (
-                  <span
-                    key={seg.slug}
-                    data-op="bar"
-                    className="h-[18px] w-[6px] rounded-full"
-                    style={{ backgroundColor: seg.color }}
-                  />
-                ))}
-              </span>
-              <span>{ownerSectionMeta.eyebrow}</span>
-            </div>
-
             <h2
               id="owner-panels-heading"
               aria-label={`Built for ${activeSeg.name}.`}
               data-reveal="text"
-              className="mt-3 text-[36px] leading-[1.08] font-bold tracking-[-0.04em] text-[#142438] sm:text-[46px] lg:text-[54px]"
+              className="text-[36px] leading-[1.08] font-bold tracking-[-0.04em] text-[#142438] sm:text-[46px] lg:text-[54px]"
             >
               <span aria-hidden="true">Built for </span>
               <span
@@ -430,7 +413,7 @@ export function OwnerPanels() {
                     >
                       <Link
                         href={`/industries#${seg.industryAnchor}`}
-                        className="inline-flex h-11.5 items-center gap-2 rounded-[12px] px-5 text-[14px] font-semibold transition-opacity hover:opacity-92 focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[#FFCC0D]"
+                        className="inline-flex h-11.5 items-center gap-2 rounded-full px-5 text-[14px] font-semibold transition-opacity hover:opacity-92 focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[#FFCC0D]"
                         style={{ backgroundColor: ctaBg, color: ctaColor }}
                       >
                         <span>{seg.cta}</span>

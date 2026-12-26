@@ -484,23 +484,13 @@ export function WhyGoplay() {
           data-why-header
           className="grid grid-cols-1 gap-4 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-12"
         >
-          {/* Left column: 03 chip + H2 with rolling blue word + 4 story dashes */}
+          {/* Left column: H2 with rolling blue word + 4 story dashes */}
           <div>
-            <p
-              data-why-chip
-              className="inline-flex items-center gap-2 rounded-full bg-[#EEF3FF] py-1 pr-3 pl-1 text-[12px] font-semibold text-[#0033B8]"
-            >
-              <span className="grid size-[20px] place-items-center rounded-full bg-[#0033B8] text-[10px] font-bold text-white">
-                {whyGoplay.chip.number}
-              </span>
-              <span>{whyGoplay.chip.label}</span>
-            </p>
-
             <h2
               id="why-goplay-heading"
               data-why-h2
               aria-label={whyGoplay.title.ariaLabel}
-              className="mt-3 text-[30px] leading-[1.08] font-bold tracking-[-0.03em] text-[#142438] md:text-[42px]"
+              className="text-[30px] leading-[1.08] font-bold tracking-[-0.03em] text-[#142438] md:text-[42px]"
             >
               <span aria-hidden="true" className="block overflow-hidden">
                 <span data-why-line1 className="block">
@@ -571,7 +561,7 @@ export function WhyGoplay() {
             >
               <Link
                 href={whyGoplay.cta.href}
-                className="group inline-flex h-[50px] w-full shrink-0 items-center justify-center gap-2 rounded-[12px] bg-[#0033B8] px-6 text-[15px] font-semibold text-white shadow-xs transition-colors hover:bg-[#002899] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0033B8] sm:w-auto"
+                className="group inline-flex h-[50px] w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#0033B8] px-6 text-[15px] font-semibold text-white shadow-xs transition-colors hover:bg-[#002899] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0033B8] sm:w-auto"
               >
                 <span>{whyGoplay.cta.label}</span>
                 <LuArrowRight

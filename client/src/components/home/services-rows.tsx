@@ -487,28 +487,11 @@ export function ServicesRows() {
         {/* Header row */}
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[700px]">
-            <div
-              data-reveal="eyebrow"
-              className="flex items-center gap-3 text-[12px] font-semibold tracking-[0.14em] uppercase"
-            >
-              <span className="font-bold text-[#FFCC0D]">
-                {servicesSectionMeta.number}
-              </span>
-              <span
-                data-reveal="eyebrow-line"
-                aria-hidden="true"
-                className="h-[1px] w-10 bg-white/30"
-              />
-              <span className="text-[#B8C7D6]">
-                {servicesSectionMeta.eyebrow}
-              </span>
-            </div>
-
             <h2
               id="services-heading"
               aria-label={servicesSectionMeta.headingAria}
               data-reveal="text"
-              className="mt-2.5 text-[30px] leading-[1.06] font-bold tracking-[-0.035em] text-white md:text-[40px] lg:text-[44px]"
+              className="text-[30px] leading-[1.06] font-bold tracking-[-0.035em] text-white md:text-[40px] lg:text-[44px]"
             >
               We{" "}
               <span
@@ -783,12 +766,12 @@ export function ServicesRows() {
         {/* Bottom custom design & project development strip */}
         <div
           data-sv="bottom-strip"
-          className="mt-5 flex flex-col gap-4 rounded-[18px] border border-dashed border-white/22 bg-white/[0.05] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between md:mt-6 md:px-6 md:py-4"
+          className="mt-5 flex flex-col gap-4 rounded-[28px] border border-dashed border-white/22 bg-white/[0.05] px-5 py-4 sm:flex-row sm:items-center sm:justify-between md:mt-6 md:rounded-full md:px-6 md:py-3.5"
         >
           <div className="flex items-start gap-3.5 sm:items-center">
             <span
               aria-hidden="true"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[#FFCC0D] text-[#142438]"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFCC0D] text-[#142438]"
             >
               <LuLayers className="h-5 w-5" strokeWidth={2} />
             </span>
@@ -805,7 +788,7 @@ export function ServicesRows() {
 
           <Link
             href={customProjects.cta.href}
-            className="inline-flex h-10 w-full shrink-0 items-center justify-center gap-2 rounded-[10px] bg-[#0033B8] px-4 text-[13.5px] font-semibold text-white transition-colors duration-200 hover:bg-[#002892] focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[#FFCC0D] sm:w-auto"
+            className="inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#0033B8] px-6 text-[13.5px] font-semibold text-white transition-colors duration-200 hover:bg-[#002892] focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[#FFCC0D] sm:w-auto"
           >
             <span>{customProjects.cta.label}</span>
             <LuArrowRight className="h-4 w-4" aria-hidden="true" />

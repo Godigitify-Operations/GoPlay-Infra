@@ -248,20 +248,10 @@ export function Credentials() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_470px] lg:items-center lg:gap-10 xl:grid-cols-[1fr_520px]">
           {/* Left column */}
           <div>
-            <p
-              data-cr="pill"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 text-[12px] font-bold tracking-[0.06em] text-[#142438] shadow-xs"
-            >
-              <span className="inline-flex h-5 items-center rounded-full bg-[#1B9800] px-2 text-[10.5px] font-extrabold text-white">
-                {credentialsMeta.number}
-              </span>
-              <span>{credentialsMeta.eyebrow}</span>
-            </p>
-
             <h2
               id="about-credentials-heading"
               data-cr="heading"
-              className="mt-3 text-[32px] leading-[1.06] font-extrabold tracking-[-0.035em] text-[#142438] sm:text-[38px] lg:text-[44px]"
+              className="text-[32px] leading-[1.06] font-extrabold tracking-[-0.035em] text-[#142438] sm:text-[38px] lg:text-[44px]"
             >
               <span className="block">{credentialsMeta.line1}</span>
               <span className="mt-1 inline-flex flex-wrap items-center gap-3">
@@ -534,7 +524,7 @@ function DeskPanel({
             href={activeItem.pdf}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex h-10 shrink-0 items-center gap-1.5 rounded-[12px] bg-[#FFCC0D] px-4 text-[13.5px] font-bold text-[#142438] transition-colors hover:bg-[#F2C000] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white sm:h-11 sm:px-5"
+            className="group inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-[#FFCC0D] px-5 text-[13.5px] font-bold text-[#142438] transition-colors hover:bg-[#F2C000] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white sm:h-11 sm:px-5"
           >
             <span>View PDF</span>
             <LuArrowRight
@@ -545,7 +535,7 @@ function DeskPanel({
         ) : (
           <span
             aria-disabled="true"
-            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-[12px] bg-[#FFCC0D] px-4 text-[13.5px] font-bold text-[#142438] opacity-90 sm:h-11 sm:px-5"
+            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-[#FFCC0D] px-5 text-[13.5px] font-bold text-[#142438] opacity-90 sm:h-11 sm:px-5"
           >
             <span>View PDF</span>
             <LuArrowRight className="h-4 w-4" aria-hidden="true" />
