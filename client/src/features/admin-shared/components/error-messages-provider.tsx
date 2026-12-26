@@ -1,8 +1,8 @@
 "use client";
 
 import { createContext, useCallback, useContext } from "react";
-import { toast } from "sonner";
 
+import { showStatusToast } from "@/features/admin-shared/components/status-toast";
 import { resolveErrorMessage, type ErrorCode } from "@/lib/errors";
 
 const ErrorMessagesContext = createContext<Record<string, string>>({});
@@ -40,13 +40,19 @@ export function useErrorToast() {
     ) => {
       const message = getError(code);
       if (options?.titleCode) {
-        toast.error(getError(options.titleCode), {
+        showStatusToast({
           id: options.id,
+          title: getError(options.titleCode),
           description: message,
+          tone: "error",
         });
         return;
       }
-      toast.error(message, { id: options?.id });
+      showStatusToast({
+        id: options?.id,
+        title: message,
+        tone: "error",
+      });
     },
     [getError],
   );

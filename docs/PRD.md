@@ -6,7 +6,7 @@ Draft v0.4 · 23 December 2026
 
 GoPlay Infra provides sports infrastructure, turfs, play areas and related products. The website has two jobs: turn visitors into qualified enquiries for site work, and sell ready-to-ship merchandise through an online shop. An admin panel runs both.
 
-The design covers 26 products and 19 services. Anyone can browse, and buying needs a customer login.
+The catalogue organizes 26 sport and play categories (with sub-categories such as Cricket, Football, and Swings), quote-only products (actual items such as Cricket turf and Practice net cage), and 19 installation services. Anyone can browse, and buying ready-to-ship shop items needs a customer login.
 
 **Assumptions to confirm:** customers are mainly in India and the first release is in English.
 
@@ -161,7 +161,7 @@ Proposed estimate, to be confirmed by the development team.
 
 ## 10. Risks and open questions
 
-**Risks:** content for 26 products and 19 services may delay launch. Slow follow-up wastes leads. Payment errors can cause disputes.
+**Risks:** content for categories, products and 19 services may delay launch. Slow follow-up wastes leads. Payment errors can cause disputes.
 
 **Gaps to fix in the information architecture**
 
