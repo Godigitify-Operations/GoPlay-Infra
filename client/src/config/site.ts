@@ -1,9 +1,22 @@
 import { routes } from "@/config/routes";
 
+const rawSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") ||
+  "https://goplayinfra.com";
+
+export function getSiteUrl(): URL {
+  try {
+    return new URL(rawSiteUrl);
+  } catch {
+    return new URL("https://goplayinfra.com");
+  }
+}
+
 export const site = {
   name: "GoPlay Infra",
   description:
     "Sports and play spaces for schools, clubs, societies and cities. Designed, supplied and installed.",
+  url: getSiteUrl().origin,
 } as const;
 
 // Central contact config. Replace placeholder values once GoPlay confirms them.
