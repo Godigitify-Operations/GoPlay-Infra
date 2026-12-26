@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { ButtonLink } from "@/components/sections/button-link";
-import { CtaBand } from "@/components/sections/cta-band";
 import { PageHero } from "@/components/sections/page-hero";
 import { Section } from "@/components/sections/section";
 import { routes } from "@/config/routes";
@@ -51,7 +50,6 @@ export default async function IndustriesPage() {
           </div>
         </Section>
       ))}
-      <CtaBand />
     </>
   );
 }

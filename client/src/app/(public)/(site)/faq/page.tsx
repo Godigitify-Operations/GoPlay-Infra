@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import { CtaBand } from "@/components/sections/cta-band";
 import { FaqList } from "@/components/sections/faq-list";
 import { PageHero } from "@/components/sections/page-hero";
 import { Section } from "@/components/sections/section";
@@ -17,7 +16,6 @@ export default function FaqPage() {
           <FaqList items={group.items} />
         </Section>
       ))}
-      <CtaBand />
     </>
   );
 }

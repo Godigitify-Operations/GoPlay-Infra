@@ -15,7 +15,7 @@ import {
   LuTrophy,
 } from "react-icons/lu";
 
-import { acrossIndia } from "@/content/home";
+import { acrossIndia, company } from "@/content/company";
 import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap";
 
 import { BentoCard } from "./bento-card";
@@ -48,7 +48,17 @@ const sportIcons = [
   { label: "Playground", Icon: LuTrees },
 ];
 
-export function AcrossIndia() {
+export type AcrossIndiaProps = {
+  number: "02" | "04";
+  ballStop?: boolean;
+  id?: string;
+};
+
+export function AcrossIndia({
+  number,
+  ballStop = false,
+  id = "across-india",
+}: AcrossIndiaProps) {
   const root = useRef<HTMLElement>(null);
 
   const handleMapLoaded = useCallback(() => {
@@ -463,25 +473,30 @@ export function AcrossIndia() {
   return (
     <section
       ref={root}
-      id="across-india"
-      data-section="02"
+      id={id}
+      data-section={number}
       data-name="Across India"
       data-theme="light"
       data-minute="6"
+      data-thread={number === "04" ? "04" : undefined}
       className="bg-[#F5F7FA] py-12 md:py-16"
     >
       <div className="mx-auto max-w-[1328px] px-4 sm:px-6 lg:px-14">
         {/* Header Row */}
         <div
           data-across-header
+          data-thread-anchor={number === "04" ? "04" : undefined}
           className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between"
         >
           <div className="max-w-[680px]">
-            <p className="flex items-center gap-3 text-[12px] font-semibold tracking-[0.12em] text-[#0033B8] uppercase">
+            <p className="flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.12em] text-[#0033B8] uppercase">
+              <span className="inline-flex h-5 items-center rounded-[6px] bg-[#0033B8] px-2 text-[11px] font-bold tracking-[0.04em] text-white">
+                {number}
+              </span>
               <span
                 data-eyebrow-line
                 aria-hidden="true"
-                className="inline-block h-[2px] w-6 bg-[#0033B8]"
+                className="inline-block h-[2px] w-5 bg-[#0033B8]"
               />
               <span>{acrossIndia.eyebrow}</span>
             </p>
@@ -550,7 +565,11 @@ export function AcrossIndia() {
               </span>
             </div>
 
-            <IndiaMap pins={acrossIndia.pins} onLoaded={handleMapLoaded} />
+            <IndiaMap
+              pins={acrossIndia.pins}
+              ballStop={ballStop}
+              onLoaded={handleMapLoaded}
+            />
           </BentoCard>
 
           {/* Card B: Projects + 12 live bars (col 7-9, row 1) */}
@@ -665,26 +684,28 @@ export function AcrossIndia() {
             </div>
           </BentoCard>
 
-          {/* Card E: Years + timeline + Sun Yellow rolling ball (col 10-12, row 2) */}
-          <BentoCard
-            bgImage="/images/catalogue/playground.jpg"
-            className="md:col-span-3 md:h-[260px] lg:col-span-3 lg:row-span-1 lg:h-[255px]"
-          >
-            <p className="text-[11px] font-semibold tracking-[0.12em] text-[#3A5B74] uppercase">
-              Since 2015
-            </p>
-            <Odometer
-              id="years"
-              value={acrossIndia.years.value}
-              suffix={acrossIndia.years.suffix}
-              srLabel="10 plus years of building grounds"
-              className="mt-1.5 text-[40px] font-bold tracking-[-0.03em] text-[#142438] md:text-[46px]"
-            />
-            <p className="mt-1.5 text-[14px] leading-[1.4] text-[#142438] md:text-[15px]">
-              years of building grounds.
-            </p>
-            <MilestoneLine milestones={acrossIndia.years.milestones} />
-          </BentoCard>
+          {/* Card E: Years + timeline + Sun Yellow rolling ball (hidden if founding year unconfirmed) */}
+          {company.foundedYear ? (
+            <BentoCard
+              bgImage="/images/catalogue/playground.jpg"
+              className="md:col-span-3 md:h-[260px] lg:col-span-3 lg:row-span-1 lg:h-[255px]"
+            >
+              <p className="text-[11px] font-semibold tracking-[0.12em] text-[#3A5B74] uppercase">
+                Since {company.foundedYear}
+              </p>
+              <Odometer
+                id="years"
+                value={acrossIndia.years.value}
+                suffix={acrossIndia.years.suffix}
+                srLabel={`${acrossIndia.years.value} plus years of building grounds`}
+                className="mt-1.5 text-[40px] font-bold tracking-[-0.03em] text-[#142438] md:text-[46px]"
+              />
+              <p className="mt-1.5 text-[14px] leading-[1.4] text-[#142438] md:text-[15px]">
+                years of building grounds.
+              </p>
+              <MilestoneLine milestones={acrossIndia.years.milestones} />
+            </BentoCard>
+          ) : null}
         </div>
       </div>
     </section>

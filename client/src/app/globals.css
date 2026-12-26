@@ -602,3 +602,484 @@ header[data-on="dark"] a[href="/quote"]:hover {
 .motion-full [data-awaits-ball="ready"] {
   opacity: 1;
 }
+
+/* About 01 Hero: breeze lean, gentle sway, 3D card flip and scroll-cue bob */
+.about-wind {
+  transform-origin: 50% 0;
+  transform: rotate(calc(var(--wind, 0deg) * var(--wind-factor, 1)));
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes about-sway {
+  from {
+    transform: rotate(calc(var(--sway-deg, 2) * -1deg));
+  }
+  to {
+    transform: rotate(calc(var(--sway-deg, 2) * 1deg));
+  }
+}
+
+.about-sway {
+  transform-origin: 50% 0;
+  animation: about-sway var(--sway-dur, 5s) ease-in-out infinite alternate var(--sway-delay, 0s);
+}
+
+[data-hero-paused="true"] .about-sway,
+[data-swinging="true"] > .about-sway {
+  animation-play-state: paused;
+}
+
+.about-swing {
+  transform-origin: 50% 0;
+}
+
+.about-card-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+
+.about-card-inner[data-flipped="true"] {
+  transform: rotateY(180deg);
+}
+
+.about-card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.about-card-back {
+  transform: rotateY(180deg);
+}
+
+@keyframes about-scroll-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.about-scroll-bob {
+  animation: about-scroll-bob 2.2s ease-in-out infinite;
+}
+
+[data-hero-paused="true"] .about-scroll-bob {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-wind {
+    transform: none !important;
+    transition: none !important;
+  }
+  .about-sway,
+  .about-scroll-bob {
+    animation: none !important;
+    transform: none !important;
+  }
+  .about-card-inner {
+    transition: none !important;
+  }
+}
+
+/* About 02 Our story: outlined year odometer + PU running track grain */
+.about-year-outline {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+@supports (-webkit-text-stroke: 1px #ffffff) {
+  .about-year-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.55);
+  }
+}
+
+.about-track-surface {
+  background-color: #c4422f;
+  background-image:
+    radial-gradient(rgba(255, 236, 224, 0.2) 1px, transparent 1px),
+    radial-gradient(rgba(40, 10, 6, 0.18) 1px, transparent 1px),
+    linear-gradient(180deg, #b83b28 0%, #c94734 50%, #b53826 100%);
+  background-size: 9px 9px, 11px 11px, 100% 100%;
+  background-position: 0 0, 4px 5px, 0 0;
+  box-shadow:
+    inset 0 10px 18px rgba(32, 8, 4, 0.28),
+    inset 0 -10px 18px rgba(32, 8, 4, 0.28);
+}
+
+.about-start-chequered {
+  background-image:
+    linear-gradient(45deg, #142438 25%, transparent 25%),
+    linear-gradient(-45deg, #142438 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #142438 75%),
+    linear-gradient(-45deg, transparent 75%, #142438 75%);
+  background-color: #ffffff;
+  background-size: 10px 10px;
+  background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+}
+
+@keyframes about-machine-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+.about-machine-bob[data-moving="true"] {
+  animation: about-machine-bob 0.45s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-machine-bob[data-moving="true"] {
+    animation: none !important;
+  }
+}
+
+/* About 03 How we work: 5s autoplay tab progress + slow stage photo zoom */
+@keyframes about-stage-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes about-stage-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+.about-stage-zoom {
+  animation: about-stage-zoom 14s ease-in-out infinite alternate;
+}
+
+[data-hww-paused="true"] .about-stage-zoom {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-stage-zoom {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* About 05 Our playbook: felt tactics board + aluminium frame + flowing dash */
+.about-felt-board {
+  background-color: #1e6a3a;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px),
+    radial-gradient(rgba(8, 32, 16, 0.14) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(8, 32, 16, 0.34) 100%);
+  background-size: 8px 8px, 11px 11px, 100% 100%;
+  background-position: 0 0, 4px 5px, 0 0;
+}
+
+.about-alu-frame {
+  background: linear-gradient(180deg, #e3e6ea 0%, #b9bfc7 55%, #a4abb4 100%);
+  box-shadow:
+    0 28px 60px -24px rgba(20, 36, 56, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+@keyframes about-dash-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.about-dash-flow {
+  stroke-dasharray: 8 4;
+  animation: about-dash-flow 0.7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-dash-flow {
+    animation: none !important;
+    stroke-dasharray: none !important;
+  }
+}
+
+/* About 06 The squad: subtle kit bob + card shine sweep */
+@keyframes about-kit-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.about-kit-bob {
+  animation: about-kit-bob 4s ease-in-out infinite;
+}
+
+[data-squad-paused="true"] .about-kit-bob {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-kit-bob {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* About 07 Credentials: green stamp thump + ink pulse ring */
+@keyframes about-stamp-thump {
+  0% {
+    opacity: 0;
+    transform: scale(2.3) rotate(-18deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.92) rotate(-10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-12deg);
+  }
+}
+
+@keyframes about-ink-ring {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.42);
+  }
+}
+
+.about-stamp-play {
+  animation: about-stamp-thump 0.52s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+}
+
+.about-ink-ring {
+  animation: about-ink-ring 1.05s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-stamp-play {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: rotate(-12deg) !important;
+  }
+  .about-ink-ring {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+
+/* About 08 Trusted on the ground: split-flap cell flip + tile fold + lamp blink */
+@keyframes flap-a {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-180deg);
+  }
+}
+
+@keyframes flap-b {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-180deg);
+  }
+}
+
+.flap-flip-a {
+  animation: flap-a 0.11s ease-out;
+  transform-origin: 50% 100%;
+}
+
+.flap-flip-b {
+  animation: flap-b 0.11s ease-out;
+  transform-origin: 50% 100%;
+}
+
+@keyframes flap-tile-fold {
+  0% {
+    transform: perspective(700px) rotateX(-92deg);
+    opacity: 0.4;
+  }
+  100% {
+    transform: perspective(700px) rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+.flap-tile-in {
+  transform-origin: 50% 0%;
+  animation: flap-tile-fold 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes flap-lamp-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.flap-lamp-blink {
+  animation: flap-lamp-blink 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flap-flip-a,
+  .flap-flip-b,
+  .flap-tile-in,
+  .flap-lamp-blink {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Global CTA: big word + player showcase + thumbnail marquee */
+@keyframes cta-strip-marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.cta-strip-marquee {
+  animation: cta-strip-marquee 55s linear infinite;
+}
+
+@keyframes cta-ghost-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(80px, 0, 0);
+  }
+  100% {
+    opacity: 0.34;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.cta-ghost-in {
+  animation: cta-ghost-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cta-fade-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.cta-fade-in {
+  animation: cta-fade-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cta-player-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 70px, 0) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.cta-player-in {
+  animation: cta-player-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+@keyframes cta-chip-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.75) translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.cta-chip-pop {
+  animation: cta-chip-pop 0.42s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+
+@keyframes cta-chip-bob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.cta-chip-bob {
+  animation: cta-chip-bob 5s ease-in-out infinite;
+}
+
+@keyframes cta-progress-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.cta-progress-bar {
+  animation: cta-progress-fill 6s linear forwards;
+}
+
+@keyframes cta-underline-in {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.cta-underline-in {
+  transform-origin: 0% 50%;
+  animation: cta-underline-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-strip-marquee,
+  .cta-ghost-in,
+  .cta-fade-in,
+  .cta-player-in,
+  .cta-chip-pop,
+  .cta-chip-bob,
+  .cta-progress-bar,
+  .cta-underline-in {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .cta-ghost-in {
+    opacity: 0.34 !important;
+  }
+}

@@ -11,7 +11,7 @@ import { defaultReveal } from "@/lib/motion/reveal-presets";
 import { useReveal } from "@/lib/motion/use-reveal";
 import { cn } from "@/lib/utils";
 
-import { Odometer, rollOdometer } from "./odometer";
+import { Odometer, rollOdometer } from "../shared/across-india/odometer";
 import { ProductCard } from "./product-card";
 
 const TABS = [

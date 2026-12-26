@@ -5,7 +5,7 @@ import { LuArrowRight, LuShieldCheck } from "react-icons/lu";
 
 import { whyGoplay } from "@/content/home";
 
-import { BentoCard } from "./bento-card";
+import { BentoCard } from "../shared/across-india/bento-card";
 
 function CertSheet({
   name,

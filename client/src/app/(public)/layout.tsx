@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { Suspense } from "react";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -10,6 +11,7 @@ import {
   ScrollProgress,
   SmoothScroll,
 } from "@/components/motion";
+import { GlobalCta } from "@/components/shared/global-cta/global-cta";
 import { routes } from "@/config/routes";
 import { site } from "@/config/site";
 import {
@@ -70,6 +72,9 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
           }))}
         />
         <main className="flex-1">{children}</main>
+        <Suspense fallback={null}>
+          <GlobalCta />
+        </Suspense>
         <SiteFooter
           products={products.map((group) => ({
             label: group.name,
