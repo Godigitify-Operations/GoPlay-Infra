@@ -8,11 +8,11 @@ const categories: ShopCategory[] = [
   {
     slug: "t-shirts",
     name: "T-shirts",
-    image: "/images/catalogue/tshirt.svg",
+    image: "/images/shop/tshirt-blue.webp",
     items: [
-      { slug: "team-t-shirt-blue", name: "Team T-shirt, blue", image: "/images/catalogue/tshirt.svg", sizes },
-      { slug: "team-t-shirt-red", name: "Team T-shirt, red", image: "/images/catalogue/tshirt-red.svg", sizes },
-      { slug: "team-t-shirt-green", name: "Team T-shirt, green", image: "/images/catalogue/tshirt-green.svg", sizes },
+      { slug: "team-t-shirt-blue", name: "Team T-shirt, blue", image: "/images/shop/tshirt-blue.webp", sizes },
+      { slug: "team-t-shirt-red", name: "Team T-shirt, red", image: "/images/shop/tshirt-red.webp", sizes },
+      { slug: "team-t-shirt-green", name: "Team T-shirt, green", image: "/images/shop/tshirt-green.webp", sizes },
     ],
   },
   {

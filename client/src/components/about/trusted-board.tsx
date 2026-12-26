@@ -60,7 +60,7 @@ export function TrustedBoard() {
   }, []);
 
   useReveal(sectionRef, {
-    start: "top 80%",
+    start: "top 68%",
     build: (tl, q) => {
       const pill = q('[data-tb="pill"]');
       const heading = q('[data-tb="heading"]');

@@ -69,7 +69,7 @@ export function Squad() {
 
   // Entrance reveal (once per page view, start "top 80%")
   useReveal(sectionRef, {
-    start: "top 80%",
+    start: "top 68%",
     build: (tl, q) => {
       const pill = q('[data-sq="pill"]');
       const heading = q('[data-sq="heading"]');

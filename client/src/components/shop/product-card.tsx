@@ -104,6 +104,11 @@ export function ProductCard({
     }
   };
 
+  const isRasterFront = !product.images.front.endsWith(".svg");
+  const isRasterBack = Boolean(
+    product.images.back && !product.images.back.endsWith(".svg"),
+  );
+
   return (
     <article
       ref={cardRef}
@@ -120,7 +125,10 @@ export function ProductCard({
         href={href}
         tabIndex={-1}
         aria-hidden="true"
-        className="relative flex h-[210px] items-center justify-center overflow-hidden p-6 sm:h-[225px]"
+        className={cn(
+          "relative flex h-[210px] items-center justify-center overflow-hidden sm:h-[225px]",
+          !isRasterFront && "p-6",
+        )}
         style={{
           background: `radial-gradient(circle at 50% 42%, #FFFFFF 0%, ${product.tint} 100%)`,
         }}
@@ -145,7 +153,10 @@ export function ProductCard({
           loading="lazy"
           sizes="(min-width: 1024px) 20vw, 250px"
           className={cn(
-            "relative z-[1] max-h-[156px] w-auto object-contain transition-[opacity,transform] duration-450 ease-out motion-reduce:!transition-none",
+            "relative z-[1] transition-[opacity,transform] duration-450 ease-out motion-reduce:!transition-none",
+            isRasterFront
+              ? "h-full w-full object-cover"
+              : "max-h-[156px] w-auto object-contain",
             product.images.back
               ? "group-hover:scale-105 group-hover:opacity-0"
               : "group-hover:scale-105",
@@ -160,7 +171,12 @@ export function ProductCard({
             alt=""
             loading="lazy"
             sizes="(min-width: 1024px) 20vw, 250px"
-            className="absolute z-[1] max-h-[156px] w-auto scale-95 object-contain opacity-0 transition-[opacity,transform] duration-450 ease-out group-hover:scale-100 group-hover:opacity-100 motion-reduce:!transition-none"
+            className={cn(
+              "absolute z-[1] scale-95 opacity-0 transition-[opacity,transform] duration-450 ease-out group-hover:scale-100 group-hover:opacity-100 motion-reduce:!transition-none",
+              isRasterBack
+                ? "inset-0 h-full w-full object-cover"
+                : "max-h-[156px] w-auto object-contain",
+            )}
           />
         ) : null}
       </Link>

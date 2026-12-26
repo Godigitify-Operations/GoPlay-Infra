@@ -36,7 +36,7 @@ export function PlaybookBoard() {
   const hasActive = activeIdx !== null;
 
   useReveal(sectionRef, {
-    start: "top 80%",
+    start: "top 68%",
     build: (tl, q, { mobile }) => {
       const pill = q('[data-pb="pill"]');
       const heading = q('[data-pb="heading"]');

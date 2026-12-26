@@ -114,7 +114,7 @@ export function WhyGoplay() {
             defaults: { ease: "power3.out" },
             scrollTrigger: {
               trigger: "[data-why-header]",
-              start: "top 80%",
+              start: "top 70%",
               once: true,
             },
           })
@@ -189,7 +189,7 @@ export function WhyGoplay() {
             defaults: { ease: "power3.out" },
             scrollTrigger: {
               trigger: "[data-why-grid]",
-              start: "top 75%",
+              start: "top 68%",
               once: true,
             },
           });
@@ -356,7 +356,7 @@ export function WhyGoplay() {
 
           q("[data-card], [data-card-no-tilt]").forEach((card) => {
             const cTl = gsap.timeline({
-              scrollTrigger: { trigger: card, start: "top 85%", once: true },
+              scrollTrigger: { trigger: card, start: "top 72%", once: true },
             });
             cTl.from(card, {
               y: 28,

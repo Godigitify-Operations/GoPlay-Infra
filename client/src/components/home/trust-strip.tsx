@@ -5,7 +5,7 @@ import { useGSAP } from "@gsap/react";
 import { LuMapPin, LuReceiptText, LuShieldCheck, LuWrench } from "react-icons/lu";
 
 import { trustItems } from "@/content/home";
-import { gsap } from "@/lib/gsap";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 function TrustIcon({ name }: { name: (typeof trustItems)[number]["icon"] }) {
   const cls = "size-6 md:size-7 stroke-[#0033B8]";
@@ -28,13 +28,7 @@ export function TrustStrip() {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: root.current,
-            start: "top 90%",
-            once: true,
-          },
-        });
+        const tl = gsap.timeline({ paused: true });
 
         tl.from(
           "[data-trust-icon] path, [data-trust-icon] circle, [data-trust-icon] rect, [data-trust-icon] line",
@@ -55,6 +49,13 @@ export function TrustStrip() {
           },
           0.15,
         );
+
+        ScrollTrigger.create({
+          trigger: root.current,
+          start: "top 72%",
+          once: true,
+          onEnter: () => tl.play(),
+        });
       });
     },
     { scope: root },

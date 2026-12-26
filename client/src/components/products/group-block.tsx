@@ -33,7 +33,7 @@ export function GroupBlock({
 
   // Header reveal: rule wipes left->right, index/H2/intro rise.
   useReveal(sectionRef, {
-    start: "top 82%",
+    start: "top 74%",
     build: (tl, q) => {
       const rule = q("[data-gb='rule']");
       const head = q("[data-gb='head']");
@@ -89,7 +89,7 @@ export function GroupBlock({
     gsap.set(cards, { opacity: 0, y: 24 });
 
     const triggers = ScrollTrigger.batch(cards, {
-      start: "top 88%",
+      start: "top 78%",
       once: true,
       onEnter: (batch) => {
         gsap.to(batch, {
