@@ -1,30 +1,34 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
-import { CtaBand } from "@/components/sections/cta-band";
-import { PageHero } from "@/components/sections/page-hero";
-import { ProcessSteps } from "@/components/sections/process-steps";
-import { Section } from "@/components/sections/section";
-import { aboutCopy, pageTitles } from "@/content/en/pages";
+import { AboutHero } from "@/components/about/about-hero";
+import { Credentials } from "@/components/about/credentials";
+import { HowWeWork } from "@/components/about/how-we-work";
+import { AboutMotionShell } from "@/components/about/motion/about-motion-shell";
+import { PlaybookBoard } from "@/components/about/playbook-board";
+import { Squad } from "@/components/about/squad";
+import { StoryTrack } from "@/components/about/story-track";
+import { TrustedBoard } from "@/components/about/trusted-board";
+import { AcrossIndia } from "@/components/shared/across-india/across-india";
+import { GlobalCta } from "@/components/shared/global-cta/global-cta";
+import { pageTitles } from "@/content/en/pages";
 
 export const metadata: Metadata = { title: pageTitles.about };
 
 export default function AboutPage() {
   return (
-    <>
-      <PageHero
-        title={aboutCopy.heroTitle}
-        text={aboutCopy.heroText}
-        image="/images/home-hero.svg"
-      />
-      <Section title={aboutCopy.storyTitle}>
-        {aboutCopy.story.map((paragraph) => (
-          <p key={paragraph} className="max-w-3xl text-lg text-muted-foreground">
-            {paragraph}
-          </p>
-        ))}
-      </Section>
-      <ProcessSteps muted />
-      <CtaBand />
-    </>
+    <AboutMotionShell>
+      <AboutHero />
+      <StoryTrack />
+      <HowWeWork />
+      <AcrossIndia number="04" id="across-india" />
+      <PlaybookBoard />
+      <Squad />
+      <Credentials />
+      <TrustedBoard />
+      <Suspense fallback={null}>
+        <GlobalCta startAt="football" isAboutSection />
+      </Suspense>
+    </AboutMotionShell>
   );
 }

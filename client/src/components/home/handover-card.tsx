@@ -2,7 +2,7 @@
 
 import { whyGoplay } from "@/content/home";
 
-import { BentoCard } from "./bento-card";
+import { BentoCard } from "../shared/across-india/bento-card";
 
 export function HandoverCard() {
   const { handover } = whyGoplay;

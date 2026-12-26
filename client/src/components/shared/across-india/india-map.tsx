@@ -6,7 +6,7 @@ import Supercluster from "supercluster";
 import { feature } from "topojson-client";
 import { LuMinus, LuPlus } from "react-icons/lu";
 
-import type { ProjectPin } from "@/content/home";
+import type { ProjectPin } from "@/content/company";
 import { gsap, MOTION } from "@/lib/gsap";
 
 const MAP_W = 540;
@@ -55,10 +55,11 @@ type PinProps = {
 
 type IndiaMapProps = {
   pins: readonly ProjectPin[];
+  ballStop?: boolean;
   onLoaded?: () => void;
 };
 
-export function IndiaMap({ pins, onLoaded }: IndiaMapProps) {
+export function IndiaMap({ pins, ballStop = false, onLoaded }: IndiaMapProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const [topo, setTopo] = useState<IndiaTopology | null>(null);
@@ -486,6 +487,30 @@ export function IndiaMap({ pins, onLoaded }: IndiaMapProps) {
           )}
         </svg>
       )}
+
+      {/* Travelling match ball stop (Home only) anchored over the first city dot */}
+      {ballStop && topo && projection && pins[0] ? (() => {
+        const pt = projection([pins[0].lng, pins[0].lat]);
+        if (!pt) return null;
+        const w = MAP_W / zoom;
+        const h = MAP_H / zoom;
+        const vx = Math.max(0, Math.min(MAP_W - w, center[0] - w / 2));
+        const vy = Math.max(0, Math.min(MAP_H - h, center[1] - h / 2));
+        return (
+          <span
+            aria-hidden="true"
+            data-ball-stop="map"
+            data-ball-size="16"
+            data-ball-kind="yellow"
+            data-ball-mode="park"
+            className="pointer-events-none absolute size-4 -translate-x-1/2 -translate-y-1/2"
+            style={{
+              left: `${((pt[0] - vx) / w) * 100}%`,
+              top: `${((pt[1] - vy) / h) * 100}%`,
+            }}
+          />
+        );
+      })() : null}
 
       {/* Pin tooltip card */}
       {activePin && activeCoords && (

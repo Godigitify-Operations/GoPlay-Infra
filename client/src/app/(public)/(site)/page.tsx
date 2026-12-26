@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-import { AcrossIndia } from "@/components/home/across-india";
+import { AcrossIndia } from "@/components/shared/across-india/across-india";
 import { ChooseSport } from "@/components/home/choose-sport";
 import { CompareSurfaces } from "@/components/home/compare-surfaces";
 import { FieldNotes } from "@/components/home/field-notes";
@@ -11,12 +11,12 @@ import { OwnerPanels } from "@/components/home/owner-panels";
 import { ProcessPass } from "@/components/home/process-pass";
 import { ProductsLineup } from "@/components/home/products-lineup";
 import { ProjectsWall } from "@/components/home/projects-wall";
-import { QuotePlanner } from "@/components/home/quote-planner";
 import { ServicesRows } from "@/components/home/services-rows";
 import { ShopTeaser } from "@/components/home/shop-teaser";
 import { Testimonials } from "@/components/home/testimonials";
 import { TrustStrip } from "@/components/home/trust-strip";
 import { WhyGoplay } from "@/components/home/why-goplay";
+import { GlobalCta } from "@/components/shared/global-cta/global-cta";
 import { site } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -29,7 +29,7 @@ export default function HomePage() {
     <>
       <HeroSection />
       <TrustStrip />
-      <AcrossIndia />
+      <AcrossIndia number="02" ballStop />
       <WhyGoplay />
       <Suspense fallback={null}>
         <ChooseSport />
@@ -44,7 +44,9 @@ export default function HomePage() {
       <ProcessPass />
       <ShopTeaser />
       <FieldNotes />
-      <QuotePlanner />
+      <Suspense fallback={null}>
+        <GlobalCta startAt="football" isHomeSection />
+      </Suspense>
     </>
   );
 }
