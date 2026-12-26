@@ -1,7 +1,8 @@
 "use client";
 
 import Lenis from "lenis";
-import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { Suspense, useEffect } from "react";
 
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
@@ -11,6 +12,30 @@ declare global {
   interface Window {
     __lenis?: Lenis;
   }
+}
+
+function ScrollRouteRefresh() {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    window.dispatchEvent(new Event("goplay:route-change"));
+    if (window.location.hash) return;
+    if (window.__lenis) {
+      window.__lenis.scrollTo(0, { immediate: true });
+    }
+    const raf = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+    const timer = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 220);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+    };
+  }, [pathname]);
+
+  return null;
 }
 
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
@@ -77,7 +102,14 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  return <>{children}</>;
+  return (
+    <>
+      <Suspense fallback={null}>
+        <ScrollRouteRefresh />
+      </Suspense>
+      {children}
+    </>
+  );
 }
 
 export const scrollToEl = (el: Element | null, offset = -72) => {

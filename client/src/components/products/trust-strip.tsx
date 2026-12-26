@@ -209,38 +209,63 @@ export function TrustStrip() {
     [scrollByColumn],
   );
 
-  // Entrance animations (heading rise + staggered column slide-in from right)
+  // Entrance animations: paused until the user actually scrolls to this section
   useGSAP(
     () => {
       const scope = sectionRef.current;
       if (!scope) return;
       if (getMotionMode() === "reduced") return;
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: scope,
-          start: "top 82%",
-          once: true,
-        },
+      const heading = scope.querySelector<HTMLElement>("[data-trust-heading]");
+      const cols = Array.from(
+        scope.querySelectorAll<HTMLElement>("[data-trust-col]"),
+      );
+
+      if (heading) gsap.set(heading, { y: 26, opacity: 0 });
+      if (cols.length) gsap.set(cols, { x: 70, opacity: 0 });
+
+      const tl = gsap.timeline({ paused: true });
+      if (heading) {
+        tl.to(heading, {
+          y: 0,
+          opacity: 1,
+          duration: 0.75,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        });
+      }
+      if (cols.length) {
+        tl.to(
+          cols,
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.85,
+            stagger: 0.1,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          },
+          0.12,
+        );
+      }
+
+      const playOnce = () => {
+        tl.play();
+      };
+
+      const st = ScrollTrigger.create({
+        trigger: scope,
+        start: "top 72%",
+        once: true,
+        onEnter: playOnce,
       });
 
-      tl.from("[data-trust-heading]", {
-        y: 26,
-        opacity: 0,
-        duration: 0.8,
-        ease: "power3.out",
-      }).from(
-        "[data-trust-col]",
-        {
-          x: 70,
-          opacity: 0,
-          duration: 0.9,
-          stagger: 0.1,
-          ease: "power3.out",
-          clearProps: "transform",
-        },
-        0.12,
-      );
+      // Only skip if genuinely scrolled completely above the viewport
+      if (scope.getBoundingClientRect().bottom < 0) {
+        tl.progress(1);
+      } else {
+        requestAnimationFrame(() => st.refresh());
+      }
     },
     { scope: sectionRef },
   );
@@ -304,9 +329,9 @@ export function TrustStrip() {
           });
       };
 
-      const st = ScrollTrigger.create({
+      ScrollTrigger.create({
         trigger: scope,
-        start: "top 82%",
+        start: "top 72%",
         onEnter: runMapReveal,
         onToggle: (self) => {
           if (routeLoopRef.current) {
@@ -316,7 +341,8 @@ export function TrustStrip() {
         },
       });
 
-      if (st.isActive) {
+      const rect = scope.getBoundingClientRect();
+      if (rect.top <= window.innerHeight * 0.72 && rect.bottom > 0) {
         runMapReveal();
       }
     }, mapWrap);

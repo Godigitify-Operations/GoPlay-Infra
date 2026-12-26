@@ -1,12 +1,11 @@
 "use client";
 
-import { useGSAP } from "@gsap/react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LuArrowUp } from "react-icons/lu";
 
-import { footerCopy } from "@/content/footer";
 import { scrollToTop } from "@/components/motion/smooth-scroll";
-import { gsap, MOTION, ScrollTrigger } from "@/lib/gsap";
+import { footerCopy } from "@/content/footer";
+import { gsap, MOTION } from "@/lib/gsap";
 
 export function FooterStripesAndReveal({
   children,
@@ -14,57 +13,85 @@ export function FooterStripesAndReveal({
   children: React.ReactNode;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
+  const [routeTick, setRouteTick] = useState(0);
 
-  useGSAP(
-    () => {
-      const el = wrapRef.current;
-      if (!el) return;
+  useEffect(() => {
+    const onRoute = () => setRouteTick((t) => t + 1);
+    window.addEventListener("goplay:route-change", onRoute);
+    return () => window.removeEventListener("goplay:route-change", onRoute);
+  }, []);
 
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const q = gsap.utils.selector(el);
-        const stripes = q('[data-ft="stripe"]');
-        const reveals = q('[data-ft="reveal"]');
-        const cols = q('[data-ft="col"]');
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    if (window.matchMedia(MOTION.reducedQuery).matches) return;
 
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: el,
-            start: "top 95%",
-            once: true,
-          },
-        });
+    const q = gsap.utils.selector(el);
+    const stripes = q('[data-ft="stripe"]');
+    const reveals = q('[data-ft="reveal"]');
+    const cols = q('[data-ft="col"]');
 
-        if (stripes.length) {
-          tl.fromTo(
-            stripes,
-            { scaleX: 0, transformOrigin: "0% 50%" },
-            { scaleX: 1, duration: 0.55, stagger: 0.08, ease: "power3.out" },
-            0,
-          );
+    let played = false;
+    const tl = gsap.timeline({ paused: true });
+
+    if (stripes.length) {
+      gsap.set(stripes, { scaleX: 0, transformOrigin: "0% 50%" });
+      tl.to(
+        stripes,
+        { scaleX: 1, duration: 0.55, stagger: 0.08, ease: "power3.out" },
+        0,
+      );
+    }
+    if (reveals.length) {
+      gsap.set(reveals, { y: 20, opacity: 0 });
+      tl.to(
+        reveals,
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          stagger: 0.1,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        },
+        0.1,
+      );
+    }
+    if (cols.length) {
+      gsap.set(cols, { y: 18, opacity: 0 });
+      tl.to(
+        cols,
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.55,
+          stagger: 0.07,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        },
+        0.25,
+      );
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (played) return;
+        if (entries.some((entry) => entry.isIntersecting)) {
+          played = true;
+          tl.play();
+          observer.disconnect();
         }
-        if (reveals.length) {
-          tl.fromTo(
-            reveals,
-            { y: 20, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: "power3.out" },
-            0.1,
-          );
-        }
-        if (cols.length) {
-          tl.fromTo(
-            cols,
-            { y: 18, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.55, stagger: 0.07, ease: "power3.out" },
-            0.3,
-          );
-        }
-      });
+      },
+      { threshold: 0.18 },
+    );
 
-      return () => mm.revert();
-    },
-    { scope: wrapRef },
-  );
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      tl.kill();
+    };
+  }, [routeTick]);
 
   return <div ref={wrapRef}>{children}</div>;
 }
@@ -76,6 +103,13 @@ export function FooterSignOff() {
   const word1Ref = useRef<HTMLSpanElement>(null);
   const word2Ref = useRef<HTMLSpanElement>(null);
   const lineRef = useRef<HTMLSpanElement>(null);
+  const [routeTick, setRouteTick] = useState(0);
+
+  useEffect(() => {
+    const onRoute = () => setRouteTick((t) => t + 1);
+    window.addEventListener("goplay:route-change", onRoute);
+    return () => window.removeEventListener("goplay:route-change", onRoute);
+  }, []);
 
   const playRoll = (delay = 0) => {
     const ball = ballRef.current;
@@ -126,59 +160,62 @@ export function FooterSignOff() {
     }
   };
 
-  useGSAP(
-    () => {
-      const root = signRef.current;
-      if (!root) return;
+  useEffect(() => {
+    const root = signRef.current;
+    if (!root) return;
+    if (window.matchMedia(MOTION.reducedQuery).matches) return;
 
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const tl = gsap.timeline({ paused: true });
+    const word1 = word1Ref.current;
+    const word2 = word2Ref.current;
+    const line = lineRef.current;
+    const ball = ballRef.current;
+    const shadow = shadowRef.current;
 
-        if (word1Ref.current) {
-          tl.fromTo(
-            word1Ref.current,
-            { yPercent: 108 },
-            { yPercent: 0, duration: 0.85, ease: "power3.out" },
-            0,
-          );
+    let played = false;
+    const tl = gsap.timeline({ paused: true });
+
+    if (word1) {
+      gsap.set(word1, { yPercent: 108 });
+      tl.to(word1, { yPercent: 0, duration: 0.85, ease: "power3.out" }, 0);
+    }
+    if (word2) {
+      gsap.set(word2, { yPercent: 108 });
+      tl.to(word2, { yPercent: 0, duration: 0.85, ease: "power3.out" }, 0.13);
+    }
+    if (line) {
+      gsap.set(line, { scaleX: 0, transformOrigin: "0% 50%" });
+      tl.to(line, { scaleX: 1, duration: 1.15, ease: "power2.out" }, 0.05);
+    }
+    if (ball) {
+      gsap.set(ball, { x: "4.2em", rotation: 1440, autoAlpha: 0 });
+    }
+    if (shadow) {
+      gsap.set(shadow, { x: "4.2em", autoAlpha: 0 });
+    }
+
+    // Trigger ONLY when at least 55% of the actual "Let's play." sign-off is visible in the viewport.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (played) return;
+        if (entries.some((entry) => entry.isIntersecting)) {
+          played = true;
+          tl.play();
+          playRoll(0.35);
+          observer.disconnect();
         }
-        if (word2Ref.current) {
-          tl.fromTo(
-            word2Ref.current,
-            { yPercent: 108 },
-            { yPercent: 0, duration: 0.85, ease: "power3.out" },
-            0.13,
-          );
-        }
-        if (lineRef.current) {
-          tl.fromTo(
-            lineRef.current,
-            { scaleX: 0, transformOrigin: "0% 50%" },
-            { scaleX: 1, duration: 1.15, ease: "power2.out" },
-            0.05,
-          );
-        }
+      },
+      { threshold: 0.55 },
+    );
 
-        const st = ScrollTrigger.create({
-          trigger: root,
-          start: "top 92%",
-          once: true,
-          onEnter: () => {
-            tl.play();
-            playRoll(0.75);
-          },
-        });
+    observer.observe(root);
 
-        if (st.progress === 1) {
-          tl.progress(1);
-        }
-      });
-
-      return () => mm.revert();
-    },
-    { scope: signRef },
-  );
+    return () => {
+      observer.disconnect();
+      tl.kill();
+      if (ball) gsap.killTweensOf(ball);
+      if (shadow) gsap.killTweensOf(shadow);
+    };
+  }, [routeTick]);
 
   return (
     <div ref={signRef} className="relative isolate mt-10 pt-4 pb-6 md:mt-14 md:pb-8">

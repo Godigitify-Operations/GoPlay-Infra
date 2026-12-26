@@ -1277,3 +1277,63 @@ header[data-on="dark"] a[href="/quote"]:hover {
     transform: none;
   }
 }
+
+/* Services Hero: gentle swaying deck back cards + 4s story progress fill */
+@keyframes srv-sway-1 {
+  0%, 100% {
+    transform: rotate(-3.2deg) translate(-6px, 4px);
+  }
+  50% {
+    transform: rotate(-1.6deg) translate(-3px, 2px);
+  }
+}
+
+@keyframes srv-sway-2 {
+  0%, 100% {
+    transform: rotate(2.8deg) translate(6px, 6px);
+  }
+  50% {
+    transform: rotate(1.4deg) translate(3px, 3px);
+  }
+}
+
+@keyframes srv-deck-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.srv-deck-back-1 {
+  animation: srv-sway-1 7s ease-in-out infinite;
+}
+
+.srv-deck-back-2 {
+  animation: srv-sway-2 8.5s ease-in-out infinite;
+}
+
+.srv-deck-progress {
+  animation: srv-deck-progress 4s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .srv-deck-back-1,
+  .srv-deck-back-2,
+  .srv-deck-progress {
+    animation: none !important;
+  }
+
+  .srv-deck-back-1 {
+    transform: rotate(-2.5deg) translate(-5px, 4px);
+  }
+
+  .srv-deck-back-2 {
+    transform: rotate(2.2deg) translate(5px, 5px);
+  }
+
+  .srv-deck-progress {
+    transform: scaleX(1);
+  }
+}

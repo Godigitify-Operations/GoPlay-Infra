@@ -1607,7 +1607,7 @@ export const devSampleShopProducts = {
       mrp: 79900,
       colours: ["#0033B8", "#E6222E", "#1B9800", "#142438"],
       tint: "#E8F0FF",
-      images: { front: "/images/catalogue/tshirt.svg", back: "/images/catalogue/tshirt-red.svg" },
+      images: { front: "/images/shop/tshirt-blue.webp", back: "/images/shop/tshirt-blue-folded.webp" },
     },
     {
       slug: "cotton-training-tee",
@@ -1619,7 +1619,7 @@ export const devSampleShopProducts = {
       mrp: 49900,
       colours: ["#1B9800", "#142438", "#FFFFFF"],
       tint: "#EAF6E6",
-      images: { front: "/images/catalogue/tshirt-green.svg", back: "/images/catalogue/tshirt.svg" },
+      images: { front: "/images/shop/tshirt-green.webp", back: "/images/shop/tshirt-green-folded.webp" },
     },
     {
       slug: "coach-polo",
@@ -1631,7 +1631,7 @@ export const devSampleShopProducts = {
       mrp: 89900,
       colours: ["#142438", "#0033B8"],
       tint: "#EBEEF4",
-      images: { front: "/images/catalogue/tshirt.svg", back: "/images/catalogue/tshirt-green.svg" },
+      images: { front: "/images/shop/tshirt-navy.webp", back: "/images/shop/tshirt-navy-hung.webp" },
     },
     {
       slug: "team-hoodie",
@@ -1643,7 +1643,7 @@ export const devSampleShopProducts = {
       mrp: 139900,
       colours: ["#E6222E", "#142438", "#4A5B73"],
       tint: "#FDECEC",
-      images: { front: "/images/catalogue/tshirt-red.svg", back: "/images/catalogue/tshirt.svg" },
+      images: { front: "/images/shop/tshirt-red.webp", back: "/images/shop/tshirt-red-folded.webp" },
     },
   ],
   trophies: [

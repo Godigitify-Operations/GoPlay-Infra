@@ -94,7 +94,7 @@ export function AcrossIndia({
           const headerTl = gsap.timeline({
             scrollTrigger: {
               trigger: "[data-across-header]",
-              start: "top 80%",
+              start: "top 70%",
               once: true,
             },
           });
@@ -139,7 +139,7 @@ export function AcrossIndia({
             defaults: { ease: "power3.out" },
             scrollTrigger: {
               trigger: "[data-across-grid]",
-              start: "top 75%",
+              start: "top 68%",
               once: true,
             },
           });
@@ -345,7 +345,7 @@ export function AcrossIndia({
           const cards = q("[data-card]");
           cards.forEach((card) => {
             const cardTl = gsap.timeline({
-              scrollTrigger: { trigger: card, start: "top 85%", once: true },
+              scrollTrigger: { trigger: card, start: "top 72%", once: true },
             });
             cardTl.from(card, {
               y: 28,

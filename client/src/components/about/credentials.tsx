@@ -62,7 +62,7 @@ export function Credentials() {
   const [stampCount, setStampCount] = useState(0);
 
   useReveal(sectionRef, {
-    start: "top 80%",
+    start: "top 68%",
     build: (tl, q) => {
       const pill = q('[data-cr="pill"]');
       const heading = q('[data-cr="heading"]');

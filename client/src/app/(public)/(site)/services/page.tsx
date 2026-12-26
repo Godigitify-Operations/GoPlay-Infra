@@ -1,37 +1,29 @@
 import type { Metadata } from "next";
 
-import { LinkCardGrid } from "@/components/sections/link-card-grid";
-import { PageHero } from "@/components/sections/page-hero";
-import { ProcessSteps } from "@/components/sections/process-steps";
-import { Section } from "@/components/sections/section";
-import { routes } from "@/config/routes";
-import { catalogueCopy as copy } from "@/content/en/catalogue";
+import { TrustStrip } from "@/components/products/trust-strip";
+import { ServicesFaq } from "@/components/services/faq";
+import { ServicesHero } from "@/components/services/hero";
+import { ServicesCatalogView } from "@/components/services/services-catalog-view";
 import { pageTitles } from "@/content/en/pages";
-import { getServiceGroups } from "@/features/catalogue/queries";
-import { QuoteSection } from "@/features/enquiries/components/quote-section";
+import { buildServiceFaqJsonLd } from "@/content/faq-services";
 
 export const metadata: Metadata = { title: pageTitles.services };
 
-export default async function ServicesPage() {
-  const groups = await getServiceGroups();
+export default function ServicesPage() {
+  const faqJsonLd = buildServiceFaqJsonLd();
 
   return (
     <>
-      <PageHero title={copy.servicesTitle} text={copy.servicesText} />
-      {groups.map((group) => (
-        <Section key={group.slug} id={group.slug} title={group.name}>
-          <LinkCardGrid
-            cards={group.entries.map((entry) => ({
-            href: routes.public.service(entry.slug),
-            title: entry.name,
-            text: entry.summary,
-            image: entry.image,
-          }))}
-          />
-        </Section>
-      ))}
-      <ProcessSteps />
-      <QuoteSection />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <ServicesHero />
+      <ServicesCatalogView />
+      <TrustStrip />
+      <ServicesFaq />
     </>
   );
 }

@@ -203,17 +203,10 @@ export function ProductsFaq() {
       <div className="mx-auto grid max-w-[1328px] grid-cols-1 gap-7 px-5 md:px-10 lg:grid-cols-[360px_1fr] lg:gap-12 lg:px-14">
         {/* Left column (sticky on desktop, stops cleanly at section end) */}
         <div className="lg:sticky lg:top-10 lg:self-start">
-          <p
-            data-reveal="eyebrow"
-            className="text-[11.5px] font-bold tracking-[0.14em] text-[#1B9800] uppercase md:text-[12px]"
-          >
-            {productFaqCopy.eyebrow}
-          </p>
-
           <h2
             id="products-faq-heading"
             data-reveal="faq-heading"
-            className="mt-2.5 text-[28px] leading-[1.06] font-extrabold tracking-[-0.035em] text-[#142438] md:text-[34px] lg:text-[40px]"
+            className="text-[28px] leading-[1.06] font-extrabold tracking-[-0.035em] text-[#142438] md:text-[34px] lg:text-[40px]"
           >
             {productFaqCopy.titleBefore}
             <span className="relative inline-block whitespace-nowrap">

@@ -41,7 +41,7 @@ export function BrandSticker({
             ease: MOTION.ease.pop,
             scrollTrigger: {
               trigger: el,
-              start: "top 88%",
+              start: "top 74%",
               once: true,
             },
           },

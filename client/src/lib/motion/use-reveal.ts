@@ -88,7 +88,7 @@ export function useReveal(
 
           const st = ScrollTrigger.create({
             trigger: el,
-            start: opts.start ?? (conditions.mobile ? "top 90%" : "top 85%"),
+            start: opts.start ?? (conditions.mobile ? "top 75%" : "top 68%"),
             end: "bottom top",
             once: true,
             onEnter: play,
@@ -96,9 +96,13 @@ export function useReveal(
             fastScrollEnd: true,
           });
 
-          // Already scrolled past on mount (back button / #anchor): jump straight to final state.
-          if (st.progress === 1 || el.getBoundingClientRect().bottom < 0) {
+          // Only jump straight to final state if already genuinely scrolled above the viewport.
+          if (el.getBoundingClientRect().bottom < 0) {
             finish();
+          } else {
+            requestAnimationFrame(() => {
+              st.refresh();
+            });
           }
         },
       );

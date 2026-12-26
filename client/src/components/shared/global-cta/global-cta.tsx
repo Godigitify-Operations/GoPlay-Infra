@@ -343,7 +343,7 @@ function GlobalCtaInner({
   }, [isFull]);
 
   useReveal(sectionRef, {
-    start: "top 80%",
+    start: "top 68%",
     build: (tl, q) => {
       const card = q('[data-cta="card"]');
       const player = q('[data-cta="player"]');
