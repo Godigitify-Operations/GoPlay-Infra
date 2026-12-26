@@ -180,21 +180,11 @@ export function ProjectsWall({
         {/* Header row */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div
-              data-reveal="eyebrow"
-              className="flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.14em] text-[#4A5B73] uppercase"
-            >
-              <span className="inline-flex size-[24px] items-center justify-center rounded-full border border-[#0033B8] text-[10.5px] font-bold text-[#0033B8]">
-                {projectsSectionMeta.number}
-              </span>
-              <span>{projectsSectionMeta.eyebrow}</span>
-            </div>
-
             <h2
               id="projects-wall-heading"
               aria-label={projectsSectionMeta.headingAria}
               data-reveal="text"
-              className="mt-2.5 text-[36px] leading-[1.0] font-bold tracking-[-0.045em] text-[#142438] sm:text-[44px] lg:text-[50px]"
+              className="text-[36px] leading-[1.0] font-bold tracking-[-0.045em] text-[#142438] sm:text-[44px] lg:text-[50px]"
             >
               <span aria-hidden="true" className="block">
                 {projectsSectionMeta.line1}

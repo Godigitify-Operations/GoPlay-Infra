@@ -327,21 +327,11 @@ export function CompareSurfaces() {
         {/* Header row */}
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[660px]">
-            <div
-              data-reveal="eyebrow"
-              className="flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.14em] text-[#4A5B73] uppercase"
-            >
-              <span className="inline-flex h-5 items-center rounded-[6px] bg-[#142438] px-2 text-[11px] font-bold tracking-[0.04em] text-white">
-                {compareSectionMeta.number}
-              </span>
-              <span>{compareSectionMeta.eyebrow}</span>
-            </div>
-
             <h2
               id="compare-surfaces-heading"
               aria-label={compareSectionMeta.headingAria}
               data-reveal="text"
-              className="mt-3 text-[32px] leading-[1.08] font-bold tracking-[-0.03em] text-[#142438] md:text-[42px] lg:text-[48px]"
+              className="text-[32px] leading-[1.08] font-bold tracking-[-0.03em] text-[#142438] md:text-[42px] lg:text-[48px]"
             >
               <span className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
                 <span>Which</span>
@@ -837,7 +827,7 @@ export function CompareSurfaces() {
 
                 <Link
                   href={quoteHref}
-                  className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-[12px] bg-[#0033B8] px-5 text-[15px] font-semibold text-white transition-colors hover:bg-[#002892] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0033B8]"
+                  className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#0033B8] px-5 text-[15px] font-semibold text-white transition-colors hover:bg-[#002892] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0033B8]"
                 >
                   <span>Get a quote with these colours</span>
                   <LuArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -241,20 +241,10 @@ export function Squad() {
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
             {/* Header top-left */}
             <div className="max-w-[560px]">
-              <p
-                data-sq="pill"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[12px] font-bold tracking-[0.06em] text-white"
-              >
-                <span className="inline-flex h-5 items-center rounded-full bg-[#FFCC0D] px-2 text-[10.5px] font-extrabold text-[#142438]">
-                  {squadMeta.number}
-                </span>
-                <span>{squadMeta.eyebrow}</span>
-              </p>
-
               <h2
                 id="about-squad-heading"
                 data-sq="heading"
-                className="mt-3 text-[32px] leading-[1.06] font-extrabold tracking-[-0.035em] text-white sm:text-[38px] lg:text-[44px]"
+                className="text-[32px] leading-[1.06] font-extrabold tracking-[-0.035em] text-white sm:text-[38px] lg:text-[44px]"
               >
                 <span className="block">
                   {squadMeta.line1Prefix}
@@ -571,7 +561,7 @@ export function Squad() {
 
             <Link
               href={squadMeta.ctaHref}
-              className="group inline-flex h-[48px] items-center justify-center gap-2 rounded-[12px] bg-[#FFCC0D] px-6 text-[14.5px] font-bold text-[#142438] transition-colors hover:bg-[#F2C000] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="group inline-flex h-[48px] items-center justify-center gap-2 rounded-full bg-[#FFCC0D] px-6 text-[14.5px] font-bold text-[#142438] transition-colors hover:bg-[#F2C000] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <span>{squadMeta.ctaLabel}</span>
               <LuArrowRight

@@ -211,17 +211,7 @@ export function ShopTeaser({
         {/* Header row */}
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div
-              data-reveal="eyebrow"
-              className="flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.14em] text-[#4A5B73] uppercase"
-            >
-              <span className="inline-flex size-6 items-center justify-center rounded-[7px] bg-[#1B9800] text-[11px] font-bold text-white">
-                {shopTeaserMeta.number}
-              </span>
-              <span>{shopTeaserMeta.eyebrow}</span>
-            </div>
-
-            <div className="mt-3 flex items-center gap-4 md:gap-7">
+            <div className="flex items-center gap-4 md:gap-7">
               <h2
                 id="shop-teaser-heading"
                 data-reveal="heading"
@@ -364,7 +354,7 @@ export function ShopTeaser({
               </p>
               <Link
                 href={shopTeaserMeta.bulkHref}
-                className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-[12px] bg-[#FFCC0D] px-4 text-[14.5px] font-bold text-[#142438] transition-transform hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#FFCC0D] px-5 text-[14.5px] font-bold text-[#142438] transition-transform hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <span>{shopTeaserMeta.bulkCta}</span>
                 <LuArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -446,14 +436,14 @@ export function ShopTeaser({
                 ? `/login?next=${encodeURIComponent(`/#shop`)}&add=${encodeURIComponent(pendingProduct.slug)}`
                 : "/login?next=%2F%23shop"
             }
-            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[11px] bg-[#0033B8] px-4 text-[14px] font-semibold text-white hover:bg-[#002892]"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#0033B8] px-5 text-[14px] font-semibold text-white hover:bg-[#002892]"
           >
             <span>Sign in</span>
             <LuArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <Link
             href="/register"
-            className="inline-flex h-11 w-full items-center justify-center rounded-[11px] border border-[#DDE6EB] px-4 text-[14px] font-semibold text-[#142438] hover:border-[#0033B8]"
+            className="inline-flex h-11 w-full items-center justify-center rounded-full border border-[#DDE6EB] px-5 text-[14px] font-semibold text-[#142438] hover:border-[#0033B8]"
           >
             Create an account
           </Link>

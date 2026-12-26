@@ -29,7 +29,7 @@ export default function HomePage() {
     <>
       <HeroSection />
       <TrustStrip />
-      <AcrossIndia number="02" ballStop />
+      <AcrossIndia number="02" ballStop hideEyebrow />
       <WhyGoplay />
       <Suspense fallback={null}>
         <ChooseSport />

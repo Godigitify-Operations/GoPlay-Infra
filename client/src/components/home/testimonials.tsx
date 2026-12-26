@@ -330,20 +330,10 @@ export function Testimonials({
               </g>
             </svg>
 
-            <div
-              data-reveal="eyebrow"
-              className="mt-5 flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.14em] uppercase"
-            >
-              <span className="font-bold text-[#FFCC0D]">
-                {testimonialsMeta.number}
-              </span>
-              <span className="text-[#C7D4FF]">{testimonialsMeta.eyebrow}</span>
-            </div>
-
             <h2
               id="testimonials-heading"
               data-reveal="heading"
-              className="mt-3 text-[40px] leading-[1.04] font-bold tracking-[-0.035em] text-white md:text-[52px] lg:text-[60px]"
+              className="mt-4 text-[40px] leading-[1.04] font-bold tracking-[-0.035em] text-white md:text-[52px] lg:text-[60px]"
             >
               {testimonialsMeta.line1}
               <br />

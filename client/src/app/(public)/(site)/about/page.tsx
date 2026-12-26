@@ -21,7 +21,7 @@ export default function AboutPage() {
       <AboutHero />
       <StoryTrack />
       <HowWeWork />
-      <AcrossIndia number="04" id="across-india" />
+      <AcrossIndia number="04" id="across-india" hideEyebrow />
       <PlaybookBoard />
       <Squad />
       <Credentials />

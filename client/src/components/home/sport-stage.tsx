@@ -268,7 +268,7 @@ export function SportStage({
           >
             <Link
               href={`/quote?sport=${sport.slug}`}
-              className="group inline-flex h-[46px] w-full items-center justify-center gap-2 rounded-[12px] bg-[#0033B8] px-5 text-[14.5px] font-semibold text-white transition-colors hover:bg-[#002899] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0033B8] sm:w-auto"
+              className="group inline-flex h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#0033B8] px-6 text-[14.5px] font-semibold text-white transition-colors hover:bg-[#002899] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0033B8] sm:w-auto"
             >
               <span>{sport.cta}</span>
               <LuArrowRight

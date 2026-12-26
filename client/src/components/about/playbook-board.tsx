@@ -169,18 +169,10 @@ export function PlaybookBoard() {
         {/* Header row */}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.35fr_0.9fr] lg:items-end lg:gap-12">
           <div>
-            <p
-              data-pb="pill"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 text-[12px] font-bold tracking-[0.06em] text-[#142438] shadow-xs"
-            >
-              <span className="text-[#1B9800]">{playbookMeta.number}</span>
-              <span>{playbookMeta.eyebrow}</span>
-            </p>
-
             <h2
               id="about-playbook-heading"
               data-pb="heading"
-              className="mt-3 text-[32px] leading-[1.06] font-extrabold tracking-[-0.035em] sm:text-[38px] lg:text-[44px]"
+              className="text-[32px] leading-[1.06] font-extrabold tracking-[-0.035em] sm:text-[38px] lg:text-[44px]"
             >
               <span className="relative inline-block text-[#8A95A3]">
                 <span>{playbookMeta.line1}</span>
@@ -554,7 +546,7 @@ export function PlaybookBoard() {
           <div className="flex flex-wrap items-center gap-5">
             <Link
               href={playbookMeta.primary.href}
-              className="group inline-flex h-[48px] items-center justify-center gap-2 rounded-[12px] bg-[#142438] px-6 text-[14.5px] font-bold text-white transition-colors hover:bg-[#0033B8] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0033B8]"
+              className="group inline-flex h-[48px] items-center justify-center gap-2 rounded-full bg-[#142438] px-6 text-[14.5px] font-bold text-white transition-colors hover:bg-[#0033B8] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#0033B8]"
             >
               <span>{playbookMeta.primary.label}</span>
               <LuArrowRight

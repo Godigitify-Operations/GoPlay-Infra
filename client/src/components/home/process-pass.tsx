@@ -382,20 +382,10 @@ export function ProcessPass() {
         {/* Header row */}
         <div className="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div
-              data-reveal="eyebrow"
-              className="flex items-center gap-3 text-[12px] font-semibold tracking-[0.14em] uppercase"
-            >
-              <span className="rounded-full border border-white/45 px-2.5 py-0.5 text-[11px] font-bold text-white">
-                {processSectionMeta.pill}
-              </span>
-              <span className="text-[#BFE6B5]">{processSectionMeta.eyebrow}</span>
-            </div>
-
             <h2
               id="process-pass-heading"
               data-reveal="heading"
-              className="mt-3 text-[36px] leading-[1.05] font-bold tracking-[-0.035em] text-white md:text-[46px] lg:text-[50px]"
+              className="text-[36px] leading-[1.05] font-bold tracking-[-0.035em] text-white md:text-[46px] lg:text-[50px]"
             >
               {processSectionMeta.line1}
               <br />
@@ -691,7 +681,7 @@ export function ProcessPass() {
 
           <Link
             href={processSectionMeta.ctaHref}
-            className="inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-[12px] bg-white px-5 text-[14px] font-bold text-[#142438] transition-colors hover:bg-[#FFCC0D] focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[#FFCC0D] sm:w-auto"
+            className="inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-white px-5 text-[14px] font-bold text-[#142438] transition-colors hover:bg-[#FFCC0D] focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[#FFCC0D] sm:w-auto"
           >
             <span>{processSectionMeta.ctaLabel}</span>
             <LuArrowRight className="h-4 w-4" aria-hidden="true" />

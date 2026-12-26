@@ -12,8 +12,6 @@ import { cn } from "@/lib/utils";
 
 import { SportIcon, SportStage } from "./sport-stage";
 
-const BRAND_DOTS = ["#0033B8", "#1B9800", "#00A9E0", "#FFCC0D", "#E6222E"];
-
 export function ChooseSport() {
   const root = useRef<HTMLElement>(null);
   const chipRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -184,26 +182,10 @@ export function ChooseSport() {
       <div className="mx-auto max-w-[1328px] px-4 sm:px-6 lg:px-14">
         {/* Centred Header */}
         <div className="mx-auto max-w-[780px] text-center">
-          <p
-            data-reveal="eyebrow"
-            className="inline-flex items-center gap-2.5 text-[12.5px] font-semibold tracking-[0.14em] text-[#3A5B74] uppercase"
-          >
-            <span aria-hidden="true" className="inline-flex items-center gap-1">
-              {BRAND_DOTS.map((color) => (
-                <span
-                  key={color}
-                  className="size-[7px] rounded-full"
-                  style={{ backgroundColor: color }}
-                />
-              ))}
-            </span>
-            <span>04 · Choose your sport</span>
-          </p>
-
           <h2
             id="choose-sport-heading"
             data-reveal="heading"
-            className="mt-3 flex items-center justify-center gap-2.5 text-[34px] leading-[1.08] font-bold tracking-[-0.03em] text-[#142438] sm:text-[42px] lg:text-[48px]"
+            className="flex items-center justify-center gap-2.5 text-[34px] leading-[1.08] font-bold tracking-[-0.03em] text-[#142438] sm:text-[42px] lg:text-[48px]"
           >
             <span>What will you play?</span>
             <span

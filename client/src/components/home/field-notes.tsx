@@ -200,20 +200,10 @@ export function FieldNotes({
         {/* Header row */}
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div
-              data-reveal="eyebrow"
-              className="flex items-center gap-2.5 text-[12px] font-semibold tracking-[0.14em] text-[#4A5B73] uppercase"
-            >
-              <span className="font-bold text-[#E6222E]">
-                {fieldNotesMeta.number}
-              </span>
-              <span>{fieldNotesMeta.eyebrow}</span>
-            </div>
-
             <h2
               id="field-notes-heading"
               data-reveal="text"
-              className="mt-2.5 text-[36px] leading-[1.04] font-bold tracking-[-0.04em] text-[#142438] sm:text-[44px] lg:text-[50px]"
+              className="text-[36px] leading-[1.04] font-bold tracking-[-0.04em] text-[#142438] sm:text-[44px] lg:text-[50px]"
             >
               Know{" "}
               <span className="relative inline-block">
@@ -482,7 +472,7 @@ export function FieldNotes({
                   <button
                     type="submit"
                     disabled={status === "loading"}
-                    className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[11px] bg-[#FFCC0D] px-5 text-[14px] font-bold text-[#142438] transition-colors hover:bg-[#F5C000] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60"
+                    className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#FFCC0D] px-5 text-[14px] font-bold text-[#142438] transition-colors hover:bg-[#F5C000] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60"
                   >
                     {status === "loading" ? (
                       <LuLoader className="h-4 w-4 animate-spin" aria-hidden="true" />

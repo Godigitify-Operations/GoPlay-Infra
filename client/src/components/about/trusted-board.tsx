@@ -195,19 +195,8 @@ export function TrustedBoard() {
       </div>
 
       <div className="mx-auto max-w-[1328px] px-5 md:px-10 lg:px-14">
-        {/* Eyebrow pill (white capsule with cyan chip on light background) */}
-        <div
-          data-tb="pill"
-          className="inline-flex items-center gap-2.5 rounded-full border border-[#E1E4DF] bg-white py-1 pl-1 pr-3.5 text-[13px] font-medium text-[#142438] shadow-[0_2px_8px_rgba(11,22,38,0.04)]"
-        >
-          <span className="inline-flex h-[22px] items-center justify-center rounded-full bg-[#00A9E0] px-2 text-[11px] font-bold tracking-wide text-white tabular-nums">
-            {trustedMeta.number}
-          </span>
-          <span>{trustedMeta.eyebrow}</span>
-        </div>
-
         {/* Heading + Hero Split-Flap + Side Copy */}
-        <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_340px] lg:items-end lg:gap-8 xl:grid-cols-[1fr_430px]">
+        <div className="grid gap-5 lg:grid-cols-[1fr_340px] lg:items-end lg:gap-8 xl:grid-cols-[1fr_430px]">
           <div>
             <h2
               data-tb="heading"
@@ -657,7 +646,7 @@ export function TrustedBoard() {
           >
             <Link
               href={`/projects?sector=${active.slug}`}
-              className="inline-flex h-[48px] w-full items-center justify-center gap-2 rounded-[12px] bg-[#FFCC0D] px-6 text-[14.5px] font-semibold text-[#142438] shadow-[0_8px_22px_rgba(255,204,13,0.28)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#FFD633] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0033B8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F3F4F1] lg:w-auto"
+              className="inline-flex h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#FFCC0D] px-6 text-[14.5px] font-semibold text-[#142438] shadow-[0_8px_22px_rgba(255,204,13,0.28)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#FFD633] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0033B8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F3F4F1] lg:w-auto"
             >
               <span>{trustedMeta.ctaLabel}</span>
               <LuArrowRight className="h-4 w-4" aria-hidden="true" />

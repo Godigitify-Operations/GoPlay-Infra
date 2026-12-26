@@ -319,29 +319,13 @@ export function StoryTrack() {
       >
         {/* Header block */}
         <div className="mx-auto w-full max-w-[1328px] px-4 sm:px-6 lg:px-14">
-          {storyMeta.isSample ? (
-            <div className="mb-2 flex justify-end lg:mb-0">
-              <span className="inline-flex items-center rounded-full border border-dashed border-white/25 bg-white/[0.04] px-3 py-1 text-[11px] font-semibold tracking-[0.04em] text-[#9FB3C8]">
-                {storyMeta.sampleBadge}
-              </span>
-            </div>
-          ) : null}
-
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.45fr_0.9fr] lg:items-end lg:gap-10">
-            {/* Left: pill, H2, word-by-word intro */}
+            {/* Left: H2, word-by-word intro */}
             <div>
-              <p
-                data-st="pill"
-                className="inline-flex items-center gap-2 rounded-full border border-white/18 bg-white/[0.04] px-3.5 py-1 text-[11.5px] font-bold tracking-[0.08em] text-white uppercase"
-              >
-                <span className="text-[#FFCC0D]">{storyMeta.number}</span>
-                <span>{storyMeta.eyebrow}</span>
-              </p>
-
               <h2
                 id="about-story-heading"
                 data-st="heading"
-                className="mt-3 text-[32px] leading-[1.06] font-extrabold tracking-[-0.035em] text-white sm:text-[38px] lg:text-[44px]"
+                className="text-[32px] leading-[1.06] font-extrabold tracking-[-0.035em] text-white sm:text-[38px] lg:text-[44px]"
               >
                 {storyMeta.headingLine1}
                 <br />
