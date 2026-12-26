@@ -56,10 +56,16 @@ type PinProps = {
 type IndiaMapProps = {
   pins: readonly ProjectPin[];
   ballStop?: boolean;
+  compact?: boolean;
   onLoaded?: () => void;
 };
 
-export function IndiaMap({ pins, ballStop = false, onLoaded }: IndiaMapProps) {
+export function IndiaMap({
+  pins,
+  ballStop = false,
+  compact = false,
+  onLoaded,
+}: IndiaMapProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const [topo, setTopo] = useState<IndiaTopology | null>(null);
@@ -275,7 +281,11 @@ export function IndiaMap({ pins, ballStop = false, onLoaded }: IndiaMapProps) {
         if ((e.target as Element).closest("[data-pin-trigger]")) return;
         setActivePin(null);
       }}
-      className="relative mt-2 h-[320px] w-full flex-1 overflow-hidden md:h-auto"
+      className={
+        compact
+          ? "pointer-events-none relative h-full w-full overflow-hidden"
+          : "relative mt-2 h-[320px] w-full flex-1 overflow-hidden md:h-auto"
+      }
     >
       {!topo && (
         <div
@@ -368,17 +378,31 @@ export function IndiaMap({ pins, ballStop = false, onLoaded }: IndiaMapProps) {
                     key={`cluster-${props.cluster_id ?? item.id ?? `${lng}-${lat}`}`}
                     data-pin
                     data-pin-trigger
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`${count} projects near this area, zoom in`}
-                    onClick={() => handleClusterClick(lng, lat)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        handleClusterClick(lng, lat);
-                      }
-                    }}
-                    className="cursor-pointer outline-none"
+                    role={compact ? undefined : "button"}
+                    tabIndex={compact ? undefined : 0}
+                    aria-label={
+                      compact
+                        ? undefined
+                        : `${count} projects near this area, zoom in`
+                    }
+                    onClick={
+                      compact
+                        ? undefined
+                        : () => handleClusterClick(lng, lat)
+                    }
+                    onKeyDown={
+                      compact
+                        ? undefined
+                        : (e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              handleClusterClick(lng, lat);
+                            }
+                          }
+                    }
+                    className={
+                      compact ? "outline-none" : "cursor-pointer outline-none"
+                    }
                     transform={`translate(${cx}, ${cy})`}
                   >
                     {isBig && (
@@ -420,19 +444,27 @@ export function IndiaMap({ pins, ballStop = false, onLoaded }: IndiaMapProps) {
                   key={pin.id}
                   data-pin
                   data-pin-trigger
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`${pin.city}: ${pin.name}`}
-                  onClick={() => setActivePin(pin)}
-                  onMouseEnter={() => setActivePin(pin)}
-                  onFocus={() => setActivePin(pin)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setActivePin(pin);
-                    }
-                  }}
-                  className="cursor-pointer outline-none"
+                  role={compact ? undefined : "button"}
+                  tabIndex={compact ? undefined : 0}
+                  aria-label={
+                    compact ? undefined : `${pin.city}: ${pin.name}`
+                  }
+                  onClick={compact ? undefined : () => setActivePin(pin)}
+                  onMouseEnter={compact ? undefined : () => setActivePin(pin)}
+                  onFocus={compact ? undefined : () => setActivePin(pin)}
+                  onKeyDown={
+                    compact
+                      ? undefined
+                      : (e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            setActivePin(pin);
+                          }
+                        }
+                  }
+                  className={
+                    compact ? "outline-none" : "cursor-pointer outline-none"
+                  }
                   transform={`translate(${cx}, ${cy}) scale(${s})`}
                 >
                   {/* Blue teardrop pin with white ring and white center dot */}
@@ -531,33 +563,39 @@ export function IndiaMap({ pins, ballStop = false, onLoaded }: IndiaMapProps) {
       )}
 
       {/* Zoom controls bottom-left */}
-      <div className="absolute bottom-1 left-1 z-10 flex flex-col gap-2">
-        <button
-          type="button"
-          onClick={handleZoomIn}
-          disabled={zoom >= 4}
-          aria-label="Zoom in"
-          className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-[#DDE6EB] bg-white text-[#142438] shadow-xs transition-colors hover:border-[#0033B8] hover:text-[#0033B8] disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          <LuPlus aria-hidden className="size-4" />
-        </button>
-        <button
-          type="button"
-          onClick={handleZoomOut}
-          disabled={zoom <= 1}
-          aria-label="Zoom out"
-          className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-[#DDE6EB] bg-white text-[#142438] shadow-xs transition-colors hover:border-[#0033B8] hover:text-[#0033B8] disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          <LuMinus aria-hidden className="size-4" />
-        </button>
-      </div>
+      {!compact && (
+        <div className="absolute bottom-1 left-1 z-10 flex flex-col gap-2">
+          <button
+            type="button"
+            onClick={handleZoomIn}
+            disabled={zoom >= 4}
+            aria-label="Zoom in"
+            className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-[#DDE6EB] bg-white text-[#142438] shadow-xs transition-colors hover:border-[#0033B8] hover:text-[#0033B8] disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <LuPlus aria-hidden className="size-4" />
+          </button>
+          <button
+            type="button"
+            onClick={handleZoomOut}
+            disabled={zoom <= 1}
+            aria-label="Zoom out"
+            className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-[#DDE6EB] bg-white text-[#142438] shadow-xs transition-colors hover:border-[#0033B8] hover:text-[#0033B8] disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <LuMinus aria-hidden className="size-4" />
+          </button>
+        </div>
+      )}
 
       {/* Bottom-right hint (hidden on mobile) */}
-      <p className="pointer-events-none absolute right-1 bottom-2 hidden text-[13px] text-[#3A5B74] md:block">
-        Tap a number to zoom ·{" "}
-        <strong className="font-semibold text-[#142438]">{pins.length}</strong>{" "}
-        projects shown
-      </p>
+      {!compact && (
+        <p className="pointer-events-none absolute right-1 bottom-2 hidden text-[13px] text-[#3A5B74] md:block">
+          Tap a number to zoom ·{" "}
+          <strong className="font-semibold text-[#142438]">
+            {pins.length}
+          </strong>{" "}
+          projects shown
+        </p>
+      )}
     </div>
   );
 }
