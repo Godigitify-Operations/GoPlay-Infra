@@ -8,9 +8,11 @@ Where every public page, section and shared part lives in `client/src`. Covers t
 
 **Fixed points**
 
-- Products are the 26 sports and needs, such as Cricket. Services are what we install, such as Artificial turf.
-- Products are quote only. Only Shop items can be bought.
-- Counts such as "26 products" come from data, never from code.
+- **Categories** group the 26 sports and play needs (e.g. *Sports → Cricket*, *Play and spaces → Swings*).
+- **Products** are the actual physical, quote-only items inside a category (e.g. *Cricket turf*, *Practice net cage*), holding specs, FAQs, and PDF datasheets.
+- **Services** are what we install and deliver on-site (e.g. *Artificial turf*, *PU and acrylic flooring*, *Court systems*).
+- Only Shop items can be bought online; catalogue products are quote only.
+- Counts come from data, never hardcoded.
 
 ## 1. Overview
 

@@ -173,3 +173,9 @@ export const orderStatusTones: Record<string, StatusTone> = {
   return_requested: "warning",
   refunded: "neutral",
 };
+
+export const productStatusTones: Record<string, StatusTone> = {
+  published: "success",
+  draft: "warning",
+  hidden: "neutral",
+};

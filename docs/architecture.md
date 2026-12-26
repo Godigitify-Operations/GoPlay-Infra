@@ -316,7 +316,7 @@ Proposed list. All paths start with `/api/v1` and are called by Next.js with the
 | GET | `/admin/jobs` | Admin | Failed jobs |
 | POST | `/admin/jobs/{id}/retry` | Admin | Retry job |
 
-**Admin CRUD.** Each of these supports `GET /admin/{resource}`, `POST /admin/{resource}`, and `GET`, `PATCH` and `DELETE /admin/{resource}/{id}`: `categories`, `products`, `product-items`, `service-groups`, `services`, `projects`, `industries`, `pages`, `faqs`, `testimonials`, `certifications`, `brands`, `shop-categories`, `shop-products`, `variants`, `coupons`.
+**Admin CRUD.** Each of these supports `GET /admin/{resource}`, `POST /admin/{resource}`, and `GET`, `PATCH` and `DELETE /admin/{resource}/{id}`: `categories`, `products`, `service-groups`, `services`, `projects`, `industries`, `pages`, `faqs`, `testimonials`, `certifications`, `brands`, `shop-categories`, `shop-products`, `variants`, `coupons`.
 
 ### Webhooks and Cron
 
@@ -364,7 +364,7 @@ Schemas: `public` for business data and `web_auth` for sessions.
 | Area | Main tables |
 | --- | --- |
 | Accounts | users, otp_codes, addresses |
-| Catalogue | categories, products, product_items, services |
+| Catalogue | categories, products, service_groups, services |
 | Content | pages, industries, projects, testimonials, certifications, brands, faqs, media |
 | Enquiries | enquiries, enquiry_notes |
 | Shop | shop_products, variants, carts, cart_items, orders, order_items, returns, reviews, coupons |
@@ -454,8 +454,8 @@ erDiagram
 
 ```mermaid
 erDiagram
+  categories ||--o{ categories : subcategories
   categories ||--o{ products : groups
-  products ||--o{ product_items : contains
   service_groups ||--o{ services : groups
   products }o--o{ services : uses
   projects }o--o{ products : used
@@ -463,6 +463,7 @@ erDiagram
   industries ||--o{ projects : classifies
   industries }o--o{ services : suggests
   categories {
+    uuid parent_id FK "nullable, for sub-categories like Cricket"
     string name
     string slug UK
   }
@@ -470,16 +471,13 @@ erDiagram
     uuid category_id FK
     string name
     string slug UK
-    json content "sections and options"
+    string summary
+    json specifications
+    json faqs
+    uuid datasheet_id FK
+    boolean is_featured
     boolean is_published
     int sort_order
-  }
-  product_items {
-    uuid product_id FK
-    string name
-    string slug UK
-    json specifications
-    uuid datasheet_id FK
   }
   service_groups {
     string name
