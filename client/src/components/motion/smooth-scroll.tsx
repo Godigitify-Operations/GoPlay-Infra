@@ -2,7 +2,7 @@
 
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
@@ -14,9 +14,31 @@ declare global {
   }
 }
 
-export function SmoothScroll({ children }: { children: React.ReactNode }) {
+function ScrollRouteRefresh() {
   const pathname = usePathname();
 
+  useEffect(() => {
+    window.dispatchEvent(new Event("goplay:route-change"));
+    if (window.location.hash) return;
+    if (window.__lenis) {
+      window.__lenis.scrollTo(0, { immediate: true });
+    }
+    const raf = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+    const timer = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 220);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+    };
+  }, [pathname]);
+
+  return null;
+}
+
+export function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     let lenis: Lenis | undefined;
     let tick: ((t: number) => void) | undefined;
@@ -80,25 +102,14 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  // Re-measure ScrollTrigger cleanly on client-side route transitions
-  useEffect(() => {
-    if (window.location.hash) return;
-    if (window.__lenis) {
-      window.__lenis.scrollTo(0, { immediate: true });
-    }
-    const raf = requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-    });
-    const timer = window.setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 220);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.clearTimeout(timer);
-    };
-  }, [pathname]);
-
-  return <>{children}</>;
+  return (
+    <>
+      <Suspense fallback={null}>
+        <ScrollRouteRefresh />
+      </Suspense>
+      {children}
+    </>
+  );
 }
 
 export const scrollToEl = (el: Element | null, offset = -72) => {

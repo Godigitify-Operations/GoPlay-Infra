@@ -1,7 +1,6 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LuArrowUp } from "react-icons/lu";
 
 import { scrollToTop } from "@/components/motion/smooth-scroll";
@@ -14,7 +13,13 @@ export function FooterStripesAndReveal({
   children: React.ReactNode;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
-  const pathname = usePathname();
+  const [routeTick, setRouteTick] = useState(0);
+
+  useEffect(() => {
+    const onRoute = () => setRouteTick((t) => t + 1);
+    window.addEventListener("goplay:route-change", onRoute);
+    return () => window.removeEventListener("goplay:route-change", onRoute);
+  }, []);
 
   useEffect(() => {
     const el = wrapRef.current;
@@ -86,7 +91,7 @@ export function FooterStripesAndReveal({
       observer.disconnect();
       tl.kill();
     };
-  }, [pathname]);
+  }, [routeTick]);
 
   return <div ref={wrapRef}>{children}</div>;
 }
@@ -98,7 +103,13 @@ export function FooterSignOff() {
   const word1Ref = useRef<HTMLSpanElement>(null);
   const word2Ref = useRef<HTMLSpanElement>(null);
   const lineRef = useRef<HTMLSpanElement>(null);
-  const pathname = usePathname();
+  const [routeTick, setRouteTick] = useState(0);
+
+  useEffect(() => {
+    const onRoute = () => setRouteTick((t) => t + 1);
+    window.addEventListener("goplay:route-change", onRoute);
+    return () => window.removeEventListener("goplay:route-change", onRoute);
+  }, []);
 
   const playRoll = (delay = 0) => {
     const ball = ballRef.current;
@@ -204,7 +215,7 @@ export function FooterSignOff() {
       if (ball) gsap.killTweensOf(ball);
       if (shadow) gsap.killTweensOf(shadow);
     };
-  }, [pathname]);
+  }, [routeTick]);
 
   return (
     <div ref={signRef} className="relative isolate mt-10 pt-4 pb-6 md:mt-14 md:pb-8">
