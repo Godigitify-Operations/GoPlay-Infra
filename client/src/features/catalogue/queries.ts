@@ -75,7 +75,7 @@ const productGroups: CatalogueGroup[] = [
       },
       {
         slug: "kids-play",
-        name: "Kid's Play",
+        name: "Kids' Play",
         summary: "Colourful, soft surfaces for young children.",
         image: "/images/catalogue/playground.jpg",
       },

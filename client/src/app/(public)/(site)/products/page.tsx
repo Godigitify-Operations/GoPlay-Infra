@@ -1,44 +1,32 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
-import { ButtonLink } from "@/components/sections/button-link";
-import { LinkCardGrid } from "@/components/sections/link-card-grid";
-import { PageHero } from "@/components/sections/page-hero";
-import { Section } from "@/components/sections/section";
-import { routes } from "@/config/routes";
-import { catalogueCopy as copy } from "@/content/en/catalogue";
+import { ProductsCatalogView } from "@/components/products/catalog-view";
+import { ProductsFaq } from "@/components/products/faq";
+import { ProductsHero } from "@/components/products/hero";
+import { TrustStrip } from "@/components/products/trust-strip";
 import { pageTitles } from "@/content/en/pages";
-import { getProductGroups } from "@/features/catalogue/queries";
-import { QuoteSection } from "@/features/enquiries/components/quote-section";
+import { buildProductFaqJsonLd } from "@/content/faq-products";
 
 export const metadata: Metadata = { title: pageTitles.products };
 
-export default async function ProductsPage() {
-  const groups = await getProductGroups();
+export default function ProductsPage() {
+  const faqJsonLd = buildProductFaqJsonLd();
 
   return (
     <>
-      <PageHero title={copy.productsTitle} text={copy.productsText} />
-      {groups.map((group) => (
-        <Section key={group.slug} id={group.slug} title={group.name}>
-          <LinkCardGrid
-            cards={group.entries.map((entry) => ({
-            href: routes.public.product(entry.slug),
-            title: entry.name,
-            text: entry.summary,
-            image: entry.image,
-          }))}
-          />
-        </Section>
-      ))}
-      <Section
-        muted
-        title={copy.installTitle}
-        text={copy.installText}
-        action={
-          <ButtonLink href={routes.public.services}>{copy.installLink}</ButtonLink>
-        }
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+        }}
       />
-      <QuoteSection />
+      <ProductsHero />
+      <Suspense fallback={null}>
+        <ProductsCatalogView />
+      </Suspense>
+      <TrustStrip />
+      <ProductsFaq />
     </>
   );
 }

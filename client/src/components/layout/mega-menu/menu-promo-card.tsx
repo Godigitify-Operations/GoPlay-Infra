@@ -15,14 +15,14 @@ export function MenuPromoCard({
   return (
     <Link
       href={href}
-      className="group relative hidden w-[272px] shrink-0 flex-col justify-between overflow-hidden rounded-2xl bg-[#0B0F19] xl:flex"
+      className="group relative hidden w-[356px] shrink-0 flex-col justify-between overflow-hidden rounded-2xl bg-[#0B0F19] xl:flex"
     >
       <Image
         key={image}
         src={image}
         alt=""
         fill
-        sizes="544px"
+        sizes="712px"
         className="animate-in fade-in-0 object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
       />
       <div

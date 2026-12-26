@@ -84,9 +84,9 @@ export function MegaMenu({
       onValueChange={() => setHoveredLink(null)}
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
-      className="animate-in fade-in-0 slide-in-from-top-1 absolute inset-x-6 top-full z-50 mx-auto mt-2.5 hidden max-h-[calc(100dvh-7.5rem)] max-w-[1220px] gap-8 overflow-y-auto rounded-2xl border border-black/[0.06] bg-white p-6 shadow-[0_24px_60px_-12px_rgba(11,15,25,0.16),0_4px_16px_-4px_rgba(11,15,25,0.06)] duration-150 lg:flex"
+      className="animate-in fade-in-0 slide-in-from-top-1 absolute inset-x-6 top-full z-50 mx-auto mt-2.5 hidden max-h-[calc(100dvh-7.5rem)] max-w-[1280px] gap-7 overflow-y-auto rounded-2xl border border-black/[0.06] bg-white p-6 shadow-[0_24px_60px_-12px_rgba(11,15,25,0.16),0_4px_16px_-4px_rgba(11,15,25,0.06)] duration-150 lg:flex"
     >
-      <div className="flex w-64 shrink-0 flex-col border-r border-[#E5E7EB] pr-6">
+      <div className="flex w-60 shrink-0 flex-col border-r border-[#E5E7EB] pr-5">
         <Tabs.List
           aria-label={shellCopy.productsAndServices}
           className="flex flex-col gap-5"
@@ -109,7 +109,7 @@ export function MegaMenu({
 
       <Tabs.Panel
         value="products"
-        className="flex min-w-0 flex-1 gap-8 data-hidden:hidden"
+        className="flex min-w-0 flex-1 gap-7 data-hidden:hidden"
       >
         <MenuGroups
           groups={productGroups}
@@ -122,7 +122,7 @@ export function MegaMenu({
 
       <Tabs.Panel
         value="services"
-        className="flex min-w-0 flex-1 gap-8 data-hidden:hidden"
+        className="flex min-w-0 flex-1 gap-7 data-hidden:hidden"
       >
         <MenuGroups
           groups={serviceGroups}

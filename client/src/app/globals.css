@@ -1083,3 +1083,197 @@ header[data-on="dark"] a[href="/quote"]:hover {
     opacity: 0.34 !important;
   }
 }
+
+/* Products 01 Hero: dual ticker marquee + caret blink */
+@keyframes prod-ticker-left {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes prod-ticker-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.prod-ticker-left {
+  animation-name: prod-ticker-left;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.prod-ticker-right {
+  animation-name: prod-ticker-right;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes prod-caret-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.prod-caret {
+  animation: prod-caret-blink 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prod-ticker-left,
+  .prod-ticker-right,
+  .prod-caret {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Products 08 Trust Strip: Ken Burns background zoom, hover lift/zoom/sweep/icon pop */
+@keyframes trust-ken-burns {
+  0% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1.16);
+  }
+}
+
+.trust-kb {
+  animation: trust-ken-burns 18s ease-in-out infinite alternate;
+}
+
+.trust-photo {
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.trust-card {
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.trust-icon {
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.trust-sweep {
+  transform: translateX(-140%) skewX(-20deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trust-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 20px 44px -18px rgba(20, 36, 56, 0.22);
+  }
+
+  .trust-card:hover .trust-photo {
+    transform: scale(1.2);
+  }
+
+  .trust-card:hover .trust-icon {
+    transform: scale(1.12) rotate(-6deg);
+  }
+
+  .trust-card:hover .trust-sweep {
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateX(360%) skewX(-20deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trust-kb {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .trust-card,
+  .trust-card:hover,
+  .trust-photo,
+  .trust-card:hover .trust-photo,
+  .trust-icon,
+  .trust-card:hover .trust-icon,
+  .trust-sweep {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .trust-sweep {
+    display: none;
+  }
+}
+
+/* Products 09 FAQ: Base UI Accordion height animation, blue left bar, + -> yellow x */
+.faq-bar {
+  transform: scaleY(0);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-item[data-open] .faq-bar {
+  transform: scaleY(1);
+}
+
+.faq-plus {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.faq-item[data-open] .faq-plus {
+  transform: rotate(45deg);
+  background-color: #ffcc0d;
+  border-color: #ffcc0d;
+}
+
+.faq-panel {
+  height: var(--accordion-panel-height);
+  transition: height 0.3s ease;
+}
+
+.faq-panel[data-starting-style],
+.faq-panel[data-ending-style] {
+  height: 0;
+}
+
+.faq-answer {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.28s ease 0.04s,
+    transform 0.28s ease 0.04s;
+}
+
+.faq-panel[data-starting-style] .faq-answer,
+.faq-panel[data-ending-style] .faq-answer {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-bar,
+  .faq-plus,
+  .faq-panel,
+  .faq-answer {
+    transition: none !important;
+  }
+
+  .faq-panel[data-starting-style],
+  .faq-panel[data-ending-style] {
+    height: 0;
+  }
+
+  .faq-panel[data-starting-style] .faq-answer,
+  .faq-panel[data-ending-style] .faq-answer {
+    opacity: 1;
+    transform: none;
+  }
+}
