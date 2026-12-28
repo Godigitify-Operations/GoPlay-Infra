@@ -2,128 +2,187 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { LuArrowRight, LuCamera } from "react-icons/lu";
+import { LuArrowRight } from "react-icons/lu";
 
 import type { ServiceGroupConfig, ServiceRecord } from "@/content/services";
+import { cn } from "@/lib/utils";
+
+export type ServiceCardLayout = "row-3" | "row-2" | "full";
 
 type ServiceCardProps = {
   service: ServiceRecord;
   group: ServiceGroupConfig;
+  /** 1-based index within its group ("01", "02", ...). */
+  number: string;
+  layout: ServiceCardLayout;
 };
 
-export function ServiceCard({ service, group }: ServiceCardProps) {
-  const labelColor = group.labelColor ?? group.dot;
+const HEIGHT_CLASS: Record<ServiceCardLayout, string> = {
+  "row-3": "h-[230px] lg:h-[320px]",
+  "row-2": "h-[230px] lg:h-[300px]",
+  full: "h-[230px] lg:h-[360px]",
+};
+
+export function ServiceCard({
+  service,
+  group,
+  number,
+  layout,
+}: ServiceCardProps) {
   const detailHref = `/services/${service.slug}`;
   const quoteHref = `/quote?service=${service.slug}`;
+  const hasPhoto = Boolean(service.image);
 
   return (
     <article
       data-service-card
-      className="group relative grid h-full grid-cols-[112px_1fr] gap-3.5 overflow-hidden rounded-[22px] border border-[#E3E8E2] bg-white p-3 shadow-[0_2px_10px_rgba(11,22,38,0.03)] transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-[#CDD5CC] hover:shadow-[0_18px_36px_-18px_rgba(11,22,38,0.18)] sm:grid-cols-[196px_1fr] sm:gap-5 sm:p-3.5 lg:grid-cols-[172px_1fr] xl:grid-cols-[204px_1fr]"
+      className={cn(
+        "srv-v3-card group relative flex flex-col justify-between overflow-hidden rounded-[24px] p-5 will-change-transform sm:p-6",
+        HEIGHT_CLASS[layout],
+        hasPhoto
+          ? "bg-[#142438] text-white shadow-[0_14px_34px_-18px_rgba(11,22,38,0.28)]"
+          : "border border-black/[0.05] text-[#142438] shadow-[0_8px_24px_-18px_rgba(11,22,38,0.12)]",
+      )}
+      style={hasPhoto ? undefined : { backgroundColor: group.tint }}
     >
-      {/* Left photo frame */}
-      <Link
-        href={detailHref}
-        tabIndex={-1}
-        aria-hidden="true"
-        className="relative h-full min-h-[118px] w-full overflow-hidden rounded-[15px] ring-1 ring-black/[0.05] sm:min-h-[170px]"
-        style={{ backgroundColor: group.tint }}
-      >
-        {service.image ? (
-          <Image
-            src={service.image}
-            alt=""
-            fill
-            loading="lazy"
-            sizes="(min-width: 1280px) 220px, (min-width: 640px) 200px, 120px"
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-          />
-        ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 px-2 text-center">
-            <LuCamera
-              aria-hidden
-              className="size-5 opacity-75"
-              style={{ color: labelColor }}
-              strokeWidth={1.8}
-            />
-            <span
-              className="text-[9px] font-bold tracking-[0.08em] uppercase sm:text-[9.5px]"
-              style={{ color: labelColor }}
-            >
-              Photo coming soon
-            </span>
-          </div>
-        )}
-        {/* Soft hover gleam */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/10 via-transparent to-white/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        />
-      </Link>
-
-      {/* Right editorial details column */}
-      <div className="flex min-w-0 flex-col justify-between py-0.5 sm:py-1">
-        <div>
-          <p
-            className="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.11em] uppercase sm:text-[10.5px]"
-            style={{ color: labelColor }}
-          >
-            <span
-              aria-hidden="true"
-              className="size-1.5 shrink-0 rounded-full"
-              style={{ backgroundColor: group.dot }}
-            />
-            <span>{group.cardTag}</span>
-          </p>
-
-          <h3 className="mt-1.5 text-[15.5px] leading-[1.2] font-extrabold tracking-[-0.025em] text-[#142438] transition-colors duration-200 group-hover:text-[#0033B8] sm:text-[18px]">
-            <Link
-              href={detailHref}
-              className="outline-none focus-visible:rounded focus-visible:ring-2 focus-visible:ring-[#0033B8] focus-visible:ring-offset-2"
-            >
-              {service.name}
-            </Link>
-          </h3>
-
-          <p className="mt-1.5 line-clamp-2 text-[12.5px] leading-[1.45] text-[#4A5B73] sm:text-[13.5px]">
-            {service.summary}
-          </p>
-
-          {/* 4 stage chips (desktop/tablet) */}
+      {/* PHOTO CARD BACKGROUND: full-bleed Ken Burns photo + dark readability fade */}
+      {service.image ? (
+        <>
           <div
-            aria-label="Stages included"
-            className="mt-3 hidden flex-wrap gap-1.5 sm:flex"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden"
           >
-            {service.stages.map((stage) => (
-              <span
-                key={stage}
-                className="rounded-full border border-[#E5EAE5] bg-[#F7F8F6] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#3B4C62]"
-              >
-                {stage}
-              </span>
-            ))}
+            <div className="srv-v3-kb relative h-full w-full will-change-transform">
+              <Image
+                src={service.image}
+                alt=""
+                fill
+                loading="lazy"
+                sizes={
+                  layout === "full"
+                    ? "(min-width: 1024px) 1280px, 100vw"
+                    : layout === "row-2"
+                      ? "(min-width: 1024px) 620px, 100vw"
+                      : "(min-width: 1024px) 410px, 100vw"
+                }
+                className="object-cover"
+              />
+            </div>
           </div>
-        </div>
-
-        {/* Clean action footer */}
-        <div className="mt-3 flex flex-wrap items-center gap-x-3.5 gap-y-2 border-t border-[#F0F2EF] pt-2.5 sm:mt-4 sm:pt-3">
-          <Link
-            href={quoteHref}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#F2F4F1] px-3.5 py-1.5 text-[12.5px] font-bold text-[#142438] transition-colors duration-200 hover:bg-[#FFCC0D] group-hover:bg-[#FFCC0D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0033B8] sm:text-[13px]"
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(11,22,38,0.18) 0%, rgba(11,22,38,0.16) 36%, rgba(11,22,38,0.78) 74%, rgba(11,22,38,0.94) 100%)",
+            }}
+          />
+        </>
+      ) : (
+        /* TINT CARD BACKGROUND (TODO photo): subtle dot texture + big faint number */
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backgroundImage: `radial-gradient(${group.dot}30 1.4px, transparent 1.4px)`,
+              backgroundSize: "16px 16px",
+              maskImage:
+                "radial-gradient(ellipse 75% 75% at 100% 0%, #000 0%, transparent 72%)",
+              WebkitMaskImage:
+                "radial-gradient(ellipse 75% 75% at 100% 0%, #000 0%, transparent 72%)",
+            }}
+          />
+          <span
+            aria-hidden="true"
+            className="srv-v3-big-num pointer-events-none absolute right-5 bottom-[-18px] text-[120px] leading-none font-extrabold tracking-[-0.06em] tabular-nums opacity-[0.09] will-change-transform select-none sm:text-[148px] lg:text-[170px]"
+            style={{ color: group.dot }}
           >
-            <span>Get a quote</span>
-            <LuArrowRight
-              aria-hidden
-              className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
-            />
-          </Link>
+            {number}
+          </span>
+        </>
+      )}
 
+      {/* White diagonal light sweep crossing once on hover */}
+      <div
+        aria-hidden="true"
+        className="srv-v3-sweep pointer-events-none absolute inset-y-0 left-0 z-10 w-[40%]"
+        style={{
+          background: hasPhoto
+            ? "linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent)"
+            : "linear-gradient(90deg, transparent, rgba(255,255,255,0.58), transparent)",
+        }}
+      />
+
+      {/* Top pills row: number pill (+ "PHOTO TO COME" on tint cards) */}
+      <div className="relative z-10 flex items-center justify-between gap-2">
+        <span
+          className={cn(
+            "inline-flex h-7 min-w-[34px] items-center justify-center rounded-full px-2.5 text-[11.5px] font-bold tabular-nums",
+            hasPhoto
+              ? "border border-white/25 bg-white/18 text-white backdrop-blur-md"
+              : "bg-white text-[#142438] shadow-[0_1px_4px_rgba(11,22,38,0.08)]",
+          )}
+        >
+          {number}
+        </span>
+
+        {!hasPhoto && (
+          <span className="inline-flex h-7 items-center rounded-full bg-white px-3 text-[10px] font-bold tracking-[0.09em] text-[#4A5B73] uppercase shadow-[0_1px_4px_rgba(11,22,38,0.08)]">
+            Photo to come
+          </span>
+        )}
+      </div>
+
+      {/* Bottom copy + actions (no group label, no stage chips) */}
+      <div className="relative z-10 mt-auto">
+        <h3
+          className={cn(
+            "text-[21px] leading-[1.12] font-extrabold tracking-[-0.03em] sm:text-[25px]",
+            hasPhoto ? "text-white" : "text-[#142438]",
+          )}
+        >
+          {/* Stretched link so the whole card navigates to /services/<slug> without nested links */}
           <Link
             href={detailHref}
-            className="hidden text-[13px] font-semibold text-[#0033B8] underline-offset-4 hover:underline focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0033B8] sm:inline"
+            className="outline-none after:absolute after:inset-0 focus-visible:after:rounded-[24px] focus-visible:after:ring-2 focus-visible:after:ring-[#0033B8] focus-visible:after:ring-inset"
           >
-            Details
+            {service.name}
           </Link>
+        </h3>
+
+        <p
+          className={cn(
+            "mt-1.5 line-clamp-2 max-w-[44ch] text-[13.5px] leading-[1.45] sm:text-[14.5px]",
+            hasPhoto ? "text-white/85" : "text-[#4A5B73]",
+          )}
+        >
+          {service.summary}
+        </p>
+
+        <div className="mt-4 flex items-center gap-4">
+          <Link
+            href={quoteHref}
+            className={cn(
+              "relative z-20 inline-flex h-9 items-center justify-center rounded-full px-4 text-[13px] font-bold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0033B8]",
+              hasPhoto
+                ? "bg-white text-[#142438] group-hover:bg-[#FFCC0D] group-hover:text-[#142438]"
+                : "bg-[#142438] text-white group-hover:bg-[#FFCC0D] group-hover:text-[#142438]",
+            )}
+          >
+            Get a quote
+          </Link>
+
+          <span
+            aria-hidden="true"
+            className={cn(
+              "inline-flex items-center gap-1 text-[13px] font-bold",
+              hasPhoto ? "text-white" : "text-[#142438]",
+            )}
+          >
+            <span>Details</span>
+            <LuArrowRight className="srv-v3-arrow size-3.5 transition-transform duration-200" />
+          </span>
         </div>
       </div>
     </article>
