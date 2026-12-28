@@ -18,6 +18,10 @@ type FaqSectionProps = {
   id?: string;
   askHref?: string;
   className?: string;
+  dataSection?: string;
+  dataName?: string;
+  dataTheme?: "light" | "dark";
+  dataMinute?: string | number;
 };
 
 type ResolvedFaqItem = FaqItem & { resolvedId: string };
@@ -167,6 +171,10 @@ export function FaqSection({
   id = "faq",
   askHref = routes.public.contact,
   className,
+  dataSection,
+  dataName,
+  dataTheme,
+  dataMinute,
 }: FaqSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -283,6 +291,10 @@ export function FaqSection({
     <section
       ref={sectionRef}
       id={id}
+      data-section={dataSection}
+      data-name={dataName}
+      data-theme={dataTheme}
+      data-minute={dataMinute !== undefined ? String(dataMinute) : undefined}
       data-reveal-section
       aria-labelledby={headingId}
       className={cn(

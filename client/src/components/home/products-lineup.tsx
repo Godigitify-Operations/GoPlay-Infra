@@ -199,7 +199,7 @@ export function ProductsLineup() {
       data-section="05"
       data-name="Products"
       data-theme="light"
-      data-minute="24"
+      data-minute="28"
       data-reveal-section
       aria-labelledby="products-lineup-heading"
       className="overflow-x-clip bg-[#F5F7FA] py-14 md:py-16 lg:py-20"

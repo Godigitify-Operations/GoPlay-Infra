@@ -22,16 +22,24 @@ export function initHeaderTheme(
   if (typeof window === "undefined") return () => {};
 
   const triggers: ScrollTrigger[] = [];
-  const sections = readSectionRegistry();
+  let rebindRaf = 0;
 
   const applyTheme = (theme: "light" | "dark") => {
     headerEl.dataset.on = opts.isMenuOpen() ? "light" : theme;
   };
 
-  // Default to light on pages without Home sections.
-  if (!sections.length) {
-    headerEl.dataset.on = "light";
-  } else {
+  const bindSections = () => {
+    triggers.forEach((st) => st.kill());
+    triggers.length = 0;
+
+    const sections = readSectionRegistry();
+
+    // Default to light on pages without Home/section theme markers.
+    if (!sections.length) {
+      applyTheme("light");
+      return;
+    }
+
     // Seed initial theme for whichever section currently overlaps y=64.
     const hit = sections.find((s) => {
       const r = s.el.getBoundingClientRect();
@@ -49,7 +57,17 @@ export function initHeaderTheme(
       });
       triggers.push(st);
     });
-  }
+  };
+
+  const onRouteChange = () => {
+    cancelAnimationFrame(rebindRaf);
+    rebindRaf = requestAnimationFrame(() => {
+      bindSections();
+      ScrollTrigger.refresh();
+    });
+  };
+
+  bindSections();
 
   let hidden = false;
   let lastY = window.scrollY;
@@ -100,11 +118,14 @@ export function initHeaderTheme(
   };
 
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("goplay:route-change", onRouteChange);
   headerEl.addEventListener("focusin", onFocusIn);
 
   return () => {
+    cancelAnimationFrame(rebindRaf);
     triggers.forEach((st) => st.kill());
     window.removeEventListener("scroll", onScroll);
+    window.removeEventListener("goplay:route-change", onRouteChange);
     headerEl.removeEventListener("focusin", onFocusIn);
     gsap.set(headerEl, { clearProps: "transform" });
   };
