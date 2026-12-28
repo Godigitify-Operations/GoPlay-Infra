@@ -7,12 +7,13 @@ import { LuArrowRight } from "react-icons/lu";
 
 import { getMotionMode } from "@/components/motion/motion-capabilities";
 import {
+  heroDeckSlides,
   heroVerbs,
-  serviceGroupConfigs,
   servicesHeroCopy,
-  type ServiceGroupKey,
 } from "@/content/services";
 import { gsap } from "@/lib/gsap";
+import { add } from "@/lib/motion/reveal-presets";
+import { useReveal } from "@/lib/motion/use-reveal";
 import { cn } from "@/lib/utils";
 
 const VERB_INTERVAL_MS = 2500;
@@ -21,28 +22,31 @@ const DECK_INTERVAL_MS = 4000;
 export function ServicesHero() {
   const heroRef = useRef<HTMLElement>(null);
   const verbRef = useRef<HTMLSpanElement>(null);
-  const [verbIdx, setVerbIdx] = useState(1); // Start on "supply" matching the board
-  const [deckIdx, setDeckIdx] = useState(1); // Start on "Play equipment" matching the board
+  // Start at index 0 ("design" + Play equipment) so reduced motion shows first verb & photo.
+  const [verbIdx, setVerbIdx] = useState(0);
+  const [deckIdx, setDeckIdx] = useState(0);
   const [deckPaused, setDeckPaused] = useState(false);
 
-  // Subtle entrance on page load (respects reduced motion)
-  useEffect(() => {
-    const scope = heroRef.current;
-    if (!scope || getMotionMode() === "reduced") return;
-
-    const ctx = gsap.context(() => {
-      gsap.from("[data-sh-rise]", {
-        y: 22,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.07,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-      });
-    }, scope);
-
-    return () => ctx.revert();
-  }, []);
+  // Hero entrance via shared useReveal system (plays on page load, respects loader & reduced motion)
+  useReveal(heroRef, {
+    onLoad: true,
+    build: (tl, q) => {
+      add(
+        tl,
+        q("[data-sh-rise]"),
+        { y: 22, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        },
+        0,
+      );
+    },
+  });
 
   // Rolling verb slot: design -> supply -> install -> care for (2.5s each)
   useEffect(() => {
@@ -66,34 +70,26 @@ export function ServicesHero() {
     );
   }, [verbIdx]);
 
-  // Auto-advancing photo deck (4s each, pauses on hover/focus)
+  // Auto-crossfading photo deck (4s each, pauses on hover/focus)
   useEffect(() => {
     if (deckPaused || getMotionMode() === "reduced") return;
 
     const id = window.setInterval(() => {
-      setDeckIdx((prev) => (prev + 1) % serviceGroupConfigs.length);
+      setDeckIdx((prev) => (prev + 1) % heroDeckSlides.length);
     }, DECK_INTERVAL_MS);
 
     return () => window.clearInterval(id);
   }, [deckPaused]);
 
-  function handleChipClick(key: ServiceGroupKey, idx: number) {
-    setDeckIdx(idx);
-    const target = document.getElementById(`group-${key}`);
-    if (!target) return;
-    const reduced = getMotionMode() === "reduced";
-    const top = target.getBoundingClientRect().top + window.scrollY - 88;
-    window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
-  }
-
   const activeVerb = heroVerbs[verbIdx];
-  const activeGroup = serviceGroupConfigs[deckIdx];
+  const activeSlide = heroDeckSlides[deckIdx];
 
   return (
     <section
       ref={heroRef}
+      data-reveal-section
       aria-labelledby="services-hero-heading"
-      className="overflow-x-clip bg-[#F5F6F3] pt-8 pb-6 md:pt-12 md:pb-8"
+      className="overflow-x-clip bg-[#F5F6F3] pt-8 pb-8 md:pt-12 md:pb-10"
     >
       <div className="mx-auto max-w-[1328px] px-5 md:px-10 lg:px-14">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1fr_430px] lg:gap-12 xl:grid-cols-[1fr_470px]">
@@ -113,7 +109,7 @@ export function ServicesHero() {
             >
               <span className="inline-flex flex-wrap items-baseline gap-x-2.5">
                 <span>{servicesHeroCopy.titleStart}</span>
-                <span className="relative inline-block overflow-hidden align-bottom pb-0.5">
+                <span className="relative inline-block overflow-hidden pb-0.5 align-bottom">
                   <span
                     ref={verbRef}
                     className="inline-block will-change-transform"
@@ -151,7 +147,7 @@ export function ServicesHero() {
             </div>
           </div>
 
-          {/* Right auto-crossfading photo deck */}
+          {/* Right auto-crossfading photo deck (300px tall on mobile) */}
           <div
             data-sh-rise
             className="relative mx-auto w-full max-w-[470px]"
@@ -160,7 +156,7 @@ export function ServicesHero() {
             onFocus={() => setDeckPaused(true)}
             onBlur={() => setDeckPaused(false)}
           >
-            {/* Swaying back cards */}
+            {/* Swaying tinted back cards */}
             <div
               aria-hidden="true"
               className="srv-deck-back-1 pointer-events-none absolute inset-0 rounded-[24px] bg-[#DCE6FF]"
@@ -171,12 +167,12 @@ export function ServicesHero() {
             />
 
             {/* Main front card */}
-            <div className="relative h-[280px] overflow-hidden rounded-[24px] bg-[#142438] shadow-[0_22px_50px_-20px_rgba(11,22,38,0.28)] sm:h-[340px] lg:h-[376px]">
-              {serviceGroupConfigs.map((group, idx) => {
+            <div className="relative h-[300px] overflow-hidden rounded-[24px] bg-[#142438] shadow-[0_22px_50px_-20px_rgba(11,22,38,0.28)] sm:h-[340px] lg:h-[376px]">
+              {heroDeckSlides.map((slide, idx) => {
                 const isActive = idx === deckIdx;
                 return (
                   <div
-                    key={group.key}
+                    key={slide.key}
                     aria-hidden={!isActive}
                     className={cn(
                       "absolute inset-0 transition-opacity duration-700 ease-out",
@@ -184,10 +180,10 @@ export function ServicesHero() {
                     )}
                   >
                     <Image
-                      src={group.photo}
-                      alt={isActive ? group.photoAlt : ""}
+                      src={slide.photo}
+                      alt={isActive ? slide.alt : ""}
                       fill
-                      priority={idx === 1}
+                      priority={idx === 0}
                       sizes="(min-width: 1024px) 470px, 100vw"
                       className="object-cover"
                     />
@@ -195,24 +191,24 @@ export function ServicesHero() {
                 );
               })}
 
-              {/* Subtle top/bottom legibility gradient */}
+              {/* Subtle legibility gradient */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/35"
               />
 
-              {/* Story-style progress bar along top edge */}
+              {/* Story-style 4-segment progress bar along top edge */}
               <div
                 aria-hidden="true"
                 className="absolute inset-x-4 top-3.5 z-10 flex gap-1.5"
               >
-                {serviceGroupConfigs.map((group, idx) => (
+                {heroDeckSlides.map((slide, idx) => (
                   <span
-                    key={group.key}
+                    key={slide.key}
                     className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/35"
                   >
                     <span
-                      key={idx === deckIdx ? `${deckIdx}-${deckPaused}` : group.key}
+                      key={idx === deckIdx ? `${deckIdx}-${deckPaused}` : slide.key}
                       className={cn(
                         "block h-full w-full origin-left rounded-full bg-white",
                         idx < deckIdx
@@ -233,38 +229,12 @@ export function ServicesHero() {
                 <span
                   aria-hidden="true"
                   className="size-2.5 shrink-0 rounded-full"
-                  style={{ backgroundColor: activeGroup.dot }}
+                  style={{ backgroundColor: activeSlide.dot }}
                 />
-                <span>{activeGroup.name}</span>
+                <span>{activeSlide.label}</span>
               </div>
             </div>
           </div>
-        </div>
-
-        {/* 5 quick-jump group chips */}
-        <div
-          data-sh-rise
-          className="mt-7 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] sm:mt-9 sm:flex-wrap sm:overflow-visible [&::-webkit-scrollbar]:hidden"
-        >
-          {serviceGroupConfigs.map((group, idx) => (
-            <button
-              key={group.key}
-              type="button"
-              onClick={() => handleChipClick(group.key, idx)}
-              onMouseEnter={() => setDeckIdx(idx)}
-              className={cn(
-                "inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border bg-white px-4 py-2 text-[13.5px] font-semibold text-[#142438] shadow-[0_2px_8px_rgba(11,22,38,0.03)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#142438]/30 hover:shadow-[0_6px_16px_rgba(11,22,38,0.07)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0033B8]",
-                deckIdx === idx ? "border-[#142438]/25" : "border-[#E3E7E2]",
-              )}
-            >
-              <span
-                aria-hidden="true"
-                className="size-2 shrink-0 rounded-full"
-                style={{ backgroundColor: group.dot }}
-              />
-              <span>{group.name}</span>
-            </button>
-          ))}
         </div>
       </div>
     </section>

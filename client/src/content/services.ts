@@ -58,6 +58,37 @@ export const servicesHeroCopy = {
   secondaryHref: "/contact",
 } as const;
 
+export const heroDeckSlides = [
+  {
+    key: "play",
+    label: "Play equipment",
+    dot: "#0033B8",
+    photo: "/images/menu-playground.jpg",
+    alt: "Colourful outdoor playground play equipment",
+  },
+  {
+    key: "flex-life-tiles",
+    label: "Flex Life tiles",
+    dot: "#1B9800",
+    photo: "/images/menu-courts.jpg",
+    alt: "Multi-colour interlocking outdoor sports court tiles",
+  },
+  {
+    key: "grounds-and-tracks",
+    label: "Grounds and tracks",
+    dot: "#E6222E",
+    photo: "/images/catalogue/athletics.jpg",
+    alt: "Running track and sports ground",
+  },
+  {
+    key: "outdoor-gym",
+    label: "Outdoor gym equipment",
+    dot: "#D99A00",
+    photo: "/images/products/gym-mat.webp",
+    alt: "Fitness and gym equipment",
+  },
+] as const;
+
 // Single source of truth matching the exact slugs in features/catalogue/queries.ts.
 // TODO(content): replace representative photos and confirm all descriptions.
 export const serviceGroupConfigs: readonly ServiceGroupConfig[] = [
@@ -68,7 +99,7 @@ export const serviceGroupConfigs: readonly ServiceGroupConfig[] = [
     name: "Surfaces and flooring",
     intro:
       "Turf, court coatings, rubber, wooden and vinyl floors, tiles and mats.",
-    ctaLabel: "Get a quote",
+    ctaLabel: "Get a quote for surfaces",
     ctaHref: "/quote?group=surfaces",
     dot: "#1B9800",
     tint: "#EAF5E6",
@@ -134,7 +165,7 @@ export const serviceGroupConfigs: readonly ServiceGroupConfig[] = [
     name: "Play equipment",
     intro:
       "Playgrounds, HDPE play systems, slides, swings and indoor soft play.",
-    ctaLabel: "Get a quote",
+    ctaLabel: "Get a quote for play equipment",
     ctaHref: "/quote?group=play",
     dot: "#0033B8",
     tint: "#EBF0FC",
@@ -177,7 +208,7 @@ export const serviceGroupConfigs: readonly ServiceGroupConfig[] = [
     cardTag: "COURTS",
     name: "Courts, grounds and training",
     intro: "Complete courts, playing fields, tracks and practice gear.",
-    ctaLabel: "Get a quote",
+    ctaLabel: "Get a quote for courts",
     ctaHref: "/quote?group=courts",
     dot: "#E6222E",
     tint: "#FDECEC",
@@ -220,7 +251,7 @@ export const serviceGroupConfigs: readonly ServiceGroupConfig[] = [
     cardTag: "FITNESS",
     name: "Fitness",
     intro: "Open-air fitness for parks, societies and campuses.",
-    ctaLabel: "Get a quote",
+    ctaLabel: "Get a quote for fitness",
     ctaHref: "/quote?group=fitness",
     dot: "#D99A00",
     labelColor: "#9A6A00",
@@ -232,7 +263,7 @@ export const serviceGroupConfigs: readonly ServiceGroupConfig[] = [
         slug: "outdoor-gym",
         name: "Outdoor gym equipment",
         summary: "Open-air fitness stations for parks and societies.",
-        image: "/images/products/gym-mat.webp", // TODO(content): replace with outdoor gym stations photo
+        image: null, // TODO(content): real outdoor gym stations photo needed
         stages: serviceStages,
       },
     ],
@@ -243,7 +274,7 @@ export const serviceGroupConfigs: readonly ServiceGroupConfig[] = [
     cardTag: "FURNITURE",
     name: "Furniture",
     intro: "Furniture for classrooms, campuses and parks.",
-    ctaLabel: "Get a quote",
+    ctaLabel: "Get a quote for furniture",
     ctaHref: "/quote?group=furniture",
     dot: "#5A4FCF",
     tint: "#EFEEFC",
@@ -254,7 +285,7 @@ export const serviceGroupConfigs: readonly ServiceGroupConfig[] = [
         slug: "school-furniture",
         name: "School furniture",
         summary: "Desks, benches and furniture for classrooms.",
-        image: "/images/products/soft-playing-area.webp", // TODO(content): replace with classroom desks/benches photo
+        image: null, // TODO(content): real classroom desks/benches photo needed
         stages: serviceStages,
       },
       {

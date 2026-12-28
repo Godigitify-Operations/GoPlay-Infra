@@ -97,8 +97,13 @@ export function ServicesCatalogView() {
         ref={catalogRef}
         className="mx-auto flex max-w-[1328px] flex-col gap-11 px-5 pt-9 md:px-10 lg:gap-14 lg:px-14 lg:pt-12"
       >
-        {serviceGroupConfigs.map((group) => (
-          <ServicesGroupBlock key={group.key} group={group} />
+        {serviceGroupConfigs.map((group, idx) => (
+          <ServicesGroupBlock
+            key={group.key}
+            group={group}
+            index={idx}
+            total={serviceGroupConfigs.length}
+          />
         ))}
       </div>
     </div>

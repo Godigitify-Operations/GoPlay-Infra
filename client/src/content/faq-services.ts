@@ -29,7 +29,7 @@ export const serviceFaqCopy = {
   eyebrow: "09 · FAQ",
   titleBefore: "Questions people ask ",
   titleHighlight: "on site.",
-  line: "Straight answers about buying, products, installation and care.",
+  line: "Straight answers about quotes, the work itself and care after handover.",
   askPrompt: "Didn't find your question?",
   askLinkLabel: "Ask us",
 } as const;
@@ -40,7 +40,7 @@ export const serviceFaqs: readonly ServiceFaqItem[] = [
     category: "quotes",
     question: "How do I get a quote for a service?",
     answer:
-      "Share your site details, sport or equipment need and city through the quote form, or call us. Our team reviews your requirement and sends a free quote.",
+      "Send us your space details using the quote form, or call us. We look at your site and requirements and share a quote. The quote is free.",
     todo: false,
   },
   {
@@ -48,9 +48,9 @@ export const serviceFaqs: readonly ServiceFaqItem[] = [
     category: "quotes",
     question: "Do you visit the site first?",
     answer:
-      "For most builds, yes. We visit and measure the ground first, so the quote matches the actual work.",
+      "For most projects, yes. We visit and measure before we quote, so the quote matches the work.",
     todo: true,
-    todoNote: "TODO(content): confirm site-visit policy",
+    todoNote: "TODO: Confirm site-visit policy (hide live)",
   },
   {
     id: "service-design-supply-install",
@@ -65,15 +65,16 @@ export const serviceFaqs: readonly ServiceFaqItem[] = [
     category: "process",
     question: "Can you work on an existing ground or court?",
     answer:
-      "Yes. Tell us the current surface and condition in the quote form, and our team will suggest whether repair, re-topping or a fresh build fits best.",
-    todo: false,
+      "Yes. We check the base first, then resurface, repair or upgrade it where that makes sense.",
+    todo: true,
+    todoNote: "TODO: Confirm resurfacing service (hide live)",
   },
   {
     id: "service-timeline",
     category: "process",
     question: "How long will the work take?",
     answer:
-      "It depends on the size of the ground, the surface and the site condition. We share a clear timeline with your quote, before any work starts.",
+      "It depends on the size, the surface and the site condition. You get a clear timeline with the quote, before work starts.",
     todo: false,
   },
   {
@@ -81,16 +82,16 @@ export const serviceFaqs: readonly ServiceFaqItem[] = [
     category: "after",
     question: "Is there a warranty?",
     answer:
-      "Yes. Surfaces come with an XX-year warranty. Full terms are shared with your quote.",
+      "Yes. Work comes with an XX-year warranty. Full terms are shared with your quote.",
     todo: true,
-    todoNote: "TODO(content): confirm warranty period and terms (never ship XX)",
+    todoNote: "TODO: Warranty period and terms (hide live)",
   },
   {
     id: "service-maintenance",
     category: "after",
     question: "Do you offer maintenance?",
     answer:
-      "Yes. Our Care service covers cleaning, repainting and repairs, as a one-time visit or an ongoing plan.",
+      "Yes. Our Care service covers cleaning, repainting and repairs, as a one-time visit or a plan.",
     todo: false,
   },
 ];

@@ -1337,3 +1337,73 @@ header[data-on="dark"] a[href="/quote"]:hover {
     transform: scaleX(1);
   }
 }
+
+/* Services V3 cards: Ken Burns photo zoom, hover lift/sweep/arrow nudge, tint big number rise */
+@keyframes srv-v3-ken-burns {
+  0% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1.14);
+  }
+}
+
+.srv-v3-kb {
+  animation: srv-v3-ken-burns 18s ease-in-out infinite alternate;
+}
+
+.srv-v3-card {
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.srv-v3-big-num {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.srv-v3-sweep {
+  transform: translateX(-140%) skewX(-20deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .srv-v3-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 46px -20px rgba(11, 22, 38, 0.28);
+  }
+
+  .srv-v3-card:hover .srv-v3-arrow {
+    transform: translateX(4px);
+  }
+
+  .srv-v3-card:hover .srv-v3-big-num {
+    transform: translateY(-12px);
+  }
+
+  .srv-v3-card:hover .srv-v3-sweep {
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateX(360%) skewX(-20deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .srv-v3-kb {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .srv-v3-card,
+  .srv-v3-card:hover,
+  .srv-v3-big-num,
+  .srv-v3-card:hover .srv-v3-big-num,
+  .srv-v3-arrow,
+  .srv-v3-card:hover .srv-v3-arrow,
+  .srv-v3-sweep {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .srv-v3-sweep {
+    display: none;
+  }
+}

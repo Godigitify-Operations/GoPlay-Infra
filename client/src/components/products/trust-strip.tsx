@@ -406,7 +406,7 @@ export function TrustStrip() {
         tabIndex={0}
         onKeyDown={handleRowKeyDown}
         aria-label={trustCopy.listAriaLabel}
-        className="mt-6 flex snap-x snap-mandatory gap-[14px] overflow-x-auto pt-1.5 pb-4 pl-5 outline-none [scrollbar-width:none] after:block after:w-5 after:shrink-0 after:content-[''] focus-visible:ring-2 focus-visible:ring-[#0033B8]/40 focus-visible:ring-inset md:mt-7 md:pl-[max(2.5rem,calc((100vw-1328px)/2+2.5rem))] md:after:w-10 lg:pl-[max(3.5rem,calc((100vw-1328px)/2+3.5rem))] lg:after:w-14 [&::-webkit-scrollbar]:hidden"
+        className="mt-6 flex snap-x snap-mandatory gap-[14px] overflow-x-auto pt-2 pb-6 pl-5 scroll-pl-5 outline-none [scrollbar-width:none] after:block after:w-5 after:shrink-0 after:content-[''] focus-visible:ring-2 focus-visible:ring-[#0033B8]/40 focus-visible:ring-inset md:mt-7 md:pl-[max(2.5rem,calc((100vw-1328px)/2+2.5rem))] md:scroll-pl-[max(2.5rem,calc((100vw-1328px)/2+2.5rem))] md:after:w-10 lg:pl-[max(3.5rem,calc((100vw-1328px)/2+3.5rem))] lg:scroll-pl-[max(3.5rem,calc((100vw-1328px)/2+3.5rem))] lg:after:w-14 [&::-webkit-scrollbar]:hidden"
       >
         {columns.map((col) => (
           <li
