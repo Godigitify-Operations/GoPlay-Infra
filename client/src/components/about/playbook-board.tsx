@@ -1,6 +1,5 @@
 "use client";
 
-import { Caveat } from "next/font/google";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { LuArrowRight, LuCheck, LuX } from "react-icons/lu";
@@ -8,12 +7,6 @@ import { LuArrowRight, LuCheck, LuX } from "react-icons/lu";
 import { playbookMeta, plays } from "@/content/about";
 import { useReveal } from "@/lib/motion/use-reveal";
 import { cn } from "@/lib/utils";
-
-const caveat = Caveat({
-  subsets: ["latin"],
-  weight: "600",
-  display: "swap",
-});
 
 const FELT_BOARD_STYLE: React.CSSProperties = {
   backgroundColor: "#1E6A3A",
@@ -405,8 +398,7 @@ export function PlaybookBoard() {
                           <span
                             data-pb-note={idx}
                             className={cn(
-                              caveat.className,
-                              "mb-[-6px] text-[22px] leading-none transition-colors duration-200",
+                              "font-sevillana mb-[-6px] text-[22px] leading-none transition-colors duration-200",
                               isActive
                                 ? "text-[#FFCC0D]"
                                 : isDimmed
@@ -477,8 +469,7 @@ export function PlaybookBoard() {
                           <span
                             data-pb-note={idx}
                             className={cn(
-                              caveat.className,
-                              "text-[20px] leading-none",
+                              "font-sevillana text-[20px] leading-none",
                               isActive ? "text-[#FFCC0D]" : "text-white/85",
                             )}
                           >

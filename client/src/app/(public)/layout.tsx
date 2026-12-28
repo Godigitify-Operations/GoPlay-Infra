@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import { Suspense } from "react";
 
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -20,8 +19,6 @@ import {
 } from "@/features/catalogue/queries";
 import { getContactDetails, getMenuPromos } from "@/features/content/queries";
 
-const inter = Inter({ subsets: ["latin"] });
-
 export const metadata: Metadata = {
   title: { default: site.name, template: `%s | ${site.name}` },
   description: site.description,
@@ -39,7 +36,7 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
     <SmoothScroll>
       <div
         data-theme="public"
-        className={`${inter.className} flex flex-1 flex-col bg-background text-foreground`}
+        className="flex flex-1 flex-col bg-background font-sans text-foreground"
       >
         <ScrollProgress />
         <CursorFollower />
