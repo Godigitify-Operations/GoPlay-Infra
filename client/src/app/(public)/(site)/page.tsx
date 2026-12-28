@@ -16,8 +16,11 @@ import { ShopTeaser } from "@/components/home/shop-teaser";
 import { Testimonials } from "@/components/home/testimonials";
 import { TrustStrip } from "@/components/home/trust-strip";
 import { WhyGoplay } from "@/components/home/why-goplay";
+import { FaqSection } from "@/components/shared/faq-section";
 import { GlobalCta } from "@/components/shared/global-cta/global-cta";
 import { site } from "@/config/site";
+import { faqHome, getConfirmedFaqSection } from "@/content/faq-home";
+import { buildFaqJsonLd } from "@/lib/faq-jsonld";
 
 export const metadata: Metadata = {
   title: { absolute: `${site.name} — From an empty plot to the first match` },
@@ -25,8 +28,17 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
+  const confirmedFaqHome = getConfirmedFaqSection(faqHome);
+  const faqJsonLd = buildFaqJsonLd(confirmedFaqHome.items);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <HeroSection />
       <TrustStrip />
       <AcrossIndia number="02" ballStop hideEyebrow />
@@ -44,6 +56,7 @@ export default function HomePage() {
       <ProcessPass />
       <ShopTeaser />
       <FieldNotes />
+      <FaqSection data={confirmedFaqHome} id="faq" />
       <Suspense fallback={null}>
         <GlobalCta startAt="football" isHomeSection />
       </Suspense>
