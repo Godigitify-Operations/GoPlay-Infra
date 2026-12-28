@@ -49,6 +49,7 @@ export type StripItem = {
 export const ctaHiddenRoutes = [
   "/",
   "/about",
+  "/contact",
   "/cart",
   "/checkout",
   "/login",

@@ -1407,3 +1407,115 @@ header[data-on="dark"] a[href="/quote"]:hover {
     display: none;
   }
 }
+
+/* Contact V3 Page: breathing hours dot, yellow marker, drift, spinning ring, pin pulse, desk sweep */
+.ct-marker {
+  background-image: linear-gradient(120deg, #ffcc0d 0%, #ffcc0d 100%);
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 100% 38%;
+}
+
+@keyframes ct-dot-breathe {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.ct-dot-breathe {
+  animation: ct-dot-breathe 1.6s ease-in-out infinite;
+}
+
+@keyframes ct-photo-drift {
+  0% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1.12);
+  }
+}
+
+.ct-photo-drift {
+  animation: ct-photo-drift 20s ease-in-out infinite alternate;
+}
+
+@keyframes ct-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ct-ring-spin {
+  animation: ct-ring-spin 40s linear infinite;
+}
+
+@keyframes ct-pin-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.ct-pin-pulse {
+  animation: ct-pin-pulse 2.2s ease-out infinite;
+}
+
+.ct-desk-sweep {
+  transform: translateX(-140%) skewX(-20deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ct-desk-card:hover .ct-desk-sweep {
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateX(360%) skewX(-20deg);
+  }
+
+  .ct-desk-card:hover .ct-desk-arrow {
+    background-color: #ffcc0d;
+    color: #142438;
+    transform: rotate(-45deg);
+  }
+
+  .ct-info-row:hover .ct-info-tile {
+    background-color: #ffcc0d;
+    color: #0033b8;
+    transform: rotate(-8deg);
+  }
+}
+
+.ct-desk-arrow,
+.ct-info-tile {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-dot-breathe,
+  .ct-photo-drift,
+  .ct-ring-spin,
+  .ct-pin-pulse {
+    animation: none !important;
+  }
+
+  .ct-desk-sweep {
+    display: none;
+  }
+
+  .ct-desk-card:hover .ct-desk-arrow,
+  .ct-info-row:hover .ct-info-tile {
+    transform: none !important;
+  }
+
+  .ct-marker {
+    background-size: 100% 38% !important;
+  }
+}
