@@ -77,7 +77,7 @@ export function SiteFooter({ phone, email }: SiteFooterProps) {
 
   return (
     <footer
-      data-section="16"
+      data-section="footer"
       data-name="Footer"
       data-theme="dark"
       data-minute="90"

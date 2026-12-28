@@ -21,12 +21,10 @@ export type SectionEntry = {
 };
 
 export function getPhaseForMinute(minute: number): MatchPhase {
-  if (minute < 18) return "kick-off";
-  if (minute < 36) return "first-half";
-  if (minute < 52) return "evening";
-  if (minute < 62) return "half-time";
-  if (minute < 82) return "second-half";
-  if (minute < 90) return "floodlights";
+  if (minute < 21) return "kick-off";
+  if (minute < 42) return "first-half";
+  if (minute < 49) return "half-time";
+  if (minute < 77) return "second-half";
   return "full-time";
 }
 

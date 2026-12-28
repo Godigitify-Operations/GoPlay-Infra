@@ -411,10 +411,10 @@ function GlobalCtaInner({
     <section
       ref={sectionRef}
       id={isHomeSection ? "plan-your-ground" : "next-ground"}
-      data-section={isHomeSection ? "15" : isAboutSection ? "09" : "global-cta"}
+      data-section={isHomeSection ? "13" : isAboutSection ? "09" : "global-cta"}
       data-name="Your ground is next"
       data-theme="light"
-      data-minute={isHomeSection ? "82" : undefined}
+      data-minute={isHomeSection ? "84" : undefined}
       data-thread={isAboutSection ? "09" : undefined}
       aria-roledescription="carousel"
       aria-label="Start your sports ground project"

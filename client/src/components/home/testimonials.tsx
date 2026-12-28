@@ -12,7 +12,7 @@ import {
   testimonialsMeta,
   type TestimonialItem,
   type TestimonialSegment,
-} from "@/content/home";
+} from "@/content/testimonials";
 import { gsap, MOTION } from "@/lib/gsap";
 import { add, defaultReveal } from "@/lib/motion/reveal-presets";
 import { useReveal } from "@/lib/motion/use-reveal";
@@ -274,7 +274,7 @@ export function Testimonials({
   return (
     <section
       ref={sectionRef}
-      data-section="11"
+      data-section="09"
       data-name="What clients say"
       data-theme="dark"
       data-minute="56"

@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-import { AcrossIndia } from "@/components/shared/across-india/across-india";
 import { ChooseSport } from "@/components/home/choose-sport";
-import { CompareSurfaces } from "@/components/home/compare-surfaces";
-import { FieldNotes } from "@/components/home/field-notes";
-import { GroundBuild } from "@/components/home/ground-build";
 import { HeroSection } from "@/components/home/hero-section";
 import { OwnerPanels } from "@/components/home/owner-panels";
 import { ProcessPass } from "@/components/home/process-pass";
@@ -16,6 +12,7 @@ import { ShopTeaser } from "@/components/home/shop-teaser";
 import { Testimonials } from "@/components/home/testimonials";
 import { TrustStrip } from "@/components/home/trust-strip";
 import { WhyGoplay } from "@/components/home/why-goplay";
+import { AcrossIndia } from "@/components/shared/across-india/across-india";
 import { FaqSection } from "@/components/shared/faq-section";
 import { GlobalCta } from "@/components/shared/global-cta/global-cta";
 import { site } from "@/config/site";
@@ -39,24 +36,41 @@ export default function HomePage() {
           __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
         }}
       />
+      {/* 01. Hero banner */}
       <HeroSection />
+      {/* 02. Trust strip + GoPlay across India */}
       <TrustStrip />
       <AcrossIndia number="02" ballStop hideEyebrow />
-      <WhyGoplay />
+      {/* 03. Services */}
+      <ServicesRows />
+      {/* 04. Choose your sport */}
       <Suspense fallback={null}>
         <ChooseSport />
       </Suspense>
+      {/* 05. Products lineup */}
       <ProductsLineup />
-      <GroundBuild />
-      <ServicesRows />
-      <CompareSurfaces />
-      <ProjectsWall />
-      <OwnerPanels />
-      <Testimonials />
-      <ProcessPass />
+      {/* 06. Shop teaser */}
       <ShopTeaser />
-      <FieldNotes />
-      <FaqSection data={confirmedFaqHome} id="faq" />
+      {/* 07. Why GoPlay */}
+      <WhyGoplay />
+      {/* 08. Projects + clients */}
+      <ProjectsWall />
+      {/* 09. Testimonials */}
+      <Testimonials />
+      {/* 10. Who we build for */}
+      <OwnerPanels />
+      {/* 11. How it works (the pass) */}
+      <ProcessPass />
+      {/* 12. FAQ */}
+      <FaqSection
+        data={confirmedFaqHome}
+        id="faq"
+        dataSection="12"
+        dataName="FAQ"
+        dataTheme="light"
+        dataMinute={77}
+      />
+      {/* 13. Global CTA */}
       <Suspense fallback={null}>
         <GlobalCta startAt="football" isHomeSection />
       </Suspense>

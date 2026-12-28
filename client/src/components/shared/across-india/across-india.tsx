@@ -479,7 +479,7 @@ export function AcrossIndia({
       data-section={number}
       data-name="Across India"
       data-theme="light"
-      data-minute="6"
+      data-minute={number === "02" ? "7" : undefined}
       data-thread={number === "04" ? "04" : undefined}
       className="bg-[#F5F7FA] py-12 md:py-16"
     >
