@@ -79,7 +79,7 @@ export function KitPlaceholder({
         fontSize={word.length > 7 ? "11.5" : "13"}
         fontWeight="700"
         letterSpacing="0.14em"
-        fontFamily="Inter, sans-serif"
+        fontFamily="var(--font-sans), sans-serif"
       >
         {word}
       </text>
@@ -92,7 +92,7 @@ export function KitPlaceholder({
         fill="rgba(255,255,255,0.92)"
         fontSize="56"
         fontWeight="800"
-        fontFamily="Inter, sans-serif"
+        fontFamily="var(--font-sans), sans-serif"
       >
         {number}
       </text>

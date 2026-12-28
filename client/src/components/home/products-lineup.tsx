@@ -335,7 +335,7 @@ export function ProductsLineup() {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerLeave={onPointerUp}
-        className="mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-5 [scrollbar-width:none] sm:px-6 lg:cursor-grab lg:px-[max(3.5rem,calc((100vw-1328px)/2+3.5rem))] lg:active:cursor-grabbing"
+        className="mt-7 flex snap-x snap-mandatory scroll-pl-4 gap-4 overflow-x-auto px-4 pb-5 [scrollbar-width:none] sm:scroll-pl-6 sm:px-6 lg:cursor-grab lg:scroll-pl-[max(3.5rem,calc((100vw-1328px)/2+3.5rem))] lg:px-[max(3.5rem,calc((100vw-1328px)/2+3.5rem))] lg:active:cursor-grabbing"
       >
         {list.map((product) => (
           <ProductCard
@@ -351,7 +351,6 @@ export function ProductsLineup() {
           data-card
           data-flip-id="bulk-card"
           onClickCapture={onCardClickCapture}
-          style={{ scrollMarginInline: 56 }}
           className="group flex w-[250px] shrink-0 snap-start flex-col justify-between rounded-[22px] bg-[#142438] p-6 text-white transition-transform duration-300 ease-out focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#FFCC0D] lg:w-[300px] lg:p-7 lg:hover:-translate-y-1.5"
         >
           <div>

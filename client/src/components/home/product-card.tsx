@@ -99,7 +99,6 @@ export function ProductCard({ product, onClickCapture }: ProductCardProps) {
       data-card
       data-flip-id={product.slug}
       onClickCapture={onClickCapture}
-      style={{ scrollMarginInline: 56 }}
       className="group flex w-[250px] shrink-0 snap-start flex-col rounded-[22px] border border-[#E3E9EF] bg-white p-[10px] transition-[transform,box-shadow] duration-300 ease-out focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#FFCC0D] lg:w-[300px] lg:hover:-translate-y-1.5 lg:hover:shadow-[0_24px_44px_rgba(20,36,56,0.12)]"
     >
       {/* Visual: photo OR tinted placeholder */}
