@@ -9,6 +9,7 @@ type BentoCardProps = {
   className?: string;
   bgImage?: string;
   variant?: "light" | "blue" | "map";
+  dataHandoff?: string;
 };
 
 export function BentoCard({
@@ -16,6 +17,7 @@ export function BentoCard({
   className,
   bgImage,
   variant = "light",
+  dataHandoff,
 }: BentoCardProps) {
   const isBlue = variant === "blue";
   const isMap = variant === "map";
@@ -23,6 +25,7 @@ export function BentoCard({
   return (
     <article
       data-card
+      data-handoff={dataHandoff}
       className={cn(
         "relative flex flex-col overflow-hidden rounded-[22px] p-5 shadow-[0_1px_2px_rgba(20,36,56,0.04)] will-change-transform md:rounded-[24px] md:p-5",
         isBlue

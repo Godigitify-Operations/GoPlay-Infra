@@ -93,7 +93,7 @@ export function initAboutMotion(wrapper: HTMLElement): () => void {
     // Dynamically import seam handoffs in Full mode only (keeps touch bundle lean).
     // Note: GlobalCta (09) sits inside its own <Suspense> boundary, so its player parallax
     // lives inside GlobalCta itself to prevent GSAP mutating DOM attributes before hydration.
-    import("./handoffs").then(({ initAboutHandoffs }) => {
+    import("./handoffs/index").then(({ initAboutHandoffs }) => {
       if (cancelled) return;
       cleanups.push(initAboutHandoffs(wrapper));
     });

@@ -224,6 +224,7 @@ export function Squad() {
       data-name="The squad"
       data-theme="dark"
       data-thread="06"
+      data-handoff="05-06:in 06-07:out"
       data-reveal-section
       data-squad-paused={paused ? "true" : "false"}
       aria-labelledby="about-squad-heading"

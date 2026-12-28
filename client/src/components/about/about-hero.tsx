@@ -204,11 +204,20 @@ export function AboutHero() {
   const paintRef = useRef<HTMLSpanElement>(null);
   const machineRef = useRef<HTMLDivElement>(null);
   const swingCountRef = useRef<Record<string, number>>({});
+  const flipTimersRef = useRef<Record<string, number>>({});
   const machineDoneRef = useRef(false);
 
   const [flippedIds, setFlippedIds] = useState<Record<string, boolean>>({});
   const [swingingIds, setSwingingIds] = useState<Record<string, boolean>>({});
   const [paused, setPaused] = useState(false);
+
+  // Clear pending auto-flip-back timers on unmount
+  useEffect(() => {
+    const timers = flipTimersRef.current;
+    return () => {
+      Object.values(timers).forEach((timerId) => window.clearTimeout(timerId));
+    };
+  }, []);
 
   // Pause sway & scroll cue bob when hero is off-screen
   useEffect(() => {
@@ -404,7 +413,21 @@ export function AboutHero() {
   );
 
   const handleToggleFlip = (id: string, swingEl: HTMLDivElement | null) => {
-    setFlippedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+    if (flipTimersRef.current[id]) {
+      window.clearTimeout(flipTimersRef.current[id]);
+      delete flipTimersRef.current[id];
+    }
+
+    const nextFlipped = !flippedIds[id];
+    setFlippedIds((prev) => ({ ...prev, [id]: nextFlipped }));
+
+    // Automatically flip back to normal front position after showing the back.
+    if (nextFlipped) {
+      flipTimersRef.current[id] = window.setTimeout(() => {
+        delete flipTimersRef.current[id];
+        setFlippedIds((prev) => ({ ...prev, [id]: false }));
+      }, 2600);
+    }
 
     if (!swingEl || window.matchMedia(MOTION.reducedQuery).matches) return;
 
@@ -501,6 +524,7 @@ export function AboutHero() {
         {/* Paint strip + animated line-marking machine */}
         <div
           data-about-strip
+          data-handoff="01-02:out"
           aria-hidden="true"
           className="relative mt-6 flex w-[245px] flex-col items-start sm:w-[380px] lg:mt-7 lg:w-[480px]"
         >

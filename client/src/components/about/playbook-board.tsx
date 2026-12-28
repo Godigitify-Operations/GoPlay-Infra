@@ -233,6 +233,7 @@ export function PlaybookBoard() {
         <div
           data-pb="board"
           data-thread-anchor="05"
+          data-handoff="04-05:in 05-06:out"
           onPointerLeave={() => setActiveIdx(null)}
           className="relative mt-7 will-change-transform lg:mt-8"
         >

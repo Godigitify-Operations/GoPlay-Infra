@@ -379,7 +379,7 @@ export function HowWeWork() {
 
         {/* Main stage + checklist panel */}
         <div className="mt-7 grid grid-cols-1 gap-7 lg:mt-8 lg:grid-cols-[1.22fr_0.95fr] lg:items-center lg:gap-12">
-          <div data-hww="scene">
+          <div data-hww="scene" data-handoff="02-03:in 03-04:out">
             <GroundStage
               stage={stage}
               beforeSrc={howWeWorkMeta.photos.before}

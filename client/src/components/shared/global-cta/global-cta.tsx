@@ -801,6 +801,7 @@ function GlobalCtaInner({
             {/* Player / arch frame breaking above top edge */}
             <div
               data-cta="player-desktop"
+              data-handoff={isAboutSection ? "08-09:in" : undefined}
               className="absolute left-1/2 top-[-56px] h-[412px] w-[278px] -translate-x-1/2 xl:h-[438px] xl:w-[296px]"
             >
               <div

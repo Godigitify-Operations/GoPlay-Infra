@@ -239,6 +239,7 @@ export function Credentials() {
       data-name="Credentials"
       data-theme="light"
       data-thread="07"
+      data-handoff="06-07:in"
       data-reveal-section
       aria-labelledby="about-credentials-heading"
       className="overflow-x-clip bg-[#F3F4F1] py-10 lg:py-12"
@@ -500,6 +501,7 @@ function DeskPanel({
       {/* Paper stack */}
       <div
         data-cr="stack"
+        data-handoff="07-08:out"
         className="relative flex-1"
       >
         {items.map((item, idx) => (
