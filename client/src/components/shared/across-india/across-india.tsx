@@ -550,6 +550,7 @@ export function AcrossIndia({
           {/* Card A: Map + sq ft (col 1-6, row 1-2) */}
           <BentoCard
             variant="map"
+            dataHandoff={number === "04" ? "03-04:in" : undefined}
             className="h-[460px] md:col-span-6 md:h-[440px] lg:col-span-6 lg:row-span-2 lg:h-[526px]"
           >
             <div className="flex items-start justify-between gap-4">
@@ -631,6 +632,9 @@ export function AcrossIndia({
           <BentoCard
             variant="blue"
             bgImage="/images/catalogue/football.jpg"
+            dataHandoff={
+              number === "04" && !company.foundedYear ? "04-05:out" : undefined
+            }
             className="md:col-span-3 md:h-[260px] lg:col-span-3 lg:row-span-1 lg:h-[255px]"
           >
             <p className="text-[11px] font-semibold tracking-[0.12em] text-[#D7E2FF] uppercase">
@@ -696,6 +700,7 @@ export function AcrossIndia({
           {company.foundedYear ? (
             <BentoCard
               bgImage="/images/catalogue/playground.jpg"
+              dataHandoff={number === "04" ? "04-05:out" : undefined}
               className="md:col-span-3 md:h-[260px] lg:col-span-3 lg:row-span-1 lg:h-[255px]"
             >
               <p className="text-[11px] font-semibold tracking-[0.12em] text-[#3A5B74] uppercase">

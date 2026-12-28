@@ -385,6 +385,7 @@ export function StoryTrack() {
             {/* Track band (PU red, 4 lanes, rubber grain) */}
             <div
               data-thread-anchor="02"
+              data-handoff="01-02:in"
               aria-hidden="true"
               className="relative mt-[26px] h-[144px] w-full"
             >
@@ -493,7 +494,10 @@ export function StoryTrack() {
                           : "translate-y-2 scale-[0.95] border-white/10 opacity-35 hover:opacity-65",
                       )}
                     >
-                      <div className="relative h-[96px] w-full overflow-hidden bg-[#0B1626]">
+                      <div
+                        data-handoff={idx === TOTAL_CHAPTERS - 1 ? "02-03:out" : undefined}
+                        className="relative h-[96px] w-full overflow-hidden bg-[#0B1626]"
+                      >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={ch.photo}

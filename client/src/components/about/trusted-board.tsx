@@ -234,6 +234,7 @@ export function TrustedBoard() {
           <div
             data-tb="board"
             data-thread-anchor="08"
+            data-handoff="07-08:in"
             className="overflow-x-auto rounded-[22px] border border-[#0B1626]/20 bg-[#070D18] shadow-[0_24px_56px_rgba(11,22,38,0.18)]"
           >
             {/* Board header */}
@@ -362,6 +363,7 @@ export function TrustedBoard() {
           {/* Right column: dark Photo panel + white Logo tiles */}
           <div
             data-tb="panel"
+            data-handoff="08-09:out"
             className="grid gap-5 md:grid-cols-[1.25fr_1fr] md:items-center xl:flex xl:flex-col xl:items-stretch xl:gap-0"
           >
             <div className="relative h-[276px] overflow-hidden rounded-[20px] border border-[#0B1626]/15 bg-[#0E1828] shadow-[0_20px_44px_rgba(11,22,38,0.16)] xl:h-[296px]">
