@@ -1,14 +1,55 @@
+import Image from "next/image";
 import Link from "next/link";
 import { LuArrowRight } from "react-icons/lu";
 
-import { DevTodoChip } from "./dev-todo-chip";
+import { DevTodoChip } from "@/components/shared/dev-todo-chip";
 
 const BULK_SHIRTS = [
-  { num: "07", bg: "#0033B8", ink: "#FFFFFF", size: "w-[58px] sm:w-[70px]" },
-  { num: "10", bg: "#E6222E", ink: "#FFFFFF", size: "w-[62px] sm:w-[74px]" },
-  { num: "18", bg: "#FFCC0D", ink: "#142438", size: "w-[74px] sm:w-[88px]" },
-  { num: "23", bg: "#1B9800", ink: "#FFFFFF", size: "w-[62px] sm:w-[74px]" },
-  { num: "45", bg: "#FFFFFF", ink: "#142438", size: "w-[58px] sm:w-[70px]" },
+  {
+    num: "07",
+    src: "/images/shop/tshirt-blue.webp",
+    alt: "Royal blue team jersey",
+    tint: "#EEF3FD",
+    size: "h-[88px] w-[72px] sm:h-[112px] sm:w-[90px]",
+    rotate: "-rotate-6",
+    z: "z-10",
+  },
+  {
+    num: "10",
+    src: "/images/shop/tshirt-red.webp",
+    alt: "Red match jersey",
+    tint: "#FDECEC",
+    size: "h-[98px] w-[80px] sm:h-[126px] sm:w-[100px]",
+    rotate: "-rotate-3",
+    z: "z-20",
+  },
+  {
+    num: "18",
+    src: "/images/shop/tshirt-yellow.webp",
+    alt: "Yellow sports jersey",
+    tint: "#FFF6D6",
+    size: "h-[112px] w-[92px] sm:h-[146px] sm:w-[116px]",
+    rotate: "rotate-0",
+    z: "z-30",
+  },
+  {
+    num: "23",
+    src: "/images/shop/tshirt-green.webp",
+    alt: "Green training tee",
+    tint: "#E8F6E6",
+    size: "h-[98px] w-[80px] sm:h-[126px] sm:w-[100px]",
+    rotate: "rotate-3",
+    z: "z-20",
+  },
+  {
+    num: "45",
+    src: "/images/shop/tshirt-white-polo.webp",
+    alt: "White school polo",
+    tint: "#F0F4F8",
+    size: "h-[88px] w-[72px] sm:h-[112px] sm:w-[90px]",
+    rotate: "rotate-6",
+    z: "z-10",
+  },
 ] as const;
 
 export function BulkOrders() {
@@ -19,7 +60,7 @@ export function BulkOrders() {
       className="mx-auto max-w-[1440px] scroll-mt-24 px-3 sm:px-4 lg:px-14"
     >
       <div
-        className="group/bulk relative overflow-hidden rounded-[24px] bg-[#142438] px-6 py-9 text-white sm:rounded-[28px] sm:px-12 sm:py-12"
+        className="group/bulk relative overflow-hidden rounded-[24px] bg-goplay-ink px-6 py-9 text-white sm:rounded-[28px] sm:px-12 sm:py-12"
         style={{
           backgroundImage:
             "radial-gradient(circle at 76% 52%, rgba(0,51,184,0.42), transparent 52%)",
@@ -27,7 +68,7 @@ export function BulkOrders() {
       >
         <div className="relative z-10 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
           <div className="max-w-[520px]">
-            <p className="text-[11px] font-extrabold tracking-[0.14em] text-[#FFCC0D] uppercase">
+            <p className="text-[11px] font-extrabold tracking-[0.14em] text-goplay-yellow uppercase">
               Bulk orders
             </p>
             <h2
@@ -44,7 +85,7 @@ export function BulkOrders() {
             <div className="mt-6 flex flex-wrap items-center gap-4">
               <Link
                 href="/contact?type=bulk-merch"
-                className="inline-flex h-[46px] items-center gap-2 rounded-full bg-[#FFCC0D] px-6 text-[14.5px] font-extrabold text-[#142438] transition-colors hover:bg-[#F2C000] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex h-[46px] items-center gap-2 rounded-full bg-goplay-yellow px-6 text-[14.5px] font-extrabold text-goplay-ink transition-colors hover:bg-[#F2C000] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <span>Get a bulk quote</span>
                 <LuArrowRight aria-hidden className="size-4" />
@@ -58,32 +99,28 @@ export function BulkOrders() {
 
           <div
             aria-hidden="true"
-            className="flex w-full items-end justify-center gap-1.5 sm:gap-2 lg:w-auto lg:justify-end"
+            className="flex w-full items-end justify-center -space-x-2 py-2 sm:-space-x-1.5 lg:w-auto lg:justify-end"
           >
             {BULK_SHIRTS.map((shirt, idx) => (
-              <svg
+              <div
                 key={shirt.num}
-                viewBox="0 0 100 102"
-                fill="none"
-                style={{ transitionDelay: `${idx * 55}ms` }}
-                className={`shop-bulk-shirt ${shirt.size} h-auto shrink-0 drop-shadow-[0_14px_24px_rgba(0,0,0,0.35)]`}
+                style={{
+                  backgroundColor: shirt.tint,
+                  transitionDelay: `${idx * 55}ms`,
+                }}
+                className={`shop-bulk-shirt relative shrink-0 overflow-hidden rounded-[16px] border-2 border-white/85 shadow-[0_16px_30px_rgba(0,0,0,0.42)] ${shirt.size} ${shirt.rotate} ${shirt.z}`}
               >
-                <path
-                  d="M28 12L8 25L15 48L27 42V92C27 95 29.5 97 32 97H68C70.5 97 73 95 73 92V42L85 48L92 25L72 12L61 10C58.5 15 54.5 18 50 18C45.5 18 41.5 15 39 10L28 12Z"
-                  fill={shirt.bg}
+                <Image
+                  src={shirt.src}
+                  alt={shirt.alt}
+                  fill
+                  sizes="(max-width: 640px) 96px, 120px"
+                  className="object-cover"
                 />
-                <text
-                  x="50"
-                  y="66"
-                  textAnchor="middle"
-                  fill={shirt.ink}
-                  fontSize="29"
-                  fontWeight="800"
-                  letterSpacing="-1"
-                >
+                <span className="absolute right-1.5 bottom-1.5 rounded-full bg-goplay-ink/90 px-1.5 py-0.5 text-[10px] leading-none font-extrabold text-goplay-yellow tabular-nums shadow-sm sm:text-[11px]">
                   {shirt.num}
-                </text>
-              </svg>
+                </span>
+              </div>
             ))}
           </div>
         </div>

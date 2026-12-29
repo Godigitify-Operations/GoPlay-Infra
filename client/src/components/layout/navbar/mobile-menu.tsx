@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { Suspense, useState } from "react";
 import { FaWhatsapp } from "react-icons/fa6";
 import {
   LuArrowRight,
@@ -11,7 +12,10 @@ import {
   LuFlag,
   LuInfo,
   LuLayoutGrid,
+  LuLogOut,
+  LuMapPin,
   LuMinus,
+  LuPackage,
   LuPhone,
   LuPlus,
   LuShoppingBag,
@@ -27,6 +31,10 @@ import {
   navbarAccountCopy,
   navbarConfig,
 } from "@/content/navbar";
+import {
+  logoutFromNavbar,
+  useAccountMenuSession,
+} from "@/hooks/use-account-menu";
 import { cn } from "@/lib/utils";
 
 import type { NavbarUserSession } from "./types";
@@ -49,14 +57,43 @@ type MenuRowItem = {
   isNew?: boolean;
 };
 
-export function MobileMenu({
+export function MobileMenu(props: MobileMenuProps) {
+  return (
+    <Suspense fallback={null}>
+      <MobileMenuInner {...props} />
+    </Suspense>
+  );
+}
+
+function MobileMenuInner({
   open,
   onOpenChange,
-  session = null,
+  session: propSession = null,
   phone,
   onLogout,
 }: MobileMenuProps) {
+  const pathname = usePathname() || "/";
+  const router = useRouter();
   const [expanded, setExpanded] = useState(false);
+
+  const session = useAccountMenuSession(propSession);
+  const initials = session
+    ? (session.initials || session.firstName.slice(0, 2).toUpperCase() || "GP")
+    : "";
+
+  const loginHref = `${routes.public.login}?next=${encodeURIComponent(pathname)}`;
+
+  function handleLogout() {
+    onOpenChange(false);
+    if (onLogout) {
+      onLogout();
+    } else {
+      logoutFromNavbar();
+    }
+    if (pathname === routes.public.account || pathname.startsWith(`${routes.public.account}/`)) {
+      router.push(routes.home);
+    }
+  }
 
   const telHref = `tel:${(phone || siteContact.phone).replace(/\s+/g, "")}`;
   const waDigits = siteContact.whatsapp.replace(/\D/g, "");
@@ -148,32 +185,42 @@ export function MobileMenu({
           <div className="rounded-[18px] bg-[#0033B8] p-4 text-white">
             <div className="flex items-center justify-between gap-3">
               <div className="flex min-w-0 items-center gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/15">
-                  <LuUser aria-hidden className="size-5 text-white" />
-                </span>
+                {session ? (
+                  <span
+                    aria-hidden="true"
+                    className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#FFCC0D] text-[13px] font-extrabold text-[#142438]"
+                  >
+                    {initials}
+                  </span>
+                ) : (
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/15">
+                    <LuUser aria-hidden className="size-5 text-white" />
+                  </span>
+                )}
                 <div className="min-w-0">
                   <p className="truncate text-[16px] font-bold">
-                    {session ? `Hi, ${session.firstName}` : navbarAccountCopy.welcomeTitle}
+                    {session
+                      ? `Hi, ${session.firstName}`
+                      : navbarAccountCopy.welcomeTitle}
                   </p>
                   <p className="truncate text-[12px] text-white/80">
-                    Orders · Track order · Addresses
+                    {session
+                      ? session.email || ""
+                      : navbarAccountCopy.mobileLoggedOutLine}
                   </p>
                 </div>
               </div>
               {session ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    close();
-                    onLogout?.();
-                  }}
-                  className="h-9 shrink-0 cursor-pointer rounded-full bg-white px-4 text-[13px] font-bold text-[#0033B8]"
+                <Link
+                  href={routes.public.account}
+                  onClick={close}
+                  className="inline-flex h-9 shrink-0 items-center rounded-full bg-white px-4 text-[13px] font-bold text-[#0033B8]"
                 >
-                  {navbarAccountCopy.logout}
-                </button>
+                  {navbarAccountCopy.myAccountCta}
+                </Link>
               ) : (
                 <Link
-                  href={routes.public.login}
+                  href={loginHref}
                   onClick={close}
                   className="inline-flex h-9 shrink-0 items-center rounded-full bg-white px-4 text-[13px] font-bold text-[#0033B8]"
                 >
@@ -182,6 +229,36 @@ export function MobileMenu({
               )}
             </div>
           </div>
+
+          {/* Logged-in quick tiles */}
+          {session && (
+            <div className="mt-3 grid grid-cols-3 gap-2">
+              <Link
+                href={routes.public.accountOrders}
+                onClick={close}
+                className="flex flex-col items-center gap-1 rounded-[14px] border border-[#E6ECF2] bg-white px-2 py-3 text-center text-[12px] font-bold text-[#142438] hover:bg-[#F8FAFC]"
+              >
+                <LuPackage aria-hidden className="size-4.5 text-[#0033B8]" />
+                <span>{navbarAccountCopy.myOrders}</span>
+              </Link>
+              <Link
+                href={routes.public.addresses}
+                onClick={close}
+                className="flex flex-col items-center gap-1 rounded-[14px] border border-[#E6ECF2] bg-white px-2 py-3 text-center text-[12px] font-bold text-[#142438] hover:bg-[#F8FAFC]"
+              >
+                <LuMapPin aria-hidden className="size-4.5 text-[#0033B8]" />
+                <span>{navbarAccountCopy.addressesShort}</span>
+              </Link>
+              <Link
+                href={routes.public.profile}
+                onClick={close}
+                className="flex flex-col items-center gap-1 rounded-[14px] border border-[#E6ECF2] bg-white px-2 py-3 text-center text-[12px] font-bold text-[#142438] hover:bg-[#F8FAFC]"
+              >
+                <LuUser aria-hidden className="size-4.5 text-[#0033B8]" />
+                <span>{navbarAccountCopy.profile}</span>
+              </Link>
+            </div>
+          )}
 
           {/* Nav rows */}
           <ul className="mt-4 flex flex-col gap-1">
@@ -310,6 +387,18 @@ export function MobileMenu({
               </li>
             ))}
           </ul>
+
+          {/* Logged-in red Log out row under menu links */}
+          {session && (
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="mt-3 flex min-h-[48px] w-full cursor-pointer items-center gap-3 rounded-[14px] px-3 text-left text-[15px] font-semibold text-[#E6222E] transition-colors hover:bg-[#FEF2F2]"
+            >
+              <LuLogOut aria-hidden className="size-[18px]" />
+              <span>{navbarAccountCopy.logout}</span>
+            </button>
+          )}
         </div>
 
         {/* Sticky footer actions */}

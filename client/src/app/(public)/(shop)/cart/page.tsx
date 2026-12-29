@@ -1,26 +1,16 @@
 import type { Metadata } from "next";
 
-import { EmptyState } from "@/components/sections/empty-state";
-import { PageHero } from "@/components/sections/page-hero";
-import { Section } from "@/components/sections/section";
-import { routes } from "@/config/routes";
-import { pageTitles } from "@/content/en/pages";
-import { shopCopy as copy } from "@/content/en/shop";
+import { CartPageView } from "@/features/shop/components/cart/cart-page-view";
+import { getCartPageData } from "@/features/shop/queries";
 
-export const metadata: Metadata = { title: pageTitles.cart };
+export const metadata: Metadata = {
+  title: "Your cart — GoPlay Shop",
+  description: "Review your items, apply coupons, and continue to checkout.",
+};
 
-export default function CartPage() {
+export default async function CartPage() {
+  const { recommended, publicCoupons } = await getCartPageData();
   return (
-    <>
-      <PageHero title={pageTitles.cart} />
-      <Section>
-        <EmptyState
-          title={copy.cartEmptyTitle}
-          text={copy.cartEmptyText}
-          href={routes.public.shop}
-          action={copy.browse}
-        />
-      </Section>
-    </>
+    <CartPageView recommended={recommended} publicCoupons={publicCoupons} />
   );
 }

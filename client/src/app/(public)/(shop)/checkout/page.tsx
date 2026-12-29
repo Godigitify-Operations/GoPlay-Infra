@@ -1,39 +1,37 @@
-import type { Metadata } from "next";
+"use client";
 
-import { FormField } from "@/components/sections/form-field";
-import { PageHero } from "@/components/sections/page-hero";
-import { Section } from "@/components/sections/section";
-import { Button } from "@/components/ui/button";
-import { pageTitles } from "@/content/en/pages";
-import { shopCopy as copy } from "@/content/en/shop";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
-export const metadata: Metadata = { title: pageTitles.checkout };
+import { routes } from "@/config/routes";
+import { useCartItems } from "@/features/shop/cart-store";
+import {
+  useCheckoutHydrated,
+  useCheckoutState,
+} from "@/features/shop/checkout-store";
 
-export default function CheckoutPage() {
-  return (
-    <>
-      <PageHero title={pageTitles.checkout} />
-      <Section>
-        <form className="grid items-start gap-8 lg:grid-cols-3">
-          <div className="flex flex-col gap-5 lg:col-span-2">
-            <h2 className="text-2xl font-semibold">{copy.address}</h2>
-            <div className="grid gap-5 sm:grid-cols-2">
-              <FormField label={copy.fullName} autoComplete="name" />
-              <FormField label={copy.phone} type="tel" autoComplete="tel" />
-              <FormField label={copy.addressLine} autoComplete="street-address" />
-              <FormField label={copy.city} autoComplete="address-level2" />
-              <FormField label={copy.pincode} autoComplete="postal-code" />
-            </div>
-          </div>
-          <div className="flex flex-col gap-4 rounded-xl border bg-muted p-6">
-            <h2 className="text-2xl font-semibold">{copy.summary}</h2>
-            <p className="text-muted-foreground">{copy.summaryEmpty}</p>
-            <Button type="button" disabled className="h-11 text-base">
-              {copy.pay}
-            </Button>
-          </div>
-        </form>
-      </Section>
-    </>
-  );
+export default function CheckoutRedirectPage() {
+  const router = useRouter();
+  const hydrated = useCheckoutHydrated();
+  const items = useCartItems();
+  const state = useCheckoutState();
+
+  useEffect(() => {
+    if (!hydrated) return;
+    if (items.length === 0) {
+      router.replace(routes.public.cart);
+      return;
+    }
+    if (!state.user) {
+      router.replace(routes.public.checkoutLogin);
+      return;
+    }
+    if (!state.chosenAddress) {
+      router.replace(routes.public.checkoutAddress);
+      return;
+    }
+    router.replace(routes.public.checkoutSummary);
+  }, [hydrated, items.length, state.user, state.chosenAddress, router]);
+
+  return null;
 }
