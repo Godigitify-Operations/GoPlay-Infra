@@ -18,7 +18,7 @@ export function WhatsAppButton({ phone }: WhatsAppButtonProps) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
-      className="fixed right-5 bottom-5 z-40 flex size-14 items-center justify-center rounded-full bg-goplay-green text-white shadow-[0_10px_28px_-6px_rgba(27,152,0,0.55)] transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-goplay-green"
+      className="fixed right-5 bottom-5 z-40 hidden size-14 items-center justify-center rounded-full bg-goplay-green text-white shadow-[0_10px_28px_-6px_rgba(27,152,0,0.55)] transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-goplay-green lg:flex"
     >
       <span
         aria-hidden="true"

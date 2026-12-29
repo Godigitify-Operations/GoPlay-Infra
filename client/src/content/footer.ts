@@ -53,11 +53,11 @@ export const footerColumns: readonly FooterColumnData[] = [
     id: "shop",
     title: "Shop",
     links: [
-      { label: "Team T-shirts", href: routes.public.shopCategory("t-shirts") },
-      { label: "Trophies and medals", href: routes.public.shopCategory("trophies") },
-      { label: "Wooden toys", href: "/shop?use=toys" },
-      { label: "Bulk orders (25+)", href: "/contact?type=bulk-merch" },
-      { label: "Sign in / My account", href: routes.public.account },
+      { label: "T-shirts", href: routes.public.shopCategory("t-shirts") },
+      { label: "Trophies", href: routes.public.shopCategory("trophies") },
+      { label: "Furniture", href: routes.public.shopCategory("furniture") },
+      { label: "Bulk orders", href: "/contact?type=bulk-merch" },
+      { label: "Track order", href: routes.public.account },
     ],
   },
   {

@@ -1,55 +1,60 @@
 import type { Metadata } from "next";
 
-import { ButtonLink } from "@/components/sections/button-link";
-import { LinkCardGrid } from "@/components/sections/link-card-grid";
-import { PageHero } from "@/components/sections/page-hero";
-import { Section } from "@/components/sections/section";
-import { routes } from "@/config/routes";
-import { pageTitles } from "@/content/en/pages";
-import { shopCopy as copy } from "@/content/en/shop";
-import { getShopCategories } from "@/features/shop/queries";
+import { BulkOrders } from "@/features/shop/components/catalogue/bulk-orders";
+import { CategoryCards } from "@/features/shop/components/catalogue/category-cards";
+import { DeliveryReturns } from "@/features/shop/components/catalogue/delivery-returns";
+import { PopularItems } from "@/features/shop/components/catalogue/popular-items";
+import { RecentlyViewed } from "@/features/shop/components/catalogue/recently-viewed";
+import { ShopBanner } from "@/features/shop/components/catalogue/shop-banner";
+import { ShopCategoryBlocks } from "@/features/shop/components/catalogue/shop-category-blocks";
+import { ShopPersonalise } from "@/features/shop/components/catalogue/shop-personalise";
+import { ShopReveal } from "@/features/shop/components/catalogue/shop-reveal";
+import { ShopUseTiles } from "@/features/shop/components/catalogue/shop-use-tiles";
+import { getShopHomeData } from "@/features/shop/queries";
 
-export const metadata: Metadata = { title: pageTitles.shop };
+export const metadata: Metadata = {
+  title: "Shop — Team T-shirts, Trophies & School Furniture",
+  description:
+    "Order team jerseys, T-shirts, engraved trophies, medals and school furniture from GoPlay Infra. Ready-to-ship items and bulk quotes for schools and academies.",
+};
 
 export default async function ShopPage() {
-  const categories = await getShopCategories();
+  const { slides, trustItems, typeArches, useTiles, products } =
+    await getShopHomeData();
 
   return (
-    <>
-      <PageHero
-        title={copy.heroTitle}
-        text={copy.heroText}
-        image="/images/catalogue/tshirt-red.svg"
-      />
-      <Section title={copy.categoriesTitle}>
-        <LinkCardGrid
-          cards={categories.map((category) => ({
-            href: routes.public.shopCategory(category.slug),
-            title: category.name,
-            image: category.image,
-          }))}
-        />
-      </Section>
-      <Section title={copy.popularTitle} muted>
-        <LinkCardGrid
-          cards={categories.flatMap((category) =>
-            category.items.map((item) => ({
-              href: routes.public.shopItem(category.slug, item.slug),
-              title: item.name,
-              text: copy.pricePending,
-              image: item.image,
-            })),
-          )}
-        />
-      </Section>
-      <Section
-        id="bulk"
-        title={copy.bulkTitle}
-        text={copy.bulkText}
-        action={
-          <ButtonLink href={routes.public.quote}>{copy.bulkButton}</ButtonLink>
-        }
-      />
-    </>
+    <div className="flex flex-col gap-8 bg-white pb-14 sm:gap-14 sm:pb-20">
+      <ShopBanner slides={slides} />
+
+      <ShopReveal>
+        <DeliveryReturns items={trustItems} />
+      </ShopReveal>
+
+      <ShopReveal>
+        <CategoryCards items={typeArches} />
+      </ShopReveal>
+
+      <ShopReveal>
+        <PopularItems products={products} />
+      </ShopReveal>
+
+      <ShopReveal>
+        <ShopUseTiles items={useTiles} />
+      </ShopReveal>
+
+      <ShopReveal>
+        <ShopPersonalise products={products} />
+      </ShopReveal>
+
+      <ShopReveal>
+        <ShopCategoryBlocks products={products} />
+      </ShopReveal>
+
+      <ShopReveal>
+        <BulkOrders />
+      </ShopReveal>
+
+      <RecentlyViewed />
+    </div>
   );
 }

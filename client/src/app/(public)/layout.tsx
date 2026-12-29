@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
-import { TopBar } from "@/components/layout/top-bar";
+import { SiteHeader } from "@/components/layout/navbar/site-header";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import {
   CursorFollower,
@@ -40,15 +39,12 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
       >
         <ScrollProgress />
         <CursorFollower />
-        <TopBar
-          phone={contact.phone}
-          email={contact.email}
-          siteVisit={contact.siteVisit}
-        />
         <SiteHeader
           phone={contact.phone}
           email={contact.email}
           promos={promos}
+          cartCount={0}
+          session={null}
           productGroups={products.map((group) => ({
             name: group.menuName ?? group.name,
             links: group.entries.map((entry) => ({
@@ -68,7 +64,9 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
             })),
           }))}
         />
-        <main className="flex-1">{children}</main>
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
         <Suspense fallback={null}>
           <GlobalCta />
         </Suspense>
