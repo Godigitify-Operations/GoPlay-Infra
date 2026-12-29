@@ -30,7 +30,6 @@ interface CategoryTile {
   slug: string;
   name: string;
   count: number;
-  notLiveCount: number;
   percent: number;
   icon: IconType;
 }
@@ -52,16 +51,12 @@ export function ProductsGroupsCard({
 }: ProductsGroupsCardProps) {
   const copy = adminCopy.products;
   const total = Math.max(1, products.length);
-  const totalNotLive = products.filter(
-    (item) => item.status !== "published",
-  ).length;
 
   const tiles: CategoryTile[] = [
     {
       slug: "all",
       name: "All products",
       count: products.length,
-      notLiveCount: totalNotLive,
       percent: products.length > 0 ? 100 : 0,
       icon: CATEGORY_ICONS.all ?? LuLayoutGrid,
     },
@@ -71,7 +66,6 @@ export function ProductsGroupsCard({
         slug: group.slug,
         name: group.name,
         count: items.length,
-        notLiveCount: items.filter((item) => item.status !== "published").length,
         percent: Math.round((items.length / total) * 100),
         icon: CATEGORY_ICONS[group.slug] ?? LuLayoutGrid,
       };
@@ -92,7 +86,6 @@ export function ProductsGroupsCard({
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {tiles.map((tile) => {
           const isActive = activeGroup === tile.slug;
-          const hasNotLive = tile.notLiveCount > 0;
           const Icon = tile.icon;
 
           return (
@@ -164,31 +157,6 @@ export function ProductsGroupsCard({
                     width: `${Math.max(tile.percent > 0 ? 8 : 0, tile.percent)}%`,
                   }}
                 />
-              </div>
-
-              <div className="relative flex w-full items-center justify-between gap-1.5">
-                <span
-                  className={cn(
-                    "inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold tabular-nums",
-                    hasNotLive
-                      ? "bg-status-warning text-status-warning-foreground"
-                      : "bg-status-success text-status-success-foreground",
-                  )}
-                >
-                  {hasNotLive
-                    ? `${formatNumber(tile.notLiveCount)} not live`
-                    : "All live"}
-                </span>
-                <span
-                  className={cn(
-                    "text-[11px] font-medium tabular-nums",
-                    isActive
-                      ? "text-sidebar-foreground/70"
-                      : "text-muted-foreground",
-                  )}
-                >
-                  {tile.percent}%
-                </span>
               </div>
             </button>
           );
