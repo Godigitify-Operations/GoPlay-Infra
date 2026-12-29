@@ -179,3 +179,20 @@ export const productStatusTones: Record<string, StatusTone> = {
   draft: "warning",
   hidden: "neutral",
 };
+
+export const categoryStatusTones: Record<string, StatusTone> = {
+  published: "success",
+  hidden: "neutral",
+};
+
+export const serviceStatusTones: Record<string, StatusTone> = {
+  published: "success",
+  draft: "warning",
+  hidden: "neutral",
+};
+
+export const projectStatusTones: Record<string, StatusTone> = {
+  published: "success",
+  draft: "warning",
+  hidden: "neutral",
+};

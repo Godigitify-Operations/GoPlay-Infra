@@ -155,7 +155,6 @@ export function AdminSidebarNav() {
     let activeKey: string | null = null;
     for (const group of adminNavGroups) {
       for (const item of group.items) {
-        if (item.key === "settings") continue;
         if (isItemActive(item, pathname)) {
           activeKey = item.key;
           break;
@@ -235,7 +234,7 @@ export function AdminSidebarNav() {
       ) : null}
 
       {adminNavGroups.map((group) => {
-        const items = group.items.filter((item) => item.key !== "settings");
+        const items = group.items;
         if (items.length === 0) return null;
 
         return (
