@@ -1,16 +1,32 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
-import { EmptyState } from "@/components/sections/empty-state";
-import { accountCopy as copy } from "@/content/en/account";
-import { pageTitles } from "@/content/en/pages";
+import { AccountOrderDetailView } from "@/features/account/components/account-order-detail-view";
 
-export const metadata: Metadata = { title: pageTitles.orderDetail };
+export const metadata: Metadata = {
+  title: "Order details — My account — GoPlay Shop",
+  description: "Track your order, view personalisation details, and download your invoice.",
+};
 
-export default function OrderDetailPage() {
+type Props = {
+  params: Promise<{ id: string }>;
+};
+
+async function OrderDetailLoader({ params }: Props) {
+  const { id } = await params;
+  return <AccountOrderDetailView orderId={decodeURIComponent(id)} />;
+}
+
+export default function AccountOrderDetailPage({ params }: Props) {
   return (
-    <>
-      <h1 className="text-3xl font-bold tracking-tight">{pageTitles.orderDetail}</h1>
-      <EmptyState title={copy.orderPendingTitle} text={copy.orderPendingText} />
-    </>
+    <Suspense
+      fallback={
+        <div className="py-12 text-center text-[14px] text-[#64748B]">
+          Loading order details…
+        </div>
+      }
+    >
+      <OrderDetailLoader params={params} />
+    </Suspense>
   );
 }

@@ -1,26 +1,33 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
-import { EmptyState } from "@/components/sections/empty-state";
-import { PageHero } from "@/components/sections/page-hero";
-import { Section } from "@/components/sections/section";
-import { routes } from "@/config/routes";
-import { pageTitles } from "@/content/en/pages";
-import { shopCopy as copy } from "@/content/en/shop";
+import { OrderStatusView } from "@/features/shop/components/orders/order-status-view";
 
-export const metadata: Metadata = { title: pageTitles.order };
+export const metadata: Metadata = {
+  title: "Order status — GoPlay Shop",
+  description:
+    "View your GoPlay Shop order status, items, delivery details, and invoice information.",
+};
 
-export default function OrderPage() {
+type OrderPageProps = {
+  params: Promise<{ id: string }>;
+};
+
+async function OrderLoader({ params }: OrderPageProps) {
+  const { id } = await params;
+  return <OrderStatusView orderId={decodeURIComponent(id)} />;
+}
+
+export default function OrderPage({ params }: OrderPageProps) {
   return (
-    <>
-      <PageHero title={pageTitles.order} />
-      <Section>
-        <EmptyState
-          title={copy.orderTitle}
-          text={copy.orderText}
-          href={routes.public.account}
-          action={copy.myOrders}
-        />
-      </Section>
-    </>
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-[1280px] px-4 py-20 text-center text-[14px] text-[#64748B]">
+          Loading order…
+        </div>
+      }
+    >
+      <OrderLoader params={params} />
+    </Suspense>
   );
 }

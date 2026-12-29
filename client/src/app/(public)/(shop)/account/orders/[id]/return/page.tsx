@@ -1,23 +1,32 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
-import { FormField } from "@/components/sections/form-field";
-import { Button } from "@/components/ui/button";
-import { accountCopy as copy } from "@/content/en/account";
-import { pageTitles } from "@/content/en/pages";
+import { OrderReturnView } from "@/features/account/components/order-return-view";
 
-export const metadata: Metadata = { title: pageTitles.orderReturn };
+export const metadata: Metadata = {
+  title: "Return or replace — My account — GoPlay Shop",
+  description: "Request a return or replacement for an eligible delivered order.",
+};
 
-export default function OrderReturnPage() {
+type Props = {
+  params: Promise<{ id: string }>;
+};
+
+async function ReturnLoader({ params }: Props) {
+  const { id } = await params;
+  return <OrderReturnView orderId={decodeURIComponent(id)} />;
+}
+
+export default function OrderReturnPage({ params }: Props) {
   return (
-    <>
-      <h1 className="text-3xl font-bold tracking-tight">{pageTitles.orderReturn}</h1>
-      <form className="flex flex-col gap-5 rounded-xl border bg-card p-6">
-        <FormField label={copy.returnReason} options={copy.returnReasons} />
-        <FormField label={copy.returnMore} type="textarea" optional />
-        <Button type="button" className="h-11 self-start px-5 text-base">
-          {copy.sendReturn}
-        </Button>
-      </form>
-    </>
+    <Suspense
+      fallback={
+        <div className="py-12 text-center text-[14px] text-[#64748B]">
+          Loading return options…
+        </div>
+      }
+    >
+      <ReturnLoader params={params} />
+    </Suspense>
   );
 }

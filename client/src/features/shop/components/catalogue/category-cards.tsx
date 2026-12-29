@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { LuArrowRight } from "react-icons/lu";
 
 import { routes } from "@/config/routes";
 
@@ -16,34 +15,22 @@ export function CategoryCards({ items }: CategoryCardsProps) {
       aria-labelledby="shop-by-type-heading"
       className="mx-auto max-w-[1440px] px-3 sm:px-4 lg:px-14"
     >
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2
-            id="shop-by-type-heading"
-            className="text-[24px] leading-[1.15] font-extrabold tracking-[-0.03em] text-[#142438] sm:text-[32px]"
-          >
-            Shop by type.{" "}
-            <span className="font-semibold text-[#8A96A5]">
-              Ten things schools and teams buy most.
-            </span>
-          </h2>
-        </div>
+      <h2
+        id="shop-by-type-heading"
+        className="text-[24px] leading-[1.15] font-extrabold tracking-[-0.03em] text-[#142438] sm:text-[32px]"
+      >
+        Shop by type.{" "}
+        <span className="font-semibold text-[#8A96A5]">
+          Ten things schools and teams buy most.
+        </span>
+      </h2>
 
-        <Link
-          href={routes.public.shopCategory("all")}
-          className="inline-flex shrink-0 items-center gap-1 text-[13.5px] font-bold text-[#0033B8] hover:underline"
-        >
-          <span>All products</span>
-          <LuArrowRight aria-hidden className="size-3.5" />
-        </Link>
-      </div>
-
-      <div className="mt-5 flex gap-3 overflow-x-auto pb-2 [scrollbar-width:none] sm:gap-4 lg:grid lg:grid-cols-10 lg:overflow-visible [&::-webkit-scrollbar]:hidden">
+      <div className="mt-1 flex snap-x snap-mandatory gap-3 overflow-x-auto pt-4 pb-2 [scrollbar-width:none] sm:gap-5 [&::-webkit-scrollbar]:hidden">
         {items.map((arch) => (
           <Link
             key={arch.typeSlug}
             href={`${routes.public.shopCategory(arch.category)}?type=${encodeURIComponent(arch.typeSlug)}`}
-            className="group/arch flex shrink-0 flex-col items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0033B8]"
+            className="group/arch flex shrink-0 snap-start flex-col items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0033B8]"
           >
             <span
               style={{ backgroundColor: arch.tint }}

@@ -9,7 +9,7 @@ import { LuArrowUpRight } from "react-icons/lu";
 import { BrandSticker, SplitReveal } from "@/components/motion";
 import { routes } from "@/config/routes";
 import { homeData } from "@/content/home";
-import type { CatalogueGroup } from "@/features/catalogue/types";
+import type { CatalogueGroup } from "@/lib/catalogue-types";
 import { Flip, gsap, MOTION } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 
