@@ -14,11 +14,31 @@ declare global {
   }
 }
 
+const CALM_ROUTE_PREFIXES = [
+  "/shop",
+  "/cart",
+  "/checkout",
+  "/order",
+  "/account",
+  "/login",
+  "/register",
+  "/verify-email",
+  "/forgot-password",
+  "/reset-password",
+] as const;
+
+function isCalmRoute(pathname: string): boolean {
+  return CALM_ROUTE_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
+}
+
 function ScrollRouteRefresh() {
   const pathname = usePathname();
 
   useEffect(() => {
     window.dispatchEvent(new Event("goplay:route-change"));
+    if (isCalmRoute(pathname)) return;
     if (window.location.hash) return;
     if (window.__lenis) {
       window.__lenis.scrollTo(0, { immediate: true });
@@ -38,13 +58,16 @@ function ScrollRouteRefresh() {
   return null;
 }
 
-export function SmoothScroll({ children }: { children: React.ReactNode }) {
+function SmoothScrollManager() {
+  const pathname = usePathname() || "/";
+  const skipLenis = isCalmRoute(pathname);
+
   useEffect(() => {
     let lenis: Lenis | undefined;
     let tick: ((t: number) => void) | undefined;
 
     const mount = () => {
-      if (lenis || !isFull()) return;
+      if (skipLenis || lenis || !isFull()) return;
 
       lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
       window.__lenis = lenis;
@@ -67,6 +90,11 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       }
       window.__lenis = undefined;
     };
+
+    if (skipLenis) {
+      unmount();
+      return;
+    }
 
     mount();
 
@@ -100,11 +128,16 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       unsubscribe();
       unmount();
     };
-  }, []);
+  }, [skipLenis]);
 
+  return null;
+}
+
+export function SmoothScroll({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Suspense fallback={null}>
+        <SmoothScrollManager />
         <ScrollRouteRefresh />
       </Suspense>
       {children}

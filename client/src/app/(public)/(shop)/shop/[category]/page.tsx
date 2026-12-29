@@ -1,43 +1,39 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
-import { LinkCardGrid } from "@/components/sections/link-card-grid";
-import { PageHero } from "@/components/sections/page-hero";
-import { Section } from "@/components/sections/section";
-import { routes } from "@/config/routes";
-import { shopCopy as copy } from "@/content/en/shop";
-import { getShopCategories, getShopCategory } from "@/features/shop/queries";
+import { ShopItemGrid } from "@/features/shop/components/catalogue/shop-item-grid";
+import {
+  getShopCategoryPageData,
+  shopCategoriesMeta,
+} from "@/features/shop/queries";
 
-export async function generateStaticParams() {
-  return (await getShopCategories()).map(({ slug }) => ({ category: slug }));
+export function generateStaticParams() {
+  return Object.keys(shopCategoriesMeta).map((category) => ({ category }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/shop/[category]">): Promise<Metadata> {
-  const category = await getShopCategory((await params).category);
-  return { title: category?.name };
+  const { category } = await params;
+  const data = await getShopCategoryPageData(category);
+  if (!data) return { title: "Shop section not found" };
+  return {
+    title: `${data.meta.title} — GoPlay Shop`,
+    description: data.meta.line,
+  };
 }
 
 export default async function ShopCategoryPage({
   params,
 }: PageProps<"/shop/[category]">) {
-  const category = await getShopCategory((await params).category);
-  if (!category) notFound();
+  const { category } = await params;
+  const data = await getShopCategoryPageData(category);
+  if (!data) notFound();
 
   return (
-    <>
-      <PageHero title={category.name} />
-      <Section>
-        <LinkCardGrid
-          cards={category.items.map((item) => ({
-            href: routes.public.shopItem(category.slug, item.slug),
-            title: item.name,
-            text: copy.pricePending,
-            image: item.image,
-          }))}
-        />
-      </Section>
-    </>
+    <Suspense fallback={<div className="min-h-[60vh] bg-white" />}>
+      <ShopItemGrid meta={data.meta} allProducts={data.products} />
+    </Suspense>
   );
 }
