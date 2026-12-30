@@ -261,11 +261,11 @@ export const howWeWorkMeta = {
   line2Prefix: "under one ",
   line2Roof: "roof",
   sub: "One team takes your ground from the first site visit to years of play. No hand-offs between contractors, one number to call.",
-  photoCaption: "Representative photos of a bare ground and a finished pitch.",
+  photoCaption: "Representative view of one ground. The before side is an edited photo.",
   // TODO(content): replace with a real GoPlay project photographed from one fixed spot
   // (bare site, during laying, finished).
   photos: {
-    before: "/images/photos/bare-field.webp",
+    before: "/images/photos/football-wide-before.webp",
     after: "/images/photos/football-wide.webp",
   },
 } as const;

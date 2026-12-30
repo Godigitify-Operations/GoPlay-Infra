@@ -12,6 +12,7 @@ import {
   type BeforeAfterHandle,
 } from "@/components/shared/before-after";
 import { DevTodoChip } from "@/components/shared/dev-todo-chip";
+import { StockPhotoTag } from "@/components/shared/stock-photo-tag";
 import { routes } from "@/config/routes";
 import type { ProjectSpotlight } from "@/lib/api/projects";
 
@@ -64,7 +65,7 @@ export function ProjectsSpotlight({
         {/* Slider (second on mobile, left on desktop) */}
         <div
           data-reveal="card"
-          className="order-2 h-[320px] w-full overflow-hidden rounded-[24px] bg-goplay-ink sm:h-[420px] lg:order-1 lg:h-[520px] lg:rounded-[32px]"
+          className="relative order-2 h-[320px] w-full overflow-hidden rounded-[24px] bg-goplay-ink sm:h-[420px] lg:order-1 lg:h-[520px] lg:rounded-[32px]"
         >
           <BeforeAfter
             ref={sliderRef}
@@ -78,6 +79,7 @@ export function ProjectsSpotlight({
             step={5}
             ariaLabel={`Compare before and after for ${spotlight.name}`}
           />
+          <StockPhotoTag src={spotlight.before} />
         </div>
 
         {/* Story + facts + buttons (first on mobile, right on desktop) */}

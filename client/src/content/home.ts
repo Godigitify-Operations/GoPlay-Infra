@@ -19,10 +19,10 @@ export const homeData = {
     primaryCta: { label: "Get a free quote", href: routes.public.quote },
     secondaryCta: { label: "Call us", href: "tel:+919876543210" }, // TODO(content)
     before: {
-      image: "/images/photos/bare-field.webp",
-      tallImage: "/images/photos/bare-field.webp",
-      alt: "Dry, open field before any sports surface",
-      label: "Example · dusty plot",
+      image: "/images/photos/tennis-cyan-before.webp",
+      tallImage: "/images/photos/tennis-cyan-before.webp",
+      alt: "The same tennis court shown with a broken, weedy surface",
+      label: "Example · broken surface",
     },
     after: {
       image: "/images/photos/tennis-cyan.webp",
@@ -36,17 +36,18 @@ export const homeData = {
       dragging: "Building the ground...",
     },
     // 8 sports in the hero carousel. Each slide supports its own before/after pair.
-    // Real, licensed photos of different places (see /photo-credits), so labels say "Example".
+    // Each "before" is the same licensed photo with the ground swapped for a real bare-ground photo,
+    // so both sides match exactly (see /photo-credits). Labels say "Example": these are not GoPlay sites.
     // TODO(content): replace with GoPlay before/after pairs taken from the same spot.
     slides: [
       {
         id: "football",
         sport: "Football",
         before: {
-          image: "/images/photos/bare-field.webp",
-          tallImage: "/images/photos/bare-field.webp",
-          alt: "Dry, open field before any sports surface",
-          label: "Example · dusty plot",
+          image: "/images/photos/football-corner-before.webp",
+          tallImage: "/images/photos/football-corner-before.webp",
+          alt: "The same football pitch shown as bare, dry ground",
+          label: "Example · bare ground",
         },
         after: {
           image: "/images/photos/football-corner.webp",
@@ -59,10 +60,10 @@ export const homeData = {
         id: "cricket",
         sport: "Cricket",
         before: {
-          image: "/images/photos/bare-plot.webp",
-          tallImage: "/images/photos/bare-plot.webp",
-          alt: "Empty, uneven plot of land",
-          label: "Example · bare rooftop",
+          image: "/images/photos/cricket-nets-green-before.webp",
+          tallImage: "/images/photos/cricket-nets-green-before.webp",
+          alt: "The same cricket nets shown over bare, dry ground",
+          label: "Example · bare ground",
         },
         after: {
           image: "/images/photos/cricket-nets-green.webp",
@@ -75,10 +76,10 @@ export const homeData = {
         id: "basketball",
         sport: "Basketball",
         before: {
-          image: "/images/photos/bare-court.webp",
-          tallImage: "/images/photos/bare-court.webp",
-          alt: "Bare concrete slab on open ground",
-          label: "Example · cracked court",
+          image: "/images/photos/basketball-campus-before.webp",
+          tallImage: "/images/photos/basketball-campus-before.webp",
+          alt: "The same basketball court shown with a broken, weedy surface",
+          label: "Example · broken surface",
         },
         after: {
           image: "/images/photos/basketball-campus.webp",
@@ -91,10 +92,10 @@ export const homeData = {
         id: "tennis",
         sport: "Tennis",
         before: {
-          image: "/images/photos/bare-plot.webp",
-          tallImage: "/images/photos/bare-plot.webp",
-          alt: "Empty, uneven plot of land",
-          label: "Example · dusty plot",
+          image: "/images/photos/tennis-cyan-before.webp",
+          tallImage: "/images/photos/tennis-cyan-before.webp",
+          alt: "The same tennis court shown with a broken, weedy surface",
+          label: "Example · broken surface",
         },
         after: {
           image: "/images/photos/tennis-cyan.webp",
@@ -107,10 +108,10 @@ export const homeData = {
         id: "badminton",
         sport: "Badminton",
         before: {
-          image: "/images/photos/bare-hall.webp",
-          tallImage: "/images/photos/bare-hall.webp",
-          alt: "Empty indoor hall with a worn floor",
-          label: "Example · bare hall",
+          image: "/images/photos/badminton-hall-before.webp",
+          tallImage: "/images/photos/badminton-hall-before.webp",
+          alt: "The same sports hall shown with a bare concrete floor",
+          label: "Example · bare floor",
         },
         after: {
           image: "/images/photos/badminton-hall.webp",
@@ -123,10 +124,10 @@ export const homeData = {
         id: "pickleball",
         sport: "Pickleball",
         before: {
-          image: "/images/photos/bare-court.webp",
-          tallImage: "/images/photos/bare-court.webp",
-          alt: "Bare concrete slab on open ground",
-          label: "Example · cracked concrete",
+          image: "/images/photos/pickleball-courts-before.webp",
+          tallImage: "/images/photos/pickleball-courts-before.webp",
+          alt: "The same pickleball courts shown with a broken, weedy surface",
+          label: "Example · broken surface",
         },
         after: {
           image: "/images/photos/pickleball-courts.webp",
@@ -139,10 +140,10 @@ export const homeData = {
         id: "athletics",
         sport: "Athletics",
         before: {
-          image: "/images/photos/bare-dirt.webp",
-          tallImage: "/images/photos/bare-dirt.webp",
-          alt: "Dirt path around a dry field",
-          label: "Example · mud track",
+          image: "/images/photos/track-lanes-before.webp",
+          tallImage: "/images/photos/track-lanes-before.webp",
+          alt: "The same running track shown as dry ground",
+          label: "Example · dry ground",
         },
         after: {
           image: "/images/photos/track-lanes.webp",
@@ -155,13 +156,13 @@ export const homeData = {
         id: "playground",
         sport: "Playground",
         before: {
-          image: "/images/photos/bare-field.webp",
-          tallImage: "/images/photos/bare-field.webp",
-          alt: "Dry, open field before any sports surface",
-          label: "Example · bare corner",
+          image: "/images/photos/playground-yellow-wide-before.webp",
+          tallImage: "/images/photos/playground-yellow-before.webp",
+          alt: "The same playground shown over bare ground",
+          label: "Example · bare ground",
         },
         after: {
-          image: "/images/photos/playground-yellow.webp",
+          image: "/images/photos/playground-yellow-wide.webp",
           tallImage: "/images/photos/playground-yellow.webp",
           alt: "Climbing frame and slide on yellow safety flooring",
           label: "Example · playground",
@@ -1194,7 +1195,7 @@ export const featuredProject: FeaturedProjectData = {
   isRepresentative: true,
   title: "School football ground",
   city: "Jaipur, Rajasthan",
-  before: "/images/photos/bare-field.webp",
+  before: "/images/photos/football-wide-before.webp",
   after: "/images/photos/football-wide.webp",
   altBefore: "Empty dusty plot before turf installation (representative image)",
   altAfter: "Finished green artificial turf football ground (representative image)",
