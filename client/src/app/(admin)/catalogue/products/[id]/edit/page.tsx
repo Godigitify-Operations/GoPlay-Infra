@@ -7,8 +7,8 @@ import { ProductDetailView } from "@/features/admin-products/components/product-
 import { ProductsSkeleton } from "@/features/admin-products/components/products-skeleton";
 import {
   getAdminProductById,
+  getAdminProductCategories,
   getAdminProducts,
-  PRODUCT_CATEGORIES,
 } from "@/features/admin-products/queries";
 
 export async function generateMetadata({
@@ -30,9 +30,10 @@ async function ProductEditContent({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const [product, allProducts] = await Promise.all([
+  const [product, allProducts, categories] = await Promise.all([
     getAdminProductById(id),
     getAdminProducts(),
+    getAdminProductCategories(),
   ]);
 
   if (!product) {
@@ -43,7 +44,7 @@ async function ProductEditContent({
     <ProductDetailView
       mode="edit"
       product={product}
-      groups={PRODUCT_CATEGORIES}
+      groups={categories}
       allProducts={allProducts}
     />
   );

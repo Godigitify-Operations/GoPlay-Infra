@@ -131,7 +131,12 @@ export async function getSession(): Promise<SessionData | null> {
 
   if (isExpired || isAdminIdle) {
     await db.delete(sessionsTable).where(eq(sessionsTable.idHash, idHash));
-    await clearSessionCookie();
+    try {
+      await clearSessionCookie();
+    } catch {
+      // Cookies can only be modified in a Server Action or Route Handler.
+      // Deleting the session row above already invalidates this session.
+    }
     return null;
   }
 

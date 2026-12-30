@@ -2,22 +2,29 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import {
   HiOutlineArrowLeft,
   HiOutlineArrowUpRight,
   HiOutlineCheckCircle,
   HiOutlinePhoto,
+  HiOutlineXMark,
 } from "react-icons/hi2";
 
 import { routes } from "@/config/routes";
 import { adminCopy } from "@/content/en/admin";
-import { CATEGORY_IMAGE_PRESETS } from "@/features/admin-categories/queries";
+import {
+  createCategoryAction,
+  updateCategoryAction,
+} from "@/features/admin-categories/actions";
+import { CATEGORY_IMAGE_PRESETS } from "@/features/admin-categories/lib/constants";
 import type {
   AdminCategory,
   CategoryStatus,
 } from "@/features/admin-categories/types";
 import { showStatusToast } from "@/features/admin-shared/components/status-toast";
+import { useUploadThing } from "@/lib/uploadthing";
 import { cn } from "@/lib/utils";
 
 interface CategoryDetailViewProps {
@@ -39,8 +46,29 @@ export function CategoryDetailView({
   category,
 }: CategoryDetailViewProps) {
   const isCreate = mode === "create" || !category;
+  const router = useRouter();
   const copy = adminCopy.categories.form;
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const { startUpload, isUploading } = useUploadThing("productImage", {
+    onClientUploadComplete: (files) => {
+      const uploadedUrl = files[0]?.ufsUrl;
+      if (uploadedUrl) {
+        setImage(uploadedUrl);
+        setShowPresets(false);
+        showStatusToast({
+          title: "Photo uploaded",
+          icon: HiOutlineCheckCircle,
+        });
+      }
+    },
+    onUploadError: (err) => {
+      showStatusToast({
+        title: err.message || "Photo upload failed.",
+        icon: HiOutlineXMark,
+      });
+    },
+  });
 
   const [name, setName] = useState(category?.name ?? "");
   const [slug, setSlug] = useState(category?.slug ?? "");
@@ -62,19 +90,58 @@ export function CategoryDetailView({
     }
   }
 
-  function handleFilePicked(file: File | undefined) {
-    if (!file || !file.type.startsWith("image/")) return;
-    setImage(URL.createObjectURL(file));
+  async function handleFilePicked(file: File | undefined) {
+    if (!file || !file.type.startsWith("image/") || isUploading) return;
     setShowPresets(false);
+    await startUpload([file]);
   }
 
-  function handleSave(nextStatus: CategoryStatus) {
-    setStatus(nextStatus);
-    showStatusToast({
-      title: isCreate ? copy.createdToast : copy.savedToast,
-      description: adminCopy.statuses.category[nextStatus] ?? nextStatus,
-      icon: HiOutlineCheckCircle,
-    });
+  async function handleSave(nextStatus: CategoryStatus) {
+    if (isSaving || isUploading) return;
+    if (image.startsWith("blob:")) {
+      showStatusToast({
+        title: "Wait for the photo upload to finish before saving.",
+        icon: HiOutlineXMark,
+      });
+      return;
+    }
+    setIsSaving(true);
+    try {
+      const payload = {
+        name,
+        slug: slug || toSlug(name),
+        description,
+        image,
+        status: nextStatus,
+      };
+      const result = isCreate
+        ? await createCategoryAction(payload)
+        : await updateCategoryAction(category.id, payload);
+
+      if (!result.ok) {
+        showStatusToast({
+          title: result.error,
+          icon: HiOutlineXMark,
+        });
+        return;
+      }
+
+      setStatus(result.data.status);
+      showStatusToast({
+        title: isCreate ? copy.createdToast : copy.savedToast,
+        description:
+          adminCopy.statuses.category[result.data.status] ?? result.data.status,
+        icon: HiOutlineCheckCircle,
+      });
+
+      if (isCreate) {
+        router.push(routes.admin.catalogueCategoryDetail(result.data.id));
+      } else {
+        router.refresh();
+      }
+    } finally {
+      setIsSaving(false);
+    }
   }
 
   return (
@@ -278,17 +345,29 @@ export function CategoryDetailView({
         <div className="flex items-center gap-2">
           <button
             type="button"
+            disabled={isSaving || isUploading}
             onClick={() => handleSave("hidden")}
-            className="inline-flex h-9 items-center justify-center rounded-full bg-card px-4 text-xs font-semibold text-foreground shadow-xs transition-colors hover:bg-secondary"
+            className="inline-flex h-9 items-center justify-center rounded-full bg-card px-4 text-xs font-semibold text-foreground shadow-xs transition-colors hover:bg-secondary disabled:opacity-60"
           >
-            Save hidden
+            {isUploading
+              ? "Uploading..."
+              : isSaving
+                ? "Saving..."
+                : "Save hidden"}
           </button>
           <button
             type="button"
+            disabled={isSaving || isUploading}
             onClick={() => handleSave("published")}
-            className="inline-flex h-9 items-center justify-center rounded-full bg-primary px-5 text-xs font-semibold text-primary-foreground shadow-xs transition-colors hover:bg-primary/90"
+            className="inline-flex h-9 items-center justify-center rounded-full bg-primary px-5 text-xs font-semibold text-primary-foreground shadow-xs transition-colors hover:bg-primary/90 disabled:opacity-60"
           >
-            {isCreate ? "Publish category" : "Save & publish"}
+            {isUploading
+              ? "Uploading..."
+              : isSaving
+                ? "Saving..."
+                : isCreate
+                  ? "Publish category"
+                  : "Save & publish"}
           </button>
         </div>
       </div>

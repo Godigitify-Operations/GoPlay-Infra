@@ -14,6 +14,7 @@ import {
   HiOutlineMagnifyingGlass,
   HiOutlinePencil,
   HiOutlinePencilSquare,
+  HiOutlinePhoto,
   HiOutlinePlus,
   HiOutlineSquares2X2,
   HiOutlineTableCells,
@@ -40,9 +41,16 @@ import {
 import { productStatusTones } from "@/config/admin";
 import { routes } from "@/config/routes";
 import { adminCopy } from "@/content/en/admin";
+import {
+  reorderProductsAction,
+  toggleProductVisibilityAction,
+} from "@/features/admin-products/actions";
 import { ProductsGroupsCard } from "@/features/admin-products/components/products-groups-card";
 import { ProductsKpiRow } from "@/features/admin-products/components/products-kpi-row";
-import { computeProductsSummary } from "@/features/admin-products/queries";
+import {
+  computeProductsSummary,
+  hasCompleteSpecs,
+} from "@/features/admin-products/lib/summary";
 import type {
   AdminProduct,
   ProductCategoryInfo,
@@ -101,7 +109,7 @@ export function ProductsView({ initialProducts, groups }: ProductsViewProps) {
       if (statusFilter !== "all" && item.status !== statusFilter) return false;
       if (featuredOnly && !item.featured) return false;
       if (hasDatasheetOnly && !item.datasheet) return false;
-      if (missingSpecsOnly && item.specs.length > 0) return false;
+      if (missingSpecsOnly && hasCompleteSpecs(item.specs)) return false;
       if (!q) return true;
       return (
         item.name.toLowerCase().includes(q) ||
@@ -155,7 +163,8 @@ export function ProductsView({ initialProducts, groups }: ProductsViewProps) {
     handleResetDropdownFilters();
   }
 
-  function handleToggleVisibility(product: AdminProduct) {
+  async function handleToggleVisibility(product: AdminProduct) {
+    const previousProducts = products;
     const nextStatus: ProductStatus =
       product.status === "published" ? "hidden" : "published";
     setProducts((prev) =>
@@ -165,24 +174,46 @@ export function ProductsView({ initialProducts, groups }: ProductsViewProps) {
           : item,
       ),
     );
+    const result = await toggleProductVisibilityAction(product.id, nextStatus);
+    if (!result.ok) {
+      setProducts(previousProducts);
+      showStatusToast({
+        title: result.error,
+        icon: HiOutlineXMark,
+      });
+      return;
+    }
+    setProducts((prev) =>
+      prev.map((item) => (item.id === result.data.id ? result.data : item)),
+    );
     showStatusToast({
       title: nextStatus === "published" ? copy.shownToast : copy.hiddenToast,
       icon: nextStatus === "published" ? HiOutlineEye : HiOutlineEyeSlash,
     });
   }
 
-  function handleDropReorder(sourceId: string, targetId: string) {
+  async function handleDropReorder(sourceId: string, targetId: string) {
     if (!sourceId || !targetId || sourceId === targetId) return;
-    setProducts((prev) => {
-      const sourceIdx = prev.findIndex((item) => item.id === sourceId);
-      const targetIdx = prev.findIndex((item) => item.id === targetId);
-      if (sourceIdx === -1 || targetIdx === -1) return prev;
-      const next = [...prev];
-      const [moved] = next.splice(sourceIdx, 1);
-      if (!moved) return prev;
-      next.splice(targetIdx, 0, moved);
-      return next.map((item, i) => ({ ...item, sortOrder: i + 1 }));
-    });
+    const previousProducts = products;
+    const sourceIdx = products.findIndex((item) => item.id === sourceId);
+    const targetIdx = products.findIndex((item) => item.id === targetId);
+    if (sourceIdx === -1 || targetIdx === -1) return;
+    const next = [...products];
+    const [moved] = next.splice(sourceIdx, 1);
+    if (!moved) return;
+    next.splice(targetIdx, 0, moved);
+    const reordered = next.map((item, i) => ({ ...item, sortOrder: i + 1 }));
+    setProducts(reordered);
+
+    const result = await reorderProductsAction(reordered.map((item) => item.id));
+    if (!result.ok) {
+      setProducts(previousProducts);
+      showStatusToast({
+        title: result.error,
+        icon: HiOutlineXMark,
+      });
+      return;
+    }
     showStatusToast({
       id: "product-reorder",
       title: copy.reorderedToast,
@@ -618,14 +649,18 @@ export function ProductsView({ initialProducts, groups }: ProductsViewProps) {
                               )}
                               className="flex items-center gap-3.5 outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
                             >
-                              <div className="relative size-12 shrink-0 overflow-hidden rounded-xl border border-border/60 bg-muted shadow-xs">
-                                <Image
-                                  src={product.image}
-                                  alt={product.name}
-                                  fill
-                                  sizes="48px"
-                                  className="object-cover transition-transform duration-300 group-hover:scale-105"
-                                />
+                              <div className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/60 bg-muted shadow-xs">
+                                {product.image ? (
+                                  <Image
+                                    src={product.image}
+                                    alt={product.name}
+                                    fill
+                                    sizes="48px"
+                                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                                  />
+                                ) : (
+                                  <HiOutlinePhoto className="size-5 text-muted-foreground/60" />
+                                )}
                               </div>
                               <div className="flex min-w-0 flex-col gap-0.5">
                                 <div className="flex flex-wrap items-center gap-2">
@@ -748,15 +783,19 @@ export function ProductsView({ initialProducts, groups }: ProductsViewProps) {
                     {/* Cover photo */}
                     <Link
                       href={routes.admin.catalogueProductDetail(product.id)}
-                      className="relative block h-44 w-full overflow-hidden bg-muted"
+                      className="relative flex h-44 w-full items-center justify-center overflow-hidden bg-muted"
                     >
-                      <Image
-                        src={product.image}
-                        alt={product.name}
-                        fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                        className="object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
+                      {product.image ? (
+                        <Image
+                          src={product.image}
+                          alt={product.name}
+                          fill
+                          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                          className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                      ) : (
+                        <HiOutlinePhoto className="size-8 text-muted-foreground/50" />
+                      )}
                       <span className="absolute top-3 left-3 inline-flex max-w-[calc(100%-4.5rem)] items-center gap-1.5 rounded-full bg-card/90 px-2.5 py-1 text-[11px] font-semibold text-foreground shadow-xs backdrop-blur-xs">
                         <span className="truncate">
                           {product.categoryName} · {product.subCategory}
