@@ -36,6 +36,7 @@ import {
   useAccountMenuSession,
 } from "@/hooks/use-account-menu";
 import type { IndustryNavItem } from "@/lib/api/industries";
+import type { ProjectNavPayload } from "@/lib/api/projects";
 import { cn } from "@/lib/utils";
 
 import type { NavbarUserSession } from "./types";
@@ -46,6 +47,7 @@ type MobileMenuProps = {
   session?: NavbarUserSession;
   phone: string;
   industriesNav?: readonly IndustryNavItem[];
+  projectsNav?: ProjectNavPayload;
   onLogout?: () => void;
 };
 
@@ -73,14 +75,16 @@ function MobileMenuInner({
   session: propSession = null,
   phone,
   industriesNav = [],
+  projectsNav,
   onLogout,
 }: MobileMenuProps) {
   const pathname = usePathname() || "/";
   const router = useRouter();
-  const [openGroup, setOpenGroup] = useState<"products" | "industries" | null>(
-    null,
-  );
+  const [openGroup, setOpenGroup] = useState<
+    "products" | "projects" | "industries" | null
+  >(null);
   const expanded = openGroup === "products";
+  const projectsExpanded = openGroup === "projects";
   const industriesExpanded = openGroup === "industries";
 
   const session = useAccountMenuSession(propSession);
@@ -366,6 +370,89 @@ function MobileMenuInner({
 
             {/* Remaining rows */}
             {rows.slice(1).map((row) => {
+              if (
+                row.id === "projects" &&
+                projectsNav &&
+                projectsNav.items.length > 0
+              ) {
+                return (
+                  <li key={row.id}>
+                    <button
+                      type="button"
+                      aria-expanded={projectsExpanded}
+                      onClick={() =>
+                        setOpenGroup((cur) =>
+                          cur === "projects" ? null : "projects",
+                        )
+                      }
+                      className="flex min-h-[54px] w-full cursor-pointer items-center justify-between gap-3 rounded-[14px] px-2 text-left transition-colors hover:bg-[#F4F6F9]"
+                    >
+                      <span className="flex items-center gap-3">
+                        <span
+                          className="flex size-[38px] items-center justify-center rounded-[11px]"
+                          style={{ backgroundColor: row.bg, color: row.fg }}
+                        >
+                          {row.icon}
+                        </span>
+                        <span className="text-[15.5px] font-semibold">
+                          {row.label}
+                        </span>
+                      </span>
+                      <span className="flex size-8 items-center justify-center text-[#4A5B73]">
+                        {projectsExpanded ? (
+                          <LuMinus aria-hidden className="size-4" />
+                        ) : (
+                          <LuPlus aria-hidden className="size-4" />
+                        )}
+                      </span>
+                    </button>
+
+                    <div
+                      className={cn(
+                        "grid transition-[grid-template-rows] duration-300 ease-out",
+                        projectsExpanded
+                          ? "grid-rows-[1fr]"
+                          : "grid-rows-[0fr]",
+                      )}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="mt-1 ml-[50px] flex flex-col gap-1 pb-2">
+                          {projectsNav.items.slice(0, 5).map((proj) => (
+                            <Link
+                              key={proj.slug}
+                              href={routes.public.project(proj.slug)}
+                              onClick={close}
+                              className="flex min-h-[44px] items-center justify-between gap-2 rounded-[12px] bg-[#F6F8FA] px-3 text-[13.5px] font-medium text-[#142438]"
+                            >
+                              <span className="flex min-w-0 items-center gap-2.5">
+                                <span
+                                  aria-hidden="true"
+                                  className="size-2 shrink-0 rounded-full"
+                                  style={{ backgroundColor: proj.industry.color }}
+                                />
+                                <span className="truncate">{proj.name}</span>
+                              </span>
+                              <span className="shrink-0 text-[12px] text-[#64748B]">
+                                {proj.city}
+                              </span>
+                            </Link>
+                          ))}
+
+                          <Link
+                            href={routes.public.projects}
+                            onClick={close}
+                            className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] bg-[#EEF3FD] px-3 text-[13.5px] font-bold text-[#0033B8]"
+                          >
+                            <span>All projects</span>
+                            <LuArrowRight aria-hidden className="size-3.5" />
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+                );
+              }
+
               if (row.id === "industries" && industriesNav.length > 0) {
                 return (
                   <li key={row.id}>

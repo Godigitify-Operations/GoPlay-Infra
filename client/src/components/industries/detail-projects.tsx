@@ -64,7 +64,7 @@ export function DetailProjects({
               className="group w-[280px] shrink-0 snap-start sm:w-auto"
             >
               <Link
-                href={routes.public.projects}
+                href={routes.public.project(proj.slug)}
                 className="block rounded-[22px] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-goplay-blue focus-visible:ring-offset-4"
               >
                 <div className="relative h-[240px] w-full overflow-hidden rounded-[22px] bg-[#E6ECF2] lg:h-[290px]">
