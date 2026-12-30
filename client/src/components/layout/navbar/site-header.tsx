@@ -9,6 +9,7 @@ import { site } from "@/config/site";
 import { announcements } from "@/content/navbar";
 import { useCartCount } from "@/hooks/use-cart-count";
 import type { IndustryNavItem } from "@/lib/api/industries";
+import type { ProjectNavPayload } from "@/lib/api/projects";
 import { cn } from "@/lib/utils";
 
 import { MegaMenu } from "../mega-menu/mega-menu";
@@ -22,6 +23,7 @@ import { MobileHeaderBar, MobileSearchShelf } from "./mobile-header";
 import { MobileMenu } from "./mobile-menu";
 import { MobileSearch } from "./mobile-search";
 import { NavLinks } from "./nav-links";
+import { ProjectsMenu } from "./projects-menu";
 import { SearchPill } from "./search-pill";
 import type { NavbarUserSession } from "./types";
 
@@ -29,6 +31,7 @@ type SiteHeaderProps = {
   productGroups: MenuGroup[];
   serviceGroups: MenuGroup[];
   industriesNav?: readonly IndustryNavItem[];
+  projectsNav?: ProjectNavPayload;
   promos: MenuPromos;
   phone: string;
   email: string;
@@ -39,11 +42,13 @@ type SiteHeaderProps = {
 const hoverDelay = { open: 80, close: 250 };
 const megaMenuId = "products-services-menu";
 const industriesMenuId = "industries-menu";
+const projectsMenuId = "projects-menu";
 
 export function SiteHeader({
   productGroups,
   serviceGroups,
   industriesNav = [],
+  projectsNav,
   promos,
   phone,
   cartCount = 0,
@@ -53,6 +58,7 @@ export function SiteHeader({
   const effectiveCartCount = liveCartCount || cartCount;
   const [megaOpen, setMegaOpen] = useState(false);
   const [indOpen, setIndOpen] = useState(false);
+  const [prjOpen, setPrjOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -60,10 +66,13 @@ export function SiteHeader({
   const headerRef = useRef<HTMLElement>(null);
   const megaButtonRef = useRef<HTMLButtonElement>(null);
   const indButtonRef = useRef<HTMLButtonElement>(null);
+  const prjButtonRef = useRef<HTMLButtonElement>(null);
   const hoverTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const indTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const prjTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const openedByHover = useRef(false);
   const indOpenedByHover = useRef(false);
+  const prjOpenedByHover = useRef(false);
 
   // Scrolled state threshold: 120px (desktop compacts 84->68; mobile moves search into bar).
   useEffect(() => {
@@ -79,16 +88,21 @@ export function SiteHeader({
     () => () => {
       clearTimeout(hoverTimer.current);
       clearTimeout(indTimer.current);
+      clearTimeout(prjTimer.current);
     },
     [],
   );
 
   // Close menus on Esc, outside click, or focus leaving header.
   useEffect(() => {
-    if (!megaOpen && !indOpen) return;
+    if (!megaOpen && !indOpen && !prjOpen) return;
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
+      if (prjOpen) {
+        setPrjOpen(false);
+        prjButtonRef.current?.focus();
+      }
       if (indOpen) {
         setIndOpen(false);
         indButtonRef.current?.focus();
@@ -102,6 +116,7 @@ export function SiteHeader({
       if (!headerRef.current?.contains(event.target as Node)) {
         setMegaOpen(false);
         setIndOpen(false);
+        setPrjOpen(false);
       }
     }
 
@@ -113,21 +128,25 @@ export function SiteHeader({
       document.removeEventListener("pointerdown", onOutside);
       document.removeEventListener("focusin", onOutside);
     };
-  }, [megaOpen, indOpen]);
+  }, [megaOpen, indOpen, prjOpen]);
 
   function onHeaderClick(event: React.MouseEvent) {
     if (!(event.target as Element).closest("a")) return;
     clearTimeout(hoverTimer.current);
     clearTimeout(indTimer.current);
+    clearTimeout(prjTimer.current);
     setMegaOpen(false);
     setIndOpen(false);
+    setPrjOpen(false);
   }
 
   function onMegaEnter(event: React.PointerEvent) {
     if (event.pointerType !== "mouse") return;
     clearTimeout(hoverTimer.current);
     clearTimeout(indTimer.current);
+    clearTimeout(prjTimer.current);
     setIndOpen(false);
+    setPrjOpen(false);
     if (megaOpen) return;
     hoverTimer.current = setTimeout(() => {
       openedByHover.current = true;
@@ -145,7 +164,9 @@ export function SiteHeader({
   function onMegaClick() {
     clearTimeout(hoverTimer.current);
     clearTimeout(indTimer.current);
+    clearTimeout(prjTimer.current);
     setIndOpen(false);
+    setPrjOpen(false);
     const keepOpen = !megaOpen || openedByHover.current;
     openedByHover.current = false;
     setMegaOpen(keepOpen);
@@ -155,7 +176,9 @@ export function SiteHeader({
     if (event.pointerType !== "mouse") return;
     clearTimeout(indTimer.current);
     clearTimeout(hoverTimer.current);
+    clearTimeout(prjTimer.current);
     setMegaOpen(false);
+    setPrjOpen(false);
     if (indOpen) return;
     indTimer.current = setTimeout(() => {
       indOpenedByHover.current = true;
@@ -173,10 +196,44 @@ export function SiteHeader({
   function onIndustriesToggle() {
     clearTimeout(indTimer.current);
     clearTimeout(hoverTimer.current);
+    clearTimeout(prjTimer.current);
     setMegaOpen(false);
+    setPrjOpen(false);
     const keepOpen = !indOpen || indOpenedByHover.current;
     indOpenedByHover.current = false;
     setIndOpen(keepOpen);
+  }
+
+  function onProjectsEnter(event: React.PointerEvent) {
+    if (event.pointerType !== "mouse") return;
+    clearTimeout(prjTimer.current);
+    clearTimeout(hoverTimer.current);
+    clearTimeout(indTimer.current);
+    setMegaOpen(false);
+    setIndOpen(false);
+    if (prjOpen) return;
+    prjTimer.current = setTimeout(() => {
+      prjOpenedByHover.current = true;
+      setPrjOpen(true);
+    }, 150);
+  }
+
+  function onProjectsLeave(event: React.PointerEvent) {
+    if (event.pointerType !== "mouse") return;
+    clearTimeout(prjTimer.current);
+    if (!prjOpen || !prjOpenedByHover.current) return;
+    prjTimer.current = setTimeout(() => setPrjOpen(false), 200);
+  }
+
+  function onProjectsToggle() {
+    clearTimeout(prjTimer.current);
+    clearTimeout(hoverTimer.current);
+    clearTimeout(indTimer.current);
+    setMegaOpen(false);
+    setIndOpen(false);
+    const keepOpen = !prjOpen || prjOpenedByHover.current;
+    prjOpenedByHover.current = false;
+    setPrjOpen(keepOpen);
   }
 
   return (
@@ -238,6 +295,13 @@ export function SiteHeader({
             onIndustriesToggle={onIndustriesToggle}
             onIndustriesEnter={onIndustriesEnter}
             onIndustriesLeave={onIndustriesLeave}
+            projectsOpen={prjOpen}
+            projectsMenuId={projectsMenuId}
+            hasProjects={Boolean(projectsNav && projectsNav.items.length > 0)}
+            projectsButtonRef={prjButtonRef}
+            onProjectsToggle={onProjectsToggle}
+            onProjectsEnter={onProjectsEnter}
+            onProjectsLeave={onProjectsLeave}
           />
 
           <div className="flex shrink-0 items-center gap-2">
@@ -267,7 +331,7 @@ export function SiteHeader({
           />
         )}
 
-        {/* Industries dropdown (desktop state G) */}
+        {/* Industries dropdown */}
         {indOpen && industriesNav.length > 0 && (
           <IndustriesMenu
             id={industriesMenuId}
@@ -275,6 +339,17 @@ export function SiteHeader({
             onPointerEnter={onIndustriesEnter}
             onPointerLeave={onIndustriesLeave}
             onClose={() => setIndOpen(false)}
+          />
+        )}
+
+        {/* Projects dropdown */}
+        {prjOpen && projectsNav && projectsNav.items.length > 0 && (
+          <ProjectsMenu
+            id={projectsMenuId}
+            payload={projectsNav}
+            onPointerEnter={onProjectsEnter}
+            onPointerLeave={onProjectsLeave}
+            onClose={() => setPrjOpen(false)}
           />
         )}
       </header>
@@ -289,6 +364,7 @@ export function SiteHeader({
         session={session}
         phone={phone}
         industriesNav={industriesNav}
+        projectsNav={projectsNav}
       />
       <MobileSearch
         open={mobileSearchOpen}

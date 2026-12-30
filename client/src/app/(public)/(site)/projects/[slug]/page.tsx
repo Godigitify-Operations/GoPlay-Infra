@@ -1,69 +1,147 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { Suspense } from "react";
 
-import { LinkCardGrid } from "@/components/sections/link-card-grid";
-import { PageHero } from "@/components/sections/page-hero";
-import { Section } from "@/components/sections/section";
+import { BuildSteps } from "@/components/projects/build-steps";
+import { NextProject } from "@/components/projects/next-project";
+import { ProjectBeforeAfter } from "@/components/projects/project-before-after";
+import { ProjectBrief } from "@/components/projects/project-brief";
+import { ProjectGallery } from "@/components/projects/project-gallery";
+import { ProjectHero } from "@/components/projects/project-hero";
 import { routes } from "@/config/routes";
-import { projectsCopy } from "@/content/en/pages";
-import { QuoteSection } from "@/features/enquiries/components/quote-section";
-import { getProject, getProjects } from "@/features/projects/queries";
+import { site } from "@/config/site";
+import { getAllProjectSlugs, getProjectDetail } from "@/lib/api/projects";
+
+type ProjectPageProps = {
+  params: Promise<{ slug: string }>;
+};
 
 export async function generateStaticParams() {
-  return (await getProjects()).map((project) => ({ slug: project.slug }));
+  const slugs = await getAllProjectSlugs();
+  return slugs.map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({
   params,
-}: PageProps<"/projects/[slug]">): Promise<Metadata> {
-  const project = await getProject((await params).slug);
-  return { title: project?.title };
+}: ProjectPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const res = await getProjectDetail(slug);
+  if (res.kind !== "ok") {
+    return { title: "Project not found" };
+  }
+  const { project } = res.data;
+  const canonical = `${site.url}${routes.public.project(project.slug)}`;
+  return {
+    title: project.seoTitle,
+    description: project.seoDescription,
+    alternates: { canonical },
+    openGraph: {
+      title: `${project.seoTitle} | GoPlay Infra`,
+      description: project.seoDescription,
+      url: canonical,
+      type: "website",
+      images: [{ url: project.cover }],
+    },
+  };
 }
 
-export default async function ProjectPage({
-  params,
-}: PageProps<"/projects/[slug]">) {
+async function ProjectDetailContent({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = await getProject(slug);
-  if (!project) notFound();
-  const projects = (await getProjects()).filter((entry) => entry.slug !== slug);
+  const res = await getProjectDetail(slug);
+
+  if (res.kind === "redirect") {
+    permanentRedirect(routes.public.project(res.to));
+  }
+  if (res.kind === "not_found") {
+    notFound();
+  }
+
+  const { project, brief, steps, photos, photoCount, prev, next, similar, index, total } =
+    res.data;
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Projects",
+        item: `${site.url}${routes.public.projects}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: project.name,
+        item: `${site.url}${routes.public.project(project.slug)}`,
+      },
+    ],
+  };
+
+  const imageJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    contentUrl: `${site.url}${project.cover}`,
+    name: project.name,
+    description: project.coverAlt,
+    contentLocation: project.state
+      ? `${project.city}, ${project.state}`
+      : project.city,
+  };
 
   return (
     <>
-      <PageHero
-        title={`${projectsCopy.sample}: ${project.title}`}
-        image={project.image}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <Section title={projectsCopy.factsTitle}>
-        <dl className="grid gap-6 sm:grid-cols-2">
-          <div>
-            <dt className="text-muted-foreground">{projectsCopy.sector}</dt>
-            <dd className="text-lg font-semibold">{project.sector}</dd>
-          </div>
-          <div>
-            <dt className="text-muted-foreground">{projectsCopy.location}</dt>
-            <dd className="text-lg font-semibold">{project.location}</dd>
-          </div>
-        </dl>
-      </Section>
-      <Section muted title={projectsCopy.builtTitle}>
-        <ul className="list-disc pl-5 text-lg">
-          {project.built.map((entry) => (
-            <li key={entry}>{entry}</li>
-          ))}
-        </ul>
-      </Section>
-      <Section title={projectsCopy.relatedTitle}>
-        <LinkCardGrid
-          cards={projects.map((entry) => ({
-            href: routes.public.project(entry.slug),
-            title: `${projectsCopy.sample}: ${entry.title}`,
-            text: entry.sector,
-            image: entry.image,
-          }))}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(imageJsonLd) }}
+      />
+
+      <ProjectHero
+        project={project}
+        photoCount={photoCount}
+        prev={prev}
+        next={next}
+        index={index}
+        total={total}
+      />
+      <ProjectBrief
+        briefSummary={project.briefSummary}
+        brief={brief}
+        isSample={project.isSample}
+      />
+      {project.before && (
+        <ProjectBeforeAfter
+          before={project.before}
+          beforeAlt={project.beforeAlt}
+          after={project.cover}
+          afterAlt={project.coverAlt}
         />
-      </Section>
-      <QuoteSection />
+      )}
+      <BuildSteps
+        steps={steps}
+        durationText={project.durationText}
+        isSample={project.isSample}
+      />
+      <ProjectGallery photos={photos} />
+      <NextProject
+        next={next}
+        similar={similar}
+        index={index}
+        total={total}
+      />
     </>
+  );
+}
+
+export default function ProjectPage(props: ProjectPageProps) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+      <ProjectDetailContent {...props} />
+    </Suspense>
   );
 }

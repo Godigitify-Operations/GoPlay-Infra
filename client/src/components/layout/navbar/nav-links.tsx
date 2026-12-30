@@ -20,6 +20,13 @@ type NavLinksProps = {
   onIndustriesToggle: () => void;
   onIndustriesEnter: React.PointerEventHandler;
   onIndustriesLeave: React.PointerEventHandler;
+  projectsOpen: boolean;
+  projectsMenuId: string;
+  hasProjects: boolean;
+  projectsButtonRef: React.RefObject<HTMLButtonElement | null>;
+  onProjectsToggle: () => void;
+  onProjectsEnter: React.PointerEventHandler;
+  onProjectsLeave: React.PointerEventHandler;
 };
 
 function isActiveRoute(pathname: string, href: string, isMega?: boolean) {
@@ -43,6 +50,13 @@ function NavLinksInner({
   onIndustriesToggle,
   onIndustriesEnter,
   onIndustriesLeave,
+  projectsOpen,
+  projectsMenuId,
+  hasProjects,
+  projectsButtonRef,
+  onProjectsToggle,
+  onProjectsEnter,
+  onProjectsLeave,
 }: NavLinksProps) {
   const pathname = usePathname() || "/";
 
@@ -87,6 +101,61 @@ function NavLinksInner({
                   />
                 )}
               </button>
+            </div>
+          );
+        }
+
+        if (item.id === "projects" && hasProjects) {
+          return (
+            <div
+              key={item.id}
+              onPointerEnter={onProjectsEnter}
+              onPointerLeave={onProjectsLeave}
+              className={cn(
+                "relative inline-flex h-[38px] items-center rounded-[10px] transition-colors duration-150 hover:bg-[#F2F5F9]",
+                projectsOpen && "bg-[#F2F5F9]",
+              )}
+            >
+              <Link
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "inline-flex h-full items-center pl-2.5 pr-1 text-[14px] font-medium whitespace-nowrap text-[#142438] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#0033B8] focus-visible:rounded-l-[10px] xl:pl-3 xl:text-[15px]",
+                  (active || projectsOpen) && "font-semibold text-[#0033B8]",
+                )}
+              >
+                <span>{item.label}</span>
+              </Link>
+              <button
+                ref={projectsButtonRef}
+                type="button"
+                aria-label="Open projects menu"
+                aria-expanded={projectsOpen}
+                aria-controls={projectsMenuId}
+                onClick={onProjectsToggle}
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowDown" && !projectsOpen) {
+                    e.preventDefault();
+                    onProjectsToggle();
+                  }
+                }}
+                className={cn(
+                  "inline-flex h-full cursor-pointer items-center pl-0.5 pr-2 text-[#142438] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#0033B8] focus-visible:rounded-r-[10px] xl:pr-2.5",
+                  (active || projectsOpen) && "text-[#0033B8]",
+                )}
+              >
+                <span
+                  aria-hidden="true"
+                  data-open={projectsOpen}
+                  className="nav-caret"
+                />
+              </button>
+              {active && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-3 bottom-[4px] h-[2px] rounded-full bg-[#0033B8]"
+                />
+              )}
             </div>
           );
         }

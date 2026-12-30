@@ -20,6 +20,7 @@ import {
 } from "@/features/catalogue/queries";
 import { getContactDetails, getMenuPromos } from "@/features/content/queries";
 import { getIndustriesNav } from "@/lib/api/industries";
+import { getAllProjectSlugs, getProjectsNav } from "@/lib/api/projects";
 
 export const metadata: Metadata = {
   title: { default: site.name, template: `%s | ${site.name}` },
@@ -27,14 +28,20 @@ export const metadata: Metadata = {
 };
 
 export default async function PublicLayout({ children }: LayoutProps<"/">) {
-  const [products, services, contact, promos, industriesNav] =
+  const [products, services, contact, promos, industriesNav, projectsNav, projectSlugs] =
     await Promise.all([
       getProductGroups(),
       getServiceGroups(),
       getContactDetails(),
       getMenuPromos(),
       getIndustriesNav(),
+      getProjectsNav(),
+      getAllProjectSlugs(),
     ]);
+
+  const projectIndustryMap = Object.fromEntries(
+    projectSlugs.map((p) => [p.slug, p.industrySlug]),
+  );
 
   return (
     <SmoothScroll>
@@ -50,6 +57,7 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
             email={contact.email}
             promos={promos}
             industriesNav={industriesNav}
+            projectsNav={projectsNav}
             cartCount={0}
             session={null}
             productGroups={products.map((group) => ({
@@ -78,6 +86,7 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
         <HideOnCheckout>
           <PageCtaSwitch
             industriesNav={industriesNav}
+            projectIndustryMap={projectIndustryMap}
             globalCta={
               <Suspense fallback={null}>
                 <GlobalCta />

@@ -2129,3 +2129,24 @@ header[data-on="dark"] a[href="/quote"]:hover {
     transition: none;
   }
 }
+
+/* Projects hub: slow looping city marquee (40s) */
+@keyframes prj-cities-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.prj-cities-marquee {
+  animation: prj-cities-marquee 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prj-cities-marquee {
+    animation: none !important;
+    transform: none !important;
+  }
+}

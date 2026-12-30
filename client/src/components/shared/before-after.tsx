@@ -25,6 +25,7 @@ type BeforeAfterProps = {
   sizes?: string;
   className?: string;
   ariaLabel?: string;
+  step?: number;
   showLabels?: boolean;
   showDivider?: boolean;
   dividerClassName?: string;
@@ -50,6 +51,7 @@ export function BeforeAfter({
   sizes = "(min-width: 1024px) 92vw, 100vw",
   className,
   ariaLabel = "Before and after slider",
+  step = 1,
   showLabels = true,
   showDivider = true,
   dividerClassName,
@@ -185,7 +187,7 @@ export function BeforeAfter({
         type="range"
         min={0}
         max={100}
-        step={1}
+        step={step}
         value={pos}
         aria-label={ariaLabel}
         aria-valuetext={valueText}
