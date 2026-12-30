@@ -4,6 +4,7 @@ import { LuArrowLeft, LuArrowRight } from "react-icons/lu";
 
 import { IndustryLabel } from "@/components/industries/industry-icon";
 import { RevealSection } from "@/components/motion/reveal-section";
+import { StockPhotoTag } from "@/components/shared/stock-photo-tag";
 import { routes } from "@/config/routes";
 import type {
   ProjectDetailPayload,
@@ -69,6 +70,8 @@ export function ProjectHero({
         sizes="100vw"
         className="object-cover"
       />
+
+      <StockPhotoTag src={project.cover} className="top-3 bottom-auto" />
 
       {/* Top + bottom readability gradients */}
       <div

@@ -16,7 +16,7 @@ const MOCK_CATALOG: readonly MockCatalogEntry[] = [
     title: "Cricket turf",
     subtitle: "Artificial turf · pitch and outfield",
     href: "/products/cricket",
-    image: "/images/catalogue/cricket.jpg",
+    image: "/images/photos/cricket-nets-green.webp",
     tags: ["cricket", "turf", "pitch", "nets", "box cricket", "ground"],
   },
   {
@@ -24,7 +24,7 @@ const MOCK_CATALOG: readonly MockCatalogEntry[] = [
     title: "Cricket pitch installation",
     subtitle: "Design, build and handover",
     href: "/services/artificial-turf",
-    image: "/images/home/cricket-after.jpg",
+    image: "/images/photos/turf-closeup.webp",
     tags: ["cricket", "pitch", "installation", "turf", "build", "service"],
   },
   {
@@ -32,7 +32,7 @@ const MOCK_CATALOG: readonly MockCatalogEntry[] = [
     title: "Practice nets and cage",
     subtitle: "Nets, frames and mats",
     href: "/products/net-cage",
-    image: "/images/products/nets-and-pole.webp",
+    image: "/images/photos/cricket-nets-turf.webp",
     tags: ["cricket", "nets", "cage", "practice", "training", "poles"],
   },
   {
@@ -40,7 +40,7 @@ const MOCK_CATALOG: readonly MockCatalogEntry[] = [
     title: "Football turf",
     subtitle: "5, 7 and 11-a-side synthetic grass",
     href: "/products/football",
-    image: "/images/catalogue/football.jpg",
+    image: "/images/photos/football-corner.webp",
     tags: ["football", "turf", "soccer", "futsal", "ground"],
   },
   {
@@ -48,7 +48,7 @@ const MOCK_CATALOG: readonly MockCatalogEntry[] = [
     title: "Basketball court",
     subtitle: "PU, acrylic and court equipment",
     href: "/products/basketball",
-    image: "/images/catalogue/basketball.jpg",
+    image: "/images/photos/basketball-campus.webp",
     tags: ["basketball", "court", "hoop", "pu", "acrylic", "outdoor"],
   },
   {
@@ -56,7 +56,7 @@ const MOCK_CATALOG: readonly MockCatalogEntry[] = [
     title: "PU and acrylic flooring",
     subtitle: "Outdoor courts and multi-sport surfaces",
     href: "/services/pu-and-acrylic",
-    image: "/images/home/basketball-after.jpg",
+    image: "/images/photos/tennis-cyan.webp",
     tags: ["pu", "acrylic", "flooring", "court", "tennis", "basketball"],
   },
   {
@@ -64,7 +64,7 @@ const MOCK_CATALOG: readonly MockCatalogEntry[] = [
     title: "Tennis court",
     subtitle: "Hard and cushioned acrylic courts",
     href: "/products/tennis",
-    image: "/images/catalogue/tennis.jpg",
+    image: "/images/photos/tennis-blue.webp",
     tags: ["tennis", "court", "acrylic", "net"],
   },
   {
@@ -72,7 +72,7 @@ const MOCK_CATALOG: readonly MockCatalogEntry[] = [
     title: "Badminton court",
     subtitle: "Synthetic mat and wooden hall flooring",
     href: "/products/badminton",
-    image: "/images/products/badminton.webp",
+    image: "/images/photos/badminton-hall.webp",
     tags: ["badminton", "mat", "vinyl", "wooden", "indoor", "flooring"],
   },
   {
@@ -80,7 +80,7 @@ const MOCK_CATALOG: readonly MockCatalogEntry[] = [
     title: "Outdoor playground equipment",
     subtitle: "Slides, swings and HDPE play units",
     href: "/services/outdoor-playground",
-    image: "/images/services/swings-slides.webp",
+    image: "/images/photos/swings-park.webp",
     tags: ["playground", "slides", "swings", "kids", "play", "hdpe", "school"],
   },
   {
@@ -88,7 +88,7 @@ const MOCK_CATALOG: readonly MockCatalogEntry[] = [
     title: "Gym flooring and mats",
     subtitle: "Shock-absorbent rubber and gym mats",
     href: "/products/gym-mat",
-    image: "/images/products/gym-mat.webp",
+    image: "/images/photos/gym-floor.webp",
     tags: ["gym", "flooring", "mat", "rubber", "epdm", "fitness"],
   },
   {
@@ -96,7 +96,7 @@ const MOCK_CATALOG: readonly MockCatalogEntry[] = [
     title: "EPDM and rubber flooring",
     subtitle: "Safe play areas and jogging tracks",
     href: "/services/epdm-and-rubber",
-    image: "/images/services/epdm-floor.webp",
+    image: "/images/photos/rubber-tiles.webp",
     tags: ["epdm", "rubber", "flooring", "track", "playground", "safety"],
   },
   {
@@ -104,7 +104,7 @@ const MOCK_CATALOG: readonly MockCatalogEntry[] = [
     title: "Court systems",
     subtitle: "Complete bases, surfacing, poles and lines",
     href: "/services/court-systems",
-    image: "/images/catalogue/athletics.jpg",
+    image: "/images/photos/track-lanes.webp",
     tags: ["court", "multi sport", "track", "athletics", "service"],
   },
   {
@@ -112,7 +112,7 @@ const MOCK_CATALOG: readonly MockCatalogEntry[] = [
     title: "Outdoor gym equipment",
     subtitle: "Open-air fitness stations for parks",
     href: "/services/outdoor-gym",
-    image: "/images/catalogue/playground.jpg",
+    image: "/images/photos/rubber-tiles-gym.webp",
     tags: ["gym", "outdoor", "fitness", "park", "open gym"],
   },
   {
@@ -120,7 +120,7 @@ const MOCK_CATALOG: readonly MockCatalogEntry[] = [
     title: "School and outdoor furniture",
     subtitle: "Benches, desks and campus seating",
     href: "/services/outdoor-furniture",
-    image: "/images/services/outdoor-bench.webp",
+    image: "/images/photos/bench-park.webp",
     tags: ["furniture", "bench", "school", "outdoor", "seating"],
   },
   {
@@ -128,7 +128,7 @@ const MOCK_CATALOG: readonly MockCatalogEntry[] = [
     title: "Bowling machine",
     subtitle: "Practice machines for nets and academies",
     href: "/products/bowling-machine",
-    image: "/images/products/bowling-machine.webp",
+    image: "/images/photos/bowling-machine.webp",
     tags: ["cricket", "bowling", "machine", "training", "academy"],
   },
 ];
@@ -139,7 +139,7 @@ const MOCK_SHOP: readonly MockShopEntry[] = [
     subtitle: "Breathable team T-shirt · blue",
     price: 54900,
     href: "/shop/t-shirts/team-t-shirt-blue",
-    image: "/images/shop/tshirt-blue.webp",
+    image: "/images/photos/polo-blue.webp",
     tags: ["jersey", "t-shirt", "tshirt", "team", "cricket", "football", "blue"],
   },
   {
@@ -147,7 +147,7 @@ const MOCK_SHOP: readonly MockShopEntry[] = [
     subtitle: "Team kit · red",
     price: 69900,
     href: "/shop/t-shirts/team-t-shirt-red",
-    image: "/images/shop/tshirt-red.webp",
+    image: "/images/photos/polo-red.webp",
     tags: ["jersey", "t-shirt", "tshirt", "cricket", "match", "red", "kit"],
   },
   {
@@ -155,7 +155,7 @@ const MOCK_SHOP: readonly MockShopEntry[] = [
     subtitle: "Everyday sports tee · green",
     price: 34900,
     href: "/shop/t-shirts/team-t-shirt-green",
-    image: "/images/shop/tshirt-green.webp",
+    image: "/images/photos/tee-green.webp",
     tags: ["jersey", "t-shirt", "tshirt", "training", "green", "team"],
   },
   {
@@ -163,7 +163,7 @@ const MOCK_SHOP: readonly MockShopEntry[] = [
     subtitle: "Metal cup with base",
     price: 89900,
     href: "/shop/trophies/winner-trophy",
-    image: "/images/catalogue/trophy.svg",
+    image: "/images/photos/trophy-cup.webp",
     tags: ["trophy", "trophies", "cup", "award", "medal", "cricket", "event"],
   },
 ];

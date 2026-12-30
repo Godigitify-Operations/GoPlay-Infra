@@ -55,7 +55,7 @@ export function OrderItems({ order, status }: OrderItemsProps) {
                 className="relative size-[48px] shrink-0 overflow-hidden rounded-[12px] border border-[#EDF1F5]"
               >
                 <Image
-                  src={item.image || "/images/catalogue/trophy.svg"}
+                  src={item.image || "/images/photos/trophy-cup.webp"}
                   alt={item.name}
                   fill
                   sizes="48px"

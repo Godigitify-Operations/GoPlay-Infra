@@ -3,6 +3,7 @@ import Image from "next/image";
 import { IndustryLabel } from "@/components/industries/industry-icon";
 import { RevealSection } from "@/components/motion/reveal-section";
 import { DevTodoChip } from "@/components/shared/dev-todo-chip";
+import { StockPhotoTag } from "@/components/shared/stock-photo-tag";
 import type { ProjectStep } from "@/lib/api/projects";
 import { cn } from "@/lib/utils";
 
@@ -87,6 +88,10 @@ export function BuildSteps({
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1626]/80 via-[#0B1626]/12 to-transparent"
+                />
+                <StockPhotoTag
+                  src={step.photo}
+                  className="top-4 right-3 bottom-auto"
                 />
                 <span className="absolute top-4 left-4 rounded-full bg-white px-3 py-1 text-[11px] font-bold text-goplay-ink shadow-sm">
                   {step.timeLabel}

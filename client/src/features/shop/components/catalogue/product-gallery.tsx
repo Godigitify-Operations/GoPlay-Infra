@@ -12,6 +12,7 @@ import {
   LuZoomIn,
 } from "react-icons/lu";
 
+import { StockPhotoTag } from "@/components/shared/stock-photo-tag";
 import { cn } from "@/lib/utils";
 
 import type { ShopGalleryImage, ShopModel3D, ShopTagKey } from "../../types";
@@ -258,6 +259,8 @@ export function ProductGallery({
               {tagMeta.label}
             </span>
           )}
+
+          <StockPhotoTag src={current.src} className="top-16 right-3.5 bottom-auto" />
 
           {/* Top-right Share & Zoom buttons */}
           <div className="absolute top-3.5 right-3.5 z-10 flex items-center gap-2">

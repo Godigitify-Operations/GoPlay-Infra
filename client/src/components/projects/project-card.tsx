@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { StockPhotoTag } from "@/components/shared/stock-photo-tag";
 import { routes } from "@/config/routes";
 import type { ProjectCardItem } from "@/lib/api/projects";
 
@@ -38,6 +39,8 @@ export function ProjectCard({ project }: { project: ProjectCardItem }) {
               </span>
             </>
           )}
+
+          <StockPhotoTag src={project.cover} />
 
           {/* Hover round white "View project" bubble */}
           <span

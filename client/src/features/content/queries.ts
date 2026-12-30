@@ -19,13 +19,13 @@ export async function getMenuPromos() {
       title: "Multi-sport courts that fit any campus",
       button: "See court products",
       href: routes.public.product("multi-sports"),
-      image: "/images/menu-courts.jpg",
+      image: "/images/photos/basketball-colour.webp",
     },
     services: {
       title: "Playgrounds for schools, parks and societies",
       button: "See playgrounds",
       href: routes.public.service("outdoor-playground"),
-      image: "/images/menu-playground.jpg",
+      image: "/images/photos/playground-yellow.webp",
     },
   };
 }

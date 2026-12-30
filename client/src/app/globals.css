@@ -158,6 +158,14 @@
   html {
     @apply font-sans;
   }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-bricolage-grotesque), var(--font-figtree), sans-serif;
+  }
 }
 
 /* Public website theme. Admin keeps the :root and .dark values above. */

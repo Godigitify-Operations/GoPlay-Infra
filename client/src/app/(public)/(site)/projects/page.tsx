@@ -134,9 +134,10 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
                   Pick who it was built for, or filter by sport and city.
                 </span>
                 <span className="hidden lg:inline">
-                  Pick who it was built for, or filter by sport and city. Hover
-                  a project with a before photo to see the site before we
-                  started.
+                  Pick who it was built for, or filter by sport and city.
+                  {hub.spotlight
+                    ? " Hover a project with a before photo to see the site before we started."
+                    : null}
                 </span>
               </p>
             </div>

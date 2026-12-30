@@ -388,7 +388,7 @@ export function ProductDetailView({ detail }: ProductDetailViewProps) {
             <div className="flex items-center gap-3">
               <div className="relative size-10 shrink-0 overflow-hidden rounded-[10px] bg-[#F5F7FA]">
                 <Image
-                  src={selectedColour.images[0]?.src ?? product.images[0] ?? "/images/shop/tshirt-blue.webp"}
+                  src={selectedColour.images[0]?.src ?? product.images[0] ?? "/images/photos/polo-blue.webp"}
                   alt=""
                   fill
                   sizes="40px"
@@ -771,7 +771,7 @@ export function ProductDetailView({ detail }: ProductDetailViewProps) {
                           className="relative h-[96px] w-full overflow-hidden rounded-[12px]"
                         >
                           <Image
-                            src={item.images[0] ?? "/images/catalogue/trophy.svg"}
+                            src={item.images[0] ?? "/images/photos/trophy-cup.webp"}
                             alt={item.name}
                             fill
                             sizes="140px"

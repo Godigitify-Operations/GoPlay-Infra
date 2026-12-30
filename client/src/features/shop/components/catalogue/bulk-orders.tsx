@@ -7,8 +7,8 @@ import { DevTodoChip } from "@/components/shared/dev-todo-chip";
 const BULK_SHIRTS = [
   {
     num: "07",
-    src: "/images/shop/tshirt-blue.webp",
-    alt: "Royal blue team jersey",
+    src: "/images/photos/polo-blue.webp",
+    alt: "Royal blue polo",
     tint: "#EEF3FD",
     size: "h-[88px] w-[72px] sm:h-[112px] sm:w-[90px]",
     rotate: "-rotate-6",
@@ -16,8 +16,8 @@ const BULK_SHIRTS = [
   },
   {
     num: "10",
-    src: "/images/shop/tshirt-red.webp",
-    alt: "Red match jersey",
+    src: "/images/photos/polo-red.webp",
+    alt: "Red polo",
     tint: "#FDECEC",
     size: "h-[98px] w-[80px] sm:h-[126px] sm:w-[100px]",
     rotate: "-rotate-3",
@@ -25,8 +25,8 @@ const BULK_SHIRTS = [
   },
   {
     num: "18",
-    src: "/images/shop/tshirt-yellow.webp",
-    alt: "Yellow sports jersey",
+    src: "/images/photos/tee-yellow.webp",
+    alt: "Yellow T-shirt",
     tint: "#FFF6D6",
     size: "h-[112px] w-[92px] sm:h-[146px] sm:w-[116px]",
     rotate: "rotate-0",
@@ -34,7 +34,7 @@ const BULK_SHIRTS = [
   },
   {
     num: "23",
-    src: "/images/shop/tshirt-green.webp",
+    src: "/images/photos/tee-green.webp",
     alt: "Green training tee",
     tint: "#E8F6E6",
     size: "h-[98px] w-[80px] sm:h-[126px] sm:w-[100px]",
@@ -43,7 +43,7 @@ const BULK_SHIRTS = [
   },
   {
     num: "45",
-    src: "/images/shop/tshirt-white-polo.webp",
+    src: "/images/photos/polo-white.webp",
     alt: "White school polo",
     tint: "#F0F4F8",
     size: "h-[88px] w-[72px] sm:h-[112px] sm:w-[90px]",

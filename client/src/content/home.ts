@@ -19,16 +19,16 @@ export const homeData = {
     primaryCta: { label: "Get a free quote", href: routes.public.quote },
     secondaryCta: { label: "Call us", href: "tel:+919876543210" }, // TODO(content)
     before: {
-      image: "/images/home/goplay-court-before.jpg",
-      tallImage: "/images/home/goplay-court-before-tall.jpg",
-      alt: "Empty, cracked concrete ground before the work",
-      label: "Before · dusty plot",
+      image: "/images/photos/bare-field.webp",
+      tallImage: "/images/photos/bare-field.webp",
+      alt: "Dry, open field before any sports surface",
+      label: "Example · dusty plot",
     },
     after: {
-      image: "/images/home/goplay-court-after.jpg",
-      tallImage: "/images/home/goplay-court-after-tall.jpg",
-      alt: "The same ground as a finished blue and green tennis court under floodlights",
-      label: "After · GoPlay turf",
+      image: "/images/photos/tennis-cyan.webp",
+      tallImage: "/images/photos/tennis-cyan.webp",
+      alt: "Bright blue outdoor hard tennis court",
+      label: "Example · tennis court",
     },
     slider: {
       label: "Compare the ground before and after",
@@ -36,135 +36,135 @@ export const homeData = {
       dragging: "Building the ground...",
     },
     // 8 sports in the hero carousel. Each slide supports its own before/after pair.
-    // Football, Cricket, Basketball, Tennis, Badminton, and Pickleball use matched pixel-aligned pairs.
-    // TODO(content): generate matching after edits for Athletics and Playground when quota resets.
+    // Real, licensed photos of different places (see /photo-credits), so labels say "Example".
+    // TODO(content): replace with GoPlay before/after pairs taken from the same spot.
     slides: [
       {
         id: "football",
         sport: "Football",
         before: {
-          image: "/images/home/football-before.jpg",
-          tallImage: "/images/home/football-before.jpg",
-          alt: "Empty dusty mud plot before football turf installation",
-          label: "Before · dusty plot",
+          image: "/images/photos/bare-field.webp",
+          tallImage: "/images/photos/bare-field.webp",
+          alt: "Dry, open field before any sports surface",
+          label: "Example · dusty plot",
         },
         after: {
-          image: "/images/home/football-after.jpg",
-          tallImage: "/images/home/football-after.jpg",
-          alt: "Finished 7-a-side green artificial football turf with floodlights on",
-          label: "After · Football turf",
+          image: "/images/photos/football-corner.webp",
+          tallImage: "/images/photos/football-corner.webp",
+          alt: "Corner of a green artificial turf football pitch with a goal",
+          label: "Example · football turf",
         },
       },
       {
         id: "cricket",
         sport: "Cricket",
         before: {
-          image: "/images/home/cricket-before.jpg",
-          tallImage: "/images/home/cricket-before.jpg",
-          alt: "Empty rooftop plot before box cricket arena installation",
-          label: "Before · bare rooftop",
+          image: "/images/photos/bare-plot.webp",
+          tallImage: "/images/photos/bare-plot.webp",
+          alt: "Empty, uneven plot of land",
+          label: "Example · bare rooftop",
         },
         after: {
-          image: "/images/home/cricket-after.jpg",
-          tallImage: "/images/home/cricket-after.jpg",
-          alt: "Finished rooftop box cricket arena with turf, netting, and floodlights",
-          label: "After · Box cricket",
+          image: "/images/photos/cricket-nets-green.webp",
+          tallImage: "/images/photos/cricket-nets-green.webp",
+          alt: "Cricket practice nets over bright green turf lanes",
+          label: "Example · box cricket",
         },
       },
       {
         id: "basketball",
         sport: "Basketball",
         before: {
-          image: "/images/home/basketball-before.jpg",
-          tallImage: "/images/home/basketball-before.jpg",
-          alt: "Cracked faded concrete court before basketball court build",
-          label: "Before · cracked court",
+          image: "/images/photos/bare-court.webp",
+          tallImage: "/images/photos/bare-court.webp",
+          alt: "Bare concrete slab on open ground",
+          label: "Example · cracked court",
         },
         after: {
-          image: "/images/home/basketball-after.jpg",
-          tallImage: "/images/home/basketball-after.jpg",
-          alt: "Finished blue and red acrylic basketball court with students playing",
-          label: "After · Basketball court",
+          image: "/images/photos/basketball-campus.webp",
+          tallImage: "/images/photos/basketball-campus.webp",
+          alt: "Blue outdoor basketball court on a campus",
+          label: "Example · basketball court",
         },
       },
       {
         id: "tennis",
         sport: "Tennis",
         before: {
-          image: "/images/home/goplay-court-before.jpg",
-          tallImage: "/images/home/goplay-court-before-tall.jpg",
-          alt: "Empty, cracked concrete ground before tennis court build",
-          label: "Before · dusty plot",
+          image: "/images/photos/bare-plot.webp",
+          tallImage: "/images/photos/bare-plot.webp",
+          alt: "Empty, uneven plot of land",
+          label: "Example · dusty plot",
         },
         after: {
-          image: "/images/home/goplay-court-after.jpg",
-          tallImage: "/images/home/goplay-court-after-tall.jpg",
-          alt: "Finished blue and green tennis court under floodlights",
-          label: "After · Tennis court",
+          image: "/images/photos/tennis-cyan.webp",
+          tallImage: "/images/photos/tennis-cyan.webp",
+          alt: "Bright blue outdoor hard tennis court",
+          label: "Example · tennis court",
         },
       },
       {
         id: "badminton",
         sport: "Badminton",
         before: {
-          image: "/images/home/badminton-before.jpg",
-          tallImage: "/images/home/badminton-before.jpg",
-          alt: "Empty indoor hall with stained cement floor before badminton court",
-          label: "Before · bare hall",
+          image: "/images/photos/bare-hall.webp",
+          tallImage: "/images/photos/bare-hall.webp",
+          alt: "Empty indoor hall with a worn floor",
+          label: "Example · bare hall",
         },
         after: {
-          image: "/images/home/badminton-after.jpg",
-          tallImage: "/images/home/badminton-after.jpg",
-          alt: "Finished green synthetic PU indoor badminton court with LED lights",
-          label: "After · Badminton court",
+          image: "/images/photos/badminton-hall.webp",
+          tallImage: "/images/photos/badminton-hall.webp",
+          alt: "Indoor badminton courts with teal synthetic flooring",
+          label: "Example · badminton court",
         },
       },
       {
         id: "pickleball",
         sport: "Pickleball",
         before: {
-          image: "/images/home/pickleball-before.jpg",
-          tallImage: "/images/home/pickleball-before.jpg",
-          alt: "Cracked concrete area in housing society before pickleball courts",
-          label: "Before · cracked concrete",
+          image: "/images/photos/bare-court.webp",
+          tallImage: "/images/photos/bare-court.webp",
+          alt: "Bare concrete slab on open ground",
+          label: "Example · cracked concrete",
         },
         after: {
-          image: "/images/home/pickleball-after.jpg",
-          tallImage: "/images/home/pickleball-after.jpg",
-          alt: "Two finished blue and green acrylic pickleball courts under floodlights",
-          label: "After · Pickleball courts",
+          image: "/images/photos/pickleball-courts.webp",
+          tallImage: "/images/photos/pickleball-courts.webp",
+          alt: "Outdoor pickleball courts in blue and green",
+          label: "Example · pickleball courts",
         },
       },
       {
         id: "athletics",
         sport: "Athletics",
         before: {
-          image: "/images/home/athletics-before.jpg",
-          tallImage: "/images/home/athletics-before.jpg",
-          alt: "Dusty brown mud track around a dry school field",
-          label: "Before · mud track",
+          image: "/images/photos/bare-dirt.webp",
+          tallImage: "/images/photos/bare-dirt.webp",
+          alt: "Dirt path around a dry field",
+          label: "Example · mud track",
         },
         after: {
-          image: "/images/catalogue/athletics.jpg",
-          tallImage: "/images/catalogue/athletics.jpg",
-          alt: "Finished synthetic athletics running track",
-          label: "After · Athletics track",
+          image: "/images/photos/track-lanes.webp",
+          tallImage: "/images/photos/track-lanes.webp",
+          alt: "Numbered lanes on a red synthetic running track",
+          label: "Example · athletics track",
         },
       },
       {
         id: "playground",
         sport: "Playground",
         before: {
-          image: "/images/home/playground-before.jpg",
-          tallImage: "/images/home/playground-before.jpg",
-          alt: "Empty dusty corner of a residential garden before playground",
-          label: "Before · bare corner",
+          image: "/images/photos/bare-field.webp",
+          tallImage: "/images/photos/bare-field.webp",
+          alt: "Dry, open field before any sports surface",
+          label: "Example · bare corner",
         },
         after: {
-          image: "/images/catalogue/playground.jpg",
-          tallImage: "/images/catalogue/playground.jpg",
-          alt: "Finished outdoor kids playground with safe EPDM flooring",
-          label: "After · Playground",
+          image: "/images/photos/playground-yellow.webp",
+          tallImage: "/images/photos/playground-yellow.webp",
+          alt: "Climbing frame and slide on yellow safety flooring",
+          label: "Example · playground",
         },
       },
     ],
@@ -242,7 +242,7 @@ export const homeData = {
         name: "Football",
         sizePill: "Custom size", // TODO(content): confirm standard size pill
         meta: "3 surfaces · from ₹95/sq ft", // TODO(content)
-        image: "/images/catalogue/football.jpg",
+        image: "/images/photos/football-stand.webp",
         href: routes.public.product("football"),
       },
       {
@@ -250,7 +250,7 @@ export const homeData = {
         name: "Cricket",
         sizePill: "Custom size", // TODO(content)
         meta: "3 surfaces · from ₹85/sq ft", // TODO(content)
-        image: "/images/catalogue/cricket.jpg",
+        image: "/images/photos/cricket-nets-lanes.webp",
         href: routes.public.product("cricket"),
       },
       {
@@ -258,7 +258,7 @@ export const homeData = {
         name: "Basketball",
         sizePill: "Standard size", // TODO(content)
         meta: "3 surfaces · from ₹110/sq ft", // TODO(content)
-        image: "/images/catalogue/basketball.jpg",
+        image: "/images/photos/basketball-campus.webp",
         href: routes.public.product("basketball"),
       },
       {
@@ -266,7 +266,7 @@ export const homeData = {
         name: "Tennis",
         sizePill: "Standard size", // TODO(content)
         meta: "3 surfaces · from ₹120/sq ft", // TODO(content)
-        image: "/images/catalogue/tennis.jpg",
+        image: "/images/photos/tennis-blue.webp",
         href: routes.public.product("tennis"),
       },
       {
@@ -274,7 +274,7 @@ export const homeData = {
         name: "Badminton",
         sizePill: "Standard size", // TODO(content)
         meta: "3 surfaces · from ₹135/sq ft", // TODO(content)
-        image: "/images/catalogue/badminton.jpg",
+        image: "/images/photos/badminton-hall.webp",
         href: routes.public.product("badminton"),
       },
       {
@@ -282,7 +282,7 @@ export const homeData = {
         name: "Athletics",
         sizePill: "Custom size", // TODO(content)
         meta: "2 surfaces · from ₹165/sq ft", // TODO(content)
-        image: "/images/catalogue/athletics.jpg",
+        image: "/images/photos/track-grandstand.webp",
         href: routes.public.product("athletics"),
       },
       {
@@ -290,7 +290,7 @@ export const homeData = {
         name: "Hockey",
         sizePill: "Standard size", // TODO(content)
         meta: "2 surfaces · from ₹105/sq ft", // TODO(content)
-        image: "/images/menu-courts.jpg",
+        image: "/images/photos/hockey-blue.webp",
         href: routes.public.product("hockey"),
       },
       {
@@ -298,7 +298,7 @@ export const homeData = {
         name: "Playground",
         sizePill: "Custom size", // TODO(content)
         meta: "3 surfaces · from ₹150/sq ft", // TODO(content)
-        image: "/images/catalogue/playground.jpg",
+        image: "/images/photos/playground-tower.webp",
         href: routes.public.product("kids-play"),
       },
     ],
@@ -343,7 +343,7 @@ export const homeData = {
         name: "Surfaces and flooring",
         summary:
           "Artificial turf, PU & acrylic courts, EPDM rubber, sprung wooden flooring, vinyl sheets, and interlocking tiles.",
-        image: "/images/catalogue/football.jpg",
+        image: "/images/photos/turf-rolls.webp",
         href: `${routes.public.services}#surfaces`,
       },
       {
@@ -352,7 +352,7 @@ export const homeData = {
         name: "Play equipment",
         summary:
           "Outdoor playground towers, HDPE play systems, slides, swings, seesaws, and padded indoor soft play zones.",
-        image: "/images/catalogue/playground.jpg",
+        image: "/images/photos/playground-yellow.webp",
         href: `${routes.public.services}#play`,
       },
       {
@@ -361,7 +361,7 @@ export const homeData = {
         name: "Courts, grounds and training",
         summary:
           "Complete court systems, running tracks, bowling machines, practice cages, nets, and regulation goal posts.",
-        image: "/images/catalogue/basketball.jpg",
+        image: "/images/photos/basketball-night.webp",
         href: `${routes.public.services}#courts`,
       },
       {
@@ -370,7 +370,7 @@ export const homeData = {
         name: "Fitness",
         summary:
           "Weather-resistant outdoor gym stations designed for parks, housing societies, campuses, and walking tracks.",
-        image: "/images/catalogue/tennis.jpg",
+        image: "/images/photos/gym-room.webp",
         href: `${routes.public.services}#fitness`,
       },
       {
@@ -379,7 +379,7 @@ export const homeData = {
         name: "Furniture",
         summary:
           "Ergonomic school desks, classroom storage, spectator benches, and durable outdoor seating.",
-        image: "/images/catalogue/wooden.jpg",
+        image: "/images/photos/bench-timber.webp",
         href: `${routes.public.services}#furniture`,
       },
     ],
@@ -401,7 +401,7 @@ export const homeData = {
         life: "8–10 years", // TODO(content)
         maintenance: "Low (occasional brushing)",
         price: "₹95–160 / sq ft", // TODO(content)
-        image: "/images/catalogue/football.jpg",
+        image: "/images/photos/turf-closeup.webp",
       },
       {
         id: "pu-acrylic",
@@ -411,7 +411,7 @@ export const homeData = {
         life: "7–9 years", // TODO(content)
         maintenance: "Low (periodic wash)",
         price: "₹110–190 / sq ft", // TODO(content)
-        image: "/images/menu-courts.jpg",
+        image: "/images/photos/basketball-blue-circle.webp",
       },
       {
         id: "epdm-rubber",
@@ -421,7 +421,7 @@ export const homeData = {
         life: "8–12 years", // TODO(content)
         maintenance: "Very low",
         price: "₹150–260 / sq ft", // TODO(content)
-        image: "/images/catalogue/playground.jpg",
+        image: "/images/photos/rubber-tiles.webp",
       },
       {
         id: "wooden",
@@ -431,7 +431,7 @@ export const homeData = {
         life: "15+ years", // TODO(content)
         maintenance: "Moderate (re-polish)",
         price: "₹320–550 / sq ft", // TODO(content)
-        image: "/images/catalogue/wooden.jpg",
+        image: "/images/photos/badminton-wood-hall.webp",
       },
       {
         id: "vinyl",
@@ -441,7 +441,7 @@ export const homeData = {
         life: "6–8 years", // TODO(content)
         maintenance: "Low (damp mop)",
         price: "₹135–240 / sq ft", // TODO(content)
-        image: "/images/catalogue/badminton.jpg",
+        image: "/images/photos/futsal-blue-hall.webp",
       },
       {
         id: "flex-tiles",
@@ -451,7 +451,7 @@ export const homeData = {
         life: "8–10 years", // TODO(content)
         maintenance: "Very low",
         price: "₹115–185 / sq ft", // TODO(content)
-        image: "/images/catalogue/tennis.jpg",
+        image: "/images/photos/basketball-colour.webp",
       },
     ],
     colourPicker: {
@@ -495,7 +495,7 @@ export const whyGoplay = {
   sub: "We plan, supply, build and look after your ground ourselves, so one team answers for the result. No hand-offs, no blame game.",
   note: "Free across India", // TODO(content): confirm free site visit cities
   cta: { label: "Book a free site visit", href: "/contact?type=site-visit" },
-  teamPhoto: "/images/home/football-after.jpg", // TODO(content): replace with real GoPlay team photo
+  teamPhoto: "/images/photos/football-five-a-side.webp", // TODO(content): replace with real GoPlay team photo
   steps: [
     {
       title: "Site visit",
@@ -524,8 +524,8 @@ export const whyGoplay = {
     title: "Play on after sunset",
     text: "LED floodlights planned for even light across the court, with no dark corners.",
     // TODO(content): replace with real floodlit GoPlay project photo pair when ready
-    imageOff: "/images/home/goplay-court-after.jpg",
-    imageLit: "/images/home/goplay-court-after.jpg",
+    imageOff: "/images/photos/tennis-night.webp",
+    imageLit: "/images/photos/tennis-night.webp",
   },
   certificates: {
     title: "Material test certificates",
@@ -564,7 +564,7 @@ export const sports = [
     slug: "football",
     name: "Football",
     icon: "football",
-    photo: "/images/home/football-after.jpg",
+    photo: "/images/photos/football-five-a-side.webp",
     line: "Artificial turf pitches for schools, societies and academies, from 5-a-side to full size.",
     surfaces: [
       ["Artificial turf", "#1B9800"],
@@ -580,7 +580,7 @@ export const sports = [
     slug: "cricket",
     name: "Cricket",
     icon: "cricket",
-    photo: "/images/home/cricket-after.jpg",
+    photo: "/images/photos/cricket-nets-turf.webp",
     line: "Box cricket arenas, practice nets and turf pitches that play true in every season.",
     surfaces: [
       ["Cricket turf", "#1B9800"],
@@ -596,7 +596,7 @@ export const sports = [
     slug: "basketball",
     name: "Basketball",
     icon: "basketball",
-    photo: "/images/home/basketball-after.jpg",
+    photo: "/images/photos/basketball-rain.webp",
     line: "Cushioned courts with sharp lines, built for school games and club play.",
     surfaces: [
       ["PU / acrylic", "#0033B8"],
@@ -612,7 +612,7 @@ export const sports = [
     slug: "tennis",
     name: "Tennis",
     icon: "tennis",
-    photo: "/images/home/goplay-court-after.jpg",
+    photo: "/images/photos/tennis-stadium.webp",
     line: "Hard courts and artificial grass courts with even bounce and fast drainage.",
     surfaces: [
       ["Acrylic hard court", "#0033B8"],
@@ -628,7 +628,7 @@ export const sports = [
     slug: "multi-sport",
     name: "Multi-sport",
     icon: "multi",
-    photo: "/images/menu-courts.jpg",
+    photo: "/images/photos/basketball-colour.webp",
     line: "One court, many games: football, basketball and more, marked in clear colours.",
     surfaces: [
       ["PU / acrylic", "#7B4FD1"],
@@ -644,7 +644,7 @@ export const sports = [
     slug: "athletics",
     name: "Athletics",
     icon: "track",
-    photo: "/images/catalogue/athletics.jpg",
+    photo: "/images/photos/track-numbers.webp",
     line: "Synthetic running tracks with lane marking, for schools, stadiums and campuses.",
     surfaces: [
       ["PU synthetic track", "#C4422F"],
@@ -660,7 +660,7 @@ export const sports = [
     slug: "playground",
     name: "Playground",
     icon: "slide",
-    photo: "/images/catalogue/playground.jpg",
+    photo: "/images/photos/playground-blue.webp",
     line: "Safe, colourful play areas with soft flooring under every swing and slide.",
     surfaces: [
       ["EPDM rubber flooring", "#E6222E"],
@@ -676,7 +676,7 @@ export const sports = [
     slug: "outdoor-gym",
     name: "Outdoor gym",
     icon: "gym",
-    photo: "/images/catalogue/tennis.jpg",
+    photo: "/images/photos/rubber-tiles-gym.webp",
     line: "Weather-proof outdoor fitness stations on rubber flooring, for parks and societies.",
     surfaces: [
       ["Rubber tiles", "#142438"],
@@ -712,16 +712,16 @@ export type LineupProduct = {
 // 26 products across 5 groups. Matching real photos first inside "All".
 // TODO(content): confirm each spec line with GoPlay and replace null entries with real product photos.
 export const productsLineup: readonly LineupProduct[] = [
-  { slug: "cricket", name: "Cricket", group: "sports", spec: "Turf pitches, mats and practice nets", icon: "cricket", photo: "/images/home/cricket-after.jpg" },
-  { slug: "football", name: "Football", group: "sports", spec: "Turf, goals and nets", icon: "football", photo: "/images/home/football-after.jpg" },
-  { slug: "basketball", name: "Basketball", group: "sports", spec: "Poles, boards and rings", icon: "basketball", photo: "/images/home/basketball-after.jpg" },
-  { slug: "tennis", name: "Tennis", group: "sports", spec: "Posts, nets and court kit", icon: "tennis", photo: "/images/home/goplay-court-after.jpg" },
-  { slug: "multi-sports", name: "Multi Sports", group: "sports", spec: "Combined goal-and-hoop units", icon: "multi", photo: "/images/menu-courts.jpg" },
-  { slug: "athletics", name: "Athletics", group: "sports", spec: "Hurdles, blocks and jump kit", icon: "track", photo: "/images/catalogue/athletics.jpg" },
-  { slug: "kids-play", name: "Kid's Play", group: "sports", spec: "Mini goals and play kits", icon: "kid", photo: "/images/catalogue/playground.jpg" },
-  { slug: "badminton", name: "Badminton", group: "sports", spec: "Court mats, posts and nets", icon: "shuttle", photo: "/images/home/badminton-after.jpg" },
-  { slug: "swings", name: "Swings", group: "play", spec: "Swings, slides and seesaws", icon: "swing", photo: "/images/menu-playground.jpg" },
-  { slug: "wooden", name: "Wooden", group: "flooring", spec: "Indoor wooden courts", icon: "wood", photo: "/images/catalogue/wooden.jpg" },
+  { slug: "cricket", name: "Cricket", group: "sports", spec: "Turf pitches, mats and practice nets", icon: "cricket", photo: "/images/photos/cricket-nets-row.webp" },
+  { slug: "football", name: "Football", group: "sports", spec: "Turf, goals and nets", icon: "football", photo: "/images/photos/football-corner.webp" },
+  { slug: "basketball", name: "Basketball", group: "sports", spec: "Poles, boards and rings", icon: "basketball", photo: "/images/photos/basketball-night.webp" },
+  { slug: "tennis", name: "Tennis", group: "sports", spec: "Posts, nets and court kit", icon: "tennis", photo: "/images/photos/tennis-net.webp" },
+  { slug: "multi-sports", name: "Multi Sports", group: "sports", spec: "Combined goal-and-hoop units", icon: "multi", photo: "/images/photos/basketball-colour.webp" },
+  { slug: "athletics", name: "Athletics", group: "sports", spec: "Hurdles, blocks and jump kit", icon: "track", photo: "/images/photos/track-closeup.webp" },
+  { slug: "kids-play", name: "Kid's Play", group: "sports", spec: "Mini goals and play kits", icon: "kid", photo: "/images/photos/playground-park-india.webp" },
+  { slug: "badminton", name: "Badminton", group: "sports", spec: "Court mats, posts and nets", icon: "shuttle", photo: "/images/photos/badminton-shuttles.webp" },
+  { slug: "swings", name: "Swings", group: "play", spec: "Swings, slides and seesaws", icon: "swing", photo: "/images/photos/swings-park.webp" },
+  { slug: "wooden", name: "Wooden", group: "flooring", spec: "Indoor wooden courts", icon: "wood", photo: "/images/photos/wood-floor.webp" },
   { slug: "hockey", name: "Hockey", group: "sports", spec: "Goals and turf kit", icon: "hockey", photo: null },
   { slug: "volleyball", name: "Volleyball", group: "sports", spec: "Posts, nets and antennas", icon: "volley", photo: null },
   { slug: "golf", name: "Golf", group: "sports", spec: "Putting greens and practice nets", icon: "golf", photo: null },
@@ -908,7 +908,7 @@ export const serviceGroupsHome: readonly HomeServiceGroup[] = [
     name: "Sports surfaces and flooring",
     short: "Surfaces",
     accent: "#5BC94A",
-    photo: "/images/catalogue/football.jpg",
+    photo: "/images/photos/football-wide.webp",
     line: "Turf, PU, acrylic, rubber, wooden and vinyl floors for every sport.",
     bestFor: ["Schools", "Academies", "Stadiums"],
     items: [
@@ -927,7 +927,7 @@ export const serviceGroupsHome: readonly HomeServiceGroup[] = [
     name: "Play equipment",
     short: "Play",
     accent: "#FF6B73",
-    photo: "/images/menu-playground.jpg",
+    photo: "/images/photos/playground-tower.webp",
     line: "Safe, colourful play for parks, schools, societies and indoor zones.",
     bestFor: ["Parks", "Schools", "Societies"],
     items: [
@@ -943,7 +943,7 @@ export const serviceGroupsHome: readonly HomeServiceGroup[] = [
     name: "Courts, grounds and training",
     short: "Courts",
     accent: "#00A9E0",
-    photo: "/images/menu-courts.jpg",
+    photo: "/images/photos/tennis-towers.webp",
     line: "Complete courts, grounds and tracks, plus the kit to train on them.",
     bestFor: ["Academies", "Clubs", "Campuses"],
     items: [
@@ -1194,8 +1194,8 @@ export const featuredProject: FeaturedProjectData = {
   isRepresentative: true,
   title: "School football ground",
   city: "Jaipur, Rajasthan",
-  before: "/images/home/football-before.jpg",
-  after: "/images/home/football-after.jpg",
+  before: "/images/photos/bare-field.webp",
+  after: "/images/photos/football-wide.webp",
   altBefore: "Empty dusty plot before turf installation (representative image)",
   altAfter: "Finished green artificial turf football ground (representative image)",
   facts: [
@@ -1217,7 +1217,7 @@ export const homeProjectsFallback: readonly HomeProjectCard[] = [
     segmentLabel: "Schools",
     surface: "Artificial turf",
     size: "18,000 sq ft",
-    cover: "/images/home/football-after.jpg",
+    cover: "/images/photos/football-corner.webp",
   },
   {
     slug: "sample-society-basketball-court",
@@ -1227,7 +1227,7 @@ export const homeProjectsFallback: readonly HomeProjectCard[] = [
     segmentLabel: "Societies",
     surface: "PU / acrylic",
     size: "4,200 sq ft",
-    cover: "/images/home/basketball-after.jpg",
+    cover: "/images/photos/basketball-campus.webp",
   },
   {
     slug: "sample-academy-tennis-courts",
@@ -1237,7 +1237,7 @@ export const homeProjectsFallback: readonly HomeProjectCard[] = [
     segmentLabel: "Academies",
     surface: "Acrylic hard court",
     size: "2 courts",
-    cover: "/images/home/goplay-court-after.jpg",
+    cover: "/images/photos/tennis-blue.webp",
   },
   {
     slug: "sample-park-playground",
@@ -1247,7 +1247,7 @@ export const homeProjectsFallback: readonly HomeProjectCard[] = [
     segmentLabel: "Public spaces",
     surface: "EPDM rubber",
     size: "3,400 sq ft",
-    cover: "/images/catalogue/playground.jpg",
+    cover: "/images/photos/playground-park-india.webp",
   },
   {
     slug: "sample-school-running-track",
@@ -1257,7 +1257,7 @@ export const homeProjectsFallback: readonly HomeProjectCard[] = [
     segmentLabel: "Schools",
     surface: "PU synthetic track",
     size: "200 m track",
-    cover: "/images/catalogue/athletics.jpg",
+    cover: "/images/photos/track-lanes.webp",
   },
   {
     slug: "sample-society-box-cricket",
@@ -1267,7 +1267,7 @@ export const homeProjectsFallback: readonly HomeProjectCard[] = [
     segmentLabel: "Societies",
     surface: "Cricket turf",
     size: "6,000 sq ft",
-    cover: "/images/home/cricket-after.jpg",
+    cover: "/images/photos/cricket-nets-green.webp",
   },
 ];
 
@@ -1321,7 +1321,7 @@ export const ownerSegments: readonly OwnerSegmentItem[] = [
     icon: "school",
     color: "#0033B8",
     lightText: true,
-    photo: "/images/home/football-after.jpg",
+    photo: "/images/photos/football-five-a-side.webp",
     line: "Safe, tough grounds that take a whole school day, every day.",
     needs: [
       "Safe surfaces for daily use",
@@ -1341,7 +1341,7 @@ export const ownerSegments: readonly OwnerSegmentItem[] = [
     icon: "medal",
     color: "#1B9800",
     lightText: true,
-    photo: "/images/home/goplay-court-after.jpg",
+    photo: "/images/photos/tennis-stadium.webp",
     line: "Pro-grade play for coaching, matches and evening batches.",
     needs: [
       "True bounce and pace",
@@ -1361,7 +1361,7 @@ export const ownerSegments: readonly OwnerSegmentItem[] = [
     icon: "building",
     color: "#00A9E0",
     lightText: false, // Ink text on Cyan for WCAG AA contrast
-    photo: "/images/home/basketball-after.jpg",
+    photo: "/images/photos/tennis-towers.webp",
     line: "Compact courts and play areas that residents and guests love.",
     needs: [
       "Courts that fit small plots",
@@ -1381,7 +1381,7 @@ export const ownerSegments: readonly OwnerSegmentItem[] = [
     icon: "city",
     color: "#E6222E",
     lightText: true,
-    photo: "/images/menu-playground.jpg",
+    photo: "/images/photos/playground-park-india.webp",
     line: "Parks, tracks and open gyms built for heavy daily use.",
     needs: [
       "Built for heavy footfall",
@@ -1401,7 +1401,7 @@ export const ownerSegments: readonly OwnerSegmentItem[] = [
     icon: "home",
     color: "#FFCC0D",
     lightText: false, // Ink text on Sun Yellow for WCAG AA contrast
-    photo: "/images/home/cricket-after.jpg",
+    photo: "/images/photos/pickleball-indoor.webp",
     line: "Rooftop courts, backyard pitches and office fitness zones.",
     needs: [
       "Rooftop and backyard sizes",
@@ -1510,7 +1510,7 @@ export const devSampleShopProducts = {
       mrp: 79900,
       colours: ["#0033B8", "#E6222E", "#1B9800", "#142438"],
       tint: "#E8F0FF",
-      images: { front: "/images/shop/tshirt-blue.webp", back: "/images/shop/tshirt-blue-folded.webp" },
+      images: { front: "/images/photos/polo-blue.webp", back: "/images/photos/polo-blue-folded.webp" },
     },
     {
       slug: "cotton-training-tee",
@@ -1522,7 +1522,7 @@ export const devSampleShopProducts = {
       mrp: 49900,
       colours: ["#1B9800", "#142438", "#FFFFFF"],
       tint: "#EAF6E6",
-      images: { front: "/images/shop/tshirt-green.webp", back: "/images/shop/tshirt-green-folded.webp" },
+      images: { front: "/images/photos/tee-green.webp", back: "/images/photos/tee-green-detail.webp" },
     },
     {
       slug: "coach-polo",
@@ -1534,7 +1534,7 @@ export const devSampleShopProducts = {
       mrp: 89900,
       colours: ["#142438", "#0033B8"],
       tint: "#EBEEF4",
-      images: { front: "/images/shop/tshirt-navy.webp", back: "/images/shop/tshirt-navy-hung.webp" },
+      images: { front: "/images/photos/polo-navy.webp", back: "/images/photos/polo-stack.webp" },
     },
     {
       slug: "team-hoodie",
@@ -1546,7 +1546,7 @@ export const devSampleShopProducts = {
       mrp: 139900,
       colours: ["#E6222E", "#142438", "#4A5B73"],
       tint: "#FDECEC",
-      images: { front: "/images/shop/tshirt-red.webp", back: "/images/shop/tshirt-red-folded.webp" },
+      images: { front: "/images/photos/hoodie-red.webp" },
     },
   ],
   trophies: [
@@ -1560,7 +1560,7 @@ export const devSampleShopProducts = {
       mrp: null,
       colours: ["#FFCC0D", "#C0C7D1"],
       tint: "#FFF8E1",
-      images: { front: "/images/catalogue/trophy.svg" },
+      images: { front: "/images/photos/trophy-cup.webp" },
     },
     {
       slug: "sports-day-medal-pack",
@@ -1572,7 +1572,7 @@ export const devSampleShopProducts = {
       mrp: null,
       colours: ["#FFCC0D", "#94A3B8", "#B45309"],
       tint: "#EEF3FA",
-      images: { front: "/images/catalogue/trophy.svg" },
+      images: { front: "/images/photos/sports-medal.webp" },
     },
     {
       slug: "crystal-event-plaque",
@@ -1584,7 +1584,7 @@ export const devSampleShopProducts = {
       mrp: null,
       colours: ["#CBD5E1"],
       tint: "#F1F5F9",
-      images: { front: "/images/catalogue/trophy.svg" },
+      images: { front: "/images/photos/award-shield.webp" },
     },
     {
       slug: "star-shield-award",
@@ -1596,7 +1596,7 @@ export const devSampleShopProducts = {
       mrp: null,
       colours: ["#92400E", "#FFCC0D"],
       tint: "#F8F1E7",
-      images: { front: "/images/catalogue/trophy.svg" },
+      images: { front: "/images/photos/trophy-star.webp" },
     },
   ],
   toys: [
@@ -1610,7 +1610,7 @@ export const devSampleShopProducts = {
       mrp: null,
       colours: ["#C99A62", "#0033B8", "#E6222E"],
       tint: "#F6EFE6",
-      images: { front: "/images/catalogue/wooden.svg" },
+      images: { front: "/images/photos/toy-tangram.webp" },
     },
     {
       slug: "wooden-bowling-set",
@@ -1622,7 +1622,7 @@ export const devSampleShopProducts = {
       mrp: null,
       colours: ["#C99A62", "#1B9800"],
       tint: "#EAF6E6",
-      images: { front: "/images/catalogue/wooden.svg" },
+      images: { front: "/images/photos/toy-skittles.webp" },
     },
     {
       slug: "wooden-ring-toss",
@@ -1634,7 +1634,7 @@ export const devSampleShopProducts = {
       mrp: null,
       colours: ["#C99A62", "#FFCC0D", "#00A9E0"],
       tint: "#FFF8E1",
-      images: { front: "/images/catalogue/wooden.svg" },
+      images: { front: "/images/photos/toy-ring-toss.webp" },
     },
     {
       slug: "wooden-activity-board",
@@ -1646,7 +1646,7 @@ export const devSampleShopProducts = {
       mrp: null,
       colours: ["#C99A62"],
       tint: "#EEF3FA",
-      images: { front: "/images/catalogue/wooden.svg" },
+      images: { front: "/images/photos/toy-puzzle.webp" },
     },
   ],
 } as const;
@@ -1692,7 +1692,7 @@ export const fieldNotesData: readonly FieldNoteGuide[] = [
     categoryLabel: "Surfaces",
     wordCount: 1400,
     minutes: estimateReadMinutes(1400),
-    cover: "/images/home/football-after.jpg",
+    cover: "/images/photos/turf-closeup.webp",
     excerpt:
       "Cost over ten years, upkeep, playing hours and weather: a plain comparison for school heads and trustees.",
     featured: true,
@@ -1705,7 +1705,7 @@ export const fieldNotesData: readonly FieldNoteGuide[] = [
     categoryLabel: "Planning",
     wordCount: 1000,
     minutes: estimateReadMinutes(1000),
-    cover: "/images/home/cricket-after.jpg",
+    cover: "/images/photos/cricket-nets-row.webp",
     excerpt:
       "Common length, width and net height options for rooftops, societies and open plots.",
     featured: false,
@@ -1718,7 +1718,7 @@ export const fieldNotesData: readonly FieldNoteGuide[] = [
     categoryLabel: "Surfaces",
     wordCount: 1200,
     minutes: estimateReadMinutes(1200),
-    cover: "/images/home/goplay-court-after.jpg",
+    cover: "/images/photos/tennis-cyan.webp",
     excerpt:
       "Bounce, cushion, grip and outdoor durability compared side by side in plain language.",
     featured: false,
@@ -1731,7 +1731,7 @@ export const fieldNotesData: readonly FieldNoteGuide[] = [
     categoryLabel: "Care",
     wordCount: 800,
     minutes: estimateReadMinutes(800),
-    cover: "/images/catalogue/football.jpg",
+    cover: "/images/photos/football-stand.webp",
     excerpt:
       "What to brush, rinse and inspect every week, month and monsoon to keep turf playing true.",
     featured: false,
@@ -1744,7 +1744,7 @@ export const fieldNotesData: readonly FieldNoteGuide[] = [
     categoryLabel: "Safety",
     wordCount: 1200,
     minutes: estimateReadMinutes(1200),
-    cover: "/images/menu-playground.jpg",
+    cover: "/images/photos/playground-yellow.webp",
     excerpt:
       "EPDM rubber, tiles and turf: how soft surfaces reduce impact under swings and slides.",
     featured: false,
@@ -1757,7 +1757,7 @@ export const fieldNotesData: readonly FieldNoteGuide[] = [
     categoryLabel: "Planning",
     wordCount: 950,
     minutes: estimateReadMinutes(950),
-    cover: "/images/home/basketball-after.jpg",
+    cover: "/images/photos/tennis-night.webp",
     excerpt:
       "Pole placement, glare control and even coverage so evening matches stay bright in every corner.",
     featured: false,
@@ -1770,7 +1770,7 @@ export const fieldNotesData: readonly FieldNoteGuide[] = [
     categoryLabel: "Care",
     wordCount: 750,
     minutes: estimateReadMinutes(750),
-    cover: "/images/menu-courts.jpg",
+    cover: "/images/photos/basketball-blue-circle.webp",
     excerpt:
       "Signs of wear, fading lines and drainage puddles that tell you it is time to refresh your court.",
     featured: false,
@@ -1783,7 +1783,7 @@ export const fieldNotesData: readonly FieldNoteGuide[] = [
     categoryLabel: "Safety",
     wordCount: 1000,
     minutes: estimateReadMinutes(1000),
-    cover: "/images/catalogue/playground.jpg",
+    cover: "/images/photos/playground-blue.webp",
     excerpt:
       "Matching rubber cushioning thickness to the tallest slide or climbing frame on your site.",
     featured: false,

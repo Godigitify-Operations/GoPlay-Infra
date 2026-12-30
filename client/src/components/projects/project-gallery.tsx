@@ -11,6 +11,7 @@ import {
 
 import { IndustryLabel } from "@/components/industries/industry-icon";
 import { RevealSection } from "@/components/motion/reveal-section";
+import { StockPhotoTag } from "@/components/shared/stock-photo-tag";
 import type { ProjectPhoto } from "@/lib/api/projects";
 
 type ProjectGalleryProps = {
@@ -128,6 +129,7 @@ export function ProjectGallery({ photos }: ProjectGalleryProps) {
               sizes="(max-width: 1024px) 100vw, 66vw"
               className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
             />
+            <StockPhotoTag src={first.url} />
           </button>
 
           <div className="col-span-2 grid grid-cols-2 gap-4 lg:col-span-4 lg:grid-cols-1 lg:gap-5">
@@ -144,6 +146,7 @@ export function ProjectGallery({ photos }: ProjectGalleryProps) {
                 sizes="(max-width: 1024px) 50vw, 33vw"
                 className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
               />
+              <StockPhotoTag src={second.url} />
             </button>
 
             <button
@@ -159,6 +162,7 @@ export function ProjectGallery({ photos }: ProjectGalleryProps) {
                 sizes="(max-width: 1024px) 50vw, 33vw"
                 className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
               />
+              {extraCount === 0 && <StockPhotoTag src={third.url} />}
               {extraCount > 0 && (
                 <span className="absolute inset-0 flex items-center justify-center bg-[#0B1626]/55 text-[18px] font-bold text-white backdrop-blur-[2px] sm:text-[22px]">
                   {`+${extraCount} photos`}

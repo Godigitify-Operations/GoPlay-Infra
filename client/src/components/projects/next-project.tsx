@@ -4,6 +4,7 @@ import { LuArrowRight } from "react-icons/lu";
 
 import { IndustryLabel } from "@/components/industries/industry-icon";
 import { RevealSection } from "@/components/motion/reveal-section";
+import { StockPhotoTag } from "@/components/shared/stock-photo-tag";
 import { routes } from "@/config/routes";
 import type { ProjectNeighbour } from "@/lib/api/projects";
 
@@ -38,6 +39,7 @@ export function NextProject({ next, similar, index, total }: NextProjectProps) {
             sizes="(max-width: 1024px) 100vw, 1328px"
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
           />
+          <StockPhotoTag src={next.cover} className="top-3 bottom-auto" />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B1626]/86 via-[#0B1626]/52 to-[#0B1626]/24"

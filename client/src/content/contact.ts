@@ -71,8 +71,8 @@ export const contactHeroCopy = {
   sub: "A new build, a repair, equipment or a Shop order. Tell us what you need and the right person gets back to you.",
   primaryCta: "Send a message",
   secondaryCta: "Call us",
-  photo: "/images/home/football-after.jpg", // TODO(content): swap with real GoPlay kids-at-play photo
-  photoAlt: "Children playing football on a green sports ground",
+  photo: "/images/photos/football-five-a-side.webp", // TODO(content): swap with real GoPlay kids-at-play photo
+  photoAlt: "Five-a-side football match on a floodlit turf",
   audienceChips: [
     { label: "Schools", dot: "#1B9800" },
     { label: "Clubs", dot: "#0033B8" },
@@ -182,8 +182,8 @@ export const contactDesks: readonly DeskCard[] = [
     line: "Courts, turf, play areas, fitness. Tell us about the space.",
     actionLabel: "Get a free quote",
     href: routes.public.quote,
-    photo: "/images/catalogue/cricket.jpg",
-    photoAlt: "Artificial turf pitch",
+    photo: "/images/photos/football-corner.webp",
+    photoAlt: "Corner of a green artificial turf football pitch with a goal",
   },
   {
     tag: "SHOP",
@@ -192,8 +192,8 @@ export const contactDesks: readonly DeskCard[] = [
     line: "Kits, T-shirts and trophies bought online: delivery, changes, returns.",
     actionLabel: siteContact.email,
     href: `mailto:${siteContact.email}?subject=Shop%20order%20help`,
-    photo: "/images/products/t-shirts.webp",
-    photoAlt: "Team T-shirts and kits",
+    photo: "/images/photos/polo-stack.webp",
+    photoAlt: "Folded polo shirts in many colours",
   },
   {
     tag: "AFTER HANDOVER",
@@ -202,8 +202,8 @@ export const contactDesks: readonly DeskCard[] = [
     line: "Already built with us? Cleaning, repainting and repairs.",
     actionLabel: siteContact.email,
     href: `mailto:${siteContact.email}?subject=Care%20and%20repairs`,
-    photo: "/images/menu-courts.jpg",
-    photoAlt: "Multi-sport outdoor court",
+    photo: "/images/photos/basketball-blue-circle.webp",
+    photoAlt: "Blue painted key on an outdoor basketball court",
   },
   {
     tag: "CAREERS · PARTNERS",
@@ -212,8 +212,8 @@ export const contactDesks: readonly DeskCard[] = [
     line: "Jobs, and suppliers or contractors who want to partner.",
     actionLabel: siteContact.email,
     href: `mailto:${siteContact.email}?subject=Careers%20and%20partnerships`,
-    photo: "/images/home/basketball-after.jpg",
-    photoAlt: "Outdoor sports court team",
+    photo: "/images/photos/basketball-campus.webp",
+    photoAlt: "Blue outdoor basketball court on a campus",
   },
 ];
 

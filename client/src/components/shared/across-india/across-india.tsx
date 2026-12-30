@@ -583,7 +583,7 @@ export function AcrossIndia({
 
           {/* Card B: Projects + 12 live bars (col 7-9, row 1) */}
           <BentoCard
-            bgImage="/images/catalogue/cricket.jpg"
+            bgImage="/images/photos/cricket-nets-lanes.webp"
             className="md:col-span-3 md:h-[260px] lg:col-span-3 lg:row-span-1 lg:h-[255px]"
           >
             <p className="text-[11px] font-semibold tracking-[0.12em] text-[#3A5B74] uppercase">
@@ -609,7 +609,7 @@ export function AcrossIndia({
 
           {/* Card C: Cities + 2-row opposite marquee chips (col 10-12, row 1) */}
           <BentoCard
-            bgImage="/images/catalogue/athletics.jpg"
+            bgImage="/images/photos/track-aerial.webp"
             className="md:col-span-3 md:h-[260px] lg:col-span-3 lg:row-span-1 lg:h-[255px]"
           >
             <p className="text-[11px] font-semibold tracking-[0.12em] text-[#3A5B74] uppercase">
@@ -631,7 +631,7 @@ export function AcrossIndia({
           {/* Card D: Products & services — GoPlay Blue with turf texture (col 7-9, row 2) */}
           <BentoCard
             variant="blue"
-            bgImage="/images/catalogue/football.jpg"
+            bgImage="/images/photos/turf-closeup.webp"
             dataHandoff={
               number === "04" && !company.foundedYear ? "04-05:out" : undefined
             }
@@ -699,7 +699,7 @@ export function AcrossIndia({
           {/* Card E: Years + timeline + Sun Yellow rolling ball (hidden if founding year unconfirmed) */}
           {company.foundedYear ? (
             <BentoCard
-              bgImage="/images/catalogue/playground.jpg"
+              bgImage="/images/photos/playground-tower.webp"
               dataHandoff={number === "04" ? "04-05:out" : undefined}
               className="md:col-span-3 md:h-[260px] lg:col-span-3 lg:row-span-1 lg:h-[255px]"
             >

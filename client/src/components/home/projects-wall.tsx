@@ -18,6 +18,7 @@ import {
   type HomeProjectCard,
   type ProjectSegment,
 } from "@/content/home";
+import { StockPhotoTag } from "@/components/shared/stock-photo-tag";
 import { Flip, gsap, MOTION } from "@/lib/gsap";
 import { add, defaultReveal } from "@/lib/motion/reveal-presets";
 import { useReveal } from "@/lib/motion/use-reveal";
@@ -360,6 +361,10 @@ export function ProjectsWall({
                   alt={project.title}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.07]"
+                />
+                <StockPhotoTag
+                  src={project.cover}
+                  className="right-2.5 bottom-2.5"
                 />
                 <span className="absolute top-2.5 left-2.5 rounded-full bg-white/95 px-2 py-0.5 text-[11px] font-semibold text-[#142438] shadow-sm">
                   {project.segmentLabel}

@@ -221,7 +221,7 @@ export function CartItems({
                     className="relative h-[108px] w-[92px] shrink-0 overflow-hidden rounded-[16px] sm:h-[132px] sm:w-[126px]"
                   >
                     <Image
-                      src={item.image || "/images/catalogue/trophy.svg"}
+                      src={item.image || "/images/photos/trophy-cup.webp"}
                       alt={item.name}
                       fill
                       sizes="132px"
@@ -625,7 +625,7 @@ export function CartItems({
                       className="relative size-[68px] shrink-0 overflow-hidden rounded-[12px]"
                     >
                       <Image
-                        src={item.image || "/images/catalogue/trophy.svg"}
+                        src={item.image || "/images/photos/trophy-cup.webp"}
                         alt={item.name}
                         fill
                         sizes="68px"

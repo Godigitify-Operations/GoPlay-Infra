@@ -164,7 +164,7 @@ export function SummaryStepView() {
                   className="relative size-[56px] shrink-0 overflow-hidden rounded-[12px] border border-[#EDF1F5]"
                 >
                   <Image
-                    src={item.image || "/images/catalogue/trophy.svg"}
+                    src={item.image || "/images/photos/trophy-cup.webp"}
                     alt={item.name}
                     fill
                     sizes="56px"

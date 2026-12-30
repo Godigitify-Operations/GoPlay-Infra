@@ -80,7 +80,7 @@ function CategoryPanel({
                 className="relative h-[138px] w-full overflow-hidden sm:h-[172px]"
               >
                 <Image
-                  src={item.images[0] ?? "/images/catalogue/trophy.svg"}
+                  src={item.images[0] ?? "/images/photos/trophy-cup.webp"}
                   alt={item.name}
                   fill
                   sizes="(max-width: 640px) 44vw, 280px"

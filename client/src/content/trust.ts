@@ -80,7 +80,7 @@ export const trustColumns: readonly TrustColumn[] = [
         ctaLabel: "How we work",
         href: routes.public.about,
         // TODO(content): replace with a real GoPlay crew-at-work photo.
-        photo: "/images/home/goplay-court-after.jpg",
+        photo: "/images/photos/football-cage.webp",
         confirmed: true,
       },
     ],
@@ -97,7 +97,7 @@ export const trustColumns: readonly TrustColumn[] = [
         title: "We see your ground first.",
         line: "A site visit and measurements, so the quote matches the build.",
         // TODO(content): replace with real court-lines site visit photo.
-        photo: "/images/products/hockey.webp",
+        photo: "/images/photos/bare-field.webp",
         // TODO(content): confirm site visits before quoting before flipping to true.
         confirmed: false,
       },
@@ -115,7 +115,7 @@ export const trustColumns: readonly TrustColumn[] = [
         title: "Warranty on every build",
         line: "XX-year warranty on surfaces.",
         // TODO(content): replace with real turf close-up photo.
-        photo: "/images/catalogue/cricket.jpg",
+        photo: "/images/photos/turf-closeup.webp",
         // TODO(content): confirm warranty period/scope (NEVER ship "XX").
         confirmed: false,
       },
@@ -127,7 +127,7 @@ export const trustColumns: readonly TrustColumn[] = [
         title: "Care after handover",
         line: "Cleaning, repainting and repairs when you need them.",
         // TODO(content): replace with real maintenance / court photo.
-        photo: "/images/home/pickleball-after.jpg",
+        photo: "/images/photos/pickleball-courts.webp",
         confirmed: true,
       },
     ],
@@ -144,7 +144,7 @@ export const trustColumns: readonly TrustColumn[] = [
         title: "Made to standard",
         line: "Surfaces as per XX standards.",
         // TODO(content): replace with real tennis court photo.
-        photo: "/images/catalogue/tennis.jpg",
+        photo: "/images/photos/tennis-stadium.webp",
         // TODO(content): confirm exact standards GoPlay holds (NEVER ship "XX").
         confirmed: false,
       },
@@ -157,7 +157,7 @@ export const trustColumns: readonly TrustColumn[] = [
         line: "T-shirts and trophies are in the Shop. Sign in to order.",
         href: routes.public.shop,
         // TODO(content): replace with real kits / merchandise photo.
-        photo: "/images/products/t-shirts.webp",
+        photo: "/images/photos/polo-stack.webp",
         confirmed: true,
       },
     ],
