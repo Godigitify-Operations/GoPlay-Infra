@@ -477,8 +477,8 @@ export function ServicesRows() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           ref={floatImgRef}
-          src="/images/catalogue/football.jpg"
-          alt=""
+          src="/images/photos/turf-rolls.webp"
+          alt="Rolls of artificial turf"
           className="h-full w-full object-cover"
         />
       </div>

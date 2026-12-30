@@ -71,7 +71,7 @@ export function ShopItemCard({
 
   const productHref = routes.public.shopItem(product.category, product.slug);
   const tagMeta = product.tag ? TAG_META[product.tag] : null;
-  const primaryImage = product.images[0] ?? "/images/catalogue/trophy.svg";
+  const primaryImage = product.images[0] ?? "/images/photos/trophy-cup.webp";
   const secondaryImage = product.images[1] ?? null;
 
   useEffect(() => {

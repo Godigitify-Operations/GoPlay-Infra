@@ -7,6 +7,7 @@ import { LuArrowDown } from "react-icons/lu";
 
 import { IndustryLabel } from "@/components/industries/industry-icon";
 import { RevealSection } from "@/components/motion/reveal-section";
+import { StockPhotoTag } from "@/components/shared/stock-photo-tag";
 import { routes } from "@/config/routes";
 import type { ProjectCardItem } from "@/lib/api/projects";
 import { cn } from "@/lib/utils";
@@ -71,6 +72,7 @@ export function ProjectsHero({ featured, totalPublished }: ProjectsHeroProps) {
                 isActive ? "scale-100" : "scale-[1.08]",
               )}
             />
+            <StockPhotoTag src={item.cover} className="top-3 bottom-auto" />
           </div>
         );
       })}
@@ -120,8 +122,8 @@ export function ProjectsHero({ featured, totalPublished }: ProjectsHeroProps) {
           className="mt-6 flex max-w-[390px] flex-col items-start gap-5 lg:mt-0 lg:pb-2"
         >
           <p className="text-[16px] leading-[1.58] text-white/90 sm:text-[17.5px]">
-            Courts, turfs, tracks and play areas across India. Every one is a
-            real site we planned, built and handed over.
+            Courts, turfs, tracks and play areas across India, planned, built
+            and handed over by one team.
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <a

@@ -5,6 +5,7 @@ import { LuArrowRight, LuMail, LuPhone } from "react-icons/lu";
 
 import { routes } from "@/config/routes";
 import { site, siteContact } from "@/config/site";
+import { pageTitles } from "@/content/en/pages";
 import { footerColumns, footerCopy } from "@/content/footer";
 
 import { FooterColumns } from "./footer-accordion";
@@ -240,6 +241,13 @@ export function SiteFooter({ phone, email }: SiteFooterProps) {
                   className="hover:text-white"
                 >
                   Shipping, cancellation and returns
+                </Link>
+                <span aria-hidden="true">·</span>
+                <Link
+                  href={routes.public.photoCredits}
+                  className="hover:text-white"
+                >
+                  {pageTitles.photoCredits}
                 </Link>
                 <span aria-hidden="true">·</span>
                 <Link href="/sitemap.xml" className="hover:text-white">

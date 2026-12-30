@@ -5,7 +5,7 @@ const projects = [
     title: "School football turf",
     sector: "Schools and colleges",
     location: "Location to be added",
-    image: "/images/catalogue/football.svg",
+    image: "/images/photos/football-corner.webp",
     built: ["Levelled base with drainage", "Artificial turf with line marking", "Goal posts and nets"],
   },
   {
@@ -13,7 +13,7 @@ const projects = [
     title: "Society multi-sport court",
     sector: "Societies, hotels and resorts",
     location: "Location to be added",
-    image: "/images/catalogue/multi.svg",
+    image: "/images/photos/basketball-campus.webp",
     built: ["Acrylic court surface", "Lines for three sports", "Fencing and posts"],
   },
   {
@@ -21,7 +21,7 @@ const projects = [
     title: "Park playground",
     sector: "Municipal and community",
     location: "Location to be added",
-    image: "/images/catalogue/slide.svg",
+    image: "/images/photos/playground-park-india.webp",
     built: ["Rubber safety surface", "Slides and swings", "Benches"],
   },
 ];

@@ -493,7 +493,7 @@ export function ItemBuyBox({
                   )}
                 >
                   <Image
-                    src={col.images[0]?.src ?? "/images/shop/tshirt-blue.webp"}
+                    src={col.images[0]?.src ?? "/images/photos/polo-blue.webp"}
                     alt=""
                     fill
                     sizes="64px"

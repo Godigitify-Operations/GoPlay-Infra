@@ -68,7 +68,7 @@ export function OrderSummary({
                 className="relative size-[52px] shrink-0 rounded-[12px] border border-[#EDF1F5]"
               >
                 <Image
-                  src={item.image || "/images/catalogue/trophy.svg"}
+                  src={item.image || "/images/photos/trophy-cup.webp"}
                   alt={item.name}
                   fill
                   sizes="52px"

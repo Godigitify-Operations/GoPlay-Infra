@@ -43,20 +43,20 @@ const EMPTY_CATEGORY_CARDS = [
   {
     label: "T-shirts",
     href: routes.public.shopCategory("t-shirts"),
-    image: "/images/home/football-after.jpg",
-    alt: "Players wearing team jerseys",
+    image: "/images/photos/football-five-a-side.webp",
+    alt: "Five-a-side football match on a floodlit turf",
   },
   {
     label: "Trophies",
     href: routes.public.shopCategory("trophies"),
-    image: "/images/products/trophies.webp",
-    alt: "Trophies and awards",
+    image: "/images/photos/trophies-silver.webp",
+    alt: "Two silver trophy cups on a shelf",
   },
   {
     label: "Furniture",
     href: routes.public.shopCategory("furniture"),
-    image: "/images/shop/student-desk.webp",
-    alt: "School desks and benches",
+    image: "/images/photos/classroom-blue.webp",
+    alt: "Classroom with blue desks and chairs",
   },
 ] as const;
 

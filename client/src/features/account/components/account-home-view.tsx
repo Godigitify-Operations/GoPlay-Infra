@@ -241,7 +241,7 @@ export function AccountHomeView({ buyAgainProducts }: AccountHomeViewProps) {
                   className="relative size-[56px] shrink-0 overflow-hidden rounded-[12px]"
                 >
                   <Image
-                    src={product.images[0] || "/images/catalogue/trophy.svg"}
+                    src={product.images[0] || "/images/photos/trophy-cup.webp"}
                     alt={product.name}
                     fill
                     sizes="56px"

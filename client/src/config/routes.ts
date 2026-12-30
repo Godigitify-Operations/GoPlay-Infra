@@ -42,6 +42,7 @@ export const routes = {
     faq: "/faq",
     privacy: "/privacy",
     terms: "/terms",
+    photoCredits: "/photo-credits",
     shippingReturns: "/shipping-returns",
     products: "/products",
     product: (slug: string) => `/products/${slug}`,

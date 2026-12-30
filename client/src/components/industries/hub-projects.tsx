@@ -8,6 +8,7 @@ import { LuArrowRight } from "react-icons/lu";
 import { RevealSection } from "@/components/motion/reveal-section";
 import { DevSampleText } from "@/components/shared/dev-sample-text";
 import { DevTodoChip } from "@/components/shared/dev-todo-chip";
+import { StockPhotoTag } from "@/components/shared/stock-photo-tag";
 import { routes } from "@/config/routes";
 import type {
   IndustryHubSummary,
@@ -130,6 +131,7 @@ export function HubProjects({ industries, projects }: HubProjectsProps) {
                     sizes="(max-width: 640px) 280px, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />
+                  <StockPhotoTag src={proj.image} />
                 </div>
                 <div className="mt-3.5 flex items-baseline justify-between gap-4">
                   <h3 className="truncate text-[17px] font-bold tracking-[-0.015em] text-goplay-ink transition-colors group-hover:text-goplay-blue">

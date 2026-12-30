@@ -49,7 +49,7 @@ export function RecentlyViewed() {
           >
             <div className="relative size-14 shrink-0 overflow-hidden rounded-[12px] bg-[#F5F7FA]">
               <Image
-                src={item.image || "/images/catalogue/trophy.svg"}
+                src={item.image || "/images/photos/trophy-cup.webp"}
                 alt={item.name}
                 fill
                 sizes="56px"

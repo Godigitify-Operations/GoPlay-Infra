@@ -4,6 +4,7 @@ export const pageTitles = {
   faq: "FAQ",
   privacy: "Privacy policy",
   terms: "Terms and conditions",
+  photoCredits: "Photo credits",
   shippingReturns: "Shipping, cancellation and returns",
   products: "Products",
   product: "Product",
