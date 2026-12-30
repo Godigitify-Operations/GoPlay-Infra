@@ -11,6 +11,7 @@ import {
   SmoothScroll,
 } from "@/components/motion";
 import { GlobalCta } from "@/components/shared/global-cta/global-cta";
+import { PageCtaSwitch } from "@/components/shared/page-cta/page-cta-switch";
 import { routes } from "@/config/routes";
 import { site } from "@/config/site";
 import {
@@ -18,6 +19,7 @@ import {
   getServiceGroups,
 } from "@/features/catalogue/queries";
 import { getContactDetails, getMenuPromos } from "@/features/content/queries";
+import { getIndustriesNav } from "@/lib/api/industries";
 
 export const metadata: Metadata = {
   title: { default: site.name, template: `%s | ${site.name}` },
@@ -25,12 +27,14 @@ export const metadata: Metadata = {
 };
 
 export default async function PublicLayout({ children }: LayoutProps<"/">) {
-  const [products, services, contact, promos] = await Promise.all([
-    getProductGroups(),
-    getServiceGroups(),
-    getContactDetails(),
-    getMenuPromos(),
-  ]);
+  const [products, services, contact, promos, industriesNav] =
+    await Promise.all([
+      getProductGroups(),
+      getServiceGroups(),
+      getContactDetails(),
+      getMenuPromos(),
+      getIndustriesNav(),
+    ]);
 
   return (
     <SmoothScroll>
@@ -45,6 +49,7 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
             phone={contact.phone}
             email={contact.email}
             promos={promos}
+            industriesNav={industriesNav}
             cartCount={0}
             session={null}
             productGroups={products.map((group) => ({
@@ -71,9 +76,14 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <HideOnCheckout>
-          <Suspense fallback={null}>
-            <GlobalCta />
-          </Suspense>
+          <PageCtaSwitch
+            industriesNav={industriesNav}
+            globalCta={
+              <Suspense fallback={null}>
+                <GlobalCta />
+              </Suspense>
+            }
+          />
           <SiteFooter
             products={products.map((group) => ({
               label: group.name,

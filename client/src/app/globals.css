@@ -2086,3 +2086,46 @@ header[data-on="dark"] a[href="/quote"]:hover {
     opacity: 1 !important;
   }
 }
+
+/* Industries hub hero ticker progress fill (4s, synced with photo rotation) */
+@keyframes ind-ticker-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.ind-ticker-fill {
+  animation: ind-ticker-fill 4s linear both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ind-ticker-fill {
+    animation: none !important;
+    transform: scaleX(1) !important;
+  }
+}
+
+/* Navbar dropdown triangle caret (single source of truth) */
+.nav-caret {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  flex-shrink: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+  transition: transform 0.15s ease;
+}
+
+.nav-caret[data-open="true"] {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-caret {
+    transition: none;
+  }
+}

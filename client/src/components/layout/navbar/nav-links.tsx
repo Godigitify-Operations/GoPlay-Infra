@@ -3,8 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
-import { LuChevronDown } from "react-icons/lu";
-
 import { navLinks } from "@/content/navbar";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +13,13 @@ type NavLinksProps = {
   onMegaClick: () => void;
   onMegaEnter: React.PointerEventHandler;
   onMegaLeave: React.PointerEventHandler;
+  industriesOpen: boolean;
+  industriesMenuId: string;
+  hasIndustries: boolean;
+  industriesButtonRef: React.RefObject<HTMLButtonElement | null>;
+  onIndustriesToggle: () => void;
+  onIndustriesEnter: React.PointerEventHandler;
+  onIndustriesLeave: React.PointerEventHandler;
 };
 
 function isActiveRoute(pathname: string, href: string, isMega?: boolean) {
@@ -31,6 +36,13 @@ function NavLinksInner({
   onMegaClick,
   onMegaEnter,
   onMegaLeave,
+  industriesOpen,
+  industriesMenuId,
+  hasIndustries,
+  industriesButtonRef,
+  onIndustriesToggle,
+  onIndustriesEnter,
+  onIndustriesLeave,
 }: NavLinksProps) {
   const pathname = usePathname() || "/";
 
@@ -63,12 +75,10 @@ function NavLinksInner({
                 )}
               >
                 <span>{item.label}</span>
-                <LuChevronDown
-                  aria-hidden
-                  className={cn(
-                    "size-4 transition-transform duration-150",
-                    megaOpen && "rotate-180",
-                  )}
+                <span
+                  aria-hidden="true"
+                  data-open={megaOpen}
+                  className="nav-caret ml-0.5"
                 />
                 {active && (
                   <span
@@ -77,6 +87,61 @@ function NavLinksInner({
                   />
                 )}
               </button>
+            </div>
+          );
+        }
+
+        if (item.id === "industries" && hasIndustries) {
+          return (
+            <div
+              key={item.id}
+              onPointerEnter={onIndustriesEnter}
+              onPointerLeave={onIndustriesLeave}
+              className={cn(
+                "relative inline-flex h-[38px] items-center rounded-[10px] transition-colors duration-150 hover:bg-[#F2F5F9]",
+                industriesOpen && "bg-[#F2F5F9]",
+              )}
+            >
+              <Link
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "inline-flex h-full items-center pl-2.5 pr-1 text-[14px] font-medium whitespace-nowrap text-[#142438] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#0033B8] focus-visible:rounded-l-[10px] xl:pl-3 xl:text-[15px]",
+                  (active || industriesOpen) && "font-semibold text-[#0033B8]",
+                )}
+              >
+                <span>{item.label}</span>
+              </Link>
+              <button
+                ref={industriesButtonRef}
+                type="button"
+                aria-label="Open industries menu"
+                aria-expanded={industriesOpen}
+                aria-controls={industriesMenuId}
+                onClick={onIndustriesToggle}
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowDown" && !industriesOpen) {
+                    e.preventDefault();
+                    onIndustriesToggle();
+                  }
+                }}
+                className={cn(
+                  "inline-flex h-full cursor-pointer items-center pl-0.5 pr-2 text-[#142438] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#0033B8] focus-visible:rounded-r-[10px] xl:pr-2.5",
+                  (active || industriesOpen) && "text-[#0033B8]",
+                )}
+              >
+                <span
+                  aria-hidden="true"
+                  data-open={industriesOpen}
+                  className="nav-caret"
+                />
+              </button>
+              {active && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-3 bottom-[4px] h-[2px] rounded-full bg-[#0033B8]"
+                />
+              )}
             </div>
           );
         }

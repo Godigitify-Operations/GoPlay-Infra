@@ -51,6 +51,7 @@ export const routes = {
     projects: "/projects",
     project: (slug: string) => `/projects/${slug}`,
     industries: "/industries",
+    industry: (slug: string) => `/industries/${slug}`,
     contact: "/contact",
     quote: "/quote",
     quoteSent: "/quote/sent",

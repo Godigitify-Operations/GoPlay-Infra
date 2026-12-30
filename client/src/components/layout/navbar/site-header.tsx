@@ -8,6 +8,7 @@ import { routes } from "@/config/routes";
 import { site } from "@/config/site";
 import { announcements } from "@/content/navbar";
 import { useCartCount } from "@/hooks/use-cart-count";
+import type { IndustryNavItem } from "@/lib/api/industries";
 import { cn } from "@/lib/utils";
 
 import { MegaMenu } from "../mega-menu/mega-menu";
@@ -15,6 +16,7 @@ import type { MenuGroup, MenuPromos } from "../mega-menu/types";
 import { AccountMenu } from "./account-menu";
 import { AnnouncementBar } from "./announcement-bar";
 import { CartButton } from "./cart-button";
+import { IndustriesMenu } from "./industries-menu";
 import { MobileActionBar } from "./mobile-action-bar";
 import { MobileHeaderBar, MobileSearchShelf } from "./mobile-header";
 import { MobileMenu } from "./mobile-menu";
@@ -26,6 +28,7 @@ import type { NavbarUserSession } from "./types";
 type SiteHeaderProps = {
   productGroups: MenuGroup[];
   serviceGroups: MenuGroup[];
+  industriesNav?: readonly IndustryNavItem[];
   promos: MenuPromos;
   phone: string;
   email: string;
@@ -35,10 +38,12 @@ type SiteHeaderProps = {
 
 const hoverDelay = { open: 80, close: 250 };
 const megaMenuId = "products-services-menu";
+const industriesMenuId = "industries-menu";
 
 export function SiteHeader({
   productGroups,
   serviceGroups,
+  industriesNav = [],
   promos,
   phone,
   cartCount = 0,
@@ -47,14 +52,18 @@ export function SiteHeader({
   const liveCartCount = useCartCount();
   const effectiveCartCount = liveCartCount || cartCount;
   const [megaOpen, setMegaOpen] = useState(false);
+  const [indOpen, setIndOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   const headerRef = useRef<HTMLElement>(null);
   const megaButtonRef = useRef<HTMLButtonElement>(null);
+  const indButtonRef = useRef<HTMLButtonElement>(null);
   const hoverTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const indTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const openedByHover = useRef(false);
+  const indOpenedByHover = useRef(false);
 
   // Scrolled state threshold: 120px (desktop compacts 84->68; mobile moves search into bar).
   useEffect(() => {
@@ -66,20 +75,33 @@ export function SiteHeader({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => () => clearTimeout(hoverTimer.current), []);
+  useEffect(
+    () => () => {
+      clearTimeout(hoverTimer.current);
+      clearTimeout(indTimer.current);
+    },
+    [],
+  );
 
-  // Close mega menu on Esc, outside click, or focus leaving header.
+  // Close menus on Esc, outside click, or focus leaving header.
   useEffect(() => {
-    if (!megaOpen) return;
+    if (!megaOpen && !indOpen) return;
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
-      setMegaOpen(false);
-      megaButtonRef.current?.focus();
+      if (indOpen) {
+        setIndOpen(false);
+        indButtonRef.current?.focus();
+      }
+      if (megaOpen) {
+        setMegaOpen(false);
+        megaButtonRef.current?.focus();
+      }
     }
     function onOutside(event: Event) {
       if (!headerRef.current?.contains(event.target as Node)) {
         setMegaOpen(false);
+        setIndOpen(false);
       }
     }
 
@@ -91,17 +113,21 @@ export function SiteHeader({
       document.removeEventListener("pointerdown", onOutside);
       document.removeEventListener("focusin", onOutside);
     };
-  }, [megaOpen]);
+  }, [megaOpen, indOpen]);
 
   function onHeaderClick(event: React.MouseEvent) {
     if (!(event.target as Element).closest("a")) return;
     clearTimeout(hoverTimer.current);
+    clearTimeout(indTimer.current);
     setMegaOpen(false);
+    setIndOpen(false);
   }
 
   function onMegaEnter(event: React.PointerEvent) {
     if (event.pointerType !== "mouse") return;
     clearTimeout(hoverTimer.current);
+    clearTimeout(indTimer.current);
+    setIndOpen(false);
     if (megaOpen) return;
     hoverTimer.current = setTimeout(() => {
       openedByHover.current = true;
@@ -118,9 +144,39 @@ export function SiteHeader({
 
   function onMegaClick() {
     clearTimeout(hoverTimer.current);
+    clearTimeout(indTimer.current);
+    setIndOpen(false);
     const keepOpen = !megaOpen || openedByHover.current;
     openedByHover.current = false;
     setMegaOpen(keepOpen);
+  }
+
+  function onIndustriesEnter(event: React.PointerEvent) {
+    if (event.pointerType !== "mouse") return;
+    clearTimeout(indTimer.current);
+    clearTimeout(hoverTimer.current);
+    setMegaOpen(false);
+    if (indOpen) return;
+    indTimer.current = setTimeout(() => {
+      indOpenedByHover.current = true;
+      setIndOpen(true);
+    }, 150);
+  }
+
+  function onIndustriesLeave(event: React.PointerEvent) {
+    if (event.pointerType !== "mouse") return;
+    clearTimeout(indTimer.current);
+    if (!indOpen || !indOpenedByHover.current) return;
+    indTimer.current = setTimeout(() => setIndOpen(false), 200);
+  }
+
+  function onIndustriesToggle() {
+    clearTimeout(indTimer.current);
+    clearTimeout(hoverTimer.current);
+    setMegaOpen(false);
+    const keepOpen = !indOpen || indOpenedByHover.current;
+    indOpenedByHover.current = false;
+    setIndOpen(keepOpen);
   }
 
   return (
@@ -175,6 +231,13 @@ export function SiteHeader({
             onMegaClick={onMegaClick}
             onMegaEnter={onMegaEnter}
             onMegaLeave={onMegaLeave}
+            industriesOpen={indOpen}
+            industriesMenuId={industriesMenuId}
+            hasIndustries={industriesNav.length > 0}
+            industriesButtonRef={indButtonRef}
+            onIndustriesToggle={onIndustriesToggle}
+            onIndustriesEnter={onIndustriesEnter}
+            onIndustriesLeave={onIndustriesLeave}
           />
 
           <div className="flex shrink-0 items-center gap-2">
@@ -203,6 +266,17 @@ export function SiteHeader({
             onPointerLeave={onMegaLeave}
           />
         )}
+
+        {/* Industries dropdown (desktop state G) */}
+        {indOpen && industriesNav.length > 0 && (
+          <IndustriesMenu
+            id={industriesMenuId}
+            items={industriesNav}
+            onPointerEnter={onIndustriesEnter}
+            onPointerLeave={onIndustriesLeave}
+            onClose={() => setIndOpen(false)}
+          />
+        )}
       </header>
 
       {/* Mobile non-sticky search field + quick chips (scrolls away cleanly) */}
@@ -214,6 +288,7 @@ export function SiteHeader({
         onOpenChange={setMobileMenuOpen}
         session={session}
         phone={phone}
+        industriesNav={industriesNav}
       />
       <MobileSearch
         open={mobileSearchOpen}

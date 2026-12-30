@@ -35,6 +35,7 @@ import {
   logoutFromNavbar,
   useAccountMenuSession,
 } from "@/hooks/use-account-menu";
+import type { IndustryNavItem } from "@/lib/api/industries";
 import { cn } from "@/lib/utils";
 
 import type { NavbarUserSession } from "./types";
@@ -44,6 +45,7 @@ type MobileMenuProps = {
   onOpenChange: (open: boolean) => void;
   session?: NavbarUserSession;
   phone: string;
+  industriesNav?: readonly IndustryNavItem[];
   onLogout?: () => void;
 };
 
@@ -70,11 +72,16 @@ function MobileMenuInner({
   onOpenChange,
   session: propSession = null,
   phone,
+  industriesNav = [],
   onLogout,
 }: MobileMenuProps) {
   const pathname = usePathname() || "/";
   const router = useRouter();
-  const [expanded, setExpanded] = useState(false);
+  const [openGroup, setOpenGroup] = useState<"products" | "industries" | null>(
+    null,
+  );
+  const expanded = openGroup === "products";
+  const industriesExpanded = openGroup === "industries";
 
   const session = useAccountMenuSession(propSession);
   const initials = session
@@ -292,7 +299,9 @@ function MobileMenuInner({
               <button
                 type="button"
                 aria-expanded={expanded}
-                onClick={() => setExpanded((v) => !v)}
+                onClick={() =>
+                  setOpenGroup((cur) => (cur === "products" ? null : "products"))
+                }
                 className="flex min-h-[54px] w-full cursor-pointer items-center justify-between gap-3 rounded-[14px] px-2 text-left transition-colors hover:bg-[#F4F6F9]"
               >
                 <span className="flex items-center gap-3">
@@ -356,36 +365,118 @@ function MobileMenuInner({
             </li>
 
             {/* Remaining rows */}
-            {rows.slice(1).map((row) => (
-              <li key={row.id}>
-                <Link
-                  href={row.href}
-                  onClick={close}
-                  className="flex min-h-[54px] items-center justify-between gap-3 rounded-[14px] px-2 transition-colors hover:bg-[#F4F6F9]"
-                >
-                  <span className="flex items-center gap-3">
-                    <span
-                      className="flex size-[38px] items-center justify-center rounded-[11px]"
-                      style={{ backgroundColor: row.bg, color: row.fg }}
+            {rows.slice(1).map((row) => {
+              if (row.id === "industries" && industriesNav.length > 0) {
+                return (
+                  <li key={row.id}>
+                    <button
+                      type="button"
+                      aria-expanded={industriesExpanded}
+                      onClick={() =>
+                        setOpenGroup((cur) =>
+                          cur === "industries" ? null : "industries",
+                        )
+                      }
+                      className="flex min-h-[54px] w-full cursor-pointer items-center justify-between gap-3 rounded-[14px] px-2 text-left transition-colors hover:bg-[#F4F6F9]"
                     >
-                      {row.icon}
-                    </span>
-                    <span className="flex items-center gap-2 text-[15.5px] font-semibold">
-                      <span>{row.label}</span>
-                      {row.isNew && (
-                        <span className="rounded-[6px] bg-[#FFCC0D] px-1.5 py-0.5 text-[10px] leading-none font-extrabold text-[#142438] uppercase">
-                          NEW
+                      <span className="flex items-center gap-3">
+                        <span
+                          className="flex size-[38px] items-center justify-center rounded-[11px]"
+                          style={{ backgroundColor: row.bg, color: row.fg }}
+                        >
+                          {row.icon}
                         </span>
+                        <span className="text-[15.5px] font-semibold">
+                          {row.label}
+                        </span>
+                      </span>
+                      <span className="flex size-8 items-center justify-center text-[#4A5B73]">
+                        {industriesExpanded ? (
+                          <LuMinus aria-hidden className="size-4" />
+                        ) : (
+                          <LuPlus aria-hidden className="size-4" />
+                        )}
+                      </span>
+                    </button>
+
+                    <div
+                      className={cn(
+                        "grid transition-[grid-template-rows] duration-300 ease-out",
+                        industriesExpanded
+                          ? "grid-rows-[1fr]"
+                          : "grid-rows-[0fr]",
                       )}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="mt-1 ml-[50px] flex flex-col gap-1 pb-2">
+                          {industriesNav.map((ind) => (
+                            <Link
+                              key={ind.slug}
+                              href={routes.public.industry(ind.slug)}
+                              onClick={close}
+                              className="flex min-h-[44px] items-center justify-between rounded-[12px] bg-[#F6F8FA] px-3 text-[13.5px] font-medium text-[#142438]"
+                            >
+                              <span className="flex items-center gap-2.5">
+                                <span
+                                  aria-hidden="true"
+                                  className="size-2 shrink-0 rounded-full"
+                                  style={{ backgroundColor: ind.color }}
+                                />
+                                <span>{ind.name}</span>
+                              </span>
+                              <LuChevronRight
+                                aria-hidden
+                                className="size-3.5 text-[#8A96A5]"
+                              />
+                            </Link>
+                          ))}
+
+                          <Link
+                            href={routes.public.industries}
+                            onClick={close}
+                            className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] bg-[#EEF3FD] px-3 text-[13.5px] font-bold text-[#0033B8]"
+                          >
+                            <span>All industries</span>
+                            <LuArrowRight aria-hidden className="size-3.5" />
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+                );
+              }
+
+              return (
+                <li key={row.id}>
+                  <Link
+                    href={row.href}
+                    onClick={close}
+                    className="flex min-h-[54px] items-center justify-between gap-3 rounded-[14px] px-2 transition-colors hover:bg-[#F4F6F9]"
+                  >
+                    <span className="flex items-center gap-3">
+                      <span
+                        className="flex size-[38px] items-center justify-center rounded-[11px]"
+                        style={{ backgroundColor: row.bg, color: row.fg }}
+                      >
+                        {row.icon}
+                      </span>
+                      <span className="flex items-center gap-2 text-[15.5px] font-semibold">
+                        <span>{row.label}</span>
+                        {row.isNew && (
+                          <span className="rounded-[6px] bg-[#FFCC0D] px-1.5 py-0.5 text-[10px] leading-none font-extrabold text-[#142438] uppercase">
+                            NEW
+                          </span>
+                        )}
+                      </span>
                     </span>
-                  </span>
-                  <LuChevronRight
-                    aria-hidden
-                    className="size-4 text-[#8A96A5]"
-                  />
-                </Link>
-              </li>
-            ))}
+                    <LuChevronRight
+                      aria-hidden
+                      className="size-4 text-[#8A96A5]"
+                    />
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
 
           {/* Logged-in red Log out row under menu links */}
