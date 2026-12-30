@@ -4,6 +4,7 @@ from app.core.config import get_settings
 from app.core.errors import register_exception_handlers
 from app.core.middleware import RequestContextMiddleware
 from app.modules.auth.router import router as auth_router
+from app.modules.catalogue.router import router as catalogue_router
 from app.modules.dashboard.router import router as dashboard_router
 
 
@@ -28,6 +29,7 @@ def create_app() -> FastAPI:
         return {"status": "ok"}
 
     app.include_router(auth_router, prefix=settings.api_v1_prefix)
+    app.include_router(catalogue_router, prefix=settings.api_v1_prefix)
     app.include_router(dashboard_router, prefix=settings.api_v1_prefix)
     return app
 

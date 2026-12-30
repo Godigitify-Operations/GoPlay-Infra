@@ -13,6 +13,7 @@ class ErrorCode(StrEnum):
     UNKNOWN = "1000"
     VALIDATION_ERROR = "1001"
     NOT_FOUND = "1002"
+    CONFLICT = "1003"
     UNAUTHORIZED = "1100"
     TOKEN_INVALID = "1101"
     FORBIDDEN = "1102"
@@ -24,6 +25,7 @@ DEFAULT_MESSAGES: dict[ErrorCode, str] = {
     ErrorCode.UNKNOWN: "Something went wrong.",
     ErrorCode.VALIDATION_ERROR: "Invalid request parameters.",
     ErrorCode.NOT_FOUND: "Resource not found.",
+    ErrorCode.CONFLICT: "A resource with this identifier already exists.",
     ErrorCode.UNAUTHORIZED: "Authentication required.",
     ErrorCode.TOKEN_INVALID: "Invalid or expired internal token.",
     ErrorCode.FORBIDDEN: "You do not have permission to perform this action.",

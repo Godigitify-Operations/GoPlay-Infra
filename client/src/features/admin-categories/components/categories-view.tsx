@@ -39,8 +39,12 @@ import {
 import { categoryStatusTones } from "@/config/admin";
 import { routes } from "@/config/routes";
 import { adminCopy } from "@/content/en/admin";
+import {
+  reorderCategoriesAction,
+  toggleCategoryVisibilityAction,
+} from "@/features/admin-categories/actions";
 import { CategoriesKpiRow } from "@/features/admin-categories/components/categories-kpi-row";
-import { computeCategoriesSummary } from "@/features/admin-categories/queries";
+import { computeCategoriesSummary } from "@/features/admin-categories/lib/constants";
 import type {
   AdminCategory,
   CategoryStatus,
@@ -129,7 +133,8 @@ export function CategoriesView({ initialCategories }: CategoriesViewProps) {
     currentPage * PAGE_SIZE,
   );
 
-  function handleToggleVisibility(category: AdminCategory) {
+  async function handleToggleVisibility(category: AdminCategory) {
+    const previousCategories = categories;
     const nextStatus: CategoryStatus =
       category.status === "published" ? "hidden" : "published";
     setCategories((prev) =>
@@ -139,24 +144,48 @@ export function CategoriesView({ initialCategories }: CategoriesViewProps) {
           : item,
       ),
     );
+    const result = await toggleCategoryVisibilityAction(category.id, nextStatus);
+    if (!result.ok) {
+      setCategories(previousCategories);
+      showStatusToast({
+        title: result.error,
+        icon: HiOutlineXMark,
+      });
+      return;
+    }
+    setCategories((prev) =>
+      prev.map((item) => (item.id === result.data.id ? result.data : item)),
+    );
     showStatusToast({
       title: nextStatus === "published" ? copy.shownToast : copy.hiddenToast,
       icon: nextStatus === "published" ? HiOutlineEye : HiOutlineEyeSlash,
     });
   }
 
-  function handleDropReorder(sourceId: string, targetId: string) {
+  async function handleDropReorder(sourceId: string, targetId: string) {
     if (!sourceId || !targetId || sourceId === targetId) return;
-    setCategories((prev) => {
-      const sorted = [...prev].sort((a, b) => a.sortOrder - b.sortOrder);
-      const sourceIdx = sorted.findIndex((item) => item.id === sourceId);
-      const targetIdx = sorted.findIndex((item) => item.id === targetId);
-      if (sourceIdx === -1 || targetIdx === -1) return prev;
-      const [moved] = sorted.splice(sourceIdx, 1);
-      if (!moved) return prev;
-      sorted.splice(targetIdx, 0, moved);
-      return sorted.map((item, i) => ({ ...item, sortOrder: i + 1 }));
-    });
+    const previousCategories = categories;
+    const sorted = [...categories].sort((a, b) => a.sortOrder - b.sortOrder);
+    const sourceIdx = sorted.findIndex((item) => item.id === sourceId);
+    const targetIdx = sorted.findIndex((item) => item.id === targetId);
+    if (sourceIdx === -1 || targetIdx === -1) return;
+    const [moved] = sorted.splice(sourceIdx, 1);
+    if (!moved) return;
+    sorted.splice(targetIdx, 0, moved);
+    const reordered = sorted.map((item, i) => ({ ...item, sortOrder: i + 1 }));
+    setCategories(reordered);
+
+    const result = await reorderCategoriesAction(
+      reordered.map((item) => item.id),
+    );
+    if (!result.ok) {
+      setCategories(previousCategories);
+      showStatusToast({
+        title: result.error,
+        icon: HiOutlineXMark,
+      });
+      return;
+    }
     showStatusToast({
       id: "category-reorder",
       title: copy.reorderedToast,
@@ -547,14 +576,18 @@ export function CategoriesView({ initialCategories }: CategoriesViewProps) {
                               )}
                               className="flex items-center gap-3.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
                             >
-                              <div className="relative size-12 shrink-0 overflow-hidden rounded-xl border border-border/60 bg-muted shadow-xs">
-                                <Image
-                                  src={category.image}
-                                  alt={category.name}
-                                  fill
-                                  sizes="48px"
-                                  className="object-cover transition-transform duration-300 group-hover:scale-105"
-                                />
+                              <div className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/60 bg-muted shadow-xs">
+                                {category.image ? (
+                                  <Image
+                                    src={category.image}
+                                    alt={category.name}
+                                    fill
+                                    sizes="48px"
+                                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                                  />
+                                ) : (
+                                  <HiOutlineCube className="size-5 text-muted-foreground" />
+                                )}
                               </div>
                               <div className="flex min-w-0 flex-col gap-0.5">
                                 <div className="flex flex-wrap items-center gap-2">
@@ -657,15 +690,19 @@ export function CategoriesView({ initialCategories }: CategoriesViewProps) {
                   >
                     <Link
                       href={routes.admin.catalogueCategoryDetail(category.id)}
-                      className="relative block h-40 w-full overflow-hidden bg-muted text-left"
+                      className="relative flex h-40 w-full items-center justify-center overflow-hidden bg-muted text-left"
                     >
-                      <Image
-                        src={category.image}
-                        alt={category.name}
-                        fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                        className="object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
+                      {category.image ? (
+                        <Image
+                          src={category.image}
+                          alt={category.name}
+                          fill
+                          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                          className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                      ) : (
+                        <HiOutlineCube className="size-8 text-muted-foreground/60" />
+                      )}
                       <span className="absolute top-3 left-3 rounded-full bg-card/90 px-2.5 py-0.5 font-mono text-[11px] font-medium text-foreground shadow-xs backdrop-blur-xs">
                         /{category.slug}
                       </span>

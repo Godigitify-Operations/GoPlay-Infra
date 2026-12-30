@@ -1,499 +1,106 @@
+import "server-only";
+
+import { z } from "zod";
+
+import {
+  categoryApiSchema,
+  type CategoryApiDto,
+  type ProductApiDto,
+  productApiSchema,
+  productListApiSchema,
+} from "@/features/admin-products/schemas";
 import type {
   AdminProduct,
   ProductCategoryInfo,
-  ProductsSummary,
 } from "@/features/admin-products/types";
+import { ApiError, apiFetch } from "@/server/api";
+import { requireAdmin } from "@/server/session";
 
-export const PRODUCT_CATEGORIES: ProductCategoryInfo[] = [
-  {
-    slug: "sports",
-    name: "Sports",
-    description: "Turf, mats, goals, hoops, and court items",
-  },
-  {
-    slug: "play-and-spaces",
-    name: "Play and spaces",
-    description: "Swings, soft play units, and campus furniture",
-  },
-  {
-    slug: "training",
-    name: "Training equipment",
-    description: "Bowling machines, practice cages, nets, and poles",
-  },
-  {
-    slug: "flooring",
-    name: "Flooring",
-    description: "Vinyl, synthetic, and wooden indoor flooring",
-  },
-  {
-    slug: "merchandise",
-    name: "Merchandise",
-    description: "Team apparel and event trophies",
-  },
-];
+export { computeProductsSummary } from "@/features/admin-products/lib/summary";
 
-// Actual physical items (quote-only catalogue products) until the backend API is ready.
-const INITIAL_PRODUCTS: AdminProduct[] = [
-  {
-    id: "item-cricket-turf",
-    slug: "cricket-turf",
-    name: "Cricket Turf",
-    categorySlug: "sports",
-    categoryName: "Sports",
-    subCategory: "Cricket",
-    summary: "Short, dense artificial grass for pitches and practice lanes.",
-    image: "/images/catalogue/football.jpg",
-    status: "published",
-    sortOrder: 1,
-    featured: true,
-    specs: [
-      { id: "s-ct-1", label: "Surface", value: "Artificial grass for firm base" },
-      { id: "s-ct-2", label: "Supply format", value: "Supplied in rolls, cut to lane" },
-      { id: "s-ct-3", label: "Delivery", value: "Supply only or installed" },
-    ],
-    datasheet: {
-      title: "Cricket turf datasheet",
-      url: "/datasheets/cricket-turf.pdf",
-    },
-    faqs: [
-      {
-        id: "f-ct-1",
-        question: "Can it be cut to our lane length?",
-        answer: "Yes, rolls are cut to match your practice lane or pitch dimensions.",
-      },
-    ],
-    relatedSlugs: ["practice-net-cage", "bowling-machine", "ball-stop-nets"],
-    updatedAt: "2026-12-22T10:30:00Z",
-  },
-  {
-    id: "item-practice-net-cage",
-    slug: "practice-net-cage",
-    name: "Practice Net Cage",
-    categorySlug: "sports",
-    categoryName: "Sports",
-    subCategory: "Cricket",
-    summary: "Framed cage with netting on all sides and the roof.",
-    image: "/images/catalogue/cricket.jpg",
-    status: "published",
-    sortOrder: 2,
-    featured: true,
-    specs: [
-      { id: "s-pnc-1", label: "Frame", value: "Fixed or movable frame" },
-      { id: "s-pnc-2", label: "Lanes", value: "Single or multi-lane layout" },
-      { id: "s-pnc-3", label: "Netting", value: "Matched to ball type used" },
-    ],
-    datasheet: {
-      title: "Practice net cage datasheet",
-      url: "/datasheets/practice-net-cage.pdf",
-    },
-    faqs: [
-      {
-        id: "f-pnc-1",
-        question: "Do you supply movable cages?",
-        answer: "Yes, both fixed ground-mounted and movable cages are available.",
-      },
-    ],
-    relatedSlugs: ["cricket-turf", "bowling-machine", "ball-stop-nets"],
-    updatedAt: "2026-12-21T14:15:00Z",
-  },
-  {
-    id: "item-football-turf",
-    slug: "football-turf",
-    name: "Football Turf",
-    categorySlug: "sports",
-    categoryName: "Sports",
-    subCategory: "Football",
-    summary: "Artificial turf rolls for 5-a-side, 7-a-side, and full grounds.",
-    image: "/images/catalogue/football.jpg",
-    status: "published",
-    sortOrder: 3,
-    featured: true,
-    specs: [
-      { id: "s-ft-1", label: "Use case", value: "Outdoor turf grounds and arenas" },
-      { id: "s-ft-2", label: "Line marking", value: "Inlaid turf lines" },
-    ],
-    datasheet: {
-      title: "Football turf guide",
-      url: "/datasheets/football-turf.pdf",
-    },
-    faqs: [],
-    relatedSlugs: ["football-goal-posts", "ball-stop-nets"],
-    updatedAt: "2026-12-20T09:00:00Z",
-  },
-  {
-    id: "item-football-goal-posts",
-    slug: "football-goal-posts",
-    name: "Football Goal Posts",
-    categorySlug: "sports",
-    categoryName: "Sports",
-    subCategory: "Football",
-    summary: "Goal posts with nets for turf and grass grounds.",
-    image: "/images/catalogue/football.jpg",
-    status: "published",
-    sortOrder: 4,
-    featured: false,
-    specs: [
-      { id: "s-fg-1", label: "Includes", value: "Goal frame and net" },
-    ],
-    datasheet: null,
-    faqs: [],
-    relatedSlugs: ["football-turf", "ball-stop-nets"],
-    updatedAt: "2026-12-19T16:40:00Z",
-  },
-  {
-    id: "item-badminton-court-mat",
-    slug: "badminton-court-mat",
-    name: "Badminton Court Mat",
-    categorySlug: "sports",
-    categoryName: "Sports",
-    subCategory: "Badminton",
-    summary: "Marked indoor sheet mat for badminton practice and play.",
-    image: "/images/catalogue/badminton.jpg",
-    status: "published",
-    sortOrder: 5,
-    featured: true,
-    specs: [
-      { id: "s-bm-1", label: "Setting", value: "Indoor halls and academies" },
-      { id: "s-bm-2", label: "Material", value: "Vinyl / synthetic sheet mat" },
-    ],
-    datasheet: null,
-    faqs: [],
-    relatedSlugs: ["vinyl-synthetic-sheet", "wooden-court-floor"],
-    updatedAt: "2026-12-18T11:20:00Z",
-  },
-  {
-    id: "item-basketball-hoop-system",
-    slug: "basketball-hoop-system",
-    name: "Basketball Hoop & Backboard",
-    categorySlug: "sports",
-    categoryName: "Sports",
-    subCategory: "Basketball",
-    summary: "Hoop, ring, and backboard set for half and full courts.",
-    image: "/images/catalogue/basketball.jpg",
-    status: "published",
-    sortOrder: 6,
-    featured: true,
-    specs: [
-      { id: "s-bh-1", label: "Court fit", value: "Full court and half court" },
-    ],
-    datasheet: null,
-    faqs: [],
-    relatedSlugs: ["wooden-court-floor", "volleyball-poles-net"],
-    updatedAt: "2026-12-18T08:15:00Z",
-  },
-  {
-    id: "item-tennis-net-posts",
-    slug: "tennis-net-posts",
-    name: "Tennis Net & Posts",
-    categorySlug: "sports",
-    categoryName: "Sports",
-    subCategory: "Tennis",
-    summary: "Court net and posts for hard and artificial turf tennis courts.",
-    image: "/images/catalogue/tennis.jpg",
-    status: "published",
-    sortOrder: 7,
-    featured: false,
-    specs: [
-      { id: "s-tn-1", label: "Surface fit", value: "Hard court and turf court" },
-    ],
-    datasheet: null,
-    faqs: [],
-    relatedSlugs: ["ball-stop-nets", "basketball-hoop-system"],
-    updatedAt: "2026-12-17T12:00:00Z",
-  },
-  {
-    id: "item-volleyball-poles-net",
-    slug: "volleyball-poles-net",
-    name: "Volleyball Poles & Net",
-    categorySlug: "sports",
-    categoryName: "Sports",
-    subCategory: "Volleyball",
-    summary: "Poles and net set for indoor and outdoor volleyball courts.",
-    image: "/images/catalogue/basketball.jpg",
-    status: "published",
-    sortOrder: 8,
-    featured: false,
-    specs: [],
-    datasheet: null,
-    faqs: [],
-    relatedSlugs: ["basketball-hoop-system", "tennis-net-posts"],
-    updatedAt: "2026-12-16T15:30:00Z",
-  },
-  {
-    id: "item-running-track-surface",
-    slug: "running-track-surface",
-    name: "Running Track Surface",
-    categorySlug: "sports",
-    categoryName: "Sports",
-    subCategory: "Athletics",
-    summary: "Synthetic running track lanes and field event surfacing.",
-    image: "/images/catalogue/athletics.jpg",
-    status: "published",
-    sortOrder: 9,
-    featured: false,
-    specs: [
-      { id: "s-rt-1", label: "Application", value: "Running tracks and field areas" },
-    ],
-    datasheet: null,
-    faqs: [],
-    relatedSlugs: ["football-turf"],
-    updatedAt: "2026-12-15T10:05:00Z",
-  },
-  {
-    id: "item-kabaddi-mat",
-    slug: "kabaddi-mat",
-    name: "Kabaddi Mat",
-    categorySlug: "sports",
-    categoryName: "Sports",
-    subCategory: "Kabaddi",
-    summary: "Interlocking padded mats for kabaddi practice and matches.",
-    image: "/images/catalogue/badminton.jpg",
-    status: "published",
-    sortOrder: 10,
-    featured: false,
-    specs: [],
-    datasheet: null,
-    faqs: [],
-    relatedSlugs: ["gym-floor-mat", "wrestling-mat"],
-    updatedAt: "2026-12-14T13:10:00Z",
-  },
-  {
-    id: "item-gym-floor-mat",
-    slug: "gym-floor-mat",
-    name: "Gym Floor Mat",
-    categorySlug: "sports",
-    categoryName: "Sports",
-    subCategory: "Gym Mat",
-    summary: "Hard-wearing floor mats for gyms and fitness zones.",
-    image: "/images/catalogue/badminton.jpg",
-    status: "published",
-    sortOrder: 11,
-    featured: false,
-    specs: [],
-    datasheet: null,
-    faqs: [],
-    relatedSlugs: ["kabaddi-mat", "wrestling-mat"],
-    updatedAt: "2026-12-13T17:00:00Z",
-  },
-  {
-    id: "item-wrestling-mat",
-    slug: "wrestling-mat",
-    name: "Wrestling Mat",
-    categorySlug: "sports",
-    categoryName: "Sports",
-    subCategory: "Wrestling",
-    summary: "Padded mats for wrestling training and bouts.",
-    image: "/images/catalogue/badminton.jpg",
-    status: "hidden",
-    sortOrder: 12,
-    featured: false,
-    specs: [],
-    datasheet: null,
-    faqs: [],
-    relatedSlugs: ["kabaddi-mat", "gym-floor-mat"],
-    updatedAt: "2026-12-12T11:45:00Z",
-  },
-  {
-    id: "item-outdoor-swing-set",
-    slug: "outdoor-swing-set",
-    name: "Outdoor Swing Set",
-    categorySlug: "play-and-spaces",
-    categoryName: "Play and spaces",
-    subCategory: "Swings",
-    summary: "Multi-seat swings for schools, parks, and housing societies.",
-    image: "/images/catalogue/playground.jpg",
-    status: "published",
-    sortOrder: 13,
-    featured: true,
-    specs: [
-      { id: "s-os-1", label: "Setting", value: "Schools, parks, and societies" },
-    ],
-    datasheet: null,
-    faqs: [],
-    relatedSlugs: ["soft-play-zone-kit", "campus-benches-desks"],
-    updatedAt: "2026-12-11T09:20:00Z",
-  },
-  {
-    id: "item-soft-play-zone-kit",
-    slug: "soft-play-zone-kit",
-    name: "Indoor Soft Play Set",
-    categorySlug: "play-and-spaces",
-    categoryName: "Play and spaces",
-    subCategory: "Soft playing area",
-    summary: "Padded indoor play modules for young children.",
-    image: "/images/catalogue/playground.jpg",
-    status: "published",
-    sortOrder: 14,
-    featured: false,
-    specs: [],
-    datasheet: null,
-    faqs: [],
-    relatedSlugs: ["outdoor-swing-set", "campus-benches-desks"],
-    updatedAt: "2026-12-10T14:50:00Z",
-  },
-  {
-    id: "item-campus-benches-desks",
-    slug: "campus-benches-desks",
-    name: "School Desks & Benches",
-    categorySlug: "play-and-spaces",
-    categoryName: "Play and spaces",
-    subCategory: "Furniture",
-    summary: "Desks, benches, and seating for classrooms and campuses.",
-    image: "/images/hero-campus.jpg",
-    status: "published",
-    sortOrder: 15,
-    featured: false,
-    specs: [],
-    datasheet: null,
-    faqs: [],
-    relatedSlugs: ["outdoor-swing-set"],
-    updatedAt: "2026-12-09T12:30:00Z",
-  },
-  {
-    id: "item-bowling-machine",
-    slug: "bowling-machine",
-    name: "Cricket Bowling Machine",
-    categorySlug: "training",
-    categoryName: "Training equipment",
-    subCategory: "Bowling machine",
-    summary: "Machine for solo and coached batting practice.",
-    image: "/images/catalogue/cricket.jpg",
-    status: "published",
-    sortOrder: 16,
-    featured: false,
-    specs: [
-      { id: "s-cbm-1", label: "Sport", value: "Cricket batting training" },
-    ],
-    datasheet: null,
-    faqs: [],
-    relatedSlugs: ["cricket-turf", "practice-net-cage", "ball-stop-nets"],
-    updatedAt: "2026-12-08T10:15:00Z",
-  },
-  {
-    id: "item-ball-stop-nets",
-    slug: "ball-stop-nets",
-    name: "Ball-Stop Nets & Poles",
-    categorySlug: "training",
-    categoryName: "Training equipment",
-    subCategory: "Nets and pole",
-    summary: "Perimeter netting, poles, and ball-stop fencing.",
-    image: "/images/catalogue/cricket.jpg",
-    status: "published",
-    sortOrder: 17,
-    featured: false,
-    specs: [],
-    datasheet: null,
-    faqs: [],
-    relatedSlugs: ["practice-net-cage", "football-turf", "tennis-net-posts"],
-    updatedAt: "2026-12-07T16:00:00Z",
-  },
-  {
-    id: "item-vinyl-synthetic-sheet",
-    slug: "vinyl-synthetic-sheet",
-    name: "Vinyl / Synthetic Floor Sheet",
-    categorySlug: "flooring",
-    categoryName: "Flooring",
-    subCategory: "Vinyl / Synthetic",
-    summary: "Roll sheet flooring for indoor sports halls.",
-    image: "/images/catalogue/badminton.jpg",
-    status: "published",
-    sortOrder: 18,
-    featured: false,
-    specs: [
-      { id: "s-vs-1", label: "Format", value: "Indoor sheet flooring" },
-    ],
-    datasheet: null,
-    faqs: [],
-    relatedSlugs: ["wooden-court-floor", "badminton-court-mat"],
-    updatedAt: "2026-12-06T11:30:00Z",
-  },
-  {
-    id: "item-wooden-court-floor",
-    slug: "wooden-court-floor",
-    name: "Sprung Wooden Court Floor",
-    categorySlug: "flooring",
-    categoryName: "Flooring",
-    subCategory: "Wooden",
-    summary: "Wooden flooring system for indoor badminton and basketball courts.",
-    image: "/images/catalogue/wooden.jpg",
-    status: "published",
-    sortOrder: 19,
-    featured: true,
-    specs: [
-      { id: "s-wd-1", label: "Application", value: "Indoor courts and multi-purpose halls" },
-    ],
-    datasheet: null,
-    faqs: [],
-    relatedSlugs: ["vinyl-synthetic-sheet", "badminton-court-mat", "basketball-hoop-system"],
-    updatedAt: "2026-12-05T14:20:00Z",
-  },
-  {
-    id: "item-team-tshirts",
-    slug: "team-tshirts",
-    name: "Custom Team T-shirts",
-    categorySlug: "merchandise",
-    categoryName: "Merchandise",
-    subCategory: "T-shirts",
-    summary: "Team and event T-shirts printed with your logo.",
-    image: "/images/menu-courts.jpg",
-    status: "published",
-    sortOrder: 20,
-    featured: false,
-    specs: [],
-    datasheet: null,
-    faqs: [],
-    relatedSlugs: ["event-trophies"],
-    updatedAt: "2026-12-04T09:45:00Z",
-  },
-  {
-    id: "item-event-trophies",
-    slug: "event-trophies",
-    name: "Match & Event Trophies",
-    categorySlug: "merchandise",
-    categoryName: "Merchandise",
-    subCategory: "Trophies",
-    summary: "Trophies for tournaments, matches, and annual days.",
-    image: "/images/catalogue/wooden.jpg",
-    status: "draft",
-    sortOrder: 21,
-    featured: false,
-    specs: [],
-    datasheet: null,
-    faqs: [],
-    relatedSlugs: ["team-tshirts"],
-    updatedAt: "2026-12-03T15:10:00Z",
-  },
-];
+function mapCategory(dto: CategoryApiDto): ProductCategoryInfo {
+  return {
+    slug: dto.slug,
+    name: dto.name,
+    description: dto.description,
+  };
+}
+
+function mapProduct(dto: ProductApiDto): AdminProduct {
+  return {
+    id: dto.id,
+    slug: dto.slug,
+    name: dto.name,
+    categorySlug: dto.category_slug,
+    categoryName: dto.category_name,
+    subCategory: dto.sub_category,
+    summary: dto.summary,
+    image: dto.image_url,
+    status: dto.status,
+    sortOrder: dto.sort_order,
+    featured: dto.is_featured,
+    specs: dto.specs,
+    datasheet: dto.datasheet,
+    faqs: dto.faqs,
+    relatedSlugs: dto.related_slugs,
+    updatedAt: dto.updated_at,
+  };
+}
+
+export async function getAdminProductCategories(): Promise<
+  ProductCategoryInfo[]
+> {
+  const session = await requireAdmin();
+  const data = await apiFetch<unknown>("/api/v1/admin/categories", {
+    session,
+  });
+  const parsed = z.array(categoryApiSchema).parse(data);
+  return parsed.map(mapCategory);
+}
+
+const PRODUCTS_PAGE_SIZE = 200;
 
 export async function getAdminProducts(): Promise<AdminProduct[]> {
-  return [...INITIAL_PRODUCTS].sort((a, b) => a.sortOrder - b.sortOrder);
+  const session = await requireAdmin();
+  const firstData = await apiFetch<unknown>("/api/v1/admin/products", {
+    session,
+    searchParams: { page: 1, page_size: PRODUCTS_PAGE_SIZE },
+  });
+  const firstPage = productListApiSchema.parse(firstData);
+  const items = [...firstPage.items];
+
+  const totalPages = Math.ceil(firstPage.total / PRODUCTS_PAGE_SIZE);
+  if (totalPages > 1) {
+    const restPages = await Promise.all(
+      Array.from({ length: totalPages - 1 }, (_, index) =>
+        apiFetch<unknown>("/api/v1/admin/products", {
+          session,
+          searchParams: { page: index + 2, page_size: PRODUCTS_PAGE_SIZE },
+        }).then((data) => productListApiSchema.parse(data).items),
+      ),
+    );
+    for (const pageItems of restPages) {
+      items.push(...pageItems);
+    }
+  }
+
+  return items.map(mapProduct);
 }
 
 export async function getAdminProductById(
-  id: string,
+  idOrSlug: string,
 ): Promise<AdminProduct | null> {
-  return (
-    INITIAL_PRODUCTS.find((item) => item.id === id || item.slug === id) ?? null
-  );
-}
-
-export function computeProductsSummary(
-  products: AdminProduct[],
-): ProductsSummary {
-  let publishedCount = 0;
-  let hiddenOrDraftCount = 0;
-  let completeSpecsCount = 0;
-
-  for (const item of products) {
-    if (item.status === "published") publishedCount += 1;
-    else hiddenOrDraftCount += 1;
-    if (item.specs.length > 0) completeSpecsCount += 1;
+  const session = await requireAdmin();
+  try {
+    const data = await apiFetch<unknown>(
+      `/api/v1/admin/products/${encodeURIComponent(idOrSlug)}`,
+      { session },
+    );
+    return mapProduct(productApiSchema.parse(data));
+  } catch (err) {
+    if (err instanceof ApiError && err.status === 404) {
+      return null;
+    }
+    throw err;
   }
-
-  return {
-    total: products.length,
-    publishedCount,
-    hiddenOrDraftCount,
-    completeSpecsCount,
-  };
 }

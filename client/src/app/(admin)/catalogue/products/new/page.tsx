@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import { adminCopy } from "@/content/en/admin";
 import { ProductDetailView } from "@/features/admin-products/components/product-detail-view";
 import {
+  getAdminProductCategories,
   getAdminProducts,
-  PRODUCT_CATEGORIES,
 } from "@/features/admin-products/queries";
 
 export const metadata: Metadata = {
@@ -12,12 +12,15 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminCatalogueProductNewPage() {
-  const allProducts = await getAdminProducts();
+  const [allProducts, categories] = await Promise.all([
+    getAdminProducts(),
+    getAdminProductCategories(),
+  ]);
 
   return (
     <ProductDetailView
       mode="create"
-      groups={PRODUCT_CATEGORIES}
+      groups={categories}
       allProducts={allProducts}
     />
   );

@@ -12,11 +12,14 @@ import {
   HiOutlineEye,
   HiOutlineEyeSlash,
   HiOutlinePencilSquare,
+  HiOutlinePhoto,
+  HiOutlineXMark,
 } from "react-icons/hi2";
 
 import { Card } from "@/components/ui/card";
 import { routes } from "@/config/routes";
 import { adminCopy } from "@/content/en/admin";
+import { toggleCategoryVisibilityAction } from "@/features/admin-categories/actions";
 import type {
   AdminCategory,
   CategoryStatus,
@@ -58,9 +61,20 @@ export function CategoryOverviewView({
     ? "bg-status-success text-status-success-foreground"
     : "bg-sidebar-foreground/15 text-sidebar-foreground";
 
-  function handleToggleVisibility() {
+  async function handleToggleVisibility() {
+    const previousStatus = status;
     const nextStatus: CategoryStatus = isPublished ? "hidden" : "published";
     setStatus(nextStatus);
+    const result = await toggleCategoryVisibilityAction(category.id, nextStatus);
+    if (!result.ok) {
+      setStatus(previousStatus);
+      showStatusToast({
+        title: result.error,
+        icon: HiOutlineXMark,
+      });
+      return;
+    }
+    setStatus(result.data.status);
     showStatusToast({
       title:
         nextStatus === "published"
@@ -89,14 +103,16 @@ export function CategoryOverviewView({
         {/* Left panel: Photo + dark summary */}
         <div className="flex flex-col bg-sidebar text-sidebar-foreground lg:col-span-5">
           <div className="relative min-h-[280px] flex-1 overflow-hidden bg-muted lg:min-h-[380px]">
-            <Image
-              src={category.image}
-              alt={category.name}
-              fill
-              sizes="(max-width: 1024px) 100vw, 42vw"
-              className="object-cover"
-              priority
-            />
+            {category.image ? (
+              <Image
+                src={category.image}
+                alt={category.name}
+                fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover"
+                priority
+              />
+            ) : null}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-linear-to-t from-sidebar to-transparent"
@@ -235,14 +251,18 @@ export function CategoryOverviewView({
                       href={routes.admin.catalogueProductDetail(item.id)}
                       className="group flex items-center gap-3 rounded-2xl border border-border/60 bg-background/60 p-3 transition-colors hover:border-primary/40 hover:bg-primary/5"
                     >
-                      <div className="relative size-12 shrink-0 overflow-hidden rounded-xl bg-muted">
-                        <Image
-                          src={item.image}
-                          alt={item.name}
-                          fill
-                          sizes="48px"
-                          className="object-cover"
-                        />
+                      <div className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-muted">
+                        {item.image ? (
+                          <Image
+                            src={item.image}
+                            alt={item.name}
+                            fill
+                            sizes="48px"
+                            className="object-cover"
+                          />
+                        ) : (
+                          <HiOutlinePhoto className="size-5 text-muted-foreground/60" />
+                        )}
                       </div>
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-semibold text-foreground group-hover:text-primary">
