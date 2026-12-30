@@ -2,11 +2,15 @@ import { HiCheck, HiOutlineClock } from "react-icons/hi2";
 
 import { Card, CardContent } from "@/components/ui/card";
 import { adminCopy } from "@/content/en/admin";
-import type { DashboardKpiMetric } from "@/features/dashboard/types";
+import type {
+  DashboardKpiMetric,
+  DashboardOrderPaymentSummary,
+} from "@/features/dashboard/types";
 import { formatNumber, formatPaiseToCurrency } from "@/lib/format";
 
 interface OrdersSnapshotCardProps {
   kpis: DashboardKpiMetric[];
+  paymentSummary: DashboardOrderPaymentSummary;
 }
 
 const SVG_WIDTH = 240;
@@ -17,13 +21,15 @@ const INNER_R = 74;
 const OUTER_R = 100;
 const TICK_COUNT = 22;
 
-export function OrdersSnapshotCard({ kpis }: OrdersSnapshotCardProps) {
+export function OrdersSnapshotCard({
+  kpis,
+  paymentSummary,
+}: OrdersSnapshotCardProps) {
   const copy = adminCopy.dashboard.sections.paymentCollection;
-  const totalOrders = kpis.find((item) => item.id === "totalOrders")?.value ?? 0;
   const totalSales = kpis.find((item) => item.id === "totalSales")?.value ?? 0;
-  const pendingPayments =
-    kpis.find((item) => item.id === "pendingPayments")?.value ?? 0;
-  const paidOrders = Math.max(0, totalOrders - pendingPayments);
+  const paidOrders = paymentSummary.paidOrders;
+  const pendingPayments = paymentSummary.pendingOrders;
+  const totalOrders = paidOrders + pendingPayments;
   const paidPercent =
     totalOrders > 0 ? Math.round((paidOrders / totalOrders) * 100) : 0;
   const pendingPercent = totalOrders > 0 ? 100 - paidPercent : 0;

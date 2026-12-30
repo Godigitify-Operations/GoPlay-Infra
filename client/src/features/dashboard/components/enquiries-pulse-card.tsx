@@ -89,11 +89,12 @@ export function EnquiriesPulseCard({ data }: EnquiriesPulseCardProps) {
         {/* Capsule bar track with diagonal hatch background */}
         <div className="flex h-36 items-end justify-between gap-2.5 px-1">
           {recent.map((point, index) => {
-            const pct = Math.max(
-              18,
-              Math.round((point.enquiries / maxEnquiries) * 100),
-            );
-            const isPeak = point.enquiries === maxEnquiries;
+            const pct =
+              point.enquiries > 0
+                ? Math.max(12, Math.round((point.enquiries / maxEnquiries) * 100))
+                : 0;
+            const isPeak =
+              point.enquiries > 0 && point.enquiries === maxEnquiries;
             const isActive = index === activeIndex;
             const dayLabel =
               formatShortDate(point.date).split(" ")[0] ?? point.date;

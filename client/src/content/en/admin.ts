@@ -60,7 +60,7 @@ export const adminCopy = {
     kpis: {
       newEnquiries: {
         label: "New enquiries",
-        helper: "Awaiting first response",
+        helper: "Created during the selected month",
       },
       totalOrders: {
         label: "Orders this month",
@@ -72,7 +72,7 @@ export const adminCopy = {
       },
       pendingPayments: {
         label: "Pending payments",
-        helper: "Needs gateway check",
+        helper: "Currently awaiting payment",
       },
     },
     charts: {

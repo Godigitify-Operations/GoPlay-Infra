@@ -52,11 +52,6 @@ export function DashboardOverview({ data }: DashboardOverviewProps) {
               <HiOutlineChatBubbleLeftRight className="size-3.5" />
             </span>
             <span>{quickActions.newEnquiryQueue}</span>
-            {/* {newEnquiriesCount > 0 ? (
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-chart-peak px-1.5 text-[10px] font-bold tabular-nums text-white">
-                {newEnquiriesCount}
-              </span>
-            ) : null} */}
           </Link>
 
           <Link
@@ -80,20 +75,14 @@ export function DashboardOverview({ data }: DashboardOverviewProps) {
             <span>{quickActions.addProduct}</span>
             <HiOutlineArrowUpRight className="size-3.5 text-muted-foreground/70 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
           </Link>
-{/*
-          <Link
-            href={routes.admin.settings}
-            className={SECONDARY_SHORTCUT_CLASS}
-          >
-            <span className="flex size-6 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors group-hover:bg-primary/10 group-hover:text-primary">
-              <HiOutlineCog6Tooth className="size-3.5" />
-            </span>
-            <span>{quickActions.siteSettings}</span>
-          </Link> */}
         </nav>
       </div>
 
-      <KpiCards kpis={data.kpis} enquiryBreakdown={data.enquiryBreakdown} />
+      <KpiCards
+        kpis={data.kpis}
+        enquiryBreakdown={data.enquiryBreakdown}
+        paymentSummary={data.orderPaymentSummary}
+      />
 
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-3">
         <div className="flex flex-col gap-6 xl:col-span-2">
@@ -103,7 +92,10 @@ export function DashboardOverview({ data }: DashboardOverviewProps) {
         </div>
         <div className="flex flex-col gap-6">
           <EnquiryBreakdownCard slices={data.enquiryBreakdown} />
-          <OrdersSnapshotCard kpis={data.kpis} />
+          <OrdersSnapshotCard
+            kpis={data.kpis}
+            paymentSummary={data.orderPaymentSummary}
+          />
           <DashboardCalendarCard events={data.calendarEvents} />
           <EnquiriesPulseCard data={data.trend} />
         </div>

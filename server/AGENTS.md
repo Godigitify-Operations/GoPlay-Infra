@@ -19,7 +19,7 @@ uv run alembic upgrade head
 
 ## Structure
 `app/core/`, `app/modules/<name>/`, `app/jobs/`, `alembic/`, `tests/`.
-Each module: `router.py` (HTTP), `service.py` (rules, transactions), `repository.py` (queries), `models.py`, `schemas.py`.
+Each module: `router.py` (HTTP), `service.py` (rules, transactions), `repository.py` (queries), `models.py`, `schemas.py`. Read-only aggregator modules (like `dashboard`) omit `models.py` and `repository.py` and delegate to peer modules' services.
 
 ## Hard rules
 1. Routers call services; services call repositories. Only services commit.
