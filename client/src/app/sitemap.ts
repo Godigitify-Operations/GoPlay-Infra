@@ -4,9 +4,11 @@ import { routes } from "@/config/routes";
 import { site } from "@/config/site";
 import { allProductItems } from "@/content/products";
 import { serviceGroupConfigs } from "@/content/services";
+import { getIndustriesNav } from "@/lib/api/industries";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = site.url;
+  const industriesNav = await getIndustriesNav();
 
   const staticPaths: {
     path: string;
@@ -48,12 +50,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       })),
   );
 
+  const industryEntries: MetadataRoute.Sitemap = industriesNav.map((ind) => ({
+    url: `${baseUrl}${routes.public.industry(ind.slug)}`,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
   return [
     ...staticPaths.map((entry) => ({
       url: `${baseUrl}${entry.path}`,
       changeFrequency: entry.changeFrequency,
       priority: entry.priority,
     })),
+    ...industryEntries,
     ...productEntries,
     ...serviceEntries,
   ];
