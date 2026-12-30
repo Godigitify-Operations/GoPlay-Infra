@@ -1,82 +1,38 @@
-export type EnquiryStatus =
-  | "new"
-  | "contacted"
-  | "site_visit"
-  | "quoted"
-  | "won"
-  | "lost";
+import type { z } from "zod";
 
-export type OrderStatus =
-  | "pending_payment"
-  | "paid"
-  | "packed"
-  | "shipped"
-  | "delivered"
-  | "cancelled"
-  | "return_requested"
-  | "refunded";
+import type {
+  calendarEventSchema,
+  dashboardSnapshotSchema,
+  enquiryStatusSchema,
+  enquiryStatusSliceSchema,
+  kpiMetricSchema,
+  orderPaymentSummarySchema,
+  orderStatusSchema,
+  recentEnquiryItemSchema,
+  recentOrderItemSchema,
+  revenueTrendPointSchema,
+  trendRangeSchema,
+} from "@/features/dashboard/schemas";
 
-export interface DashboardKpiMetric {
-  id:
-    | "newEnquiries"
-    | "totalOrders"
-    | "totalSales"
-    | "pendingPayments";
-  value: number;
-  deltaPercent: number;
-  format: "number" | "currency";
-}
+export type EnquiryStatus = z.infer<typeof enquiryStatusSchema>;
+export type OrderStatus = z.infer<typeof orderStatusSchema>;
+export type DashboardKpiMetric = z.infer<typeof kpiMetricSchema>;
+export type DashboardOrderPaymentSummary = z.infer<typeof orderPaymentSummarySchema>;
+export type TrendRange = z.infer<typeof trendRangeSchema>;
+export type EnquiryStatusSlice = z.infer<typeof enquiryStatusSliceSchema>;
+export type RecentEnquiryItem = z.infer<typeof recentEnquiryItemSchema>;
+export type RecentOrderItem = z.infer<typeof recentOrderItemSchema>;
+export type DashboardCalendarEvent = z.infer<typeof calendarEventSchema>;
+export type CalendarEventType = DashboardCalendarEvent["type"];
 
-export type TrendRange = "day" | "week" | "month" | "year";
-
-export interface RevenueTrendPoint {
-  date: string;
+export type RevenueTrendPoint = Omit<z.infer<typeof revenueTrendPointSchema>, "label"> & {
   label?: string;
-  salesPaise: number;
-  enquiries: number;
-}
+};
 
-export interface EnquiryStatusSlice {
-  status: EnquiryStatus;
-  count: number;
-}
-
-export interface RecentEnquiryItem {
-  id: string;
-  enquiryNo: string;
-  contactName: string;
-  location: string;
-  sport: string;
-  status: EnquiryStatus;
-  createdAt: string;
-}
-
-export interface RecentOrderItem {
-  id: string;
-  orderNo: string;
-  customerName: string;
-  totalPaise: number;
-  status: OrderStatus;
-  createdAt: string;
-}
-
-export type CalendarEventType = "site_visit" | "follow_up" | "delivery";
-
-export interface DashboardCalendarEvent {
-  id: string;
-  date: string; // YYYY-MM-DD
-  time: string;
-  title: string;
-  location: string;
-  type: CalendarEventType;
-}
-
-export interface DashboardSnapshot {
-  kpis: DashboardKpiMetric[];
+export type DashboardSnapshot = Omit<
+  z.infer<typeof dashboardSnapshotSchema>,
+  "trend" | "trendByRange"
+> & {
   trend: RevenueTrendPoint[];
   trendByRange: Record<TrendRange, RevenueTrendPoint[]>;
-  enquiryBreakdown: EnquiryStatusSlice[];
-  recentEnquiries: RecentEnquiryItem[];
-  recentOrders: RecentOrderItem[];
-  calendarEvents: DashboardCalendarEvent[];
-}
+};

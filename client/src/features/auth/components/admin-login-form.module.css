@@ -1,0 +1,346 @@
+@keyframes badgeDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px) rotate(-3.5deg);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(0) rotate(2.2deg);
+  }
+  70% {
+    transform: translateY(0) rotate(-1.1deg);
+  }
+  88% {
+    transform: translateY(0) rotate(0.45deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes strapBounce {
+  0% {
+    transform: translateY(var(--pull-y, 0px)) rotate(0deg);
+  }
+  38% {
+    transform: translateY(-7px) rotate(1.6deg);
+  }
+  62% {
+    transform: translateY(3px) rotate(-0.9deg);
+  }
+  82% {
+    transform: translateY(-1.5px) rotate(0.4deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  perspective: 1100px;
+}
+
+.wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 356px;
+  transform-origin: top center;
+  animation: badgeDrop 950ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pullLayer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  transform-origin: top center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.pullLayerDragging {
+  transition: none;
+}
+
+.pullLayerBouncing {
+  animation: strapBounce 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tiltLayer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.tiltLayerActive {
+  transition: transform 70ms linear;
+}
+
+.lanyard {
+  position: relative;
+  z-index: 25;
+  display: block;
+  width: 64px;
+  height: 158px;
+  margin-top: -40px;
+  margin-bottom: -30px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  filter: drop-shadow(0 6px 10px rgba(20, 10, 58, 0.16));
+  transform-origin: top center;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lanyard:active {
+  cursor: grabbing;
+}
+
+.card {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  background: transparent;
+  /* drop-shadow hugs the true die-cut side notches */
+  filter: drop-shadow(0 18px 28px rgba(20, 10, 58, 0.12))
+    drop-shadow(0 4px 8px rgba(20, 10, 58, 0.06));
+}
+
+.header {
+  position: relative;
+  border-radius: 22px 22px 0 0;
+  background-color: #5d2de0;
+  color: #ffffff;
+  padding: 18px 26px 28px;
+}
+
+.slot {
+  width: 56px;
+  height: 9px;
+  margin: 0 auto 22px;
+  border-radius: 9999px;
+  background-color: #f4f5f8;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+}
+
+.title {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.subtitle {
+  margin: 14px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: #ffffff;
+  padding: 26px 26px 22px;
+}
+
+.errorBanner {
+  border-radius: 8px;
+  border: 1px solid #fecaca;
+  background-color: #fef2f2;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #b91c1c;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #2e2458;
+}
+
+.inputWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input {
+  height: 36px;
+  width: 100%;
+  border: none;
+  border-bottom: 1.5px solid #4c3399;
+  border-radius: 0;
+  background-color: transparent;
+  padding: 4px 0;
+  font-size: 14px;
+  color: #140a3a;
+  outline: none;
+  transition: border-color 150ms ease;
+}
+
+.input:focus {
+  border-bottom-color: #5d2de0;
+}
+
+.inputWithToggle {
+  padding-right: 32px;
+}
+
+.input:-webkit-autofill,
+.input:-webkit-autofill:hover,
+.input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 30px #ffffff inset;
+  -webkit-text-fill-color: #140a3a;
+}
+
+.toggleBtn {
+  position: absolute;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #6b618e;
+  cursor: pointer;
+}
+
+.toggleBtn:hover {
+  color: #140a3a;
+}
+
+.toggleBtn:focus-visible {
+  outline: 2px solid #5d2de0;
+  outline-offset: 1px;
+}
+
+.fieldError {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: #dc2626;
+}
+
+.submitBtn {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  width: 100%;
+  border: none;
+  border-radius: 9999px;
+  background-color: #d8f83f;
+  padding: 0 22px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #140a3a;
+  cursor: pointer;
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.submitBtn:hover:not(:disabled) {
+  background-color: #ccf026;
+}
+
+.submitBtn:focus-visible {
+  outline: 2px solid #5d2de0;
+  outline-offset: 2px;
+}
+
+.submitBtn:disabled {
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+/* Real die-cut semicircular notches punched through via CSS mask */
+.divider {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  background-color: #ffffff;
+  -webkit-mask-image:
+    radial-gradient(circle 11px at 0 50%, transparent 10.5px, #000 11px),
+    radial-gradient(circle 11px at 100% 50%, transparent 10.5px, #000 11px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 11px at 0 50%, transparent 10.5px, #000 11px),
+    radial-gradient(circle 11px at 100% 50%, transparent 10.5px, #000 11px);
+  mask-composite: intersect;
+}
+
+.dashedLine {
+  width: 100%;
+  margin: 0 18px;
+  border-top: 1.5px dashed #cbc3df;
+}
+
+.footer {
+  border-radius: 0 0 22px 22px;
+  background-color: #ffffff;
+  padding: 8px 26px 24px;
+}
+
+.footerNote {
+  margin: 0 0 12px;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: #5c5478;
+}
+
+.barcode {
+  display: block;
+  width: 100%;
+  height: 26px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapper,
+  .pullLayerBouncing {
+    animation: none;
+  }
+
+  .pullLayer,
+  .tiltLayer,
+  .tiltLayerActive,
+  .lanyard {
+    transform: none !important;
+    transition: none;
+  }
+}

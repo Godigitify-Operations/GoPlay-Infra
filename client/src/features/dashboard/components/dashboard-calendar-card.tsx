@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   HiOutlineChevronLeft,
   HiOutlineChevronRight,
@@ -8,6 +8,7 @@ import {
 } from "react-icons/hi2";
 
 import { Card, CardContent, CardDescription, CardTitle } from "@/components/ui/card";
+import { apiRoutes } from "@/config/api";
 import { adminCopy } from "@/content/en/admin";
 import {
   formatIsoDateLocal,
@@ -24,7 +25,7 @@ interface DashboardCalendarCardProps {
   events: DashboardCalendarEvent[];
 }
 
-const DEFAULT_SELECTED_ISO = "2026-12-23";
+const DEFAULT_SELECTED_ISO = formatIsoDateLocal(new Date());
 const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"] as const;
 
 const EVENT_TYPE_LABELS: Record<CalendarEventType, string> = {
@@ -88,19 +89,68 @@ function buildMonthGrid(year: number, monthIndex: number): CalendarDayCell[] {
 export function DashboardCalendarCard({ events }: DashboardCalendarCardProps) {
   const copy = adminCopy.dashboard.sections.calendar;
 
-  const [viewYear, setViewYear] = useState(2026);
-  const [viewMonth, setViewMonth] = useState(11); // December
-  const [hoveredIso, setHoveredIso] = useState<string | null>(null);
+  const initialYear = Number(DEFAULT_SELECTED_ISO.slice(0, 4)) || 2026;
+  const initialMonth = (Number(DEFAULT_SELECTED_ISO.slice(5, 7)) || 12) - 1;
+  const initialMonthKey = `${initialYear}-${String(initialMonth + 1).padStart(2, "0")}`;
 
+  const [viewYear, setViewYear] = useState(initialYear);
+  const [viewMonth, setViewMonth] = useState(initialMonth);
+  const [hoveredIso, setHoveredIso] = useState<string | null>(null);
+  const [liveResult, setLiveResult] = useState<{
+    monthKey: string;
+    events: DashboardCalendarEvent[];
+    error: string | null;
+  } | null>(null);
+
+  const viewMonthKey = `${viewYear}-${String(viewMonth + 1).padStart(2, "0")}`;
+  const isInitialMonth = viewMonthKey === initialMonthKey;
+
+  useEffect(() => {
+    if (isInitialMonth) {
+      return;
+    }
+
+    const controller = new AbortController();
+    const url = `${apiRoutes.admin.dashboardCalendar}?month=${encodeURIComponent(viewMonthKey)}`;
+
+    fetch(url, { signal: controller.signal, cache: "no-store" })
+      .then(async (res) => {
+        if (!res.ok) {
+          throw new Error(`Failed to load calendar (${res.status})`);
+        }
+        return (await res.json()) as DashboardCalendarEvent[];
+      })
+      .then((nextEvents) => {
+        setLiveResult({ monthKey: viewMonthKey, events: nextEvents, error: null });
+      })
+      .catch((err: unknown) => {
+        if (err instanceof DOMException && err.name === "AbortError") {
+          return;
+        }
+        setLiveResult({
+          monthKey: viewMonthKey,
+          events: [],
+          error: "Unable to load events for this month.",
+        });
+      });
+
+    return () => controller.abort();
+  }, [isInitialMonth, viewMonthKey]);
+
+  const currentResult =
+    !isInitialMonth && liveResult?.monthKey === viewMonthKey ? liveResult : null;
+  const isLoading = !isInitialMonth && currentResult === null;
+  const fetchError = currentResult?.error ?? null;
   const eventsByDate = useMemo(() => {
+    const activeEvents = isInitialMonth ? events : (currentResult?.events ?? []);
     const map = new Map<string, DashboardCalendarEvent[]>();
-    for (const event of events) {
+    for (const event of activeEvents) {
       const list = map.get(event.date) ?? [];
       list.push(event);
       map.set(event.date, list);
     }
     return map;
-  }, [events]);
+  }, [isInitialMonth, events, currentResult]);
 
   const cells = useMemo(
     () => buildMonthGrid(viewYear, viewMonth),
@@ -154,7 +204,12 @@ export function DashboardCalendarCard({ events }: DashboardCalendarCardProps) {
         </div>
 
         {/* Calendar Grid with hover event popovers */}
-        <div>
+        {fetchError ? (
+          <p role="alert" className="text-[11px] font-medium text-destructive">
+            {fetchError}
+          </p>
+        ) : null}
+        <div className={cn("transition-opacity duration-150", isLoading && "opacity-60")}>
           <div className="mb-0.5 grid grid-cols-7 text-center">
             {WEEKDAYS.map((day) => (
               <span

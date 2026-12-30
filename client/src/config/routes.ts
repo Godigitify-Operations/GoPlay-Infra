@@ -2,7 +2,7 @@ export const routes = {
   home: "/",
   admin: {
     dashboard: "/dashboard",
-    login: "/login",
+    login: "/admin/login",
     enquiries: "/enquiries",
     enquiryDetail: (id: string) => `/enquiries/${id}`,
     catalogueProducts: "/catalogue/products",

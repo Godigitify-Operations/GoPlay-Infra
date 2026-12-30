@@ -1,6 +1,11 @@
 import { AccountNav } from "@/features/account/components/account-nav";
+import { requireSession } from "@/server/session";
 
-export default function AccountLayout({ children }: LayoutProps<"/account">) {
+export default async function AccountLayout({
+  children,
+}: LayoutProps<"/account">) {
+  await requireSession();
+
   return (
     <div className="px-5 py-12">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 md:flex-row">

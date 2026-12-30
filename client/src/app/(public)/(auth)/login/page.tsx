@@ -1,26 +1,24 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
-import { FormField } from "@/components/sections/form-field";
-import { routes } from "@/config/routes";
-import { authCopy as copy } from "@/content/en/account";
 import { pageTitles } from "@/content/en/pages";
-import { AuthCard } from "@/features/auth/components/auth-card";
+import { LoginForm } from "@/features/auth/components/login-form";
 
 export const metadata: Metadata = { title: pageTitles.login };
 
-export default function LoginPage() {
+type LoginPageProps = {
+  searchParams: Promise<{ next?: string }>;
+};
+
+async function LoginFormWithNext({ searchParams }: LoginPageProps) {
+  const { next } = await searchParams;
+  return <LoginForm nextPath={typeof next === "string" ? next : undefined} />;
+}
+
+export default function LoginPage({ searchParams }: LoginPageProps) {
   return (
-    <AuthCard
-      title={pageTitles.login}
-      text={copy.login.text}
-      submit={copy.login.submit}
-      links={[
-        { label: copy.login.forgot, href: routes.public.forgotPassword },
-        { label: copy.login.register, href: routes.public.register },
-      ]}
-    >
-      <FormField label={copy.email} type="email" autoComplete="email" />
-      <FormField label={copy.password} type="password" autoComplete="current-password" />
-    </AuthCard>
+    <Suspense fallback={<LoginForm />}>
+      <LoginFormWithNext searchParams={searchParams} />
+    </Suspense>
   );
 }

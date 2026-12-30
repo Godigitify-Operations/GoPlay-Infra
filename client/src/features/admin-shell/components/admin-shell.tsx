@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Suspense } from "react";
+import { useFormStatus } from "react-dom";
 import {
   HiOutlineArrowRightOnRectangle,
   HiOutlineBell,
@@ -10,6 +11,7 @@ import {
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
+import { Spinner } from "@/components/ui/spinner";
 import {
   Sidebar,
   SidebarContent,
@@ -25,6 +27,7 @@ import { adminCopy } from "@/content/en/admin";
 import { showStatusToast } from "@/features/admin-shared/components/status-toast";
 import { AdminSidebarNav } from "@/features/admin-shell/components/admin-sidebar-nav";
 import { LogoutCardWaves } from "@/features/admin-shell/components/logout-card-waves";
+import { adminLogoutAction } from "@/features/auth/actions";
 
 function BrandMark() {
   return (
@@ -56,6 +59,31 @@ function MetaballBridge() {
     >
       <path d="M0 10 C 6 16.5, 10 16.5, 16 10 L 16 30 C 10 23.5, 6 23.5, 0 30 Z" />
     </svg>
+  );
+}
+
+function LogoutSubmitButton() {
+  const { pending } = useFormStatus();
+
+  return (
+    <button
+      type="submit"
+      disabled={pending}
+      aria-label={adminCopy.shell.logoutAction}
+      title={adminCopy.shell.logoutAction}
+      className="inline-flex h-9 w-full items-center justify-center rounded-full bg-sidebar px-4 text-sm font-semibold text-sidebar-foreground shadow-sm transition-all duration-150 hover:bg-sidebar-accent hover:shadow active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-70 group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:rounded-lg group-data-[collapsible=icon]:p-0"
+    >
+      {pending ? (
+        <Spinner className="size-4" aria-label="Logging out" />
+      ) : (
+        <>
+          <span className="truncate group-data-[collapsible=icon]:hidden">
+            {adminCopy.shell.logoutAction}
+          </span>
+          <HiOutlineArrowRightOnRectangle className="hidden size-4 shrink-0 group-data-[collapsible=icon]:block" />
+        </>
+      )}
+    </button>
   );
 }
 
@@ -95,25 +123,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </div>
               </div>
 
-              <button
-                type="button"
-                aria-label={adminCopy.shell.logoutAction}
-                title={adminCopy.shell.logoutAction}
-                onClick={() =>
-                  showStatusToast({
-                    id: "logout-coming-soon",
-                    title: adminCopy.shell.logoutComingSoonTitle,
-                    description: adminCopy.shell.logoutComingSoonDescription,
-                    icon: HiOutlineArrowRightOnRectangle,
-                  })
-                }
-                className="inline-flex h-9 w-full items-center justify-center rounded-full bg-sidebar px-4 text-sm font-semibold text-sidebar-foreground shadow-sm transition-all duration-150 hover:bg-sidebar-accent hover:shadow active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:rounded-lg group-data-[collapsible=icon]:p-0"
-              >
-                <span className="truncate group-data-[collapsible=icon]:hidden">
-                  {adminCopy.shell.logoutAction}
-                </span>
-                <HiOutlineArrowRightOnRectangle className="hidden size-4 shrink-0 group-data-[collapsible=icon]:block" />
-              </button>
+              <form action={adminLogoutAction} className="w-full group-data-[collapsible=icon]:w-auto">
+                <LogoutSubmitButton />
+              </form>
             </div>
           </div>
         </SidebarFooter>

@@ -335,10 +335,14 @@ Logout is handled by Next.js, which deletes the session row.
 
 ### Login
 
+Current implementation:
+
 1. A Server Action sends the credentials to FastAPI.
-2. FastAPI checks the password (Argon2id) and the OTP where required.
+2. FastAPI checks the password (Argon2id) and blocked-account status.
 3. Next.js creates a session row and sets the cookie.
-4. Customers verify their email by OTP at registration. Admin needs a second factor at every login.
+
+Not implemented yet: customer email-verification OTP, admin second-factor authentication,
+password reset, and login-attempt throttling. Admin MFA is deferred for the current scope.
 
 ### Session
 

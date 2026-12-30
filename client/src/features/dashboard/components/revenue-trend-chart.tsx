@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   HiOutlineCheck,
   HiOutlineChevronLeft,
@@ -23,14 +23,15 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { apiRoutes } from "@/config/api";
 import { adminCopy } from "@/content/en/admin";
 import { SmallTriangleIcon } from "@/features/dashboard/components/small-triangle-icon";
 import { TrendDatePicker } from "@/features/dashboard/components/trend-date-picker";
 import {
   AVAILABLE_YEARS,
-  buildTrendSeries,
   DEFAULT_ANCHOR_ISO,
   formatIsoDateLocal,
+  formatTrendPoints,
   getStartOfWeek,
   getWeeksInMonth,
   MAX_YEAR,
@@ -130,7 +131,7 @@ function PeriodDropdown<T extends string | number>({
 }
 
 function computeNiceScale(maxValue: number): { niceMax: number; ticks: number[] } {
-  if (maxValue <= 0) {
+  if (maxValue <= 4) {
     return { niceMax: 4, ticks: [0, 1, 2, 3, 4] };
   }
   const rawStep = maxValue / 4;
@@ -146,11 +147,11 @@ function computeNiceScale(maxValue: number): { niceMax: number; ticks: number[] 
           : normalized <= 5
             ? 5
             : 10;
-  const step = niceFactor * magnitude;
+  const step = Math.max(1, Math.round(niceFactor * magnitude));
   const niceMax = Math.ceil(maxValue / step) * step;
   const ticks: number[] = [];
-  for (let tick = 0; tick <= niceMax + step * 0.001; tick += step) {
-    ticks.push(Math.round(tick));
+  for (let tick = 0; tick <= niceMax; tick += step) {
+    ticks.push(tick);
   }
   return { niceMax, ticks };
 }
@@ -355,6 +356,11 @@ export function RevenueTrendChart({ dataByRange }: RevenueTrendChartProps) {
   const [mode, setMode] = useState<MetricMode>("sales");
   const [anchorIso, setAnchorIso] = useState<string>(DEFAULT_ANCHOR_ISO);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [liveResult, setLiveResult] = useState<{
+    key: string;
+    points: RevenueTrendPoint[];
+    error: string | null;
+  } | null>(null);
 
   const anchorDate = useMemo(() => parseLocalIsoDate(anchorIso), [anchorIso]);
   const selectedYear = anchorDate.getFullYear();
@@ -372,9 +378,51 @@ export function RevenueTrendChart({ dataByRange }: RevenueTrendChartProps) {
   const currentWeekIndex =
     matchedWeekIndex >= 0 ? matchedWeekIndex : Math.max(0, weeksInMonth.length - 1);
 
+  const isDefaultAnchor = anchorIso === DEFAULT_ANCHOR_ISO;
+  const requestKey = `${range}:${anchorIso}`;
+
+  useEffect(() => {
+    if (isDefaultAnchor) {
+      return;
+    }
+
+    const controller = new AbortController();
+    const url = `${apiRoutes.admin.dashboardTrend}?range=${encodeURIComponent(range)}&anchorDate=${encodeURIComponent(anchorIso)}`;
+
+    fetch(url, { signal: controller.signal, cache: "no-store" })
+      .then(async (res) => {
+        if (!res.ok) {
+          throw new Error(`Failed to load trend (${res.status})`);
+        }
+        return (await res.json()) as RevenueTrendPoint[];
+      })
+      .then((points) => {
+        setLiveResult({ key: requestKey, points, error: null });
+      })
+      .catch((err: unknown) => {
+        if (err instanceof DOMException && err.name === "AbortError") {
+          return;
+        }
+        setLiveResult({
+          key: requestKey,
+          points: [],
+          error: "Unable to load trend data for this period.",
+        });
+      });
+
+    return () => controller.abort();
+  }, [range, anchorIso, isDefaultAnchor, requestKey]);
+
+  const currentResult = !isDefaultAnchor && liveResult?.key === requestKey ? liveResult : null;
+  const isLoading = !isDefaultAnchor && currentResult === null;
+  const fetchError = currentResult?.error ?? null;
   const data = useMemo(
-    () => buildTrendSeries(range, anchorDate, dataByRange),
-    [range, anchorDate, dataByRange],
+    () =>
+      formatTrendPoints(
+        range,
+        isDefaultAnchor ? (dataByRange[range] ?? []) : (currentResult?.points ?? []),
+      ),
+    [range, isDefaultAnchor, dataByRange, currentResult],
   );
 
   const getRawValue = (point: RevenueTrendPoint) =>
@@ -710,7 +758,20 @@ export function RevenueTrendChart({ dataByRange }: RevenueTrendChartProps) {
         </div>
 
         {/* Bar chart */}
-        <div className="h-72 w-full min-w-0 [&_svg]:outline-none">
+        {fetchError ? (
+          <div
+            role="alert"
+            className="rounded-xl border border-destructive/30 bg-destructive/10 px-3.5 py-2.5 text-xs font-medium text-destructive"
+          >
+            {fetchError}
+          </div>
+        ) : null}
+        <div
+          className={cn(
+            "h-72 w-full min-w-0 transition-opacity duration-150 [&_svg]:outline-none",
+            isLoading ? "opacity-55" : "opacity-100",
+          )}
+        >
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={chartData}

@@ -1,379 +1,61 @@
 import "server-only";
 
 import { adminConfig } from "@/config/admin";
-import type {
-  DashboardSnapshot,
-  RecentEnquiryItem,
-  RecentOrderItem,
-} from "@/features/dashboard/types";
+import { dashboardSnapshotSchema } from "@/features/dashboard/schemas";
+import type { DashboardSnapshot, TrendRange } from "@/features/dashboard/types";
+import { apiFetch } from "@/server/api";
+import { requireAdmin } from "@/server/session";
+
+export interface DashboardQueryParams {
+  range?: TrendRange;
+  anchorDate?: string;
+  month?: string;
+  recentLimit?: number;
+}
 
 /**
- * Returns the admin dashboard snapshot.
- *
- * Replace the body of this function with the signed FastAPI call:
- *   GET /api/v1/admin/dashboard
- * once the backend admin endpoints are ready.
+ * Fetches the live admin dashboard snapshot from FastAPI using the verified
+ * admin session. Never cached in a shared cache.
  */
-export async function getDashboardSnapshot(): Promise<DashboardSnapshot> {
-  const recentEnquiries: RecentEnquiryItem[] = [
-    {
-      id: "enq-1042",
-      enquiryNo: "GP-ENQ-1042",
-      contactName: "Greenfield Public School",
-      location: "Pune",
-      sport: "Multi-sport turf",
-      status: "new",
-      createdAt: "2026-12-23T11:20:00Z",
-    },
-    {
-      id: "enq-1041",
-      enquiryNo: "GP-ENQ-1041",
-      contactName: "Arjun Kulkarni",
-      location: "Nashik",
-      sport: "Box cricket arena",
-      status: "contacted",
-      createdAt: "2026-12-23T08:45:00Z",
-    },
-    {
-      id: "enq-1040",
-      enquiryNo: "GP-ENQ-1040",
-      contactName: "Lotus Residency Society",
-      location: "Bengaluru",
-      sport: "Kids play area",
-      status: "site_visit",
-      createdAt: "2026-12-22T14:10:00Z",
-    },
-    {
-      id: "enq-1039",
-      enquiryNo: "GP-ENQ-1039",
-      contactName: "Apex Sports Academy",
-      location: "Mumbai",
-      sport: "Acrylic basketball court",
-      status: "quoted",
-      createdAt: "2026-12-22T09:30:00Z",
-    },
-    {
-      id: "enq-1038",
-      enquiryNo: "GP-ENQ-1038",
-      contactName: "St. Xavier High School",
-      location: "Ahmedabad",
-      sport: "EPDM running track",
-      status: "won",
-      createdAt: "2026-12-21T16:05:00Z",
-    },
-    {
-      id: "enq-1037",
-      enquiryNo: "GP-ENQ-1037",
-      contactName: "Sunrise Sports Club",
-      location: "Surat",
-      sport: "Badminton court mat",
-      status: "contacted",
-      createdAt: "2026-12-20T13:40:00Z",
-    },
-    {
-      id: "enq-1036",
-      enquiryNo: "GP-ENQ-1036",
-      contactName: "Oakridge International",
-      location: "Hyderabad",
-      sport: "Football turf 5-a-side",
-      status: "quoted",
-      createdAt: "2026-12-19T10:15:00Z",
-    },
-    {
-      id: "enq-1035",
-      enquiryNo: "GP-ENQ-1035",
-      contactName: "Vikramaditya Academy",
-      location: "Indore",
-      sport: "Skating rink flooring",
-      status: "site_visit",
-      createdAt: "2026-12-18T15:20:00Z",
-    },
-    {
-      id: "enq-1034",
-      enquiryNo: "GP-ENQ-1034",
-      contactName: "Metro Fitness Arena",
-      location: "Jaipur",
-      sport: "Pickleball court",
-      status: "new",
-      createdAt: "2026-12-17T09:50:00Z",
-    },
-    {
-      id: "enq-1033",
-      enquiryNo: "GP-ENQ-1033",
-      contactName: "Silver Oak Society",
-      location: "Pune",
-      sport: "Open gym equipment",
-      status: "won",
-      createdAt: "2026-12-16T14:00:00Z",
-    },
-    {
-      id: "enq-1032",
-      enquiryNo: "GP-ENQ-1032",
-      contactName: "Coastal Sports Complex",
-      location: "Kochi",
-      sport: "Volleyball court",
-      status: "lost",
-      createdAt: "2026-12-15T11:30:00Z",
-    },
-    {
-      id: "enq-1031",
-      enquiryNo: "GP-ENQ-1031",
-      contactName: "Deccan Public School",
-      location: "Nagpur",
-      sport: "Kids EPDM play zone",
-      status: "quoted",
-      createdAt: "2026-12-14T16:45:00Z",
-    },
-  ];
+export async function getDashboardSnapshot(
+  params: DashboardQueryParams = {},
+): Promise<DashboardSnapshot> {
+  const session = await requireAdmin();
 
-  const recentOrders: RecentOrderItem[] = [
-    {
-      id: "ord-2081",
-      orderNo: "GP-ORD-2081",
-      customerName: "Rohan Deshmukh",
-      totalPaise: 1450000,
-      status: "paid",
-      createdAt: "2026-12-23T12:00:00Z",
+  const raw = await apiFetch<unknown>("/api/v1/admin/dashboard", {
+    session,
+    cache: "no-store",
+    searchParams: {
+      range: params.range ?? "month",
+      anchorDate: params.anchorDate,
+      month: params.month,
+      recentLimit: params.recentLimit ?? adminConfig.recentEnquiriesLimit,
     },
-    {
-      id: "ord-2080",
-      orderNo: "GP-ORD-2080",
-      customerName: "Meera Nair",
-      totalPaise: 820000,
-      status: "packed",
-      createdAt: "2026-12-23T09:15:00Z",
-    },
-    {
-      id: "ord-2079",
-      orderNo: "GP-ORD-2079",
-      customerName: "Vikram Patel",
-      totalPaise: 2190000,
-      status: "pending_payment",
-      createdAt: "2026-12-22T18:40:00Z",
-    },
-    {
-      id: "ord-2078",
-      orderNo: "GP-ORD-2078",
-      customerName: "Sunita Rao",
-      totalPaise: 640000,
-      status: "shipped",
-      createdAt: "2026-12-22T11:25:00Z",
-    },
-    {
-      id: "ord-2077",
-      orderNo: "GP-ORD-2077",
-      customerName: "Karan Mehta",
-      totalPaise: 1125000,
-      status: "delivered",
-      createdAt: "2026-12-21T15:50:00Z",
-    },
-    {
-      id: "ord-2076",
-      orderNo: "GP-ORD-2076",
-      customerName: "Ananya Joshi",
-      totalPaise: 940000,
-      status: "paid",
-      createdAt: "2026-12-20T14:15:00Z",
-    },
-    {
-      id: "ord-2075",
-      orderNo: "GP-ORD-2075",
-      customerName: "Siddharth Verma",
-      totalPaise: 1780000,
-      status: "shipped",
-      createdAt: "2026-12-19T12:30:00Z",
-    },
-    {
-      id: "ord-2074",
-      orderNo: "GP-ORD-2074",
-      customerName: "Priya Menon",
-      totalPaise: 520000,
-      status: "delivered",
-      createdAt: "2026-12-18T10:10:00Z",
-    },
-    {
-      id: "ord-2073",
-      orderNo: "GP-ORD-2073",
-      customerName: "Nikhil Bansal",
-      totalPaise: 1360000,
-      status: "packed",
-      createdAt: "2026-12-17T16:40:00Z",
-    },
-    {
-      id: "ord-2072",
-      orderNo: "GP-ORD-2072",
-      customerName: "Deepa Kulkarni",
-      totalPaise: 780000,
-      status: "delivered",
-      createdAt: "2026-12-16T09:05:00Z",
-    },
-    {
-      id: "ord-2071",
-      orderNo: "GP-ORD-2071",
-      customerName: "Amit Tiwari",
-      totalPaise: 1950000,
-      status: "paid",
-      createdAt: "2026-12-15T11:20:00Z",
-    },
-    {
-      id: "ord-2070",
-      orderNo: "GP-ORD-2070",
-      customerName: "Sneha Reddy",
-      totalPaise: 460000,
-      status: "pending_payment",
-      createdAt: "2026-12-14T15:55:00Z",
-    },
-  ];
+  });
+
+  const parsed = dashboardSnapshotSchema.parse(raw);
+
+  // Normalize nullable `label` from FastAPI to optional `undefined` to match DashboardSnapshot.
+  const normalizePoint = (point: (typeof parsed.trend)[number]) => ({
+    date: point.date,
+    ...(point.label != null ? { label: point.label } : {}),
+    salesPaise: point.salesPaise,
+    enquiries: point.enquiries,
+  });
 
   return {
-    kpis: [
-      { id: "newEnquiries", value: 18, deltaPercent: 14, format: "number" },
-      { id: "totalOrders", value: 42, deltaPercent: 9, format: "number" },
-      {
-        id: "totalSales",
-        value: 48650000,
-        deltaPercent: 21,
-        format: "currency",
-      },
-      { id: "pendingPayments", value: 3, deltaPercent: -25, format: "number" },
-    ],
-    trend: [
-      { date: "2026-12-11", salesPaise: 2450000, enquiries: 4 },
-      { date: "2026-12-12", salesPaise: 3120000, enquiries: 6 },
-      { date: "2026-12-13", salesPaise: 1980000, enquiries: 3 },
-      { date: "2026-12-14", salesPaise: 4210000, enquiries: 8 },
-      { date: "2026-12-15", salesPaise: 3650000, enquiries: 5 },
-      { date: "2026-12-16", salesPaise: 5100000, enquiries: 9 },
-      { date: "2026-12-17", salesPaise: 3890000, enquiries: 7 },
-      { date: "2026-12-18", salesPaise: 4620000, enquiries: 6 },
-      { date: "2026-12-19", salesPaise: 2940000, enquiries: 4 },
-      { date: "2026-12-20", salesPaise: 5480000, enquiries: 10 },
-      { date: "2026-12-21", salesPaise: 4150000, enquiries: 7 },
-      { date: "2026-12-22", salesPaise: 3320000, enquiries: 5 },
-      { date: "2026-12-23", salesPaise: 3740000, enquiries: 8 },
-      { date: "2026-12-24", salesPaise: 4180000, enquiries: 6 },
-      { date: "2026-12-25", salesPaise: 4520000, enquiries: 9 },
-    ].slice(-adminConfig.revenueRangeDays),
+    kpis: parsed.kpis,
+    trend: parsed.trend.map(normalizePoint),
     trendByRange: {
-      day: [
-        { date: "2026-12-23T09:00:00Z", label: "9 AM", salesPaise: 240000, enquiries: 0 },
-        { date: "2026-12-23T10:00:00Z", label: "10 AM", salesPaise: 410000, enquiries: 1 },
-        { date: "2026-12-23T11:00:00Z", label: "11 AM", salesPaise: 520000, enquiries: 2 },
-        { date: "2026-12-23T12:00:00Z", label: "12 PM", salesPaise: 310000, enquiries: 1 },
-        { date: "2026-12-23T13:00:00Z", label: "1 PM", salesPaise: 180000, enquiries: 0 },
-        { date: "2026-12-23T14:00:00Z", label: "2 PM", salesPaise: 290000, enquiries: 1 },
-        { date: "2026-12-23T15:00:00Z", label: "3 PM", salesPaise: 480000, enquiries: 1 },
-        { date: "2026-12-23T16:00:00Z", label: "4 PM", salesPaise: 610000, enquiries: 1 },
-        { date: "2026-12-23T17:00:00Z", label: "5 PM", salesPaise: 390000, enquiries: 1 },
-        { date: "2026-12-23T18:00:00Z", label: "6 PM", salesPaise: 310000, enquiries: 0 },
-      ],
-      week: [
-        { date: "2026-12-17", salesPaise: 3890000, enquiries: 7 },
-        { date: "2026-12-18", salesPaise: 4620000, enquiries: 6 },
-        { date: "2026-12-19", salesPaise: 2940000, enquiries: 4 },
-        { date: "2026-12-20", salesPaise: 5480000, enquiries: 10 },
-        { date: "2026-12-21", salesPaise: 4150000, enquiries: 7 },
-        { date: "2026-12-22", salesPaise: 3320000, enquiries: 5 },
-        { date: "2026-12-23", salesPaise: 3740000, enquiries: 8 },
-      ],
-      month: [
-        { date: "2026-12-10", salesPaise: 2780000, enquiries: 5 },
-        { date: "2026-12-11", salesPaise: 2450000, enquiries: 4 },
-        { date: "2026-12-12", salesPaise: 3120000, enquiries: 6 },
-        { date: "2026-12-13", salesPaise: 1980000, enquiries: 3 },
-        { date: "2026-12-14", salesPaise: 4210000, enquiries: 8 },
-        { date: "2026-12-15", salesPaise: 3650000, enquiries: 5 },
-        { date: "2026-12-16", salesPaise: 5100000, enquiries: 9 },
-        { date: "2026-12-17", salesPaise: 3890000, enquiries: 7 },
-        { date: "2026-12-18", salesPaise: 4620000, enquiries: 6 },
-        { date: "2026-12-19", salesPaise: 2940000, enquiries: 4 },
-        { date: "2026-12-20", salesPaise: 5480000, enquiries: 10 },
-        { date: "2026-12-21", salesPaise: 4150000, enquiries: 7 },
-        { date: "2026-12-22", salesPaise: 3320000, enquiries: 5 },
-        { date: "2026-12-23", salesPaise: 3740000, enquiries: 8 },
-      ],
-      year: [
-        { date: "2026-01-01", label: "Jan", salesPaise: 31200000, enquiries: 48 },
-        { date: "2026-02-01", label: "Feb", salesPaise: 28400000, enquiries: 42 },
-        { date: "2026-03-01", label: "Mar", salesPaise: 41500000, enquiries: 61 },
-        { date: "2026-04-01", label: "Apr", salesPaise: 36900000, enquiries: 55 },
-        { date: "2026-05-01", label: "May", salesPaise: 44800000, enquiries: 69 },
-        { date: "2026-06-01", label: "Jun", salesPaise: 39200000, enquiries: 58 },
-        { date: "2026-07-01", label: "Jul", salesPaise: 47600000, enquiries: 72 },
-        { date: "2026-08-01", label: "Aug", salesPaise: 42300000, enquiries: 64 },
-        { date: "2026-09-01", label: "Sep", salesPaise: 51800000, enquiries: 79 },
-        { date: "2026-10-01", label: "Oct", salesPaise: 62400000, enquiries: 91 },
-        { date: "2026-11-01", label: "Nov", salesPaise: 54900000, enquiries: 84 },
-        { date: "2026-12-01", label: "Dec", salesPaise: 48650000, enquiries: 87 },
-      ],
+      day: parsed.trendByRange.day.map(normalizePoint),
+      week: parsed.trendByRange.week.map(normalizePoint),
+      month: parsed.trendByRange.month.map(normalizePoint),
+      year: parsed.trendByRange.year.map(normalizePoint),
     },
-    enquiryBreakdown: [
-      { status: "new", count: 18 },
-      { status: "contacted", count: 14 },
-      { status: "site_visit", count: 9 },
-      { status: "quoted", count: 12 },
-      { status: "won", count: 7 },
-      { status: "lost", count: 4 },
-    ],
-    recentEnquiries: recentEnquiries.slice(0, adminConfig.recentEnquiriesLimit),
-    recentOrders: recentOrders.slice(0, adminConfig.recentOrdersLimit),
-    calendarEvents: [
-      {
-        id: "cal-01",
-        date: "2026-12-22",
-        time: "11:00 AM",
-        title: "Lotus Residency — Kids play area",
-        location: "Bengaluru",
-        type: "site_visit",
-      },
-      {
-        id: "cal-02",
-        date: "2026-12-23",
-        time: "10:30 AM",
-        title: "Greenfield School — Turf inspection",
-        location: "Pune",
-        type: "site_visit",
-      },
-      {
-        id: "cal-03",
-        date: "2026-12-23",
-        time: "03:00 PM",
-        title: "Apex Academy — Quote follow-up",
-        location: "Mumbai",
-        type: "follow_up",
-      },
-      {
-        id: "cal-04",
-        date: "2026-12-24",
-        time: "02:00 PM",
-        title: "Rohan Deshmukh — Order dispatch",
-        location: "GP-ORD-2081",
-        type: "delivery",
-      },
-      {
-        id: "cal-05",
-        date: "2026-12-26",
-        time: "11:30 AM",
-        title: "Arjun Kulkarni — Box cricket call",
-        location: "Nashik",
-        type: "follow_up",
-      },
-      {
-        id: "cal-06",
-        date: "2026-12-28",
-        time: "09:30 AM",
-        title: "St. Xavier — Track handover",
-        location: "Ahmedabad",
-        type: "delivery",
-      },
-      {
-        id: "cal-07",
-        date: "2026-12-29",
-        time: "04:00 PM",
-        title: "Sunita Rao — Final delivery",
-        location: "GP-ORD-2078",
-        type: "delivery",
-      },
-    ],
+    enquiryBreakdown: parsed.enquiryBreakdown,
+    orderPaymentSummary: parsed.orderPaymentSummary,
+    recentEnquiries: parsed.recentEnquiries,
+    recentOrders: parsed.recentOrders,
+    calendarEvents: parsed.calendarEvents,
   };
 }

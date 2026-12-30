@@ -14,6 +14,7 @@ import { statusToneClasses } from "@/config/admin";
 import { adminCopy } from "@/content/en/admin";
 import { HatchedRingAccent } from "@/features/dashboard/components/hatched-ring-accent";
 import type {
+  DashboardOrderPaymentSummary,
   DashboardKpiMetric,
   EnquiryStatusSlice,
 } from "@/features/dashboard/types";
@@ -34,20 +35,23 @@ const KPI_ICONS: Record<DashboardKpiMetric["id"], IconType> = {
 interface KpiCardsProps {
   kpis: DashboardKpiMetric[];
   enquiryBreakdown: EnquiryStatusSlice[];
+  paymentSummary: DashboardOrderPaymentSummary;
 }
 
-export function KpiCards({ kpis, enquiryBreakdown }: KpiCardsProps) {
+export function KpiCards({
+  kpis,
+  enquiryBreakdown,
+  paymentSummary,
+}: KpiCardsProps) {
   const totalEnquiries = enquiryBreakdown.reduce(
     (sum, slice) => sum + slice.count,
     0,
   );
-  const totalOrders =
-    kpis.find((item) => item.id === "totalOrders")?.value ?? 0;
-  const pendingPayments =
-    kpis.find((item) => item.id === "pendingPayments")?.value ?? 0;
-  const paidOrders = Math.max(0, totalOrders - pendingPayments);
-  const paidOrdersPercent =
-    totalOrders > 0 ? Math.round((paidOrders / totalOrders) * 100) : 0;
+  const newStatusEnquiries =
+    enquiryBreakdown.find((slice) => slice.status === "new")?.count ?? 0;
+  const paidOrders = paymentSummary.paidOrders;
+  const pendingOrders = paymentSummary.pendingOrders;
+  const paymentOrderCount = paidOrders + pendingOrders;
 
   const getLineMeta = (
     kpi: DashboardKpiMetric,
@@ -55,33 +59,21 @@ export function KpiCards({ kpis, enquiryBreakdown }: KpiCardsProps) {
     if (kpi.id === "newEnquiries" && totalEnquiries > 0) {
       const percent = Math.min(
         100,
-        Math.round((kpi.value / totalEnquiries) * 100),
+        Math.round((newStatusEnquiries / totalEnquiries) * 100),
       );
       return {
         percent,
-        tooltip: `${kpi.value} of ${totalEnquiries} enquiries (${percent}%)`,
+        tooltip: `${newStatusEnquiries} of ${totalEnquiries} enquiries are new (${percent}%)`,
       };
     }
-    if (kpi.id === "totalOrders" && totalOrders > 0) {
-      return {
-        percent: paidOrdersPercent,
-        tooltip: `${paidOrders} of ${totalOrders} orders cleared (${paidOrdersPercent}%)`,
-      };
-    }
-    if (kpi.id === "totalSales" && totalOrders > 0) {
-      return {
-        percent: paidOrdersPercent,
-        tooltip: `${paidOrdersPercent}% of orders verified paid`,
-      };
-    }
-    if (kpi.id === "pendingPayments" && totalOrders > 0) {
+    if (kpi.id === "pendingPayments" && paymentOrderCount > 0) {
       const percent = Math.min(
         100,
-        Math.round((kpi.value / totalOrders) * 100),
+        Math.round((pendingOrders / paymentOrderCount) * 100),
       );
       return {
         percent,
-        tooltip: `${kpi.value} of ${totalOrders} orders pending (${percent}%)`,
+        tooltip: `${pendingOrders} of ${paymentOrderCount} orders pending (${percent}%)`,
       };
     }
     return null;
@@ -98,7 +90,9 @@ export function KpiCards({ kpis, enquiryBreakdown }: KpiCardsProps) {
             ? formatPaiseToCurrency(kpi.value)
             : formatNumber(kpi.value);
 
-        const tone =
+        const tone = kpi.deltaPercent === null
+          ? "neutral"
+          : (
           kpi.id === "pendingPayments"
             ? kpi.deltaPercent > 0
               ? "danger"
@@ -109,7 +103,8 @@ export function KpiCards({ kpis, enquiryBreakdown }: KpiCardsProps) {
               ? "success"
               : kpi.deltaPercent < 0
                 ? "danger"
-                : "neutral";
+                : "neutral"
+          );
 
         const lineMeta = getLineMeta(kpi);
 
@@ -182,12 +177,14 @@ export function KpiCards({ kpis, enquiryBreakdown }: KpiCardsProps) {
                       : statusToneClasses[tone],
                   )}
                 >
-                  {kpi.deltaPercent > 0 ? (
+                  {kpi.deltaPercent !== null && kpi.deltaPercent > 0 ? (
                     <HiOutlineArrowTrendingUp className="size-3" />
-                  ) : kpi.deltaPercent < 0 ? (
+                  ) : kpi.deltaPercent !== null && kpi.deltaPercent < 0 ? (
                     <HiOutlineArrowTrendingDown className="size-3" />
                   ) : null}
-                  {formatPercentChange(kpi.deltaPercent)}
+                  {kpi.deltaPercent === null
+                    ? "—"
+                    : formatPercentChange(kpi.deltaPercent)}
                 </span>
                 <span
                   className={cn(
