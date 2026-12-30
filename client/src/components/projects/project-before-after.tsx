@@ -9,6 +9,7 @@ import {
   runBeforeAfterNudge,
   type BeforeAfterHandle,
 } from "@/components/shared/before-after";
+import { photoCreditsCopy, stockPhotoBase } from "@/content/photo-credits";
 
 type ProjectBeforeAfterProps = {
   before: string;
@@ -73,8 +74,9 @@ export function ProjectBeforeAfter({
           />
         </div>
         <p className="mt-3 text-[12.5px] text-[#64748B]">
-          Shown only when we have a before photo from the same angle as the
-          after photo.
+          {before.startsWith(stockPhotoBase)
+            ? photoCreditsCopy.editedNote
+            : "Shown only when we have a before photo from the same angle as the after photo."}
         </p>
       </div>
     </RevealSection>

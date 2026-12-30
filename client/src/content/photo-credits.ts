@@ -9,6 +9,8 @@ export type PhotoCredit = {
   license: string;
   licenseUrl: string | null;
   source: string;
+  /** Set on edited "before" views: slug of the photo the bare ground came from. */
+  groundFrom?: string;
 };
 
 export const stockPhotoBase = "/images/photos/";
@@ -20,6 +22,8 @@ export const photoCreditsCopy = {
   changes: "Photos were resized, and some were cropped.",
   by: "Photo by",
   source: "View original",
+  editedGround: "Edited: the ground was replaced using",
+  editedNote: "Sample view. The before side is an edited copy of the same photo.",
 } as const;
 
 export const photoCredits: readonly PhotoCredit[] = [
@@ -766,5 +770,112 @@ export const photoCredits: readonly PhotoCredit[] = [
     license: "CC BY-SA 4.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     source: "https://commons.wikimedia.org/wiki/File:Domohani_Kelejora_High_School,_West_Bengal,_India_(2016).jpg",
+  },
+  {
+    slug: "badminton-hall-before",
+    title: "Badminton Court at IITD",
+    author: "Ruturajpol",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Badminton_Court_at_IITD.jpg",
+    groundFrom: "tennis-cyan",
+  },
+  {
+    slug: "basketball-campus-before",
+    title: "Basket ball court at VVIT",
+    author: "Jaya vasireddy",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Basket_ball_court_at_VVIT.jpg",
+    groundFrom: "bare-plot",
+  },
+  {
+    slug: "cricket-nets-green-before",
+    title: "Bishop's Stortford Cricket Club practice nets, Hertfordshire 1",
+    author: "Acabashi",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Bishop%27s_Stortford_Cricket_Club_practice_nets,_Hertfordshire_1.jpg",
+    groundFrom: "bare-field",
+  },
+  {
+    slug: "football-corner-before",
+    title: "Artificial Turf Football Field at Regent's International School Bangkok",
+    author: "TheRegentsInternationalSchoolBangkok",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Artificial_Turf_Football_Field_at_Regent%27s_International_School_Bangkok.jpg",
+    groundFrom: "bare-field",
+  },
+  {
+    slug: "football-wide-before",
+    title: "Antistadio stadio dei Marsi",
+    author: "Marica Massaro",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Antistadio_stadio_dei_Marsi.jpg",
+    groundFrom: "bare-field",
+  },
+  {
+    slug: "pickleball-courts-before",
+    title: "Harry B. Anderson Tennis Center - Pickleball Courts 7-9",
+    author: "GA Kevin",
+    license: "CC0",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    source: "https://commons.wikimedia.org/wiki/File:Harry_B._Anderson_Tennis_Center_-_Pickleball_Courts_7-9.jpg",
+    groundFrom: "bare-plot",
+  },
+  {
+    slug: "playground-yellow-before",
+    title: "Tobogán en Mogor",
+    author: "Bene Riobó",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Tobog%C3%A1n_en_Mogor.jpg",
+    groundFrom: "bare-field",
+  },
+  {
+    slug: "tennis-blue-before",
+    title: "Hardcourt tennis court curtiss park saline michigan",
+    author: "Dwight Burdette",
+    license: "CC BY 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/3.0",
+    source: "https://commons.wikimedia.org/wiki/File:Hardcourt_tennis_court_curtiss_park_saline_michigan.JPG",
+    groundFrom: "bare-plot",
+  },
+  {
+    slug: "tennis-cyan-before",
+    title: "Outdoor hard tennis court in a Melbourne park",
+    author: "KeepActive Australia from Melbourne, VIC, Australia",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Outdoor_hard_tennis_court_in_a_Melbourne_park.jpg",
+    groundFrom: "bare-plot",
+  },
+  {
+    slug: "track-lanes-before",
+    title: "Kilbogget Running Track (Oct 2026)",
+    author: "Alan Grant",
+    license: "CC BY 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Kilbogget_Running_Track_(Oct_2026).jpg",
+    groundFrom: "bare-field",
+  },
+  {
+    slug: "playground-yellow-wide",
+    title: "Tobogán en Mogor",
+    author: "Bene Riobó",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Tobog%C3%A1n_en_Mogor.jpg",
+  },
+  {
+    slug: "playground-yellow-wide-before",
+    title: "Tobogán en Mogor",
+    author: "Bene Riobó",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Tobog%C3%A1n_en_Mogor.jpg",
+    groundFrom: "bare-field",
   },
 ];
