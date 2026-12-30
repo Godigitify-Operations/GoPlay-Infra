@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { Suspense, useState } from "react";
 import { FaWhatsapp } from "react-icons/fa6";
 import {
   LuArrowRight,
@@ -11,7 +12,10 @@ import {
   LuFlag,
   LuInfo,
   LuLayoutGrid,
+  LuLogOut,
+  LuMapPin,
   LuMinus,
+  LuPackage,
   LuPhone,
   LuPlus,
   LuShoppingBag,
@@ -27,6 +31,11 @@ import {
   navbarAccountCopy,
   navbarConfig,
 } from "@/content/navbar";
+import {
+  logoutFromNavbar,
+  useAccountMenuSession,
+} from "@/hooks/use-account-menu";
+import type { IndustryNavItem } from "@/lib/api/industries";
 import { cn } from "@/lib/utils";
 
 import type { NavbarUserSession } from "./types";
@@ -36,6 +45,7 @@ type MobileMenuProps = {
   onOpenChange: (open: boolean) => void;
   session?: NavbarUserSession;
   phone: string;
+  industriesNav?: readonly IndustryNavItem[];
   onLogout?: () => void;
 };
 
@@ -49,14 +59,48 @@ type MenuRowItem = {
   isNew?: boolean;
 };
 
-export function MobileMenu({
+export function MobileMenu(props: MobileMenuProps) {
+  return (
+    <Suspense fallback={null}>
+      <MobileMenuInner {...props} />
+    </Suspense>
+  );
+}
+
+function MobileMenuInner({
   open,
   onOpenChange,
-  session = null,
+  session: propSession = null,
   phone,
+  industriesNav = [],
   onLogout,
 }: MobileMenuProps) {
-  const [expanded, setExpanded] = useState(false);
+  const pathname = usePathname() || "/";
+  const router = useRouter();
+  const [openGroup, setOpenGroup] = useState<"products" | "industries" | null>(
+    null,
+  );
+  const expanded = openGroup === "products";
+  const industriesExpanded = openGroup === "industries";
+
+  const session = useAccountMenuSession(propSession);
+  const initials = session
+    ? (session.initials || session.firstName.slice(0, 2).toUpperCase() || "GP")
+    : "";
+
+  const loginHref = `${routes.public.login}?next=${encodeURIComponent(pathname)}`;
+
+  function handleLogout() {
+    onOpenChange(false);
+    if (onLogout) {
+      onLogout();
+    } else {
+      logoutFromNavbar();
+    }
+    if (pathname === routes.public.account || pathname.startsWith(`${routes.public.account}/`)) {
+      router.push(routes.home);
+    }
+  }
 
   const telHref = `tel:${(phone || siteContact.phone).replace(/\s+/g, "")}`;
   const waDigits = siteContact.whatsapp.replace(/\D/g, "");
@@ -148,32 +192,42 @@ export function MobileMenu({
           <div className="rounded-[18px] bg-[#0033B8] p-4 text-white">
             <div className="flex items-center justify-between gap-3">
               <div className="flex min-w-0 items-center gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/15">
-                  <LuUser aria-hidden className="size-5 text-white" />
-                </span>
+                {session ? (
+                  <span
+                    aria-hidden="true"
+                    className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#FFCC0D] text-[13px] font-extrabold text-[#142438]"
+                  >
+                    {initials}
+                  </span>
+                ) : (
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/15">
+                    <LuUser aria-hidden className="size-5 text-white" />
+                  </span>
+                )}
                 <div className="min-w-0">
                   <p className="truncate text-[16px] font-bold">
-                    {session ? `Hi, ${session.firstName}` : navbarAccountCopy.welcomeTitle}
+                    {session
+                      ? `Hi, ${session.firstName}`
+                      : navbarAccountCopy.welcomeTitle}
                   </p>
                   <p className="truncate text-[12px] text-white/80">
-                    Orders · Track order · Addresses
+                    {session
+                      ? session.email || ""
+                      : navbarAccountCopy.mobileLoggedOutLine}
                   </p>
                 </div>
               </div>
               {session ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    close();
-                    onLogout?.();
-                  }}
-                  className="h-9 shrink-0 cursor-pointer rounded-full bg-white px-4 text-[13px] font-bold text-[#0033B8]"
+                <Link
+                  href={routes.public.account}
+                  onClick={close}
+                  className="inline-flex h-9 shrink-0 items-center rounded-full bg-white px-4 text-[13px] font-bold text-[#0033B8]"
                 >
-                  {navbarAccountCopy.logout}
-                </button>
+                  {navbarAccountCopy.myAccountCta}
+                </Link>
               ) : (
                 <Link
-                  href={routes.public.login}
+                  href={loginHref}
                   onClick={close}
                   className="inline-flex h-9 shrink-0 items-center rounded-full bg-white px-4 text-[13px] font-bold text-[#0033B8]"
                 >
@@ -182,6 +236,36 @@ export function MobileMenu({
               )}
             </div>
           </div>
+
+          {/* Logged-in quick tiles */}
+          {session && (
+            <div className="mt-3 grid grid-cols-3 gap-2">
+              <Link
+                href={routes.public.accountOrders}
+                onClick={close}
+                className="flex flex-col items-center gap-1 rounded-[14px] border border-[#E6ECF2] bg-white px-2 py-3 text-center text-[12px] font-bold text-[#142438] hover:bg-[#F8FAFC]"
+              >
+                <LuPackage aria-hidden className="size-4.5 text-[#0033B8]" />
+                <span>{navbarAccountCopy.myOrders}</span>
+              </Link>
+              <Link
+                href={routes.public.addresses}
+                onClick={close}
+                className="flex flex-col items-center gap-1 rounded-[14px] border border-[#E6ECF2] bg-white px-2 py-3 text-center text-[12px] font-bold text-[#142438] hover:bg-[#F8FAFC]"
+              >
+                <LuMapPin aria-hidden className="size-4.5 text-[#0033B8]" />
+                <span>{navbarAccountCopy.addressesShort}</span>
+              </Link>
+              <Link
+                href={routes.public.profile}
+                onClick={close}
+                className="flex flex-col items-center gap-1 rounded-[14px] border border-[#E6ECF2] bg-white px-2 py-3 text-center text-[12px] font-bold text-[#142438] hover:bg-[#F8FAFC]"
+              >
+                <LuUser aria-hidden className="size-4.5 text-[#0033B8]" />
+                <span>{navbarAccountCopy.profile}</span>
+              </Link>
+            </div>
+          )}
 
           {/* Nav rows */}
           <ul className="mt-4 flex flex-col gap-1">
@@ -215,7 +299,9 @@ export function MobileMenu({
               <button
                 type="button"
                 aria-expanded={expanded}
-                onClick={() => setExpanded((v) => !v)}
+                onClick={() =>
+                  setOpenGroup((cur) => (cur === "products" ? null : "products"))
+                }
                 className="flex min-h-[54px] w-full cursor-pointer items-center justify-between gap-3 rounded-[14px] px-2 text-left transition-colors hover:bg-[#F4F6F9]"
               >
                 <span className="flex items-center gap-3">
@@ -279,37 +365,131 @@ export function MobileMenu({
             </li>
 
             {/* Remaining rows */}
-            {rows.slice(1).map((row) => (
-              <li key={row.id}>
-                <Link
-                  href={row.href}
-                  onClick={close}
-                  className="flex min-h-[54px] items-center justify-between gap-3 rounded-[14px] px-2 transition-colors hover:bg-[#F4F6F9]"
-                >
-                  <span className="flex items-center gap-3">
-                    <span
-                      className="flex size-[38px] items-center justify-center rounded-[11px]"
-                      style={{ backgroundColor: row.bg, color: row.fg }}
+            {rows.slice(1).map((row) => {
+              if (row.id === "industries" && industriesNav.length > 0) {
+                return (
+                  <li key={row.id}>
+                    <button
+                      type="button"
+                      aria-expanded={industriesExpanded}
+                      onClick={() =>
+                        setOpenGroup((cur) =>
+                          cur === "industries" ? null : "industries",
+                        )
+                      }
+                      className="flex min-h-[54px] w-full cursor-pointer items-center justify-between gap-3 rounded-[14px] px-2 text-left transition-colors hover:bg-[#F4F6F9]"
                     >
-                      {row.icon}
-                    </span>
-                    <span className="flex items-center gap-2 text-[15.5px] font-semibold">
-                      <span>{row.label}</span>
-                      {row.isNew && (
-                        <span className="rounded-[6px] bg-[#FFCC0D] px-1.5 py-0.5 text-[10px] leading-none font-extrabold text-[#142438] uppercase">
-                          NEW
+                      <span className="flex items-center gap-3">
+                        <span
+                          className="flex size-[38px] items-center justify-center rounded-[11px]"
+                          style={{ backgroundColor: row.bg, color: row.fg }}
+                        >
+                          {row.icon}
                         </span>
+                        <span className="text-[15.5px] font-semibold">
+                          {row.label}
+                        </span>
+                      </span>
+                      <span className="flex size-8 items-center justify-center text-[#4A5B73]">
+                        {industriesExpanded ? (
+                          <LuMinus aria-hidden className="size-4" />
+                        ) : (
+                          <LuPlus aria-hidden className="size-4" />
+                        )}
+                      </span>
+                    </button>
+
+                    <div
+                      className={cn(
+                        "grid transition-[grid-template-rows] duration-300 ease-out",
+                        industriesExpanded
+                          ? "grid-rows-[1fr]"
+                          : "grid-rows-[0fr]",
                       )}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="mt-1 ml-[50px] flex flex-col gap-1 pb-2">
+                          {industriesNav.map((ind) => (
+                            <Link
+                              key={ind.slug}
+                              href={routes.public.industry(ind.slug)}
+                              onClick={close}
+                              className="flex min-h-[44px] items-center justify-between rounded-[12px] bg-[#F6F8FA] px-3 text-[13.5px] font-medium text-[#142438]"
+                            >
+                              <span className="flex items-center gap-2.5">
+                                <span
+                                  aria-hidden="true"
+                                  className="size-2 shrink-0 rounded-full"
+                                  style={{ backgroundColor: ind.color }}
+                                />
+                                <span>{ind.name}</span>
+                              </span>
+                              <LuChevronRight
+                                aria-hidden
+                                className="size-3.5 text-[#8A96A5]"
+                              />
+                            </Link>
+                          ))}
+
+                          <Link
+                            href={routes.public.industries}
+                            onClick={close}
+                            className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] bg-[#EEF3FD] px-3 text-[13.5px] font-bold text-[#0033B8]"
+                          >
+                            <span>All industries</span>
+                            <LuArrowRight aria-hidden className="size-3.5" />
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+                );
+              }
+
+              return (
+                <li key={row.id}>
+                  <Link
+                    href={row.href}
+                    onClick={close}
+                    className="flex min-h-[54px] items-center justify-between gap-3 rounded-[14px] px-2 transition-colors hover:bg-[#F4F6F9]"
+                  >
+                    <span className="flex items-center gap-3">
+                      <span
+                        className="flex size-[38px] items-center justify-center rounded-[11px]"
+                        style={{ backgroundColor: row.bg, color: row.fg }}
+                      >
+                        {row.icon}
+                      </span>
+                      <span className="flex items-center gap-2 text-[15.5px] font-semibold">
+                        <span>{row.label}</span>
+                        {row.isNew && (
+                          <span className="rounded-[6px] bg-[#FFCC0D] px-1.5 py-0.5 text-[10px] leading-none font-extrabold text-[#142438] uppercase">
+                            NEW
+                          </span>
+                        )}
+                      </span>
                     </span>
-                  </span>
-                  <LuChevronRight
-                    aria-hidden
-                    className="size-4 text-[#8A96A5]"
-                  />
-                </Link>
-              </li>
-            ))}
+                    <LuChevronRight
+                      aria-hidden
+                      className="size-4 text-[#8A96A5]"
+                    />
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
+
+          {/* Logged-in red Log out row under menu links */}
+          {session && (
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="mt-3 flex min-h-[48px] w-full cursor-pointer items-center gap-3 rounded-[14px] px-3 text-left text-[15px] font-semibold text-[#E6222E] transition-colors hover:bg-[#FEF2F2]"
+            >
+              <LuLogOut aria-hidden className="size-[18px]" />
+              <span>{navbarAccountCopy.logout}</span>
+            </button>
+          )}
         </div>
 
         {/* Sticky footer actions */}

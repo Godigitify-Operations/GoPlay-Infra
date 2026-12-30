@@ -1665,7 +1665,7 @@ header[data-on="dark"] a[href="/quote"]:hover {
 }
 
 .shop-list-rise {
-  animation: shop-list-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: shop-list-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
 
 @keyframes shop-chip-in {
@@ -1756,5 +1756,376 @@ header[data-on="dark"] a[href="/quote"]:hover {
   .shop-scrim-in,
   .shop-sheet-in {
     animation: none !important;
+  }
+}
+
+/* Shop product detail (/shop/[category]/[item]): CSS-only transitions */
+@keyframes pdp-fade-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.pdp-fade-in {
+  animation: pdp-fade-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@keyframes pdp-viewer-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pdp-viewer-in {
+  animation: pdp-viewer-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes pdp-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20%, 60% {
+    transform: translateX(-6px);
+  }
+  40%, 80% {
+    transform: translateX(6px);
+  }
+}
+
+.pdp-shake {
+  animation: pdp-shake 0.3s ease-in-out;
+}
+
+@keyframes pdp-bar-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.pdp-bar-in {
+  animation: pdp-bar-in 0.3s ease-out both;
+}
+
+@keyframes pdp-mobile-bar-in {
+  from {
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.pdp-mobile-bar {
+  animation: pdp-mobile-bar-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdp-fade-in,
+  .pdp-viewer-in,
+  .pdp-shake,
+  .pdp-bar-in,
+  .pdp-mobile-bar {
+    animation: none !important;
+  }
+}
+
+/* PDP 3D interactive turntable stage */
+@keyframes pdp-3d-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pdp-3d-enter {
+  animation: pdp-3d-enter 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@keyframes pdp-hotspot-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.pdp-hotspot-pulse {
+  animation: pdp-hotspot-pulse 2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdp-3d-enter,
+  .pdp-hotspot-pulse {
+    animation: none !important;
+  }
+}
+
+/* Shop cart (/cart): CSS-only transitions */
+@keyframes cart-undo-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.cart-undo-in {
+  animation: cart-undo-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes cart-chip-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.cart-chip-pop {
+  animation: cart-chip-pop 0.2s ease-out both;
+}
+
+@keyframes cart-empty-drop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.cart-empty-drop {
+  animation: cart-empty-drop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-undo-in,
+  .cart-chip-pop,
+  .cart-empty-drop {
+    animation: none !important;
+  }
+}
+
+/* Shop checkout (/checkout): calm CSS transitions only */
+@keyframes co-step-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.co-step-in {
+  animation: co-step-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .co-step-in {
+    animation: none !important;
+  }
+}
+
+/* Checkout payment dialog / mobile bottom sheet & Order status animations */
+@keyframes ck-sheet-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.ck-sheet-in {
+  animation: ck-sheet-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes order-tick-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.order-tick-pop {
+  animation: order-tick-pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes order-ring-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.order-ring-pulse {
+  animation: order-ring-pulse 1.1s ease-out 2 both;
+}
+
+@keyframes order-line-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.order-line-fill {
+  animation: order-line-fill 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
+}
+
+@keyframes order-progress-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.order-progress-slide {
+  animation: order-progress-slide 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ck-sheet-in,
+  .order-tick-pop,
+  .order-ring-pulse,
+  .order-line-fill,
+  .order-progress-slide {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .order-ring-pulse {
+    opacity: 0 !important;
+  }
+}
+
+/* My account (/account/*): calm fade-up and tab fade */
+@keyframes acc-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.acc-rise {
+  animation: acc-rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@keyframes acc-tab-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.acc-tab-fade {
+  animation: acc-tab-fade 0.2s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acc-rise,
+  .acc-tab-fade {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Industries hub hero ticker progress fill (4s, synced with photo rotation) */
+@keyframes ind-ticker-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.ind-ticker-fill {
+  animation: ind-ticker-fill 4s linear both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ind-ticker-fill {
+    animation: none !important;
+    transform: scaleX(1) !important;
+  }
+}
+
+/* Navbar dropdown triangle caret (single source of truth) */
+.nav-caret {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  flex-shrink: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+  transition: transform 0.15s ease;
+}
+
+.nav-caret[data-open="true"] {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-caret {
+    transition: none;
   }
 }

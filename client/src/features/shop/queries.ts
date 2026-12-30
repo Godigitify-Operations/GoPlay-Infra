@@ -1,8 +1,15 @@
+import { SAMPLE_PUBLIC_COUPONS } from "@/lib/shop-coupons";
+
 import type {
   ShopBannerSlide,
   ShopCategoryMeta,
   ShopCategorySlug,
+  ShopColourKey,
+  ShopColourOption,
+  ShopGalleryImage,
   ShopProduct,
+  ShopProductDetail,
+  ShopSizeChartRow,
   ShopTrustItem,
   ShopTypeArch,
   ShopUseTile,
@@ -48,12 +55,12 @@ const categories: ShopCategory[] = [
   {
     slug: "trophies",
     name: "Trophies",
-    image: "/images/catalogue/trophy.svg",
+    image: "/images/shop/trophy-cup.webp",
     items: [
       {
         slug: "winner-trophy",
         name: "Winner trophy",
-        image: "/images/catalogue/trophy.svg",
+        image: "/images/shop/trophy-cup.webp",
         sizes: [],
       },
     ],
@@ -120,31 +127,31 @@ export const shopCategoriesMeta: Record<ShopCategorySlug, ShopCategoryMeta> = {
       { label: "Engraving on every piece" },
       { label: "Cash on delivery" },
     ],
-    photo: "/images/products/trophies.webp",
+    photo: "/images/shop/trophy-cup.webp",
     typeChips: [
       { value: "", label: "All trophies", tint: "#F1F4F8" },
       {
         value: "cups",
         label: "Cups",
-        image: "/images/catalogue/trophy.svg",
+        image: "/images/shop/trophy-cup.webp",
         tint: "#FFF6D6",
       },
       {
         value: "medals",
         label: "Medals",
-        image: "/images/products/trophies.webp",
+        image: "/images/shop/sports-medal.webp",
         tint: "#EEF3FA",
       },
       {
         value: "plaques",
         label: "Plaques",
-        image: "/images/catalogue/trophy.svg",
+        image: "/images/shop/award-plaque.webp",
         tint: "#F4EDE2",
       },
       {
         value: "stars",
         label: "Stars",
-        image: "/images/products/trophies.webp",
+        image: "/images/shop/trophy-star.webp",
         tint: "#FFF6D6",
       },
     ],
@@ -168,20 +175,19 @@ export const shopCategoriesMeta: Record<ShopCategorySlug, ShopCategoryMeta> = {
       { label: "Steel frames" },
       { label: "Cash on delivery", todoLabel: "TODO confirm" },
     ],
-    photo: null,
-    photoPending: true,
+    photo: "/images/shop/furniture-banner.webp",
     typeChips: [
       { value: "", label: "All furniture", tint: "#F1F4F8" },
       {
         value: "desks",
         label: "Desks",
-        image: "/images/catalogue/furniture.svg",
+        image: "/images/shop/student-desk.webp",
         tint: "#E8F6E6",
       },
       {
         value: "chairs",
         label: "Chairs",
-        image: "/images/catalogue/furniture.svg",
+        image: "/images/shop/kids-chair.webp",
         tint: "#EAF0FF",
       },
       {
@@ -220,14 +226,14 @@ export const shopCategoriesMeta: Record<ShopCategorySlug, ShopCategoryMeta> = {
       {
         value: "trophies",
         label: "Trophies",
-        image: "/images/products/trophies.webp",
+        image: "/images/shop/trophy-cup.webp",
         tint: "#FFF6D6",
         href: "/shop/trophies",
       },
       {
         value: "furniture",
         label: "Furniture",
-        image: "/images/services/outdoor-bench.webp",
+        image: "/images/shop/student-desk.webp",
         tint: "#E8F6E6",
         href: "/shop/furniture",
       },
@@ -275,8 +281,7 @@ const shopBannerSlides: readonly ShopBannerSlide[] = [
     line: "Steel frames and solid tops for daily school use.",
     ctaLabel: "Shop furniture",
     href: "/shop/furniture",
-    image: null,
-    photoPending: true,
+    image: "/images/shop/furniture-banner.webp",
     bgTint: "#123026",
     accent: "#FFCC0D",
   },
@@ -343,39 +348,35 @@ const shopTypeArches: readonly ShopTypeArch[] = [
     category: "trophies",
     typeSlug: "cups",
     tint: "#FFF6D6",
-    image: "/images/catalogue/trophy.svg",
-    isSvg: true,
+    image: "/images/shop/trophy-cup.webp",
   },
   {
     label: "Medals",
     category: "trophies",
     typeSlug: "medals",
     tint: "#EEF3FA",
-    image: "/images/products/trophies.webp",
+    image: "/images/shop/sports-medal.webp",
   },
   {
     label: "Plaques",
     category: "trophies",
     typeSlug: "plaques",
     tint: "#F4EDE2",
-    image: "/images/catalogue/trophy.svg",
-    isSvg: true,
+    image: "/images/shop/award-plaque.webp",
   },
   {
     label: "Desks",
     category: "furniture",
     typeSlug: "desks",
     tint: "#E8F6E6",
-    image: "/images/catalogue/furniture.svg",
-    isSvg: true,
+    image: "/images/shop/student-desk.webp",
   },
   {
     label: "Chairs",
     category: "furniture",
     typeSlug: "chairs",
     tint: "#EAF0FF",
-    image: "/images/catalogue/furniture.svg",
-    isSvg: true,
+    image: "/images/shop/kids-chair.webp",
   },
   {
     label: "Benches",
@@ -560,7 +561,7 @@ const shopProducts: readonly ShopProduct[] = [
     colours: ["#E6222E", "#142438"],
     colourKeys: ["red", "ink"],
     tint: "#FDECEC",
-    images: ["/images/shop/tshirt-red.webp", "/images/shop/tshirt-red-folded.webp"],
+    images: ["/images/shop/tshirt-fullsleeve-red.webp", "/images/shop/tshirt-red-folded.webp"],
     tag: "name-number",
     purchaseEligibility: "online",
     featured: true,
@@ -592,7 +593,7 @@ const shopProducts: readonly ShopProduct[] = [
     colours: ["#FFCC0D", "#0033B8", "#E6222E"],
     colourKeys: ["yellow", "blue", "red"],
     tint: "#FFF6D6",
-    images: ["/images/shop/tshirt-red.webp", "/images/shop/tshirt-red-folded.webp"],
+    images: ["/images/shop/tshirt-yellow.webp", "/images/shop/tshirt-red.webp"],
     tag: "name-number",
     purchaseEligibility: "online",
     featured: true,
@@ -624,7 +625,7 @@ const shopProducts: readonly ShopProduct[] = [
     colours: ["#FFFFFF", "#0033B8"],
     colourKeys: ["white", "blue"],
     tint: "#F4F6FA",
-    images: ["/images/shop/tshirt-navy.webp", "/images/shop/tshirt-navy-hung.webp"],
+    images: ["/images/shop/tshirt-white-polo.webp", "/images/shop/tshirt-navy.webp"],
     tag: "logo-print",
     purchaseEligibility: "online",
     featured: false,
@@ -687,7 +688,7 @@ const shopProducts: readonly ShopProduct[] = [
     colours: ["#D4AF37", "#94A3B8", "#92400E"],
     colourKeys: ["yellow", "white", "ink"],
     tint: "#FFF6D6",
-    images: ["/images/products/trophies.webp"],
+    images: ["/images/shop/trophy-cup.webp"],
     tag: "engraving",
     purchaseEligibility: "online",
     featured: true,
@@ -713,7 +714,7 @@ const shopProducts: readonly ShopProduct[] = [
     colours: ["#D4AF37", "#CBD5E1", "#B45309"],
     colourKeys: ["yellow", "white"],
     tint: "#EEF3FA",
-    images: ["/images/products/trophies.webp"],
+    images: ["/images/shop/sports-medal.webp"],
     tag: "engraving",
     purchaseEligibility: "online",
     featured: true,
@@ -739,7 +740,7 @@ const shopProducts: readonly ShopProduct[] = [
     colours: ["#D4AF37", "#142438"],
     colourKeys: ["yellow", "ink"],
     tint: "#FFF6D6",
-    images: ["/images/products/trophies.webp"],
+    images: ["/images/shop/trophy-star.webp"],
     tag: "engraving",
     purchaseEligibility: "online",
     featured: true,
@@ -765,7 +766,7 @@ const shopProducts: readonly ShopProduct[] = [
     colours: ["#94A3B8"],
     colourKeys: ["white", "ink"],
     tint: "#EEF2F6",
-    images: ["/images/catalogue/trophy.svg"],
+    images: ["/images/shop/award-plaque.webp"],
     tag: "engraving",
     purchaseEligibility: "online",
     featured: false,
@@ -790,7 +791,7 @@ const shopProducts: readonly ShopProduct[] = [
     colours: ["#1B9800", "#0033B8"],
     colourKeys: ["green", "blue"],
     tint: "#E8F6E6",
-    images: ["/images/services/outdoor-bench.webp"],
+    images: ["/images/shop/student-desk.webp"],
     tag: "ready-to-ship",
     purchaseEligibility: "online",
     featured: true,
@@ -815,7 +816,7 @@ const shopProducts: readonly ShopProduct[] = [
     colours: ["#0033B8", "#1B9800", "#E6222E"],
     colourKeys: ["blue", "green", "red"],
     tint: "#EAF0FF",
-    images: ["/images/services/outdoor-bench.webp"],
+    images: ["/images/shop/kids-chair.webp"],
     tag: "ready-to-ship",
     purchaseEligibility: "online",
     featured: true,
@@ -862,6 +863,20 @@ export async function getShopHomeData() {
   };
 }
 
+export async function getCartPageData() {
+  const recommendedSlugs = [
+    "kids-sports-tee",
+    "sports-day-medal",
+    "classic-cup-trophy",
+    "coach-polo",
+  ];
+  const recommended = recommendedSlugs
+    .map((slug) => shopProducts.find((p) => p.slug === slug))
+    .filter((p): p is ShopProduct => Boolean(p));
+
+  return { recommended, publicCoupons: SAMPLE_PUBLIC_COUPONS };
+}
+
 export function isValidShopCategorySlug(
   slug: string,
 ): slug is ShopCategorySlug {
@@ -890,4 +905,484 @@ export async function getShopItem(categorySlug: string, itemSlug: string) {
   const category = await getShopCategory(categorySlug);
   const item = category?.items.find((entry) => entry.slug === itemSlug);
   return category && item ? { category, item } : null;
+}
+
+const COLOUR_META: Record<
+  ShopColourKey,
+  { name: string; hex: string; tint: string; primary: string; back: string }
+> = {
+  blue: {
+    name: "Royal blue",
+    hex: "#0033B8",
+    tint: "#EEF3FD",
+    primary: "/images/shop/tshirt-blue.webp",
+    back: "/images/shop/tshirt-blue-folded.webp",
+  },
+  red: {
+    name: "Red",
+    hex: "#E6222E",
+    tint: "#FDECEC",
+    primary: "/images/shop/tshirt-red.webp",
+    back: "/images/shop/tshirt-red-folded.webp",
+  },
+  green: {
+    name: "Green",
+    hex: "#1B9800",
+    tint: "#E8F6E6",
+    primary: "/images/shop/tshirt-green.webp",
+    back: "/images/shop/tshirt-green-folded.webp",
+  },
+  yellow: {
+    name: "Yellow",
+    hex: "#FFCC0D",
+    tint: "#FFF6D6",
+    primary: "/images/shop/tshirt-red.webp",
+    back: "/images/shop/tshirt-red-folded.webp",
+  },
+  ink: {
+    name: "Ink",
+    hex: "#142438",
+    tint: "#ECEFF4",
+    primary: "/images/shop/tshirt-navy.webp",
+    back: "/images/shop/tshirt-navy-hung.webp",
+  },
+  white: {
+    name: "White",
+    hex: "#FFFFFF",
+    tint: "#F5F7FA",
+    primary: "/images/shop/tshirt-navy.webp",
+    back: "/images/shop/tshirt-navy-hung.webp",
+  },
+  gold: {
+    name: "Gold",
+    hex: "#D4AF37",
+    tint: "#FFF6D6",
+    primary: "/images/shop/trophy-cup.webp",
+    back: "/images/shop/trophy-star.webp",
+  },
+  silver: {
+    name: "Silver",
+    hex: "#94A3B8",
+    tint: "#EEF2F6",
+    primary: "/images/shop/sports-medal.webp",
+    back: "/images/shop/award-plaque.webp",
+  },
+  brown: {
+    name: "Wood",
+    hex: "#92400E",
+    tint: "#F5EEE3",
+    primary: "/images/shop/student-desk.webp",
+    back: "/images/services/outdoor-bench.webp",
+  },
+};
+
+const TSHIRT_SIZE_CHART: readonly ShopSizeChartRow[] = [
+  { size: "S", chest: 36, length: 26 },
+  { size: "M", chest: 38, length: 27 },
+  { size: "L", chest: 40, length: 28 },
+  { size: "XL", chest: 42, length: 29 },
+  { size: "XXL", chest: 44, length: 30 },
+];
+
+export function getAllShopProductParams(): { category: string; item: string }[] {
+  return shopProducts.map((p) => ({
+    category: p.category,
+    item: p.slug,
+  }));
+}
+
+export async function getShopProductDetail(
+  categorySlug: string,
+  itemSlug: string,
+): Promise<ShopProductDetail | null> {
+  const product = shopProducts.find(
+    (p) => p.category === categorySlug && p.slug === itemSlug,
+  );
+  if (!product) return null;
+
+  const isShirt = product.category === "t-shirts";
+  const isTrophy = product.category === "trophies";
+  const typeLabel =
+    product.typeSlug.charAt(0).toUpperCase() + product.typeSlug.slice(1);
+  const colourKeys =
+    product.colourKeys && product.colourKeys.length > 0
+      ? product.colourKeys
+      : (["blue"] as ShopColourKey[]);
+
+  const colourOptions: ShopColourOption[] = colourKeys.map((key) => {
+    const meta = COLOUR_META[key] ?? COLOUR_META.blue;
+    if (isShirt) {
+      return {
+        key,
+        name: meta.name,
+        hex: meta.hex,
+        tint: meta.tint,
+        images: [
+          {
+            src: meta.primary,
+            label: "Front",
+            alt: `${product.name} in ${meta.name}, front view`,
+          },
+          {
+            src: meta.back,
+            label: "Back / folded",
+            alt: `${product.name} in ${meta.name}, folded view`,
+          },
+          {
+            src: "/images/shop/tshirt-navy-hung.webp",
+            label: "Detail",
+            alt: `${product.name} fabric and stitching detail`,
+          },
+        ],
+      };
+    }
+    const baseSrc = product.images[0] ?? meta.primary;
+    return {
+      key,
+      name: meta.name,
+      hex: meta.hex,
+      tint: product.tint,
+      images: [
+        {
+          src: baseSrc,
+          label: "Front",
+          alt: `${product.name} in ${meta.name}`,
+        },
+        {
+          src: product.images[1] ?? baseSrc,
+          label: "Detail",
+          alt: `${product.name} close-up view`,
+        },
+      ],
+    };
+  });
+
+  const sharedImages: ShopGalleryImage[] = isShirt
+    ? [
+        {
+          src: "/images/shop/tshirt-navy-hung.webp",
+          label: "On the rail",
+          alt: "Team jerseys hanging on a rail",
+        },
+        {
+          src: "/images/home/football-after.jpg",
+          label: "In a match",
+          alt: "Players wearing team jerseys during a match",
+        },
+      ]
+    : isTrophy
+      ? [
+          {
+            src: "/images/catalogue/athletics.jpg",
+            label: "Sports day",
+            alt: "Athletes competing on a sports day track",
+          },
+        ]
+      : [
+          {
+            src: "/images/services/outdoor-bench.webp",
+            label: "Campus view",
+            alt: "Outdoor campus seating",
+          },
+        ];
+
+  const customisationMode = isShirt
+    ? "name_number"
+    : isTrophy
+      ? "engraving"
+      : "none";
+
+  const colourNames = colourOptions.map((c) => c.name).join(", ");
+  const skuPrefix = isShirt ? "GP-TS" : isTrophy ? "GP-TR" : "GP-FR";
+  const sku = `${skuPrefix}-${product.typeSlug.slice(0, 3).toUpperCase()}-${product.id.replace("sp-", "").padStart(2, "0")}`;
+
+  const orderedTogetherSlugs = isShirt
+    ? ["sports-day-medal", "classic-cup-trophy"]
+    : isTrophy
+      ? ["house-colour-tee", "dry-fit-team-jersey"]
+      : ["kids-classroom-chair", "student-desk-and-bench"];
+
+  const orderedTogether = [
+    product,
+    ...orderedTogetherSlugs
+      .filter((s) => s !== product.slug)
+      .map((s) => shopProducts.find((p) => p.slug === s))
+      .filter((p): p is ShopProduct => Boolean(p))
+      .slice(0, 2),
+  ];
+
+  const relatedProducts = shopProducts
+    .filter((p) => p.category === product.category && p.slug !== product.slug)
+    .sort((a, b) => (a.popularRank ?? 99) - (b.popularRank ?? 99))
+    .slice(0, 4);
+
+  if (isShirt) {
+    return {
+      product,
+      sku,
+      eyebrow: `${product.categoryLabel.toUpperCase()} · ${typeLabel.toUpperCase()}`,
+      typeLabel,
+      shortDescription:
+        "Light, quick-dry polyester match jersey with a V-neck. Put a different name and number on every shirt.",
+      colourOptions,
+      sharedImages,
+      model3d: {
+        kind: "shirt",
+        glbUrl: null,
+        usdzUrl: null,
+        poster: colourOptions[0]?.images[0]?.src ?? product.images[0] ?? null,
+        ar: false,
+        hotspots: [
+          {
+            id: "logo",
+            label: "Your logo here",
+            side: "front",
+            xPct: 62,
+            yPct: 37,
+          },
+          {
+            id: "back",
+            label: "Name + number",
+            side: "back",
+            xPct: 50,
+            yPct: 52,
+          },
+        ],
+      },
+      customisationMode,
+      highlights: [
+        {
+          icon: "drop",
+          title: "Quick-dry fabric",
+          text: "Polyester mesh that dries fast.",
+          todoLabel: "TODO GSM",
+        },
+        {
+          icon: "print",
+          title: "Name + number print",
+          text: "Each shirt can carry its own name and number.",
+        },
+        {
+          icon: "ruler",
+          title: "Sizes S to XXL",
+          text: "Kids sizes on the kids version. See the size guide.",
+        },
+        {
+          icon: "truck",
+          title: "Ready to ship",
+          text: "Plain shirts ship from stock. Printed ones are made to order.",
+        },
+      ],
+      overview: [
+        {
+          eyebrow: "FABRIC",
+          eyebrowColor: "#1B9800",
+          title: "Stays light when the match gets hot.",
+          text: "A breathable polyester mesh that lets sweat out and dries quickly between games. Soft seams, so it does not rub on long practice days.",
+          note: "Fabric weight and blend",
+          noteTodo: "TODO confirm",
+          image: "/images/shop/tshirt-navy-hung.webp",
+          imageAlt: "Row of team jerseys hanging on a rail",
+          imageBg: "#F3F5F8",
+        },
+        {
+          eyebrow: "PERSONALISE",
+          eyebrowColor: "#5A4FCF",
+          title: "One name and number for every player.",
+          text: "Fill one row per shirt: name, number and size. Add your logo once and it goes on every chest. We check the list with you before printing.",
+          chips: [
+            { label: "Name up to 12 letters" },
+            { label: "Numbers 0–99" },
+            { label: "Print method", todoLabel: "TODO" },
+          ],
+          image: colourOptions[0]?.images[0]?.src ?? "/images/shop/tshirt-blue.webp",
+          imageAlt: "Back of jersey with printed player name and number",
+          imageBg: colourOptions[0]?.tint ?? "#EEF3FD",
+        },
+      ],
+      specs: [
+        { label: "Fabric", value: "100% polyester mesh", todoLabel: "TODO confirm" },
+        { label: "Weight", value: "", todoLabel: "TODO GSM" },
+        { label: "Fit", value: "Regular" },
+        { label: "Neck", value: "V-neck" },
+        { label: "Sleeve", value: product.slug.includes("full-sleeve") ? "Full sleeve" : "Short sleeve" },
+        { label: "Print", value: "Name and number on back, logo on chest", todoLabel: "TODO method" },
+        { label: "Sizes", value: "S, M, L, XL, XXL" },
+        { label: "Colours", value: colourNames },
+        { label: "Pack contains", value: "1 jersey" },
+        { label: "HSN code", value: "", todoLabel: "TODO" },
+        { label: "Country of origin", value: "India", todoLabel: "TODO confirm" },
+        { label: "Sold by", value: "GoPlay Infra", todoLabel: "TODO legal name & address" },
+      ],
+      sizeChart: TSHIRT_SIZE_CHART,
+      care: ["wash30", "noBleach", "noIronPrint", "dryShade"],
+      faqs: [
+        {
+          q: "Can every shirt have a different name and number?",
+          a: "Yes. Choose 'Add names and numbers' and fill one row per shirt. You can also paste a list from a spreadsheet.",
+        },
+        {
+          q: "How long does printing take?",
+          a: "Plain shirts ship from stock. Printed shirts are made after payment; the time shows at checkout.",
+          todoLabel: "TODO days",
+        },
+        {
+          q: "Can I return a personalised shirt?",
+          a: "Printed shirts are made for you, so they can be returned only if they arrive damaged or wrong.",
+          todoLabel: "TODO policy",
+        },
+        {
+          q: "Do you give a better price for a full team or school?",
+          a: "Yes. Use 'Bulk quote' and tell us the quantity; we send one quote with printing and delivery.",
+        },
+      ],
+      orderedTogether,
+      relatedProducts,
+      reviews: [],
+    };
+  }
+
+  if (isTrophy) {
+    return {
+      product,
+      sku,
+      eyebrow: `${product.categoryLabel.toUpperCase()} · ${typeLabel.toUpperCase()}`,
+      typeLabel,
+      shortDescription:
+        "Durable award piece ready for sports days, school finals and annual prize ceremonies. Custom engraving available on the base.",
+      colourOptions,
+      sharedImages,
+      model3d: {
+        kind: "trophy",
+        glbUrl: null,
+        usdzUrl: null,
+        poster: product.images[0] ?? null,
+        ar: true,
+        hotspots: [
+          {
+            id: "engraving",
+            label: "Engraving here",
+            side: "front",
+            xPct: 50,
+            yPct: 78,
+          },
+        ],
+      },
+      customisationMode,
+      highlights: [
+        { icon: "award", title: "Event-ready finish", text: "Clean shine built for podium photos." },
+        { icon: "print", title: "Custom engraving", text: "Add up to 3 lines of your event text." },
+        { icon: "shield", title: "Safe packing", text: "Packed carefully to prevent scratches in transit." },
+        { icon: "truck", title: "Bulk event orders", text: "Order matching cups and medals in one quote." },
+      ],
+      overview: [
+        {
+          eyebrow: "ENGRAVING",
+          eyebrowColor: "#B88200",
+          title: "Your words on every trophy.",
+          text: "Type your tournament title, winner category and date. We align and engrave the plate before dispatch.",
+          chips: [
+            { label: "Up to 3 lines" },
+            { label: "30 chars per line" },
+            { label: "Engraving method", todoLabel: "TODO" },
+          ],
+          image: product.images[0] ?? "/images/products/trophies.webp",
+          imageAlt: product.name,
+          imageBg: product.tint,
+        },
+      ],
+      specs: [
+        { label: "Material", value: "Metal / composite with base", todoLabel: "TODO confirm" },
+        { label: "Engraving", value: "Custom nameplate", todoLabel: "TODO method" },
+        { label: "Finishes", value: colourNames },
+        { label: "Pack contains", value: "1 piece" },
+        { label: "HSN code", value: "", todoLabel: "TODO" },
+        { label: "Sold by", value: "GoPlay Infra", todoLabel: "TODO legal name & address" },
+      ],
+      care: ["wipeSoft", "keepDry", "noHarshChem", "dryShade"],
+      faqs: [
+        {
+          q: "Can I engrave different winner names on each trophy?",
+          a: "For multiple awards with different names, share your list through Bulk quote and our team confirms the layout.",
+        },
+        {
+          q: "Are ribbons included with medals?",
+          a: "Ribbon colour options depend on stock; confirm your school colour before dispatch.",
+        },
+      ],
+      orderedTogether,
+      relatedProducts,
+      reviews: [],
+    };
+  }
+
+  return {
+    product,
+    sku,
+    eyebrow: `${product.categoryLabel.toUpperCase()} · ${typeLabel.toUpperCase()}`,
+    typeLabel,
+    shortDescription:
+      "Sturdy school and campus furniture built for daily use. Ready-to-ship units can be ordered directly; larger batches get a custom quote.",
+    colourOptions,
+    sharedImages,
+    model3d: {
+      kind: "furniture",
+      glbUrl: null,
+      usdzUrl: null,
+      poster: product.images[0] ?? null,
+      ar: true,
+      hotspots: [
+        {
+          id: "frame",
+          label: "Steel frame",
+          side: "front",
+          xPct: 72,
+          yPct: 64,
+        },
+      ],
+    },
+    customisationMode,
+    highlights: [
+      { icon: "shield", title: "Steel frame build", text: "Engineered for regular classroom and campus use." },
+      { icon: "ruler", title: "Ergonomic sizing", text: "Practical height and seating comfort for students." },
+      { icon: "truck", title: "Bulk delivery", text: "Coordinated delivery for classroom rollouts." },
+      { icon: "award", title: "One vendor", text: "Order alongside sports grounds and play areas." },
+    ],
+    overview: [
+      {
+        eyebrow: "CAMPUS READY",
+        eyebrowColor: "#1B9800",
+        title: "Built to handle daily school schedules.",
+        text: "Durable frames and smooth edges make these units suitable for classrooms, corridors and outdoor seating areas.",
+        note: "Exact dimensions and finishes",
+        noteTodo: "TODO confirm",
+        image: product.images[0] ?? "/images/services/outdoor-bench.webp",
+        imageAlt: product.name,
+        imageBg: product.tint,
+      },
+    ],
+    specs: [
+      { label: "Frame", value: "Powder-coated steel", todoLabel: "TODO confirm" },
+      { label: "Colours", value: colourNames },
+      { label: "Dimensions", value: "", todoLabel: "TODO confirm" },
+      { label: "Pack contains", value: "1 unit" },
+      { label: "HSN code", value: "", todoLabel: "TODO" },
+      { label: "Sold by", value: "GoPlay Infra", todoLabel: "TODO legal name & address" },
+    ],
+    care: ["wipeSoft", "keepDry", "noHarshChem", "tightenBolts"],
+    faqs: [
+      {
+        q: "Can we order furniture for an entire floor or school?",
+        a: "Yes. Use the Bulk quote button with your classroom count and city to receive one combined quote.",
+      },
+      {
+        q: "Do you handle installation on site?",
+        a: "Delivery and assembly scope are confirmed with your quote.",
+        todoLabel: "TODO confirm",
+      },
+    ],
+    orderedTogether,
+    relatedProducts,
+    reviews: [],
+  };
 }

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
   LuArrowRight,
@@ -12,6 +13,7 @@ import {
 } from "react-icons/lu";
 
 import { routes } from "@/config/routes";
+import { isCustomerLoggedIn } from "@/lib/checkout-session";
 import { formatInr } from "@/lib/shop-storage";
 import { cn } from "@/lib/utils";
 
@@ -39,6 +41,7 @@ export function ShopItemCard({
   compact = false,
   className,
 }: ShopItemCardProps) {
+  const router = useRouter();
   const [sizeSheetOpen, setSizeSheetOpen] = useState(false);
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
   const [addedLabel, setAddedLabel] = useState<string | null>(null);
@@ -97,6 +100,13 @@ export function ShopItemCard({
 
   function handlePrimaryAdd() {
     setStockError(null);
+    // PRD S2: Add to cart asks a logged-out visitor to log in, then returns to the same product.
+    if (!isCustomerLoggedIn()) {
+      router.push(
+        `${routes.public.login}?next=${encodeURIComponent(productHref)}`,
+      );
+      return;
+    }
     if (hasVariants) {
       setSizeSheetOpen(true);
       return;
@@ -111,6 +121,12 @@ export function ShopItemCard({
 
   function handleSelectSize(size: ShopSize) {
     setStockError(null);
+    if (!isCustomerLoggedIn()) {
+      router.push(
+        `${routes.public.login}?next=${encodeURIComponent(productHref)}`,
+      );
+      return;
+    }
     const res = addGuestCartItem(product, size);
     if (!res.ok) {
       setStockError(res.message);

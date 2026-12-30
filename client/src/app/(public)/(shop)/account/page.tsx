@@ -1,22 +1,25 @@
 import type { Metadata } from "next";
 
-import { EmptyState } from "@/components/sections/empty-state";
-import { routes } from "@/config/routes";
-import { accountCopy as copy } from "@/content/en/account";
-import { pageTitles } from "@/content/en/pages";
+import { AccountHomeView } from "@/features/account/components/account-home-view";
+import { getShopCategoryPageData } from "@/features/shop/queries";
 
-export const metadata: Metadata = { title: pageTitles.account };
+export const metadata: Metadata = {
+  title: "My account — GoPlay Shop",
+  description:
+    "Track orders, manage delivery addresses, and update your GoPlay Shop profile and security settings.",
+};
 
-export default function AccountPage() {
-  return (
-    <>
-      <h1 className="text-3xl font-bold tracking-tight">{pageTitles.account}</h1>
-      <EmptyState
-        title={copy.ordersEmptyTitle}
-        text={copy.ordersEmptyText}
-        href={routes.public.shop}
-        action={copy.browse}
-      />
-    </>
-  );
+export default async function AccountPage() {
+  const data = await getShopCategoryPageData("all");
+  const products = data?.products ?? [];
+  const slugs = [
+    "sports-day-medal",
+    "student-desk-and-bench",
+    "dry-fit-team-jersey",
+  ];
+  const buyAgainProducts = slugs
+    .map((slug) => products.find((p) => p.slug === slug))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+  return <AccountHomeView buyAgainProducts={buyAgainProducts} />;
 }

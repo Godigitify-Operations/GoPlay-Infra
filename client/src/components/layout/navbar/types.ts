@@ -39,7 +39,16 @@ export type SearchResponse = {
   total: number;
 };
 
+export type NavbarLatestOrder = {
+  id: string;
+  total: number; // integer paise
+  statusLabel: string;
+};
+
 export type NavbarUserSession = {
   firstName: string;
   email?: string;
+  initials?: string;
+  inProgressCount?: number;
+  latestOrder?: NavbarLatestOrder | null;
 } | null;

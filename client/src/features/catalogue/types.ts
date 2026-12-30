@@ -1,15 +1,5 @@
-export type CatalogueEntry = {
-  slug: string;
-  name: string;
-  summary: string;
-  image: string;
-};
+import type { CatalogueEntry, CatalogueGroup } from "@/lib/catalogue-types";
 
-export type CatalogueGroup = {
-  slug: string;
-  name: string;
-  menuName?: string;
-  entries: CatalogueEntry[];
-};
+export type { CatalogueEntry, CatalogueGroup };
 
 export type ProductItem = CatalogueEntry & { points: string[] };
