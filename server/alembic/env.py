@@ -11,6 +11,7 @@ from app.core.db import Base
 
 # Import all ORM models so Alembic autogenerate sees every table.
 from app.modules.auth import models as _auth_models  # noqa: F401
+from app.modules.catalogue import models as _catalogue_models  # noqa: F401
 from app.modules.enquiries import models as _enquiries_models  # noqa: F401
 from app.modules.orders import models as _orders_models  # noqa: F401
 

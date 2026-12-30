@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import {
   HiOutlineArrowLeft,
@@ -13,11 +14,18 @@ import {
   HiOutlineEyeSlash,
   HiOutlinePencil,
   HiOutlinePencilSquare,
+  HiOutlinePhoto,
+  HiOutlineTrash,
+  HiOutlineXMark,
 } from "react-icons/hi2";
 
 import { Card } from "@/components/ui/card";
 import { routes } from "@/config/routes";
 import { adminCopy } from "@/content/en/admin";
+import {
+  deleteProductAction,
+  toggleProductVisibilityAction,
+} from "@/features/admin-products/actions";
 import type {
   AdminProduct,
   ProductStatus,
@@ -39,8 +47,10 @@ export function ProductOverviewView({
 }: ProductOverviewViewProps) {
   const copy = adminCopy.products.detail;
   const productsCopy = adminCopy.products;
+  const router = useRouter();
   const [status, setStatus] = useState<ProductStatus>(product.status);
   const [activeTab, setActiveTab] = useState<DetailTab>("specs");
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const isPublished = status === "published";
   const relatedProducts = allProducts.filter((item) =>
@@ -70,9 +80,20 @@ export function ProductOverviewView({
         ? "bg-status-warning text-status-warning-foreground"
         : "bg-sidebar-foreground/15 text-sidebar-foreground";
 
-  function handleToggleVisibility() {
+  async function handleToggleVisibility() {
+    const previousStatus = status;
     const nextStatus: ProductStatus = isPublished ? "hidden" : "published";
     setStatus(nextStatus);
+    const result = await toggleProductVisibilityAction(product.id, nextStatus);
+    if (!result.ok) {
+      setStatus(previousStatus);
+      showStatusToast({
+        title: result.error,
+        icon: HiOutlineXMark,
+      });
+      return;
+    }
+    setStatus(result.data.status);
     showStatusToast({
       title:
         nextStatus === "published"
@@ -80,6 +101,34 @@ export function ProductOverviewView({
           : productsCopy.hiddenToast,
       icon: nextStatus === "published" ? HiOutlineEye : HiOutlineEyeSlash,
     });
+  }
+
+  async function handleDelete() {
+    if (isDeleting) return;
+    const confirmed = window.confirm(
+      `Delete "${product.name}"? This cannot be undone.`,
+    );
+    if (!confirmed) return;
+
+    setIsDeleting(true);
+    try {
+      const result = await deleteProductAction(product.id);
+      if (!result.ok) {
+        showStatusToast({
+          title: result.error,
+          icon: HiOutlineXMark,
+        });
+        return;
+      }
+      showStatusToast({
+        title: "Product deleted",
+        icon: HiOutlineTrash,
+      });
+      router.push(routes.admin.catalogueProducts);
+      router.refresh();
+    } finally {
+      setIsDeleting(false);
+    }
   }
 
   const tabs: { key: DetailTab; label: string; count?: number }[] = [
@@ -94,15 +143,19 @@ export function ProductOverviewView({
       <Card className="grid min-h-[600px] w-full grid-cols-1 gap-0 overflow-hidden rounded-3xl border-border/60 bg-card p-0 shadow-xs lg:grid-cols-12">
         {/* Left panel: Photo + dark summary */}
         <div className="flex flex-col bg-sidebar text-sidebar-foreground lg:col-span-5">
-          <div className="relative min-h-[280px] flex-1 overflow-hidden bg-muted lg:min-h-[380px]">
-            <Image
-              src={product.image}
-              alt={product.name}
-              fill
-              sizes="(max-width: 1024px) 100vw, 42vw"
-              className="object-cover"
-              priority
-            />
+          <div className="relative flex min-h-[280px] flex-1 items-center justify-center overflow-hidden bg-muted lg:min-h-[380px]">
+            {product.image ? (
+              <Image
+                src={product.image}
+                alt={product.name}
+                fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover"
+                priority
+              />
+            ) : (
+              <HiOutlinePhoto className="size-12 text-muted-foreground/50" />
+            )}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-linear-to-t from-sidebar to-transparent"
@@ -169,6 +222,16 @@ export function ProductOverviewView({
                 <span>View live</span>
                 <HiOutlineArrowUpRight className="size-3.5" />
               </Link>
+
+              <button
+                type="button"
+                disabled={isDeleting}
+                onClick={handleDelete}
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-destructive/30 bg-background px-4 text-xs font-semibold text-destructive transition-colors hover:bg-destructive/10 disabled:opacity-60"
+              >
+                <HiOutlineTrash className="size-3.5" />
+                <span>{isDeleting ? "Deleting..." : "Delete"}</span>
+              </button>
 
               <Link
                 href={routes.admin.catalogueProductEdit(product.id)}
@@ -308,14 +371,18 @@ export function ProductOverviewView({
                       href={routes.admin.catalogueProductDetail(item.id)}
                       className="group flex items-center gap-3 rounded-2xl border border-border/60 bg-background/60 p-3 transition-colors hover:border-primary/40 hover:bg-primary/5"
                     >
-                      <div className="relative size-12 shrink-0 overflow-hidden rounded-xl bg-muted">
-                        <Image
-                          src={item.image}
-                          alt={item.name}
-                          fill
-                          sizes="48px"
-                          className="object-cover"
-                        />
+                      <div className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-muted">
+                        {item.image ? (
+                          <Image
+                            src={item.image}
+                            alt={item.name}
+                            fill
+                            sizes="48px"
+                            className="object-cover"
+                          />
+                        ) : (
+                          <HiOutlinePhoto className="size-5 text-muted-foreground/60" />
+                        )}
                       </div>
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-semibold text-foreground group-hover:text-primary">

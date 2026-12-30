@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import {
   HiCheck,
@@ -22,6 +23,10 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { routes } from "@/config/routes";
 import { adminCopy } from "@/content/en/admin";
+import {
+  createProductAction,
+  updateProductAction,
+} from "@/features/admin-products/actions";
 import type {
   AdminProduct,
   ProductCategoryInfo,
@@ -31,6 +36,7 @@ import type {
 } from "@/features/admin-products/types";
 import { showStatusToast } from "@/features/admin-shared/components/status-toast";
 import { SmallTriangleIcon } from "@/features/dashboard/components/small-triangle-icon";
+import { useUploadThing } from "@/lib/uploadthing";
 import { cn } from "@/lib/utils";
 
 interface ProductDetailViewProps {
@@ -75,8 +81,29 @@ export function ProductDetailView({
   allProducts,
 }: ProductDetailViewProps) {
   const isCreate = mode === "create" || !product;
+  const router = useRouter();
   const copy = adminCopy.products.detail;
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const { startUpload, isUploading } = useUploadThing("productImage", {
+    onClientUploadComplete: (files) => {
+      const uploadedUrl = files[0]?.ufsUrl;
+      if (uploadedUrl) {
+        setImage(uploadedUrl);
+        setShowPresets(false);
+        showStatusToast({
+          title: "Photo uploaded",
+          icon: HiOutlineCheckCircle,
+        });
+      }
+    },
+    onUploadError: (err) => {
+      showStatusToast({
+        title: err.message || "Photo upload failed.",
+        icon: HiOutlineXMark,
+      });
+    },
+  });
 
   const [name, setName] = useState(product?.name ?? "");
   const [slug, setSlug] = useState(product?.slug ?? "");
@@ -92,6 +119,7 @@ export function ProductDetailView({
   const [status, setStatus] = useState<ProductStatus>(
     product?.status ?? "draft",
   );
+  const [featured, setFeatured] = useState<boolean>(product?.featured ?? false);
 
   const [specs, setSpecs] = useState<ProductSpecRow[]>(
     isCreate ? DEFAULT_CREATE_SPECS : product.specs,
@@ -146,10 +174,10 @@ export function ProductDetailView({
     }
   }
 
-  function handleFilePicked(file: File | undefined) {
-    if (!file || !file.type.startsWith("image/")) return;
-    setImage(URL.createObjectURL(file));
+  async function handleFilePicked(file: File | undefined) {
+    if (!file || !file.type.startsWith("image/") || isUploading) return;
     setShowPresets(false);
+    await startUpload([file]);
   }
 
   function addSpecRow() {
@@ -194,13 +222,69 @@ export function ProductDetailView({
     );
   }
 
-  function handleSave(nextStatus: ProductStatus) {
-    setStatus(nextStatus);
-    showStatusToast({
-      title: isCreate ? copy.createdToast : copy.savedToast,
-      description: adminCopy.statuses.product[nextStatus] ?? nextStatus,
-      icon: HiOutlineCheckCircle,
-    });
+  async function handleSave(nextStatus: ProductStatus) {
+    if (isSaving || isUploading) return;
+    if (image.startsWith("blob:")) {
+      showStatusToast({
+        title: "Wait for the photo upload to finish before saving.",
+        icon: HiOutlineXMark,
+      });
+      return;
+    }
+    if (datasheetUrl.trim().length > 0 && datasheetTitle.trim().length === 0) {
+      showStatusToast({
+        title: "Enter a title for the datasheet before saving.",
+        icon: HiOutlineXMark,
+      });
+      return;
+    }
+    setIsSaving(true);
+    try {
+      const payload = {
+        name,
+        slug: slug || toSlug(name),
+        categorySlug: groupSlug,
+        subCategory,
+        summary,
+        image,
+        status: nextStatus,
+        featured,
+        specs,
+        datasheet:
+          datasheetUrl.trim().length > 0
+            ? { title: datasheetTitle.trim(), url: datasheetUrl.trim() }
+            : null,
+        faqs,
+        relatedSlugs,
+      };
+      const result = isCreate
+        ? await createProductAction(payload)
+        : await updateProductAction(product.id, payload);
+
+      if (!result.ok) {
+        showStatusToast({
+          title: result.error,
+          icon: HiOutlineXMark,
+        });
+        return;
+      }
+
+      setStatus(result.data.status);
+      showStatusToast({
+        title: isCreate ? copy.createdToast : copy.savedToast,
+        description:
+          adminCopy.statuses.product[result.data.status] ?? result.data.status,
+        icon: HiOutlineCheckCircle,
+      });
+
+      if (isCreate) {
+        router.push(routes.admin.catalogueProductDetail(result.data.id));
+      } else {
+        router.refresh();
+      }
+    } finally {
+      setIsSaving(false);
+    }
   }
 
   return (
@@ -712,17 +796,43 @@ export function ProductDetailView({
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => handleSave("draft")}
-              className="inline-flex h-9 items-center justify-center rounded-full bg-card px-4 text-xs font-semibold text-foreground shadow-xs transition-colors hover:bg-secondary"
+              aria-pressed={featured}
+              onClick={() => setFeatured((prev) => !prev)}
+              className={cn(
+                "inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition-colors",
+                featured
+                  ? "border-primary/40 bg-primary text-primary-foreground"
+                  : "border-sidebar-foreground/20 bg-transparent text-sidebar-foreground/85 hover:bg-sidebar-foreground/10",
+              )}
             >
-              Save draft
+              {featured ? <HiCheck className="size-3.5" /> : null}
+              <span>Featured</span>
             </button>
             <button
               type="button"
-              onClick={() => handleSave("published")}
-              className="inline-flex h-9 items-center justify-center rounded-full bg-primary px-5 text-xs font-semibold text-primary-foreground shadow-xs transition-colors hover:bg-primary/90"
+              disabled={isSaving || isUploading}
+              onClick={() => handleSave("draft")}
+              className="inline-flex h-9 items-center justify-center rounded-full bg-card px-4 text-xs font-semibold text-foreground shadow-xs transition-colors hover:bg-secondary disabled:opacity-60"
             >
-              {isCreate ? "Publish product" : "Save & publish"}
+              {isUploading
+                ? "Uploading..."
+                : isSaving
+                  ? "Saving..."
+                  : "Save draft"}
+            </button>
+            <button
+              type="button"
+              disabled={isSaving || isUploading}
+              onClick={() => handleSave("published")}
+              className="inline-flex h-9 items-center justify-center rounded-full bg-primary px-5 text-xs font-semibold text-primary-foreground shadow-xs transition-colors hover:bg-primary/90 disabled:opacity-60"
+            >
+              {isUploading
+                ? "Uploading..."
+                : isSaving
+                  ? "Saving..."
+                  : isCreate
+                    ? "Publish product"
+                    : "Save & publish"}
             </button>
           </div>
         </div>
