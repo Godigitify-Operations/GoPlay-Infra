@@ -1,7 +1,9 @@
+import { Suspense } from "react";
+
 import { AccountShell } from "@/features/account/components/account-shell";
 import { requireSession } from "@/server/session";
 
-export default async function AccountLayout({
+async function GuardedAccountContent({
   children,
 }: {
   children: React.ReactNode;
@@ -9,4 +11,16 @@ export default async function AccountLayout({
   await requireSession();
 
   return <AccountShell>{children}</AccountShell>;
+}
+
+export default function AccountLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <Suspense fallback={null}>
+      <GuardedAccountContent>{children}</GuardedAccountContent>
+    </Suspense>
+  );
 }
